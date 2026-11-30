@@ -171,6 +171,7 @@ public class MainMenuManager : MonoBehaviour
     {
         Transform playTransform = transform.Find("MainNavigation/Scroll View/Viewport/Content/PlayContent");
         
+        CreateMainMenuButtonUI(0, AppDisplayConstants.Title.Play.EVENT, TextureHelper.LoadTexture2DCached(ImageConstants.Campaign.EVENT_URL), playTransform);
         CreateMainMenuButtonUI(1, AppDisplayConstants.Title.Play.EVENT, TextureHelper.LoadTexture2DCached(ImageConstants.Campaign.EVENT_URL), playTransform);
         CreateMainMenuButtonUI(2, AppDisplayConstants.Title.Play.ALLITERIA_CAMPAIGN_WORLD, TextureHelper.LoadTexture2DCached(ImageConstants.Campaign.ALLITERIA_CAMPAIGN_WORLD_URL), playTransform);
         CreateMainMenuButtonUI(3, AppDisplayConstants.Title.Play.ARENA, TextureHelper.LoadTexture2DCached(ImageConstants.Campaign.ARENA_URL), playTransform);
@@ -200,6 +201,13 @@ public class MainMenuManager : MonoBehaviour
         CreateMainMenuButtonUI(27, AppDisplayConstants.Title.Play.ALLITERIA_PATH_NUMBER_23_WORLD, TextureHelper.LoadTexture2DCached(ImageConstants.Campaign.ALLITERIA_PATH_NUMBER_23_WORLD_URL), playTransform);
         CreateMainMenuButtonUI(28, AppDisplayConstants.Title.Play.ALLITERIA_PATH_NUMBER_24_WORLD, TextureHelper.LoadTexture2DCached(ImageConstants.Campaign.ALLITERIA_PATH_NUMBER_24_WORLD_URL), playTransform);
 
+        ButtonEvent.Instance.AssignButtonEvent("Button_0", playTransform, async () =>
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+            ButtonEvent.Instance.Close(MainPanel);
+            await TradingManager.Instance.CreateTradingAsync("trading_card_heroes_quantity",AppConstants.Trading.SPECIFIC_TO_GENERAL);
+        });
+        
         ButtonEvent.Instance.AssignButtonEvent("Button_1", playTransform, () =>
         {
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);

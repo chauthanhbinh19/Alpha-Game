@@ -399,6 +399,10 @@ public static class AppDisplayConstants
         public const string COSMIC_IMPRINT = "Title.CosmicImprint";
         public const string PRIMORDIAL_IMPRINT = "Title.PrimordialImprint";
         public const string PATH_OF_LORD_IMPRINT = "Title.PathOfLordImprint";
+        public const string TRADING = "Title.Trading";
+        public const string REQUIRED = "Title.Required";
+        public const string PRODUCED = "Title.Produced";
+        public const string AVAILABLE = "Title.Available";
 
         public const string HIIN_FULLNAME = "Title.HIIN_FULLNAME";
         public const string SSWN_FULLNAME = "Title.SSWN_FULLNAME";

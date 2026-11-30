@@ -16,20 +16,32 @@ public static class QualityEvaluatorHelper
                 return 13;
             case AppConstants.Rare.LG:
                 return 15;
-            case AppConstants.Rare.LG_Plus:
+            case AppConstants.Rare.LG_PLUS:
                 return 20;
             case AppConstants.Rare.MR:
                 return 25;
-            case AppConstants.Rare.MR_Plus:
+            case AppConstants.Rare.MR_PLUS:
                 return 30;
-            case AppConstants.Rare.SLG:
-                return 35;
-            case AppConstants.Rare.SLG_Plus:
-                return 40;
             case AppConstants.Rare.SP:
+                return 35;
+            case AppConstants.Rare.SP_PLUS:
+                return 40;
+            case AppConstants.Rare.SSP:
                 return 45;
-            case AppConstants.Rare.SP_Plus:
+            case AppConstants.Rare.SSP_PLUS:
                 return 50;
+            case AppConstants.Rare.SRP:
+                return 55;
+            case AppConstants.Rare.SRP_PLUS:
+                return 60;
+            case AppConstants.Rare.SUP:
+                return 65;
+            case AppConstants.Rare.SUP_PLUS:
+                return 70;
+            case AppConstants.Rare.SLG:
+                return 75;
+            case AppConstants.Rare.SLG_PLUS:
+                return 80;
             default:
                 return 0;
         }
@@ -48,20 +60,32 @@ public static class QualityEvaluatorHelper
                 return ColorConstants.Rare.UR_PLUS_COLOR;
             case AppConstants.Rare.LG:
                 return ColorConstants.Rare.LG_COLOR;
-            case AppConstants.Rare.LG_Plus:
-                return ColorConstants.Rare.LG_Plus_COLOR;
+            case AppConstants.Rare.LG_PLUS:
+                return ColorConstants.Rare.LG_PLUS_COLOR;
             case AppConstants.Rare.MR:
                 return ColorConstants.Rare.MR_COLOR;
-            case AppConstants.Rare.MR_Plus:
-                return ColorConstants.Rare.MR_Plus_COLOR;
-            case AppConstants.Rare.SLG:
-                return ColorConstants.Rare.SLG_COLOR;
-            case AppConstants.Rare.SLG_Plus:
-                return ColorConstants.Rare.SLG_Plus_COLOR;
+            case AppConstants.Rare.MR_PLUS:
+                return ColorConstants.Rare.MR_PLUS_COLOR;
             case AppConstants.Rare.SP:
                 return ColorConstants.Rare.SP_COLOR;
-            case AppConstants.Rare.SP_Plus:
-                return ColorConstants.Rare.SP_Plus_COLOR;
+            case AppConstants.Rare.SP_PLUS:
+                return ColorConstants.Rare.SP_PLUS_COLOR;
+            case AppConstants.Rare.SSP:
+                return ColorConstants.Rare.SSP_COLOR;
+            case AppConstants.Rare.SSP_PLUS:
+                return ColorConstants.Rare.SSP_PLUS_COLOR;
+            case AppConstants.Rare.SRP:
+                return ColorConstants.Rare.SRP_COLOR;
+            case AppConstants.Rare.SRP_PLUS:
+                return ColorConstants.Rare.SRP_PLUS_COLOR;
+            case AppConstants.Rare.SUP:
+                return ColorConstants.Rare.SUP_COLOR;
+            case AppConstants.Rare.SUP_PLUS:
+                return ColorConstants.Rare.SUP_PLUS_COLOR;
+            case AppConstants.Rare.SLG:
+                return ColorConstants.Rare.SLG_COLOR;
+            case AppConstants.Rare.SLG_PLUS:
+                return ColorConstants.Rare.SLG_PLUS_COLOR;
             default:
                 return ColorConstants.Rare.SR_COLOR;
         }
@@ -80,20 +104,32 @@ public static class QualityEvaluatorHelper
                 return ImageConstants.Rare.UR_PLUS_URL;
             case AppConstants.Rare.LG:
                 return ImageConstants.Rare.LG_URL;
-            case AppConstants.Rare.LG_Plus:
+            case AppConstants.Rare.LG_PLUS:
                 return ImageConstants.Rare.LG_PLUS_URL;
             case AppConstants.Rare.MR:
                 return ImageConstants.Rare.MR_URL;
-            case AppConstants.Rare.MR_Plus:
+            case AppConstants.Rare.MR_PLUS:
                 return ImageConstants.Rare.MR_PLUS_URL;
-            case AppConstants.Rare.SLG:
-                return ImageConstants.Rare.SLG_URL;
-            case AppConstants.Rare.SLG_Plus:
-                return ImageConstants.Rare.SLG_PLUS_URL;
             case AppConstants.Rare.SP:
                 return ImageConstants.Rare.SP_URL;
-            case AppConstants.Rare.SP_Plus:
+            case AppConstants.Rare.SP_PLUS:
                 return ImageConstants.Rare.SP_PLUS_URL;
+            case AppConstants.Rare.SSP:
+                return ImageConstants.Rare.SSP_URL;
+            case AppConstants.Rare.SSP_PLUS:
+                return ImageConstants.Rare.SSP_PLUS_URL;
+            case AppConstants.Rare.SRP:
+                return ImageConstants.Rare.SP_URL;
+            case AppConstants.Rare.SRP_PLUS:
+                return ImageConstants.Rare.SRP_PLUS_URL;
+            case AppConstants.Rare.SUP:
+                return ImageConstants.Rare.SUP_URL;
+            case AppConstants.Rare.SUP_PLUS:
+                return ImageConstants.Rare.SUP_PLUS_URL;
+            case AppConstants.Rare.SLG:
+                return ImageConstants.Rare.SLG_URL;
+            case AppConstants.Rare.SLG_PLUS:
+                return ImageConstants.Rare.SLG_PLUS_URL;
             default:
                 return ImageConstants.Rare.SR_URL;
         }
@@ -105,19 +141,19 @@ public static class QualityEvaluatorHelper
         { AppConstants.Rare.UR, 10 },
         { AppConstants.Rare.UR_PLUS, 13 },
         { AppConstants.Rare.LG, 15 },
-        { AppConstants.Rare.LG_Plus, 20 },
+        { AppConstants.Rare.LG_PLUS, 20 },
         { AppConstants.Rare.MR, 25 },
-        { AppConstants.Rare.MR_Plus, 30 },
+        { AppConstants.Rare.MR_PLUS, 30 },
         { AppConstants.Rare.SP, 35 },
-        { AppConstants.Rare.SP_Plus, 40 },
+        { AppConstants.Rare.SP_PLUS, 40 },
         { AppConstants.Rare.SSP, 45 },
-        { AppConstants.Rare.SSP_Plus, 50 },
+        { AppConstants.Rare.SSP_PLUS, 50 },
         { AppConstants.Rare.SRP, 55 },
-        { AppConstants.Rare.SRP_Plus, 60 },
+        { AppConstants.Rare.SRP_PLUS, 60 },
         { AppConstants.Rare.SUP, 65 },
-        { AppConstants.Rare.SUP_Plus, 70 },
+        { AppConstants.Rare.SUP_PLUS, 70 },
         { AppConstants.Rare.SLG, 75 },
-        { AppConstants.Rare.SLG_Plus, 80 },
+        { AppConstants.Rare.SLG_PLUS, 80 },
     };
     public static int GetQualityValue(string rare)
     {
@@ -136,19 +172,19 @@ public static class QualityEvaluatorHelper
         AppConstants.Rare.UR,
         AppConstants.Rare.UR_PLUS,
         AppConstants.Rare.LG,
-        AppConstants.Rare.LG_Plus,
+        AppConstants.Rare.LG_PLUS,
         AppConstants.Rare.MR,
-        AppConstants.Rare.MR_Plus,
+        AppConstants.Rare.MR_PLUS,
         AppConstants.Rare.SP,
-        AppConstants.Rare.SP_Plus,
+        AppConstants.Rare.SP_PLUS,
         AppConstants.Rare.SSP,
-        AppConstants.Rare.SSP_Plus,
+        AppConstants.Rare.SSP_PLUS,
         AppConstants.Rare.SRP,
-        AppConstants.Rare.SRP_Plus,
+        AppConstants.Rare.SRP_PLUS,
         AppConstants.Rare.SUP,
-        AppConstants.Rare.SUP_Plus,
+        AppConstants.Rare.SUP_PLUS,
         AppConstants.Rare.SLG,
-        AppConstants.Rare.SLG_Plus
+        AppConstants.Rare.SLG_PLUS
     };
     public static List<string> rarities = new List<string>
     {
@@ -158,19 +194,19 @@ public static class QualityEvaluatorHelper
         AppConstants.Rare.UR,
         AppConstants.Rare.UR_PLUS,
         AppConstants.Rare.LG,
-        AppConstants.Rare.LG_Plus,
+        AppConstants.Rare.LG_PLUS,
         AppConstants.Rare.MR,
-        AppConstants.Rare.MR_Plus,
+        AppConstants.Rare.MR_PLUS,
         AppConstants.Rare.SP,
-        AppConstants.Rare.SP_Plus,
+        AppConstants.Rare.SP_PLUS,
         AppConstants.Rare.SSP,
-        AppConstants.Rare.SSP_Plus,
+        AppConstants.Rare.SSP_PLUS,
         AppConstants.Rare.SRP,
-        AppConstants.Rare.SRP_Plus,
+        AppConstants.Rare.SRP_PLUS,
         AppConstants.Rare.SUP,
-        AppConstants.Rare.SUP_Plus,
+        AppConstants.Rare.SUP_PLUS,
         AppConstants.Rare.SLG,
-        AppConstants.Rare.SLG_Plus
+        AppConstants.Rare.SLG_PLUS
     };
     public static string GetNextQuality(string currentRare)
     {

@@ -246,6 +246,13 @@ public static class AppConstants
         public const string ON_DEBUFF_GAIN = "ON_DEBUFF_GAIN";
         public const string ON_DEBUFF_REMOVE = "ON_DEBUFF_REMOVE";
     }
+    public static class Trading
+    {
+        public const string SPECIFIC_TO_SPECIFIC = "SPECIFIC_TO_SPECIFIC";
+        public const string SPECIFIC_TO_GENERAL = "SPECIFIC_TO_GENERAL";
+        public const string GENERAL_TO_SPECIFIC = "SPECIFIC_TO_SPECIFIC";
+        public const string GENERAL_TO_GENERAL = "GENERAL_TO_GENERAL";
+    }
     public static class Rare
     {
         public const string NONE = "None";
@@ -255,19 +262,19 @@ public static class AppConstants
         public const string UR = "UR";
         public const string UR_PLUS = "UR_Plus";
         public const string LG = "LG";
-        public const string LG_Plus = "LG_Plus";
+        public const string LG_PLUS = "LG_Plus";
         public const string MR = "MR";
-        public const string MR_Plus = "MR_Plus";
+        public const string MR_PLUS = "MR_Plus";
         public const string SP = "SP";
-        public const string SP_Plus = "SP_Plus";
+        public const string SP_PLUS = "SP_Plus";
         public const string SSP = "SSP";
-        public const string SSP_Plus = "SSP_Plus";
+        public const string SSP_PLUS = "SSP_Plus";
         public const string SRP = "SRP";
-        public const string SRP_Plus = "SRP_Plus";
+        public const string SRP_PLUS = "SRP_Plus";
         public const string SUP = "SUP";
-        public const string SUP_Plus = "SUP_Plus";
+        public const string SUP_PLUS = "SUP_Plus";
         public const string SLG = "SLG";
-        public const string SLG_Plus = "SLG_Plus";
+        public const string SLG_PLUS = "SLG_Plus";
     }
     public static class Type
     {

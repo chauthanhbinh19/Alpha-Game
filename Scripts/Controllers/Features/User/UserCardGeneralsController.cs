@@ -84,6 +84,8 @@ public class UserCardGeneralsController : MonoBehaviour
             Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
             image.texture = texture;
 
+            ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.CARD_GENERALS, image, texture);
+
             TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
             levelText.text = cardGeneral.Level.ToString().Replace("_", " ");
 

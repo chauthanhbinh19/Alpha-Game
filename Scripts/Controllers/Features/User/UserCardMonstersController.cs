@@ -84,6 +84,8 @@ public class UserCardMonstersController : MonoBehaviour
             Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
             image.texture = texture;
 
+            ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.CARD_MONSTERS, image, texture);
+
             TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
             levelText.text = cardMonster.Level.ToString().Replace("_", " ");
 

@@ -84,6 +84,8 @@ public class UserCardAdmiralsController : MonoBehaviour
             Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
             image.texture = texture;
 
+            ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.CARD_ADMIRALS, image, texture);
+
             TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
             levelText.text = cardAdmiral.Level.ToString().Replace("_", " ");
 

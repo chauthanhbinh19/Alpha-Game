@@ -60,6 +60,8 @@ public class UserCardLivesController : MonoBehaviour
             Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
             image.texture = texture;
 
+            ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.CARD_LIVES, image, texture);
+
             TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
             levelText.text = cardLife.Level.ToString().Replace("_", " ");
 

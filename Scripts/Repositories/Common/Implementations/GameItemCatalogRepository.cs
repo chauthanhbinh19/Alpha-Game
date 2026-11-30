@@ -17,7 +17,9 @@ public class GameItemCatalogRepository : IGameItemCatalogRepository
             {
                 await connection.OpenAsync();
 
-                string selectSQL = @"SELECT * FROM game_item_catalog WHERE 1=1";
+                string selectSQL = @"SELECT * 
+                FROM game_item_catalog 
+                WHERE 1=1";
 
                 if (!string.IsNullOrEmpty(objectType) && objectType != "All")
                 {

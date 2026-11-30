@@ -10,10 +10,16 @@ public static class ImageConstants
         public const string LG_PLUS_URL = "UI/Rarity/Rarity_LG_Plus";
         public const string MR_URL = "UI/Rarity/Rarity_MR";
         public const string MR_PLUS_URL = "UI/Rarity/Rarity_MR_Plus";
-        public const string SLG_URL = "UI/Rarity/Rarity_SLG";
-        public const string SLG_PLUS_URL = "UI/Rarity/Rarity_SLG_Plus";
         public const string SP_URL = "UI/Rarity/Rarity_SP";
         public const string SP_PLUS_URL = "UI/Rarity/Rarity_SP_Plus";
+        public const string SSP_URL = "UI/Rarity/Rarity_SSP";
+        public const string SSP_PLUS_URL = "UI/Rarity/Rarity_SSP_Plus";
+        public const string SRP_URL = "UI/Rarity/Rarity_SRP";
+        public const string SRP_PLUS_URL = "UI/Rarity/Rarity_SRP_Plus";
+        public const string SUP_URL = "UI/Rarity/Rarity_SUP";
+        public const string SUP_PLUS_URL = "UI/Rarity/Rarity_SUP_Plus";
+        public const string SLG_URL = "UI/Rarity/Rarity_SLG";
+        public const string SLG_PLUS_URL = "UI/Rarity/Rarity_SLG_Plus";
     }
     public static class Phase
     {
@@ -1983,6 +1989,10 @@ public static class ImageConstants
         public const string CARD_FRAME_3 = "UI/Frame/Card_Frame_3";
         public const string CARD_FRAME_4 = "UI/Frame/Card_Frame_4";
         public const string CARD_FRAME_5 = "UI/Frame/Card_Frame_5";
+    }
+    public static class Mystery
+    {
+        public const string MYSTERY_URL = "UI/Background4/Mystery";
     }
     public static class MainMenuSet1
     {

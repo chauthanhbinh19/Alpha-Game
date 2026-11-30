@@ -106,6 +106,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterInstance<ICosmicImprintsRepository>(new CosmicImprintsRepository());
         ServiceContainer.RegisterInstance<IPrimordialImprintsRepository>(new PrimordialImprintsRepository());
         ServiceContainer.RegisterInstance<IPathOfLordImprintsRepository>(new PathOfLordImprintsRepository());
+        ServiceContainer.RegisterInstance<ITradingsRepository>(new TradingsRepository());
 
         // Repositories - Gallery
         ServiceContainer.RegisterInstance<IAchievementsGalleryRepository>(new AchievementsGalleryRepository());
@@ -262,6 +263,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterInstance<IUserPrimordialImprintsRepository>(new UserPrimordialImprintsRepository());
         ServiceContainer.RegisterInstance<IUserPathOfLordImprintsRepository>(new UserPathOfLordImprintsRepository());
         ServiceContainer.RegisterInstance<IUserGearEquipmentRepository>(new UserGearEquipmentRepository());
+        ServiceContainer.RegisterInstance<IUserGameItemCatalogRepository>(new UserGameItemCatalogRepository());
 
         // 2. Đăng ký Service chính 
         // Container sẽ tự soi Constructor của PowerManagerService, 
@@ -362,6 +364,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterSingleton<ICosmicImprintsService, CosmicImprintsService>();
         ServiceContainer.RegisterSingleton<IPrimordialImprintsService, PrimordialImprintsService>();
         ServiceContainer.RegisterSingleton<IPathOfLordImprintsService, PathOfLordImprintsService>();
+        ServiceContainer.RegisterSingleton<ITradingsService, TradingsService>();
 
         //Services - Gallery
         ServiceContainer.RegisterSingleton<IAchievementsGalleryService, AchievementsGalleryService>();
@@ -518,5 +521,6 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterSingleton<IUserPrimordialImprintsService, UserPrimordialImprintsService>();
         ServiceContainer.RegisterSingleton<IUserPathOfLordImprintsService, UserPathOfLordImprintsService>();
         ServiceContainer.RegisterSingleton<IUserGearEquipmentService, UserGearEquipmentService>();
+        ServiceContainer.RegisterSingleton<IUserGameItemCatalogService, UserGameItemCatalogService>();
     }
 }

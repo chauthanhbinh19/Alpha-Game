@@ -93,7 +93,7 @@ public class AffinityController : MonoBehaviour
     public void Initialize()
     {
         MainPanel = UIManager.Instance.GetTransform(AppConstants.Transform.MAIN_PANEL);
-        AffinityPanelPrefab = UIManager.Instance.Get(PrefabConstants.Progression.LEVEL_PANEL_PREFAB);
+        AffinityPanelPrefab = UIManager.Instance.Get(PrefabConstants.Progression.AFFINITY_PANEL_PREFAB);
         AffinityItemPopupPrefab = UIManager.Instance.Get(PrefabConstants.Universe.UNIVERSE_ITEM_POPUP_PREFAB);
     }
 
@@ -626,62 +626,62 @@ public class AffinityController : MonoBehaviour
     {
         try
         {
-            // if (stat is Achievements achievement)
-            // {
-            //     await UserAchievementsService.Create().UpdateUserAchievementLevelAsync(User.CurrentUserId, achievement, totalDeductions);
-            //     UserAchievementsController.Instance.RefreshCurrentDetailsUI(achievement);
-            // }
-            // else if (stat is Alchemies alchemy)
-            // {
-            //     await UserAlchemiesService.Create().UpdateUserAlchemyLevelAsync(User.CurrentUserId, alchemy, totalDeductions);
-            //     UserAlchemiesController.Instance.RefreshCurrentDetailsUI(alchemy);
-            // }
-            // else if (stat is Architectures architecture)
-            // {
-            //     await UserArchitecturesService.Create().UpdateUserArchitectureLevelAsync(User.CurrentUserId, architecture, totalDeductions);
-            //     UserArchitecturesController.Instance.RefreshCurrentDetailsUI(architecture);
-            // }
-            // else if (stat is Artifacts artifact)
-            // {
-            //     await UserArtifactsService.Create().UpdateUserArtifactLevelAsync(User.CurrentUserId, artifact, totalDeductions);
-            //     UserArtifactsController.Instance.RefreshCurrentDetailsUI(artifact);
-            // }
-            // else if (stat is Artworks artwork)
-            // {
-            //     await UserArtworksService.Create().UpdateUserArtworkLevelAsync(User.CurrentUserId, artwork, totalDeductions);
-            //     UserArtworksController.Instance.RefreshCurrentDetailsUI(artwork);
-            // }
-            // else if (stat is Avatars avatar)
-            // {
-            //     await UserAvatarsService.Create().UpdateUserAvatarLevelAsync(User.CurrentUserId, avatar, totalDeductions);
-            //     UserAvatarsController.Instance.RefreshCurrentDetailsUI(avatar);
-            // }
-            // else if (stat is Badges badge)
-            // {
-            //     await UserBadgesService.Create().UpdateUserBadgeLevelAsync(User.CurrentUserId, badge, totalDeductions);
-            //     UserBadgesController.Instance.RefreshCurrentDetailsUI(badge);
-            // }
-            // else if (stat is Beverages beverage)
-            // {
-            //     await UserBeveragesService.Create().UpdateUserBeverageLevelAsync(User.CurrentUserId, beverage, totalDeductions);
-            //     UserBeveragesController.Instance.RefreshCurrentDetailsUI(beverage);
-            // }
-            // else if (stat is Books book)
-            // {
-            //     await UserBooksService.Create().UpdateUserBookLevelAsync(User.CurrentUserId, book, totalDeductions);
-            //     UserBooksController.Instance.RefreshCurrentDetailsUI(book);
-            // }
-            // else if (stat is Borders border)
-            // {
-            //     await UserBordersService.Create().UpdateUserBorderLevelAsync(User.CurrentUserId, border, totalDeductions);
-            //     UserBordersController.Instance.RefreshCurrentDetailsUI(border);
-            // }
-            // else if (stat is Buildings building)
-            // {
-            //     await UserBuildingsService.Create().UpdateUserBuildingLevelAsync(User.CurrentUserId, building, totalDeductions);
-            //     UserBuildingsController.Instance.RefreshCurrentDetailsUI(building);
-            // }
-            if (stat is CardAdmirals admiral)
+            if (stat is Achievements achievement)
+            {
+                await UserAchievementsService.Create().UpdateUserAchievementAffinityAsync(User.CurrentUserId, achievement, totalDeductions);
+                UserAchievementsController.Instance.RefreshCurrentDetailsUI(achievement);
+            }
+            else if (stat is Alchemies alchemy)
+            {
+                await UserAlchemiesService.Create().UpdateUserAlchemyAffinityAsync(User.CurrentUserId, alchemy, totalDeductions);
+                UserAlchemiesController.Instance.RefreshCurrentDetailsUI(alchemy);
+            }
+            else if (stat is Architectures architecture)
+            {
+                await UserArchitecturesService.Create().UpdateUserArchitectureAffinityAsync(User.CurrentUserId, architecture, totalDeductions);
+                UserArchitecturesController.Instance.RefreshCurrentDetailsUI(architecture);
+            }
+            else if (stat is Artifacts artifact)
+            {
+                await UserArtifactsService.Create().UpdateUserArtifactAffinityAsync(User.CurrentUserId, artifact, totalDeductions);
+                UserArtifactsController.Instance.RefreshCurrentDetailsUI(artifact);
+            }
+            else if (stat is Artworks artwork)
+            {
+                await UserArtworksService.Create().UpdateUserArtworkAffinityAsync(User.CurrentUserId, artwork, totalDeductions);
+                UserArtworksController.Instance.RefreshCurrentDetailsUI(artwork);
+            }
+            else if (stat is Avatars avatar)
+            {
+                await UserAvatarsService.Create().UpdateUserAvatarAffinityAsync(User.CurrentUserId, avatar, totalDeductions);
+                UserAvatarsController.Instance.RefreshCurrentDetailsUI(avatar);
+            }
+            else if (stat is Badges badge)
+            {
+                await UserBadgesService.Create().UpdateUserBadgeAffinityAsync(User.CurrentUserId, badge, totalDeductions);
+                UserBadgesController.Instance.RefreshCurrentDetailsUI(badge);
+            }
+            else if (stat is Beverages beverage)
+            {
+                await UserBeveragesService.Create().UpdateUserBeverageAffinityAsync(User.CurrentUserId, beverage, totalDeductions);
+                UserBeveragesController.Instance.RefreshCurrentDetailsUI(beverage);
+            }
+            else if (stat is Books book)
+            {
+                await UserBooksService.Create().UpdateUserBookAffinityAsync(User.CurrentUserId, book, totalDeductions);
+                UserBooksController.Instance.RefreshCurrentDetailsUI(book);
+            }
+            else if (stat is Borders border)
+            {
+                await UserBordersService.Create().UpdateUserBorderAffinityAsync(User.CurrentUserId, border, totalDeductions);
+                UserBordersController.Instance.RefreshCurrentDetailsUI(border);
+            }
+            else if (stat is Buildings building)
+            {
+                await UserBuildingsService.Create().UpdateUserBuildingAffinityAsync(User.CurrentUserId, building, totalDeductions);
+                UserBuildingsController.Instance.RefreshCurrentDetailsUI(building);
+            }
+            else if (stat is CardAdmirals admiral)
             {
                 await UserCardAdmiralsService.Create().UpdateUserCardAdmiralAffinityAsync(User.CurrentUserId, admiral, totalDeductions);
                 UserCardAdmiralsController.Instance.RefreshCurrentDetailsUI(admiral);
@@ -706,11 +706,11 @@ public class AffinityController : MonoBehaviour
                 await UserCardHeroesService.Create().UpdateUserCardHeroAffinityAsync(User.CurrentUserId, hero, totalDeductions);
                 UserCardHeroesController.Instance.RefreshCurrentDetailsUI(hero);
             }
-            // else if (stat is CardLives cardLife)
-            // {
-            //     await UserCardLivesService.Create().UpdateUserCardLifeLevelAsync(User.CurrentUserId, cardLife, totalDeductions);
-            //     UserCardLivesController.Instance.RefreshCurrentDetailsUI(cardLife);
-            // }
+            else if (stat is CardLives cardLife)
+            {
+                await UserCardLivesService.Create().UpdateUserCardLifeAffinityAsync(User.CurrentUserId, cardLife, totalDeductions);
+                UserCardLivesController.Instance.RefreshCurrentDetailsUI(cardLife);
+            }
             else if (stat is CardMilitaries military)
             {
                 await UserCardMilitariesService.Create().UpdateUserCardMilitaryAffinityAsync(User.CurrentUserId, military, totalDeductions);
@@ -731,146 +731,146 @@ public class AffinityController : MonoBehaviour
                 await UserCardSpellsService.Create().UpdateUserCardSpellAffinityAsync(User.CurrentUserId, spell, totalDeductions);
                 UserCardSpellsController.Instance.RefreshCurrentDetailsUI(spell);
             }
-            // else if (stat is CollaborationEquipments collabEquip)
-            // {
-            //     await UserCollaborationEquipmentsService.Create().UpdateUserCollaborationEquipmentLevelAsync(User.CurrentUserId, collabEquip, totalDeductions);
-            //     UserCollaborationEquipmentsController.Instance.RefreshCurrentDetailsUI(collabEquip);
-            // }
-            // else if (stat is Collaborations collab)
-            // {
-            //     await UserCollaborationsService.Create().UpdateUserCollaborationLevelAsync(User.CurrentUserId, collab, totalDeductions);
-            //     UserCollaborationsController.Instance.RefreshCurrentDetailsUI(collab);
-            // }
-            // else if (stat is Cores core)
-            // {
-            //     await UserCoresService.Create().UpdateUserCoreLevelAsync(User.CurrentUserId, core, totalDeductions);
-            //     UserCoresController.Instance.RefreshCurrentDetailsUI(core);
-            // }
-            // else if (stat is Emojis emoji)
-            // {
-            //     await UserEmojisService.Create().UpdateUserEmojiLevelAsync(User.CurrentUserId, emoji, totalDeductions);
-            //     UserEmojisController.Instance.RefreshCurrentDetailsUI(emoji);
-            // }
-            // else if (stat is Equipments equipment)
-            // {
-            //     await UserEquipmentsService.Create().UpdateUserEquipmentLevelAsync(User.CurrentUserId, equipment, totalDeductions);
-            //     UserEquipmentsController.Instance.RefreshCurrentDetailsUI(equipment);
-            // }
-            // else if (stat is Fashions fashion)
-            // {
-            //     await UserFashionsService.Create().UpdateUserFashionLevelAsync(User.CurrentUserId, fashion, totalDeductions);
-            //     UserFashionsController.Instance.RefreshCurrentDetailsUI(fashion);
-            // }
-            // else if (stat is Foods food)
-            // {
-            //     await UserFoodsService.Create().UpdateUserFoodLevelAsync(User.CurrentUserId, food, totalDeductions);
-            //     UserFoodsController.Instance.RefreshCurrentDetailsUI(food);
-            // }
-            // else if (stat is Forges forge)
-            // {
-            //     await UserForgesService.Create().UpdateUserForgeLevelAsync(User.CurrentUserId, forge, totalDeductions);
-            //     UserForgesController.Instance.RefreshCurrentDetailsUI(forge);
-            // }
-            // else if (stat is Furnitures furniture)
-            // {
-            //     await UserFurnituresService.Create().UpdateUserFurnitureLevelAsync(User.CurrentUserId, furniture, totalDeductions);
-            //     UserFurnituresController.Instance.RefreshCurrentDetailsUI(furniture);
-            // }
-            // else if (stat is MagicFormationCircles circle)
-            // {
-            //     await UserMagicFormationCirclesService.Create().UpdateUserMagicFormationCircleLevelAsync(User.CurrentUserId, circle, totalDeductions);
-            //     UserMagicFormationCirclesController.Instance.RefreshCurrentDetailsUI(circle);
-            // }
-            // else if (stat is MechaBeasts mechaBeast)
-            // {
-            //     await UserMechaBeastsService.Create().UpdateUserMechaBeastLevelAsync(User.CurrentUserId, mechaBeast, totalDeductions);
-            //     UserMechaBeastsController.Instance.RefreshCurrentDetailsUI(mechaBeast);
-            // }
-            // else if (stat is Medals medal)
-            // {
-            //     await UserMedalsService.Create().UpdateUserMedalLevelAsync(User.CurrentUserId, medal, totalDeductions);
-            //     UserMedalsController.Instance.RefreshCurrentDetailsUI(medal);
-            // }
-            // else if (stat is Pets pet)
-            // {
-            //     await UserPetsService.Create().UpdateUserPetLevelAsync(User.CurrentUserId, pet, totalDeductions);
-            //     UserPetsController.Instance.RefreshCurrentDetailsUI(pet);
-            // }
-            // else if (stat is Plants plant)
-            // {
-            //     await UserPlantsService.Create().UpdateUserPlantLevelAsync(User.CurrentUserId, plant, totalDeductions);
-            //     UserPlantsController.Instance.RefreshCurrentDetailsUI(plant);
-            // }
-            // else if (stat is Puppets puppet)
-            // {
-            //     await UserPuppetsService.Create().UpdateUserPuppetLevelAsync(User.CurrentUserId, puppet, totalDeductions);
-            //     UserPuppetsController.Instance.RefreshCurrentDetailsUI(puppet);
-            // }
-            // else if (stat is Relics relic)
-            // {
-            //     await UserRelicsService.Create().UpdateUserRelicLevelAsync(User.CurrentUserId, relic, totalDeductions);
-            //     UserRelicsController.Instance.RefreshCurrentDetailsUI(relic);
-            // }
-            // else if (stat is Robots robot)
-            // {
-            //     await UserRobotsService.Create().UpdateUserRobotLevelAsync(User.CurrentUserId, robot, totalDeductions);
-            //     UserRobotsController.Instance.RefreshCurrentDetailsUI(robot);
-            // }
-            // else if (stat is Runes rune)
-            // {
-            //     await UserRunesService.Create().UpdateUserRuneLevelAsync(User.CurrentUserId, rune, totalDeductions);
-            //     UserRunesController.Instance.RefreshCurrentDetailsUI(rune);
-            // }
-            // else if (stat is Skills skill)
-            // {
-            //     await UserSkillsService.Create().UpdateUserSkillLevelAsync(User.CurrentUserId, skill, totalDeductions);
-            //     UserSkillsController.Instance.RefreshCurrentDetailsUI(skill);
-            // }
-            // else if (stat is SpiritBeasts spiritBeast)
-            // {
-            //     await UserSpiritBeastsService.Create().UpdateUserSpiritBeastLevelAsync(User.CurrentUserId, spiritBeast, totalDeductions);
-            //     UserSpiritBeastsController.Instance.RefreshCurrentDetailsUI(spiritBeast);
-            // }
-            // else if (stat is SpiritCards spiritCard)
-            // {
-            //     await UserSpiritCardsService.Create().UpdateUserSpiritCardLevelAsync(User.CurrentUserId, spiritCard, totalDeductions);
-            //     UserSpiritCardsController.Instance.RefreshCurrentDetailsUI(spiritCard);
-            // }
-            // else if (stat is Symbols symbol)
-            // {
-            //     await UserSymbolsService.Create().UpdateUserSymbolLevelAsync(User.CurrentUserId, symbol, totalDeductions);
-            //     UserSymbolsController.Instance.RefreshCurrentDetailsUI(symbol);
-            // }
-            // else if (stat is Talismans talisman)
-            // {
-            //     await UserTalismansService.Create().UpdateUserTalismanLevelAsync(User.CurrentUserId, talisman, totalDeductions);
-            //     UserTalismansController.Instance.RefreshCurrentDetailsUI(talisman);
-            // }
-            // else if (stat is Technologies technology)
-            // {
-            //     await UserTechnologiesService.Create().UpdateUserTechnologyLevelAsync(User.CurrentUserId, technology, totalDeductions);
-            //     UserTechnologiesController.Instance.RefreshCurrentDetailsUI(technology);
-            // }
-            // else if (stat is Titles title)
-            // {
-            //     await UserTitlesService.Create().UpdateUserTitleLevelAsync(User.CurrentUserId, title, totalDeductions);
-            //     UserTitlesController.Instance.RefreshCurrentDetailsUI(title);
-            // }
-            // else if (stat is Vehicles vehicle)
-            // {
-            //     await UserVehiclesService.Create().UpdateUserVehicleLevelAsync(User.CurrentUserId, vehicle, totalDeductions);
-            //     UserVehiclesController.Instance.RefreshCurrentDetailsUI(vehicle);
-            // }
-            // else if (stat is Weapons weapon)
-            // {
-            //     await UserWeaponsService.Create().UpdateUserWeaponLevelAsync(User.CurrentUserId, weapon, totalDeductions);
-            //     UserWeaponsController.Instance.RefreshCurrentDetailsUI(weapon);
-            // }
-            // else if (stat is Outfits outfit)
-            // {
-            //     await UserOutfitsService.Create().UpdateUserOutfitLevelAsync(User.CurrentUserId, outfit, totalDeductions);
-            //     UserOutfitsController.Instance.RefreshCurrentDetailsUI(outfit);
-            // }
+            else if (stat is CollaborationEquipments collabEquip)
+            {
+                await UserCollaborationEquipmentsService.Create().UpdateUserCollaborationEquipmentAffinityAsync(User.CurrentUserId, collabEquip, totalDeductions);
+                UserCollaborationEquipmentsController.Instance.RefreshCurrentDetailsUI(collabEquip);
+            }
+            else if (stat is Collaborations collab)
+            {
+                await UserCollaborationsService.Create().UpdateUserCollaborationAffinityAsync(User.CurrentUserId, collab, totalDeductions);
+                UserCollaborationsController.Instance.RefreshCurrentDetailsUI(collab);
+            }
+            else if (stat is Cores core)
+            {
+                await UserCoresService.Create().UpdateUserCoreAffinityAsync(User.CurrentUserId, core, totalDeductions);
+                UserCoresController.Instance.RefreshCurrentDetailsUI(core);
+            }
+            else if (stat is Emojis emoji)
+            {
+                await UserEmojisService.Create().UpdateUserEmojiAffinityAsync(User.CurrentUserId, emoji, totalDeductions);
+                UserEmojisController.Instance.RefreshCurrentDetailsUI(emoji);
+            }
+            else if (stat is Equipments equipment)
+            {
+                await UserEquipmentsService.Create().UpdateUserEquipmentAffinityAsync(User.CurrentUserId, equipment, totalDeductions);
+                UserEquipmentsController.Instance.RefreshCurrentDetailsUI(equipment);
+            }
+            else if (stat is Fashions fashion)
+            {
+                await UserFashionsService.Create().UpdateUserFashionAffinityAsync(User.CurrentUserId, fashion, totalDeductions);
+                UserFashionsController.Instance.RefreshCurrentDetailsUI(fashion);
+            }
+            else if (stat is Foods food)
+            {
+                await UserFoodsService.Create().UpdateUserFoodAffinityAsync(User.CurrentUserId, food, totalDeductions);
+                UserFoodsController.Instance.RefreshCurrentDetailsUI(food);
+            }
+            else if (stat is Forges forge)
+            {
+                await UserForgesService.Create().UpdateUserForgeAffinityAsync(User.CurrentUserId, forge, totalDeductions);
+                UserForgesController.Instance.RefreshCurrentDetailsUI(forge);
+            }
+            else if (stat is Furnitures furniture)
+            {
+                await UserFurnituresService.Create().UpdateUserFurnitureAffinityAsync(User.CurrentUserId, furniture, totalDeductions);
+                UserFurnituresController.Instance.RefreshCurrentDetailsUI(furniture);
+            }
+            else if (stat is MagicFormationCircles circle)
+            {
+                await UserMagicFormationCirclesService.Create().UpdateUserMagicFormationCircleAffinityAsync(User.CurrentUserId, circle, totalDeductions);
+                UserMagicFormationCirclesController.Instance.RefreshCurrentDetailsUI(circle);
+            }
+            else if (stat is MechaBeasts mechaBeast)
+            {
+                await UserMechaBeastsService.Create().UpdateUserMechaBeastAffinityAsync(User.CurrentUserId, mechaBeast, totalDeductions);
+                UserMechaBeastsController.Instance.RefreshCurrentDetailsUI(mechaBeast);
+            }
+            else if (stat is Medals medal)
+            {
+                await UserMedalsService.Create().UpdateUserMedalAffinityAsync(User.CurrentUserId, medal, totalDeductions);
+                UserMedalsController.Instance.RefreshCurrentDetailsUI(medal);
+            }
+            else if (stat is Pets pet)
+            {
+                await UserPetsService.Create().UpdateUserPetAffinityAsync(User.CurrentUserId, pet, totalDeductions);
+                UserPetsController.Instance.RefreshCurrentDetailsUI(pet);
+            }
+            else if (stat is Plants plant)
+            {
+                await UserPlantsService.Create().UpdateUserPlantAffinityAsync(User.CurrentUserId, plant, totalDeductions);
+                UserPlantsController.Instance.RefreshCurrentDetailsUI(plant);
+            }
+            else if (stat is Puppets puppet)
+            {
+                await UserPuppetsService.Create().UpdateUserPuppetAffinityAsync(User.CurrentUserId, puppet, totalDeductions);
+                UserPuppetsController.Instance.RefreshCurrentDetailsUI(puppet);
+            }
+            else if (stat is Relics relic)
+            {
+                await UserRelicsService.Create().UpdateUserRelicAffinityAsync(User.CurrentUserId, relic, totalDeductions);
+                UserRelicsController.Instance.RefreshCurrentDetailsUI(relic);
+            }
+            else if (stat is Robots robot)
+            {
+                await UserRobotsService.Create().UpdateUserRobotAffinityAsync(User.CurrentUserId, robot, totalDeductions);
+                UserRobotsController.Instance.RefreshCurrentDetailsUI(robot);
+            }
+            else if (stat is Runes rune)
+            {
+                await UserRunesService.Create().UpdateUserRuneAffinityAsync(User.CurrentUserId, rune, totalDeductions);
+                UserRunesController.Instance.RefreshCurrentDetailsUI(rune);
+            }
+            else if (stat is Skills skill)
+            {
+                await UserSkillsService.Create().UpdateUserSkillAffinityAsync(User.CurrentUserId, skill, totalDeductions);
+                UserSkillsController.Instance.RefreshCurrentDetailsUI(skill);
+            }
+            else if (stat is SpiritBeasts spiritBeast)
+            {
+                await UserSpiritBeastsService.Create().UpdateUserSpiritBeastAffinityAsync(User.CurrentUserId, spiritBeast, totalDeductions);
+                UserSpiritBeastsController.Instance.RefreshCurrentDetailsUI(spiritBeast);
+            }
+            else if (stat is SpiritCards spiritCard)
+            {
+                await UserSpiritCardsService.Create().UpdateUserSpiritCardAffinityAsync(User.CurrentUserId, spiritCard, totalDeductions);
+                UserSpiritCardsController.Instance.RefreshCurrentDetailsUI(spiritCard);
+            }
+            else if (stat is Symbols symbol)
+            {
+                await UserSymbolsService.Create().UpdateUserSymbolAffinityAsync(User.CurrentUserId, symbol, totalDeductions);
+                UserSymbolsController.Instance.RefreshCurrentDetailsUI(symbol);
+            }
+            else if (stat is Talismans talisman)
+            {
+                await UserTalismansService.Create().UpdateUserTalismanAffinityAsync(User.CurrentUserId, talisman, totalDeductions);
+                UserTalismansController.Instance.RefreshCurrentDetailsUI(talisman);
+            }
+            else if (stat is Technologies technology)
+            {
+                await UserTechnologiesService.Create().UpdateUserTechnologyAffinityAsync(User.CurrentUserId, technology, totalDeductions);
+                UserTechnologiesController.Instance.RefreshCurrentDetailsUI(technology);
+            }
+            else if (stat is Titles title)
+            {
+                await UserTitlesService.Create().UpdateUserTitleAffinityAsync(User.CurrentUserId, title, totalDeductions);
+                UserTitlesController.Instance.RefreshCurrentDetailsUI(title);
+            }
+            else if (stat is Vehicles vehicle)
+            {
+                await UserVehiclesService.Create().UpdateUserVehicleAffinityAsync(User.CurrentUserId, vehicle, totalDeductions);
+                UserVehiclesController.Instance.RefreshCurrentDetailsUI(vehicle);
+            }
+            else if (stat is Weapons weapon)
+            {
+                await UserWeaponsService.Create().UpdateUserWeaponAffinityAsync(User.CurrentUserId, weapon, totalDeductions);
+                UserWeaponsController.Instance.RefreshCurrentDetailsUI(weapon);
+            }
+            else if (stat is Outfits outfit)
+            {
+                await UserOutfitsService.Create().UpdateUserOutfitAffinityAsync(User.CurrentUserId, outfit, totalDeductions);
+                UserOutfitsController.Instance.RefreshCurrentDetailsUI(outfit);
+            }
         }
         catch (Exception ex)
         {

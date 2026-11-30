@@ -46,13 +46,19 @@ public static class ColorConstants
         public const string UR_COLOR = "#FF7D3C";
         public const string UR_PLUS_COLOR = "#FF7D3C";
         public const string LG_COLOR = "#FF423C";
-        public const string LG_Plus_COLOR = "#FF3C55";
+        public const string LG_PLUS_COLOR = "#FF3C55";
         public const string MR_COLOR = "#BDFF3C";
-        public const string MR_Plus_COLOR = "#daf99d";
-        public const string SLG_COLOR = "#82FF3C";
-        public const string SLG_Plus_COLOR = "#3CFF98";
+        public const string MR_PLUS_COLOR = "#daf99d";
         public const string SP_COLOR = "#8beffc";
-        public const string SP_Plus_COLOR = "#00e1ff";
+        public const string SP_PLUS_COLOR = "#00e1ff";
+        public const string SSP_COLOR = "#8beffc";
+        public const string SSP_PLUS_COLOR = "#00e1ff";
+        public const string SRP_COLOR = "#8beffc";
+        public const string SRP_PLUS_COLOR = "#00e1ff";
+        public const string SUP_COLOR = "#8beffc";
+        public const string SUP_PLUS_COLOR = "#00e1ff";
+        public const string SLG_COLOR = "#82FF3C";
+        public const string SLG_PLUS_COLOR = "#3CFF98";
     }
 
     public static class Card

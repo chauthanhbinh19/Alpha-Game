@@ -1,17 +1,22 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>
+/// Nâng sao (Star) cho object: tiêu hao SỐ LƯỢNG (quantity) của chính object đó.
+/// Mỗi khi lên 1 sao, số bản sao cần dùng được tính theo GameGrowthConfig (CalculateRequiredQuantity).
+/// </summary>
 public class StarController : MonoBehaviour
 {
-    private const string UpgradeStarFeatureType = "Upgrade Star";
     private const string StarObjectColumn = "STAR";
     private const string StarGrowthType = "STAR";
+
+    // Số bản sao luôn giữ lại (bản gốc đang dùng). Đổi thành 0 nếu được phép tiêu hao hết.
+    private const long ReservedQuantity = 1;
 
     private static readonly Dictionary<Type, (string ObjectType, string FeatureCodeName)> StarUpSettingsByStatType =
         new Dictionary<Type, (string ObjectType, string FeatureCodeName)>
@@ -71,7 +76,16 @@ public class StarController : MonoBehaviour
     private Transform MainPanel;
     public GameObject StarPanelPrefab;
     private GameObject StarItemPopupPrefab;
-    private GameObject TradingPanelPrefab;
+
+    /// <summary>Kết quả tính toán nâng sao.</summary>
+    private sealed class StarUpgradeResult
+    {
+        public int CurrentStar;
+        public int TargetStar;
+        public int GainedStars;
+        public double TotalRequiredQuantity;
+        public bool IsEnough;
+    }
 
     private void Awake()
     {
@@ -95,20 +109,21 @@ public class StarController : MonoBehaviour
         MainPanel = UIManager.Instance.GetTransform(AppConstants.Transform.MAIN_PANEL);
         StarPanelPrefab = UIManager.Instance.Get(PrefabConstants.Progression.STAR_PANEL_PREFAB);
         StarItemPopupPrefab = UIManager.Instance.Get(PrefabConstants.Universe.UNIVERSE_ITEM_POPUP_PREFAB);
-        TradingPanelPrefab = UIManager.Instance.Get(PrefabConstants.Progression.TRADING_PANEL_PREFAB);
     }
 
     // ==========================================
-    // 1. POPUP CHÍNH: STAR (Dựa theo quantity/star, tính toán theo công thức cấu hình)
+    // POPUP CHÍNH: STAR
     // ==========================================
     public async Task CreateStarPanelAsync<T>(T stat) where T : IStats
     {
+        if (stat == null) return;
+
         GameObject gameObject = Instantiate(StarPanelPrefab, MainPanel);
         Transform panelTransform = gameObject.transform;
 
         TextMeshProUGUI currentLevelText = panelTransform.Find("CurrentLevel").GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI nextLevelText = panelTransform.Find("NextLevel").GetComponent<TextMeshProUGUI>();
-        TextMeshProUGUI maxLevelText = panelTransform.Find("MaxLevel").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI maxLevelText = panelTransform.Find("MaxLevel")?.GetComponent<TextMeshProUGUI>();
         Slider quantitySlider = panelTransform.Find("QuantitySlider").GetComponent<Slider>();
         TextMeshProUGUI experienceText = panelTransform.Find("ExperienceText")?.GetComponent<TextMeshProUGUI>();
 
@@ -116,7 +131,6 @@ public class StarController : MonoBehaviour
         TextMeshProUGUI itemUsedQuantityText = panelTransform.Find("ItemUsedQuantityText")?.GetComponent<TextMeshProUGUI>();
 
         TextMeshProUGUI notificationText = panelTransform.Find("Notification/ContentText").GetComponent<TextMeshProUGUI>();
-        RawImage notificationIconImage = panelTransform.Find("Notification/IconImage")?.GetComponent<RawImage>();
 
         Button increaseOneButton = panelTransform.Find("IncreaseOneButton").GetComponent<Button>();
         Button increaseTenButton = panelTransform.Find("IncreaseTenButton").GetComponent<Button>();
@@ -126,56 +140,77 @@ public class StarController : MonoBehaviour
         Button decreaseMaxButton = panelTransform.Find("DecreaseMaxButton").GetComponent<Button>();
         Button confirmButton = panelTransform.Find("ConfirmButton").GetComponent<Button>();
         Button closeButton = panelTransform.Find("CloseButton").GetComponent<Button>();
-        
         Button openTradingButton = panelTransform.Find("OpenTradingButton")?.GetComponent<Button>();
 
         Button previewButton = panelTransform.Find("PreviewButton").GetComponent<Button>();
         Transform previewDefaultObj = previewButton.transform.Find("Default");
         Transform previewSelectedObj = previewButton.transform.Find("Selected");
 
-        Transform currentStatsContent = panelTransform.Find("Scroll View/Viewport/Content/CurrentStats");
-        Transform nextStatsContent = panelTransform.Find("Scroll View/Viewport/Content/NextStats");
         Transform rightTransform = panelTransform.Find("Right Scroll View/Viewport/Content");
 
-        int popupCurrentStar = stat.Star; // Hoặc stat.Quantity tùy thuộc vào thuộc tính của stat
+        // ---- Dữ liệu ban đầu ----
+        int currentStar = stat.Star;
+        double ownedQuantity = Convert.ToDouble(stat.Quantity);
 
         string objectType = null;
-        string featureCodeName = null;
-        Type statType = stat.GetType();
-        if (StarUpSettingsByStatType.TryGetValue(statType, out var setting))
+        if (StarUpSettingsByStatType.TryGetValue(stat.GetType(), out var setting))
         {
             objectType = setting.ObjectType;
-            featureCodeName = setting.FeatureCodeName;
+        }
+
+        if (string.IsNullOrEmpty(objectType))
+        {
+            Debug.LogError($"[StarController] Chưa cấu hình ObjectType cho {stat.GetType().Name}");
+            Destroy(gameObject);
+            return;
         }
 
         GameConfig gameConfig = await GameConfigService.Create().GetGameConfigAsync(objectType, StarObjectColumn);
-        List<GameGrowthConfig> growthConfig = await GameGrowthConfigService.Create().GetConfigAsync(objectType, StarGrowthType, popupCurrentStar);
+        List<GameGrowthConfig> growthConfigs = await GameGrowthConfigService.Create().GetConfigAsync(objectType, StarGrowthType, currentStar)
+                                               ?? new List<GameGrowthConfig>();
 
-        RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsByFeatureCodeNameAsync(featureCodeName, popupCurrentStar + 1, User.CurrentUserId);
-
-        double recipeMaxStar = popupRecipeData?.Recipes != null && popupRecipeData.Recipes.Count > 0
-            ? popupRecipeData.Recipes.Max(r => r.MaxLevel)
-            : popupCurrentStar;
-
-        double maxStarConfig = double.Parse(gameConfig.MaxValue);
-        double maxSliderValue = Math.Max(0.0, recipeMaxStar - popupCurrentStar);
-
-        LevelDTO starDto = new LevelDTO
+        double maxStarConfig = 0;
+        if (gameConfig == null || !double.TryParse(gameConfig.MaxValue, out maxStarConfig))
         {
-            Level = popupCurrentStar,
-            Configs = growthConfig,
-        };
-
-        currentLevelText.text = popupCurrentStar.ToString();
-        nextLevelText.text = popupCurrentStar.ToString();
-        if (maxLevelText != null) maxLevelText.text = maxStarConfig.ToString();
-
-        quantitySlider.minValue = 0;
-        quantitySlider.maxValue = (float)maxSliderValue;
-        quantitySlider.wholeNumbers = true;
-        quantitySlider.value = 0;
+            maxStarConfig = currentStar;
+        }
+        int maxStar = (int)maxStarConfig;
 
         bool isPreviewSelected = false;
+
+        currentLevelText.text = currentStar.ToString();
+        nextLevelText.text = currentStar.ToString();
+        if (maxLevelText != null) maxLevelText.text = maxStar.ToString();
+
+        double GetUsableQuantity()
+        {
+            return Math.Max(0, ownedQuantity - ReservedQuantity);
+        }
+
+        int GetAffordableStars()
+        {
+            return CalculateStarUpgrade(currentStar, maxStar - currentStar, maxStar, growthConfigs, GetUsableQuantity(), ignoreOwned: false).GainedStars;
+        }
+
+        double GetRequiredForNextStar()
+        {
+            if (currentStar >= maxStar) return 0;
+            int nextStar = currentStar + 1;
+            GameGrowthConfig nextConfig = growthConfigs.FirstOrDefault(c => nextStar >= c.MinLevel && nextStar <= c.MaxLevel);
+            return nextConfig != null ? CalculateRequiredQuantity(nextConfig, nextStar) : 1;
+        }
+
+        void UpdateSliderRange()
+        {
+            int maxSteps = isPreviewSelected
+                ? Math.Max(0, maxStar - currentStar)
+                : Math.Max(0, GetAffordableStars());
+
+            quantitySlider.minValue = 0;
+            quantitySlider.maxValue = maxSteps;
+            quantitySlider.wholeNumbers = true;
+            quantitySlider.SetValueWithoutNotify(0);
+        }
 
         void UpdatePreviewButtonState(bool isSelected)
         {
@@ -183,79 +218,63 @@ public class StarController : MonoBehaviour
             if (previewSelectedObj != null) previewSelectedObj.gameObject.SetActive(isSelected);
         }
 
-        void SetPreviewNotification(string value, bool isSuccess)
+        void SetNotification(string messageKey, bool isSuccess)
         {
-            notificationText.text = LocalizationManager.Get(value);
-            string colorHex = isSuccess ? ColorConstants.GREEN_COLOR : ColorConstants.RED_COLOR;
-            Color statusColor = ColorHelper.HexToColor(colorHex);
-            notificationText.color = statusColor;
+            notificationText.text = LocalizationManager.Get(messageKey);
+            notificationText.color = ColorHelper.HexToColor(isSuccess ? ColorConstants.GREEN_COLOR : ColorConstants.RED_COLOR);
         }
 
-        async void UpdatePreview()
+        void SetRequestedText(int requested)
+        {
+            if (levelInputField != null) levelInputField.SetTextWithoutNotify(requested.ToString());
+            else if (itemUsedQuantityText != null) itemUsedQuantityText.text = $"+{requested}";
+        }
+
+        void UpdatePreview()
         {
             int requested = (int)quantitySlider.value;
+            SetRequestedText(requested);
 
-            if (popupCurrentStar >= maxStarConfig)
+            if (currentStar >= maxStar)
             {
-                SetPreviewNotification(MessageConstants.UPGRADE_ALREADY_MAX, false);
+                SetNotification(MessageConstants.UPGRADE_ALREADY_MAX, false);
                 nextLevelText.text = "MAX";
-                confirmButton.interactable = false;
                 if (experienceText != null) experienceText.text = "MAX";
+                confirmButton.interactable = false;
+                RenderRequiredItem(rightTransform, stat, requiredQuantity: 0, ownedQuantity: ownedQuantity, isPreviewMode: isPreviewSelected);
                 return;
             }
 
             if (requested <= 0)
             {
-                nextLevelText.text = popupCurrentStar.ToString();
-                confirmButton.interactable = false;
+                double nextStarRequired = GetRequiredForNextStar();
+                nextLevelText.text = currentStar.ToString();
                 if (experienceText != null) experienceText.text = "0";
-                foreach (Transform child in rightTransform) Destroy(child.gameObject);
-                SetPreviewNotification(MessageConstants.READY_TO_UPGRADE, true);
+                confirmButton.interactable = false;
+                RenderRequiredItem(rightTransform, stat, requiredQuantity: nextStarRequired, ownedQuantity: ownedQuantity, isPreviewMode: isPreviewSelected);
+                SetNotification(MessageConstants.READY_TO_UPGRADE, true);
                 return;
             }
 
-            // Gọi hàm tính toán thông thường không cần truyền tham số kinh nghiệm
-            RecipeCalculateDTO preview;
-            if (isPreviewSelected)
+            StarUpgradeResult calc = CalculateStarUpgrade(
+                currentStar, requested, maxStar, growthConfigs, GetUsableQuantity(), ignoreOwned: isPreviewSelected);
+
+            nextLevelText.text = calc.TargetStar.ToString();
+            if (experienceText != null) experienceText.text = $"+{calc.GainedStars} Star";
+
+            RenderRequiredItem(rightTransform, stat, requiredQuantity: calc.TotalRequiredQuantity, ownedQuantity: ownedQuantity, isPreviewMode: isPreviewSelected);
+
+            bool canConfirm = !isPreviewSelected && calc.GainedStars > 0 && calc.IsEnough;
+            confirmButton.interactable = canConfirm;
+
+            if (calc.IsEnough)
             {
-                preview = await RecipeCalculator.CalculateUpgradePreviewByLevelsAsync(
-                    popupRecipeData, popupCurrentStar, requested, (int)maxStarConfig, starDto, 0
-                );
+                SetNotification(MessageConstants.READY_TO_UPGRADE, true);
             }
             else
             {
-                preview = await RecipeCalculator.CalculateUpgradeByLevelsValueBasedAsync(
-                    popupRecipeData, popupCurrentStar, requested, (int)maxStarConfig, starDto, 0
-                );
+                SetNotification(MessageConstants.INSUFFICIENT_MATERIALS_OR_ZERO_TRANSACTIONS, false);
             }
-
-            int targetStarDisplay = Math.Min(popupCurrentStar + requested, (int)maxStarConfig);
-            nextLevelText.text = isPreviewSelected ? targetStarDisplay.ToString() : preview.TargetLevel.ToString();
-
-            // Nếu không dùng exp, có thể ẩn hoặc hiển thị số star tăng thêm tuỳ ý
-            if (experienceText != null)
-            {
-                experienceText.text = $"+{preview.GainedLevels} Star";
-            }
-
-            confirmButton.interactable = !isPreviewSelected && (preview.GainedLevels > 0);
-
-            var materials = preview.TotalDeductions ?? new List<RecipeItemDetailDTO>();
-            int existingChildCount = rightTransform.childCount;
-            for (int i = existingChildCount - 1; i >= materials.Count; i--)
-            {
-                Destroy(rightTransform.GetChild(i).gameObject);
-            }
-
-            for (int i = 0; i < materials.Count; i++)
-            {
-                GameObject itemGO = (i < existingChildCount) ? rightTransform.GetChild(i).gameObject : Instantiate(StarItemPopupPrefab, rightTransform);
-                double ownedQty = materials[i].UserQuantity;
-                SetupItemUI(itemGO, materials[i].ObjectId, materials[i].ObjectType, materials[i].ObjectImage, materials[i].RequiredQuantity, ownedQty);
-            }
-
-            if (levelInputField != null) levelInputField.text = requested.ToString();
-            else if (itemUsedQuantityText != null) itemUsedQuantityText.text = $"+{requested}";
         }
 
         previewButton.onClick.AddListener(() =>
@@ -263,9 +282,7 @@ public class StarController : MonoBehaviour
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
             isPreviewSelected = !isPreviewSelected;
             UpdatePreviewButtonState(isPreviewSelected);
-
-            quantitySlider.maxValue = isPreviewSelected ? (float)Math.Max(0.0, maxStarConfig - popupCurrentStar) : (float)Math.Max(0.0, recipeMaxStar - popupCurrentStar);
-            quantitySlider.SetValueWithoutNotify(0);
+            UpdateSliderRange();
             UpdatePreview();
         });
 
@@ -274,18 +291,27 @@ public class StarController : MonoBehaviour
         increaseOneButton.onClick.AddListener(() => quantitySlider.value = Mathf.Min(quantitySlider.maxValue, quantitySlider.value + 1));
         increaseTenButton.onClick.AddListener(() => quantitySlider.value = Mathf.Min(quantitySlider.maxValue, quantitySlider.value + 10));
         increaseMaxButton.onClick.AddListener(() => quantitySlider.value = quantitySlider.maxValue);
-
         decreaseOneButton.onClick.AddListener(() => quantitySlider.value = Mathf.Max(0, quantitySlider.value - 1));
         decreaseTenButton.onClick.AddListener(() => quantitySlider.value = Mathf.Max(0, quantitySlider.value - 10));
         decreaseMaxButton.onClick.AddListener(() => quantitySlider.value = 0);
 
+        if (levelInputField != null)
+        {
+            levelInputField.contentType = TMP_InputField.ContentType.IntegerNumber;
+            levelInputField.onEndEdit.AddListener(raw =>
+            {
+                int.TryParse(raw, out int typed);
+                quantitySlider.value = Mathf.Clamp(typed, 0, quantitySlider.maxValue);
+                UpdatePreview();
+            });
+        }
+
         if (openTradingButton != null)
         {
-            openTradingButton.onClick.AddListener(async () =>
+            openTradingButton.onClick.AddListener(() =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 Destroy(gameObject);
-                await CreateTradingPopupPanelAsync(stat);
             });
         }
 
@@ -296,144 +322,305 @@ public class StarController : MonoBehaviour
             int requested = (int)quantitySlider.value;
             if (requested <= 0) return;
 
-            AudioManager.Instance.PlaySFX(AudioConstants.SFX.LEVEL_UP_SOUND);
+            StarUpgradeResult calc = CalculateStarUpgrade(
+                currentStar, requested, maxStar, growthConfigs, GetUsableQuantity(), ignoreOwned: false);
+
+            if (calc.GainedStars <= 0 || !calc.IsEnough)
+            {
+                SetNotification(MessageConstants.INSUFFICIENT_MATERIALS_OR_ZERO_TRANSACTIONS, false);
+                return;
+            }
+
             confirmButton.interactable = false;
             closeButton.interactable = false;
 
-            RecipeCalculateDTO calcResult = await RecipeCalculator.CalculateUpgradeByLevelsValueBasedAsync(
-                popupRecipeData, popupCurrentStar, requested, (int)maxStarConfig, starDto, 0
-            );
+            int oldStar = stat.Star;
+            var oldQuantity = stat.Quantity;
 
-            if (calcResult.GainedLevels <= 0)
+            stat.Star = calc.TargetStar;
+            stat.Quantity -= (int)calc.TotalRequiredQuantity;
+
+            InsertOrUpdateResult<bool> result = await ExecuteUpgradeStarAsync(User.CurrentUserId, stat);
+
+            if (result != null && result.IsSuccess)
             {
-                confirmButton.interactable = true;
-                closeButton.interactable = true;
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.LEVEL_UP_SOUND);
+                NotificationManager.Instance.ShowSuccessNotification(result.Message);
+                Destroy(gameObject);
                 return;
             }
 
-            stat.Star = calcResult.TargetLevel; // Cập nhật lại số Star cho stat
+            stat.Star = oldStar;
+            stat.Quantity = oldQuantity;
 
-            // Gọi Service thực thi trừ nguyên liệu tương ứng
-            // await ExecuteServiceInsertAsync(stat, calcResult.TotalDeductions);
+            NotificationManager.Instance.ShowErrorNotification(result?.Message ?? "Nâng sao thất bại.");
+            confirmButton.interactable = true;
+            closeButton.interactable = true;
+            UpdatePreview();
+        });
 
+        closeButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
             Destroy(gameObject);
         });
 
-        closeButton.onClick.AddListener(() => Destroy(gameObject));
+        UpdatePreviewButtonState(isPreviewSelected);
+        UpdateSliderRange();
         UpdatePreview();
     }
 
-
     // ==========================================
-    // 2. POPUP PHỤ: TRADING (Dựa theo objectValue của items đổi sang quantity, KHÔNG dùng CalculateRequiredExp)
+    // TÍNH TOÁN
     // ==========================================
-    public async Task CreateTradingPopupPanelAsync<T>(T stat) where T : IStats
+    private static StarUpgradeResult CalculateStarUpgrade(
+        int currentStar,
+        int requestedStars,
+        int maxStar,
+        List<GameGrowthConfig> configs,
+        double usableQuantity,
+        bool ignoreOwned)
     {
-        GameObject gameObject = Instantiate(TradingPanelPrefab, MainPanel);
-        Transform panelTransform = gameObject.transform;
-
-        Slider quantitySlider = panelTransform.Find("QuantitySlider").GetComponent<Slider>();
-        Button confirmButton = panelTransform.Find("ConfirmButton").GetComponent<Button>();
-        Button closeButton = panelTransform.Find("CloseButton").GetComponent<Button>();
-        Transform rightTransform = panelTransform.Find("Right Scroll View/Viewport/Content");
-
-        string featureCodeName = "TRADING_FEATURE_CODE"; 
-        RecipeResponseDTO tradingRecipeData = await RecipeService.Create().GetRecipeItemsByFeatureCodeNameAsync(featureCodeName, 1, User.CurrentUserId);
-
-        quantitySlider.minValue = 0;
-        quantitySlider.maxValue = 100;
-        quantitySlider.wholeNumbers = true;
-        quantitySlider.value = 0;
-
-        void UpdateTradingPreview()
+        var result = new StarUpgradeResult
         {
-            int requestedQuantity = (int)quantitySlider.value;
+            CurrentStar = currentStar,
+            TargetStar = currentStar,
+            GainedStars = 0,
+            TotalRequiredQuantity = 0,
+            IsEnough = true
+        };
 
-            if (requestedQuantity <= 0)
+        if (requestedStars <= 0 || configs == null || configs.Count == 0) return result;
+
+        int limitStar = Math.Min(currentStar + requestedStars, maxStar);
+
+        for (int checkStar = currentStar + 1; checkStar <= limitStar; checkStar++)
+        {
+            GameGrowthConfig config = configs.FirstOrDefault(c => checkStar >= c.MinLevel && checkStar <= c.MaxLevel);
+            if (config == null) break;
+
+            double need = CalculateRequiredQuantity(config, checkStar);
+
+            if (!ignoreOwned && result.TotalRequiredQuantity + need > usableQuantity)
             {
-                confirmButton.interactable = false;
-                foreach (Transform child in rightTransform) Destroy(child.gameObject);
-                return;
+                break;
             }
 
-            // Quy đổi trực tiếp dựa theo objectValue của items để ra quantity tiêu thụ
-            var deductions = new List<RecipeItemDetailDTO>();
-            if (tradingRecipeData?.Recipes != null)
-            {
-                foreach (var recipe in tradingRecipeData.Recipes)
-                {
-                    foreach (var detail in recipe.RecipeItemDetails)
-                    {
-                        double unitValue = detail.ObjectValue > 0 ? detail.ObjectValue : 1;
-                        double totalRequired = requestedQuantity * unitValue; 
-
-                        double ownedQty = 0;
-                        if (tradingRecipeData.UserInventory != null && tradingRecipeData.UserInventory.TryGetValue(detail.ObjectId, out var q))
-                            ownedQty = q;
-
-                        deductions.Add(new RecipeItemDetailDTO
-                        {
-                            ObjectId = detail.ObjectId,
-                            ObjectType = detail.ObjectType,
-                            ObjectImage = detail.ObjectImage,
-                            ObjectValue = detail.ObjectValue,
-                            RequiredQuantity = totalRequired,
-                            UserQuantity = ownedQty
-                        });
-                    }
-                }
-            }
-
-            int existingChildCount = rightTransform.childCount;
-            for (int i = existingChildCount - 1; i >= deductions.Count; i--)
-            {
-                Destroy(rightTransform.GetChild(i).gameObject);
-            }
-
-            bool canAffordAll = true;
-            for (int i = 0; i < deductions.Count; i++)
-            {
-                GameObject itemGO = (i < existingChildCount) ? rightTransform.GetChild(i).gameObject : Instantiate(StarItemPopupPrefab, rightTransform);
-                SetupItemUI(itemGO, deductions[i].ObjectId, deductions[i].ObjectType, deductions[i].ObjectImage, deductions[i].RequiredQuantity, deductions[i].UserQuantity);
-
-                if (deductions[i].UserQuantity < deductions[i].RequiredQuantity)
-                {
-                    canAffordAll = false;
-                }
-            }
-
-            confirmButton.interactable = canAffordAll;
+            result.TotalRequiredQuantity += need;
+            result.GainedStars++;
         }
 
-        quantitySlider.onValueChanged.AddListener(_ => UpdateTradingPreview());
-
-        confirmButton.onClick.AddListener(async () =>
-        {
-            AudioManager.Instance.PlaySFX(AudioConstants.SFX.LEVEL_UP_SOUND);
-            // Thực hiện gọi API Trading tương ứng tại đây
-            Destroy(gameObject);
-        });
-
-        closeButton.onClick.AddListener(() => Destroy(gameObject));
-        UpdateTradingPreview();
+        result.TargetStar = currentStar + result.GainedStars;
+        result.IsEnough = result.TotalRequiredQuantity <= usableQuantity;
+        return result;
     }
 
-    private void SetupItemUI(GameObject itemGO, string objectId, string objectType, string objectImage, double requiredQty, double ownedQty)
+    private static double CalculateRequiredQuantity(GameGrowthConfig config, int targetStar)
     {
-        TextMeshProUGUI requiredText = itemGO.transform.Find("RequiredText")?.GetComponent<TextMeshProUGUI>();
-        TextMeshProUGUI ownedText = itemGO.transform.Find("AvailableText")?.GetComponent<TextMeshProUGUI>();
-        RawImage image = itemGO.transform.Find("Image")?.GetComponent<RawImage>();
+        if (config == null) return 1;
 
-        bool isEnough = ownedQty >= requiredQty;
-        Color statusColor = ColorHelper.HexToColor(isEnough ? ColorConstants.GREEN_COLOR : ColorConstants.RED_COLOR);
-
-        if (requiredText != null) { requiredText.text = requiredQty.ToString(); requiredText.color = statusColor; }
-        if (ownedText != null) { ownedText.text = ownedQty.ToString(); ownedText.color = statusColor; }
-
-        if (image != null && !string.IsNullOrEmpty(objectImage))
+        double value;
+        switch (config.FormulaType?.ToUpper())
         {
-            Texture texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(objectImage));
-            if (texture != null) image.texture = texture;
+            case "POWER":
+                value = config.BaseExp +
+                        (Math.Pow(targetStar, config.PowerFactor) * config.BaseMultiplier) +
+                        (targetStar * config.LinearFactor);
+                break;
+
+            case "ROUND_STEP":
+                double raw = config.BaseExp +
+                             (Math.Pow(targetStar, config.PowerFactor) * config.BaseMultiplier) +
+                             (targetStar * config.LinearFactor);
+                int step = config.StepSize > 0 ? config.StepSize : 1;
+                value = Math.Round(raw / step) * step;
+                break;
+
+            case "EXPONENTIAL":
+                value = config.BaseExp * Math.Pow(config.BaseMultiplier, targetStar - 1);
+                break;
+
+            default:
+                value = config.BaseExp > 0 ? config.BaseExp : 1;
+                break;
+        }
+
+        return Math.Max(1, Math.Floor(value));
+    }
+
+    // ==========================================
+    // UI: hiển thị Available (quantity của stat) & Required (theo công thức)
+    // ==========================================
+    private void RenderRequiredItem(
+        Transform container,
+        IStats stat,
+        double requiredQuantity,
+        double ownedQuantity,
+        bool isPreviewMode)
+    {
+        if (container == null || StarItemPopupPrefab == null) return;
+
+        GameObject itemGO;
+        if (container.childCount > 0)
+        {
+            itemGO = container.GetChild(0).gameObject;
+            for (int i = container.childCount - 1; i >= 1; i--)
+            {
+                Destroy(container.GetChild(i).gameObject);
+            }
+        }
+        else
+        {
+            itemGO = Instantiate(StarItemPopupPrefab, container);
+        }
+
+        RawImage image = itemGO.transform.Find("Image")?.GetComponent<RawImage>();
+        string imageName = stat.GetType().GetProperty("Image")?.GetValue(stat) as string;
+        if (image != null && !string.IsNullOrEmpty(imageName))
+        {
+            image.texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(imageName));
+        }
+
+        double usable = Math.Max(0, ownedQuantity - ReservedQuantity);
+        bool hasEnough = isPreviewMode || requiredQuantity <= usable;
+
+        TextMeshProUGUI availableText = itemGO.transform.Find("AvailableText")?.GetComponent<TextMeshProUGUI>();
+        if (availableText != null)
+        {
+            availableText.text = ownedQuantity.ToString("0");
+        }
+
+        TextMeshProUGUI requiredText = itemGO.transform.Find("RequiredText")?.GetComponent<TextMeshProUGUI>();
+        if (requiredText != null)
+        {
+            requiredText.text = requiredQuantity.ToString("0");
+            requiredText.color = hasEnough ? Color.white : Color.red;
+        }
+
+        TextMeshProUGUI quantityText = itemGO.transform.Find("QuantityText")?.GetComponent<TextMeshProUGUI>();
+        if (quantityText != null)
+        {
+            quantityText.text = $"{requiredQuantity:0}/{ownedQuantity:0}";
+            quantityText.color = hasEnough ? Color.white : Color.red;
+        }
+    }
+
+    // ==========================================
+    // EXECUTE: lưu Star + Quantity mới theo từng loại
+    // ==========================================
+    private static async Task<InsertOrUpdateResult<bool>> ExecuteUpgradeStarAsync(string userId, IStats stat)
+    {
+        try
+        {
+            switch (stat)
+            {
+                case Achievements achievement:
+                    return await UserAchievementsService.Create().UpdateUserAchievementStarAsync(userId, achievement);
+                case Alchemies alchemy:
+                    return await UserAlchemiesService.Create().UpdateUserAlchemyStarAsync(userId, alchemy);
+                case Architectures architecture:
+                    return await UserArchitecturesService.Create().UpdateUserArchitectureStarAsync(userId, architecture);
+                case Artifacts artifact:
+                    return await UserArtifactsService.Create().UpdateUserArtifactStarAsync(userId, artifact);
+                case Artworks artwork:
+                    return await UserArtworksService.Create().UpdateUserArtworkStarAsync(userId, artwork);
+                case Avatars avatar:
+                    return await UserAvatarsService.Create().UpdateUserAvatarStarAsync(userId, avatar);
+                case Badges badge:
+                    return await UserBadgesService.Create().UpdateUserBadgeStarAsync(userId, badge);
+                case Beverages beverage:
+                    return await UserBeveragesService.Create().UpdateUserBeverageStarAsync(userId, beverage);
+                case Books book:
+                    return await UserBooksService.Create().UpdateUserBookStarAsync(userId, book);
+                case Borders border:
+                    return await UserBordersService.Create().UpdateUserBorderStarAsync(userId, border);
+                case Buildings building:
+                    return await UserBuildingsService.Create().UpdateUserBuildingStarAsync(userId, building);
+                case CardAdmirals cardAdmiral:
+                    return await UserCardAdmiralsService.Create().UpdateUserCardAdmiralStarAsync(userId, cardAdmiral);
+                case CardCaptains cardCaptain:
+                    return await UserCardCaptainsService.Create().UpdateUserCardCaptainStarAsync(userId, cardCaptain);
+                case CardColonels cardColonel:
+                    return await UserCardColonelsService.Create().UpdateUserCardColonelStarAsync(userId, cardColonel);
+                case CardGenerals cardGeneral:
+                    return await UserCardGeneralsService.Create().UpdateUserCardGeneralStarAsync(userId, cardGeneral);
+                case CardHeroes cardHero:
+                    return await UserCardHeroesService.Create().UpdateUserCardHeroStarAsync(userId, cardHero);
+                case CardLives cardLife:
+                    return await UserCardLivesService.Create().UpdateUserCardLifeStarAsync(userId, cardLife);
+                case CardMilitaries cardMilitary:
+                    return await UserCardMilitariesService.Create().UpdateUserCardMilitaryStarAsync(userId, cardMilitary);
+                case CardMonsters cardMonster:
+                    return await UserCardMonstersService.Create().UpdateUserCardMonsterStarAsync(userId, cardMonster);
+                case CardSoldiers cardSoldier:
+                    return await UserCardSoldiersService.Create().UpdateUserCardSoldierStarAsync(userId, cardSoldier);
+                case CardSpells cardSpell:
+                    return await UserCardSpellsService.Create().UpdateUserCardSpellStarAsync(userId, cardSpell);
+                case CollaborationEquipments collaborationEquipment:
+                    return await UserCollaborationEquipmentsService.Create().UpdateUserCollaborationEquipmentStarAsync(userId, collaborationEquipment);
+                case Collaborations collaboration:
+                    return await UserCollaborationsService.Create().UpdateUserCollaborationStarAsync(userId, collaboration);
+                case Cores core:
+                    return await UserCoresService.Create().UpdateUserCoreStarAsync(userId, core);
+                case Emojis emoji:
+                    return await UserEmojisService.Create().UpdateUserEmojiStarAsync(userId, emoji);
+                case Equipments equipment:
+                    return await UserEquipmentsService.Create().UpdateUserEquipmentStarAsync(userId, equipment);
+                case Fashions fashion:
+                    return await UserFashionsService.Create().UpdateUserFashionStarAsync(userId, fashion);
+                case Foods food:
+                    return await UserFoodsService.Create().UpdateUserFoodStarAsync(userId, food);
+                case Forges forge:
+                    return await UserForgesService.Create().UpdateUserForgeStarAsync(userId, forge);
+                case Furnitures furniture:
+                    return await UserFurnituresService.Create().UpdateUserFurnitureStarAsync(userId, furniture);
+                case MagicFormationCircles magicFormationCircle:
+                    return await UserMagicFormationCirclesService.Create().UpdateUserMagicFormationCircleStarAsync(userId, magicFormationCircle);
+                case MechaBeasts mechaBeast:
+                    return await UserMechaBeastsService.Create().UpdateUserMechaBeastStarAsync(userId, mechaBeast);
+                case Medals medal:
+                    return await UserMedalsService.Create().UpdateUserMedalStarAsync(userId, medal);
+                case Pets pet:
+                    return await UserPetsService.Create().UpdateUserPetStarAsync(userId, pet);
+                case Plants plant:
+                    return await UserPlantsService.Create().UpdateUserPlantStarAsync(userId, plant);
+                case Puppets puppet:
+                    return await UserPuppetsService.Create().UpdateUserPuppetStarAsync(userId, puppet);
+                case Relics relic:
+                    return await UserRelicsService.Create().UpdateUserRelicStarAsync(userId, relic);
+                case Robots robot:
+                    return await UserRobotsService.Create().UpdateUserRobotStarAsync(userId, robot);
+                case Runes rune:
+                    return await UserRunesService.Create().UpdateUserRuneStarAsync(userId, rune);
+                case Skills skill:
+                    return await UserSkillsService.Create().UpdateUserSkillStarAsync(userId, skill);
+                case SpiritBeasts spiritBeast:
+                    return await UserSpiritBeastsService.Create().UpdateUserSpiritBeastStarAsync(userId, spiritBeast);
+                case SpiritCards spiritCard:
+                    return await UserSpiritCardsService.Create().UpdateUserSpiritCardStarAsync(userId, spiritCard);
+                case Symbols symbol:
+                    return await UserSymbolsService.Create().UpdateUserSymbolStarAsync(userId, symbol);
+                case Talismans talisman:
+                    return await UserTalismansService.Create().UpdateUserTalismanStarAsync(userId, talisman);
+                case Technologies technology:
+                    return await UserTechnologiesService.Create().UpdateUserTechnologyStarAsync(userId, technology);
+                case Titles title:
+                    return await UserTitlesService.Create().UpdateUserTitleStarAsync(userId, title);
+                case Vehicles vehicle:
+                    return await UserVehiclesService.Create().UpdateUserVehicleStarAsync(userId, vehicle);
+                case Weapons weapon:
+                    return await UserWeaponsService.Create().UpdateUserWeaponStarAsync(userId, weapon);
+                case Outfits outfit:
+                    return await UserOutfitsService.Create().UpdateUserOutfitStarAsync(userId, outfit);
+                default:
+                    Debug.LogError($"[StarController] Chưa hỗ trợ nâng sao cho {stat?.GetType().Name}");
+                    return null;
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError($"[StarController] ExecuteUpgradeStarAsync: {ex.Message}");
+            return null;
         }
     }
 }
