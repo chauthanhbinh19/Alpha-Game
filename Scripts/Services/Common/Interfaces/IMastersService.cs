@@ -3,6 +3,6 @@ using System.Threading.Tasks;
 public interface IMastersService
 {
     Task<Masters> GetMasterByIdAsync(string id);
-    Task<InsertOrUpdateResult<Masters>> InsertMasterAsync(Masters master);
-    Task<InsertOrUpdateResult<Masters>> UpdateMasterAsync(Masters master);
+    Task<InsertOrUpdateResult<bool>> InsertMasterAsync(MasterCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateMasterAsync(MasterUpdateDTO dto);
 }

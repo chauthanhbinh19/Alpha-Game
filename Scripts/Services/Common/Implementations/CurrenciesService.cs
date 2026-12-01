@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -12,8 +13,59 @@ public class CurrenciesService : ICurrenciesService
 
     public static ICurrenciesService Create() => ServiceContainer.GetService<ICurrenciesService>();
 
+    public async Task<Currencies> GetCurrencyByIdAsync(string id)
+    {
+        return await _currenciesRepository.GetCurrencyByIdAsync(id);
+    }
+
     public async Task<List<Currencies>> GetCurrencyListAsync()
     {
         return await _currenciesRepository.GetCurrencyListAsync();
+    }
+
+    public async Task<InsertOrUpdateResult<bool>> InsertCurrencyAsync(CurrencyCreateDTO dto)
+    {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Currencies entity = CurrencyMapperHelper.ToEntity(dto);
+
+        var result = await _currenciesRepository.InsertCurrencyAsync(entity);
+
+        if (result.IsSuccess && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
+    }
+
+    public async Task<InsertOrUpdateResult<bool>> UpdateCurrencyAsync(CurrencyUpdateDTO dto)
+    {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Currencies currency = await _currenciesRepository.GetCurrencyByIdAsync(dto.Id);
+        Currencies entity = CurrencyMapperHelper.UpdateEntity(currency, dto);
+
+        var result = await _currenciesRepository.UpdateCurrencyAsync(entity);
+
+        if (result.IsSuccess && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

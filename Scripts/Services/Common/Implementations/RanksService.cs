@@ -20,13 +20,49 @@ public class RanksService : IRanksService
     {
         return await _ranksRepository.GetRankByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<Ranks>> InsertRankAsync(Ranks rank)
+    public async Task<InsertOrUpdateResult<bool>> InsertRankAsync(RankCreateDTO dto)
     {
-        return _ranksRepository.InsertRankAsync(rank);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Ranks entity = RankMapperHelper.ToEntity(dto);
+
+        var result = await _ranksRepository.InsertRankAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<Ranks>> UpdateRankAsync(Ranks rank)
+    public async Task<InsertOrUpdateResult<bool>> UpdateRankAsync(RankUpdateDTO dto)
     {
-        return _ranksRepository.UpdateRankAsync(rank);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Ranks rank = await _ranksRepository.GetRankByIdAsync(dto.Id);
+        Ranks entity = RankMapperHelper.UpdateEntity(rank, dto);
+
+        var result = await _ranksRepository.UpdateRankAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

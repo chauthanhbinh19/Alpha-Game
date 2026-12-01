@@ -20,13 +20,49 @@ public class MastersService : IMastersService
     {
         return await _mastersRepository.GetMasterByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<Masters>> InsertMasterAsync(Masters master)
+    public async Task<InsertOrUpdateResult<bool>> InsertMasterAsync(MasterCreateDTO dto)
     {
-        return _mastersRepository.InsertMasterAsync(master);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Masters entity = MasterMapperHelper.ToEntity(dto);
+
+        var result = await _mastersRepository.InsertMasterAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<Masters>> UpdateMasterAsync(Masters master)
+    public async Task<InsertOrUpdateResult<bool>> UpdateMasterAsync(MasterUpdateDTO dto)
     {
-        return _mastersRepository.UpdateMasterAsync(master);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Masters master = await _mastersRepository.GetMasterByIdAsync(dto.Id);
+        Masters entity = MasterMapperHelper.UpdateEntity(master, dto);
+
+        var result = await _mastersRepository.UpdateMasterAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }
