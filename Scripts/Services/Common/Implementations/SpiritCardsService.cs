@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class SpiritCardsService : ISpiritCardsService
         return await _spiritCardsRepository.GetSpiritCardsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertSpiritCardAsync(SpiritCards entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertSpiritCardAsync(SpiritCardCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        SpiritCards entity = SpiritCardMapperHelper.ToEntity(dto);
+
         var result = await _spiritCardsRepository.InsertSpiritCardAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class SpiritCardsService : ISpiritCardsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateSpiritCardAsync(SpiritCards entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateSpiritCardAsync(SpiritCardUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        SpiritCards spiritCard = await _spiritCardsRepository.GetSpiritCardByIdAsync(dto.Id);
+        SpiritCards entity = SpiritCardMapperHelper.UpdateEntity(spiritCard, dto);
+
         var result = await _spiritCardsRepository.UpdateSpiritCardAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

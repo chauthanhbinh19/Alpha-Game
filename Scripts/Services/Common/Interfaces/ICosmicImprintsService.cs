@@ -3,6 +3,6 @@ using System.Threading.Tasks;
 public interface ICosmicImprintsService
 {
     Task<CosmicImprints> GetCosmicImprintByIdAsync(string id);
-    Task<InsertOrUpdateResult<CosmicImprints>> InsertCosmicImprintAsync(CosmicImprints hisn);
-    Task<InsertOrUpdateResult<CosmicImprints>> UpdateCosmicImprintAsync(CosmicImprints hisn);
+    Task<InsertOrUpdateResult<bool>> InsertCosmicImprintAsync(CosmicImprintCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateCosmicImprintAsync(CosmicImprintUpdateDTO dto);
 }

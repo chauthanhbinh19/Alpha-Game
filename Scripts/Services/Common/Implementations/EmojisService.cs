@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class EmojisService : IEmojisService
         return await _emojisRepository.GetEmojisCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertEmojiAsync(Emojis entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertEmojiAsync(EmojiCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Emojis entity = EmojiMapperHelper.ToEntity(dto);
+
         var result = await _emojisRepository.InsertEmojiAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class EmojisService : IEmojisService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateEmojiAsync(Emojis entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateEmojiAsync(EmojiUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Emojis emoji = await _emojisRepository.GetEmojiByIdAsync(dto.Id);
+        Emojis entity = EmojiMapperHelper.UpdateEntity(emoji, dto);
+
         var result = await _emojisRepository.UpdateEmojiAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

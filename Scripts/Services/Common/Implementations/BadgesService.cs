@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class BadgesService : IBadgesService
         return await _badgesRepository.GetBadgesCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBadgeAsync(Badges entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertBadgeAsync(BadgeCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Badges entity = BadgeMapperHelper.ToEntity(dto);
+
         var result = await _badgesRepository.InsertBadgeAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class BadgesService : IBadgesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBadgeAsync(Badges entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateBadgeAsync(BadgeUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Badges badge = await _badgesRepository.GetBadgeByIdAsync(dto.Id);
+        Badges entity = BadgeMapperHelper.UpdateEntity(badge, dto);
+
         var result = await _badgesRepository.UpdateBadgeAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

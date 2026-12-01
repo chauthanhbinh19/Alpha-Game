@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,24 @@ public class CardLivesService : ICardLivesService
         return await _cardLivesRepository.GetCardLivesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardLifeAsync(CardLives entity)
+    public Task<bool> IsCardLifeDeletedOrInactiveAsync(string id)
     {
+        return _cardLivesRepository.IsCardLifeDeletedOrInactiveAsync(id);
+    }
+
+    public async Task<InsertOrUpdateResult<bool>> InsertCardLifeAsync(CardLifeCreateDTO dto)
+    {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardLives entity = CardLifeMapperHelper.ToEntity(dto);
+
         var result = await _cardLivesRepository.InsertCardLifeAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,13 +63,19 @@ public class CardLivesService : ICardLivesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<bool> IsCardLifeDeletedOrInactiveAsync(string id)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCardLifeAsync(CardLifeUpdateDTO dto)
     {
-        return _cardLivesRepository.IsCardLifeDeletedOrInactiveAsync(id);
-    }
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardLifeAsync(CardLives entity)
-    {
+        CardLives cardLife = await _cardLivesRepository.GetCardLifeByIdAsync(dto.Id);
+        CardLives entity = CardLifeMapperHelper.UpdateEntity(cardLife, dto);
+
         var result = await _cardLivesRepository.UpdateCardLifeAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

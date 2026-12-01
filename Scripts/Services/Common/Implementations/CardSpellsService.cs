@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class CardSpellsService : ICardSpellsService
         return await _cardSpellsRepository.GetCardSpellsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardSpellAsync(CardSpells entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCardSpellAsync(CardSpellCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardSpells entity = CardSpellMapperHelper.ToEntity(dto);
+
         var result = await _cardSpellsRepository.InsertCardSpellAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class CardSpellsService : ICardSpellsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardSpellAsync(CardSpells entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCardSpellAsync(CardSpellUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardSpells cardSpell = await _cardSpellsRepository.GetCardSpellByIdAsync(dto.Id);
+        CardSpells entity = CardSpellMapperHelper.UpdateEntity(cardSpell, dto);
+
         var result = await _cardSpellsRepository.UpdateCardSpellAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 public class RelicsService : IRelicsService
@@ -33,8 +34,19 @@ public class RelicsService : IRelicsService
         return await _relicsRepository.GetRelicsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertRelicAsync(Relics entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertRelicAsync(RelicCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Relics entity = RelicMapperHelper.ToEntity(dto);
+
         var result = await _relicsRepository.InsertRelicAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -45,8 +57,19 @@ public class RelicsService : IRelicsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateRelicAsync(Relics entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateRelicAsync(RelicUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Relics relic = await _relicsRepository.GetRelicByIdAsync(dto.Id);
+        Relics entity = RelicMapperHelper.UpdateEntity(relic, dto);
+
         var result = await _relicsRepository.UpdateRelicAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

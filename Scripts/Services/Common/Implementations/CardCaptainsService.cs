@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class CardCaptainsService : ICardCaptainsService
         return await _cardCaptainsRepository.GetCardCaptainsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardCaptainAsync(CardCaptains entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCardCaptainAsync(CardCaptainCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardCaptains entity = CardCaptainMapperHelper.ToEntity(dto);
+
         var result = await _cardCaptainsRepository.InsertCardCaptainAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class CardCaptainsService : ICardCaptainsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardCaptainAsync(CardCaptains entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCardCaptainAsync(CardCaptainUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardCaptains cardCaptain = await _cardCaptainsRepository.GetCardCaptainByIdAsync(dto.Id);
+        CardCaptains entity = CardCaptainMapperHelper.UpdateEntity(cardCaptain, dto);
+
         var result = await _cardCaptainsRepository.UpdateCardCaptainAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

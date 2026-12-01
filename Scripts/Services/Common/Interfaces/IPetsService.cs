@@ -9,8 +9,8 @@ public interface IPetsService
     Task<List<Pets>> GetPetsSimpleAsync();
     Task<List<Pets>> GetPetsWithoutLimitAsync();
     Task<int> GetPetsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertPetAsync(Pets entity);
-    Task<InsertOrUpdateResult<bool>> UpdatePetAsync(Pets entity);
+    Task<InsertOrUpdateResult<bool>> InsertPetAsync(PetCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdatePetAsync(PetUpdateDTO dto);
     Task<bool> IsPetDeletedOrInactiveAsync(string id);
     Task<List<Pets>> GetPetsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetPetsWithPriceCountAsync(string type);

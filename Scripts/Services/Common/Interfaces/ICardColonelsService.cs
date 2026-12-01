@@ -9,8 +9,8 @@ public interface ICardColonelsService
     Task<List<CardColonels>> GetCardColonelsSimpleAsync();
     Task<List<CardColonels>> GetCardColonelsWithoutLimitAsync();
     Task<int> GetCardColonelsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertCardColonelAsync(CardColonels entity);
-    Task<InsertOrUpdateResult<bool>> UpdateCardColonelAsync(CardColonels entity);
+    Task<InsertOrUpdateResult<bool>> InsertCardColonelAsync(CardColonelCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateCardColonelAsync(CardColonelUpdateDTO dto);
     Task<bool> IsCardColonelDeletedOrInactiveAsync(string id);
     Task<List<CardColonels>> GetCardColonelsRandomAsync(string type, int pageSize);
     Task<List<CardColonels>> GetAllCardColonelsAsync(string type);

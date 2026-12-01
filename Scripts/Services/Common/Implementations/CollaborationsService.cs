@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class CollaborationsService : ICollaborationsService
         return await _collaborationsRepository.GetCollaborationsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCollaborationAsync(Collaborations entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCollaborationAsync(CollaborationCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Collaborations entity = CollaborationMapperHelper.ToEntity(dto);
+
         var result = await _collaborationsRepository.InsertCollaborationAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class CollaborationsService : ICollaborationsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCollaborationAsync(Collaborations entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCollaborationAsync(CollaborationUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Collaborations collaboration = await _collaborationsRepository.GetCollaborationByIdAsync(dto.Id);
+        Collaborations entity = CollaborationMapperHelper.UpdateEntity(collaboration, dto);
+
         var result = await _collaborationsRepository.UpdateCollaborationAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

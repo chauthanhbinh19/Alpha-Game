@@ -9,8 +9,8 @@ public interface IFashionsService
     Task<List<Fashions>> GetFashionsSimpleAsync();
     Task<List<Fashions>> GetFashionsWithoutLimitAsync();
     Task<int> GetFashionsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertFashionAsync(Fashions entity);
-    Task<InsertOrUpdateResult<bool>> UpdateFashionAsync(Fashions entity);
+    Task<InsertOrUpdateResult<bool>> InsertFashionAsync(FashionCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateFashionAsync(FashionUpdateDTO dto);
     Task<bool> IsFashionDeletedOrInactiveAsync(string id);
     Task<List<Fashions>> GetFashionsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetFashionsWithPriceCountAsync(string type);

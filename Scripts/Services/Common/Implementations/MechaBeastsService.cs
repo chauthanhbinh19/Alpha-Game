@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class MechaBeastsService : IMechaBeastsService
         return await _mechaBeastsRepository.GetMechaBeastsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertMechaBeastAsync(MechaBeasts entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertMechaBeastAsync(MechaBeastCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        MechaBeasts entity = MechaBeastMapperHelper.ToEntity(dto);
+
         var result = await _mechaBeastsRepository.InsertMechaBeastAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class MechaBeastsService : IMechaBeastsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateMechaBeastAsync(MechaBeasts entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateMechaBeastAsync(MechaBeastUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        MechaBeasts mechaBeast = await _mechaBeastsRepository.GetMechaBeastByIdAsync(dto.Id);
+        MechaBeasts entity = MechaBeastMapperHelper.UpdateEntity(mechaBeast, dto);
+
         var result = await _mechaBeastsRepository.UpdateMechaBeastAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

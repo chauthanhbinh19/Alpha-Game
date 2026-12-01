@@ -7,26 +7,62 @@ using System.Threading.Tasks;
 
 public class CosmicImprintsService : ICosmicImprintsService
 {
-    private readonly ICosmicImprintsRepository _hisnsRepository;
+    private readonly ICosmicImprintsRepository _cosmicImprintsRepository;
 
-    public CosmicImprintsService(ICosmicImprintsRepository hisnsRepository)
+    public CosmicImprintsService(ICosmicImprintsRepository cosmicImprintsRepository)
     {
-        _hisnsRepository = hisnsRepository;
+        _cosmicImprintsRepository = cosmicImprintsRepository;
     }
 
     public static ICosmicImprintsService Create() => ServiceContainer.GetService<ICosmicImprintsService>();
 
     public async Task<CosmicImprints> GetCosmicImprintByIdAsync(string id)
     {
-        return await _hisnsRepository.GetCosmicImprintByIdAsync(id);
+        return await _cosmicImprintsRepository.GetCosmicImprintByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<CosmicImprints>> InsertCosmicImprintAsync(CosmicImprints hisn)
+    public async Task<InsertOrUpdateResult<bool>> InsertCosmicImprintAsync(CosmicImprintCreateDTO dto)
     {
-        return _hisnsRepository.InsertCosmicImprintAsync(hisn);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CosmicImprints entity = CosmicImprintMapperHelper.ToEntity(dto);
+
+        var result = await _cosmicImprintsRepository.InsertCosmicImprintAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<CosmicImprints>> UpdateCosmicImprintAsync(CosmicImprints hisn)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCosmicImprintAsync(CosmicImprintUpdateDTO dto)
     {
-        return _hisnsRepository.UpdateCosmicImprintAsync(hisn);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CosmicImprints cosmicImprint = await _cosmicImprintsRepository.GetCosmicImprintByIdAsync(dto.Id);
+        CosmicImprints entity = CosmicImprintMapperHelper.UpdateEntity(cosmicImprint, dto);
+
+        var result = await _cosmicImprintsRepository.UpdateCosmicImprintAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

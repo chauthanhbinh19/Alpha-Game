@@ -20,13 +20,49 @@ public class HICAsService : IHICAsService
     {
         return await _hicasRepository.GetHICAByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<HICAs>> InsertHICAAsync(HICAs hica)
+    public async Task<InsertOrUpdateResult<bool>> InsertHICAAsync(HICACreateDTO dto)
     {
-        return _hicasRepository.InsertHICAAsync(hica);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HICAs entity = HICAMapperHelper.ToEntity(dto);
+
+        var result = await _hicasRepository.InsertHICAAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<HICAs>> UpdateHICAAsync(HICAs hica)
+    public async Task<InsertOrUpdateResult<bool>> UpdateHICAAsync(HICAUpdateDTO dto)
     {
-        return _hicasRepository.UpdateHICAAsync(hica);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HICAs hica = await _hicasRepository.GetHICAByIdAsync(dto.Id);
+        HICAs entity = HICAMapperHelper.UpdateEntity(hica, dto);
+
+        var result = await _hicasRepository.UpdateHICAAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

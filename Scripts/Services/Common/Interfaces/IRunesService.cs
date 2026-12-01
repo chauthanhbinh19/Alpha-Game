@@ -8,8 +8,8 @@ public interface IRunesService
     Task<List<Runes>> GetRunesSimpleAsync();
     Task<List<Runes>> GetRunesWithoutLimitAsync();
     Task<int> GetRunesCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertRuneAsync(Runes entity);
-    Task<InsertOrUpdateResult<bool>> UpdateRuneAsync(Runes entity);
+    Task<InsertOrUpdateResult<bool>> InsertRuneAsync(RuneCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateRuneAsync(RuneUpdateDTO dto);
     Task<bool> IsRuneDeletedOrInactiveAsync(string id);
     Task<List<Runes>> GetRunesWithPriceAsync(int pageSize, int offset);
     Task<int> GetRunesWithPriceCountAsync();

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class BooksService : IBooksService
         return await _booksRepository.GetBooksCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBookAsync(Books entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertBookAsync(BookCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Books entity = BookMapperHelper.ToEntity(dto);
+
         var result = await _booksRepository.InsertBookAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class BooksService : IBooksService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBookAsync(Books entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateBookAsync(BookUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Books book = await _booksRepository.GetBookByIdAsync(dto.Id);
+        Books entity = BookMapperHelper.UpdateEntity(book, dto);
+
         var result = await _booksRepository.UpdateBookAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

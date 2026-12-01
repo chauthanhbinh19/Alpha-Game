@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class ArtworksService : IArtworksService
         return await _artworksRepository.GetArtworksCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertArtworkAsync(Artworks entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertArtworkAsync(ArtworkCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Artworks entity = ArtworkMapperHelper.ToEntity(dto);
+
         var result = await _artworksRepository.InsertArtworkAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class ArtworksService : IArtworksService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateArtworkAsync(Artworks entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateArtworkAsync(ArtworkUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Artworks artwork = await _artworksRepository.GetArtworkByIdAsync(dto.Id);
+        Artworks entity = ArtworkMapperHelper.UpdateEntity(artwork, dto);
+
         var result = await _artworksRepository.UpdateArtworkAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

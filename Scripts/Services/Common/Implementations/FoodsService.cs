@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class FoodsService : IFoodsService
         return await _foodsRepository.GetFoodsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertFoodAsync(Foods entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertFoodAsync(FoodCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Foods entity = FoodMapperHelper.ToEntity(dto);
+
         var result = await _foodsRepository.InsertFoodAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class FoodsService : IFoodsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateFoodAsync(Foods entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateFoodAsync(FoodUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Foods food = await _foodsRepository.GetFoodByIdAsync(dto.Id);
+        Foods entity = FoodMapperHelper.UpdateEntity(food, dto);
+
         var result = await _foodsRepository.UpdateFoodAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

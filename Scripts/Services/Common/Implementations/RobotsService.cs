@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class RobotsService : IRobotsService
         return await _robotsRepository.GetRobotsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertRobotAsync(Robots entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertRobotAsync(RobotCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Robots entity = RobotMapperHelper.ToEntity(dto);
+
         var result = await _robotsRepository.InsertRobotAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class RobotsService : IRobotsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateRobotAsync(Robots entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateRobotAsync(RobotUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Robots robot = await _robotsRepository.GetRobotByIdAsync(dto.Id);
+        Robots entity = RobotMapperHelper.UpdateEntity(robot, dto);
+
         var result = await _robotsRepository.UpdateRobotAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

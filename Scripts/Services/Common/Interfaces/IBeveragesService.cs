@@ -8,8 +8,8 @@ public interface IBeveragesService
     Task<List<Beverages>> GetBeveragesSimpleAsync();
     Task<List<Beverages>> GetBeveragesWithoutLimitAsync();
     Task<int> GetBeveragesCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertBeverageAsync(Beverages entity);
-    Task<InsertOrUpdateResult<bool>> UpdateBeverageAsync(Beverages entity);
+    Task<InsertOrUpdateResult<bool>> InsertBeverageAsync(BeverageCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateBeverageAsync(BeverageUpdateDTO dto);
     Task<bool> IsBeverageDeletedOrInactiveAsync(string id);
     Task<List<Beverages>> GetBeveragesWithPriceAsync(int pageSize, int offset);
     Task<int> GetBeveragesWithPriceCountAsync();

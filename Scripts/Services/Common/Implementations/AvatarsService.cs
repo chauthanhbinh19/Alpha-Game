@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class AvatarsService : IAvatarsService
         return await _avatarsRepository.GetAvatarsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertAvatarAsync(Avatars entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertAvatarAsync(AvatarCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Avatars entity = AvatarMapperHelper.ToEntity(dto);
+
         var result = await _avatarsRepository.InsertAvatarAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class AvatarsService : IAvatarsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateAvatarAsync(Avatars entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateAvatarAsync(AvatarUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Avatars avatar = await _avatarsRepository.GetAvatarByIdAsync(dto.Id);
+        Avatars entity = AvatarMapperHelper.UpdateEntity(avatar, dto);
+
         var result = await _avatarsRepository.UpdateAvatarAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

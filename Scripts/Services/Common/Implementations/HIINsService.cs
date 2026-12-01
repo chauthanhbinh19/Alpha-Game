@@ -20,13 +20,49 @@ public class HIINsService : IHIINsService
     {
         return await _hiinsRepository.GetHIINByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<HIINs>> InsertHIINAsync(HIINs hiin)
+    public async Task<InsertOrUpdateResult<bool>> InsertHIINAsync(HIINCreateDTO dto)
     {
-        return _hiinsRepository.InsertHIINAsync(hiin);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HIINs entity = HIINMapperHelper.ToEntity(dto);
+
+        var result = await _hiinsRepository.InsertHIINAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<HIINs>> UpdateHIINAsync(HIINs hiin)
+    public async Task<InsertOrUpdateResult<bool>> UpdateHIINAsync(HIINUpdateDTO dto)
     {
-        return _hiinsRepository.UpdateHIINAsync(hiin);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HIINs hiin = await _hiinsRepository.GetHIINByIdAsync(dto.Id);
+        HIINs entity = HIINMapperHelper.UpdateEntity(hiin, dto);
+
+        var result = await _hiinsRepository.UpdateHIINAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class MedalsService : IMedalsService
         return await _medalsRepository.GetMedalsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertMedalAsync(Medals entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertMedalAsync(MedalCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Medals entity = MedalMapperHelper.ToEntity(dto);
+
         var result = await _medalsRepository.InsertMedalAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class MedalsService : IMedalsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateMedalAsync(Medals entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateMedalAsync(MedalUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Medals medal = await _medalsRepository.GetMedalByIdAsync(dto.Id);
+        Medals entity = MedalMapperHelper.UpdateEntity(medal, dto);
+
         var result = await _medalsRepository.UpdateMedalAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

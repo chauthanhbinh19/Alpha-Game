@@ -9,8 +9,8 @@ public interface ICardSpellsService
     Task<List<CardSpells>> GetCardSpellsSimpleAsync();
     Task<List<CardSpells>> GetCardSpellsWithoutLimitAsync();
     Task<int> GetCardSpellsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertCardSpellAsync(CardSpells entity);
-    Task<InsertOrUpdateResult<bool>> UpdateCardSpellAsync(CardSpells entity);
+    Task<InsertOrUpdateResult<bool>> InsertCardSpellAsync(CardSpellCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateCardSpellAsync(CardSpellUpdateDTO dto);
     Task<bool> IsCardSpellDeletedOrInactiveAsync(string id);
     Task<List<CardSpells>> GetCardSpellsRandomAsync(string type, int pageSize);
     Task<List<CardSpells>> GetAllCardSpellsAsync(string type);

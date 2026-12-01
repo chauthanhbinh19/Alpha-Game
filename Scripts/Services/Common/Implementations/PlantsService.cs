@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class PlantsService : IPlantsService
         return await _plantsRepository.GetPlantsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertPlantAsync(Plants entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertPlantAsync(PlantCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Plants entity = PlantMapperHelper.ToEntity(dto);
+
         var result = await _plantsRepository.InsertPlantAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class PlantsService : IPlantsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdatePlantAsync(Plants entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdatePlantAsync(PlantUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Plants plant = await _plantsRepository.GetPlantByIdAsync(dto.Id);
+        Plants entity = PlantMapperHelper.UpdateEntity(plant, dto);
+
         var result = await _plantsRepository.UpdatePlantAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

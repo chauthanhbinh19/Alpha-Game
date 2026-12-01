@@ -33,4 +33,8 @@ public static class ValidationHelper
 
         return isValid;
     }
+    public static string GetErrorMessage(List<string> errors)
+    {
+        return string.Join("\n", errors);
+    }
 }

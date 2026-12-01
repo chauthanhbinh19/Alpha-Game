@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class FurnituresService : IFurnituresService
         return await _furnituresRepository.GetFurnituresCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertFurnitureAsync(Furnitures entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertFurnitureAsync(FurnitureCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Furnitures entity = FurnitureMapperHelper.ToEntity(dto);
+
         var result = await _furnituresRepository.InsertFurnitureAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class FurnituresService : IFurnituresService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateFurnitureAsync(Furnitures entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateFurnitureAsync(FurnitureUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Furnitures furniture = await _furnituresRepository.GetFurnitureByIdAsync(dto.Id);
+        Furnitures entity = FurnitureMapperHelper.UpdateEntity(furniture, dto);
+
         var result = await _furnituresRepository.UpdateFurnitureAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

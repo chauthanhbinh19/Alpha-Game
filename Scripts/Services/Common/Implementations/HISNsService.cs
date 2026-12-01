@@ -20,13 +20,49 @@ public class HISNsService : IHISNsService
     {
         return await _hisnsRepository.GetHISNByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<HISNs>> InsertHISNAsync(HISNs hisn)
+    public async Task<InsertOrUpdateResult<bool>> InsertHISNAsync(HISNCreateDTO dto)
     {
-        return _hisnsRepository.InsertHISNAsync(hisn);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HISNs entity = HISNMapperHelper.ToEntity(dto);
+
+        var result = await _hisnsRepository.InsertHISNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<HISNs>> UpdateHISNAsync(HISNs hisn)
+    public async Task<InsertOrUpdateResult<bool>> UpdateHISNAsync(HISNUpdateDTO dto)
     {
-        return _hisnsRepository.UpdateHISNAsync(hisn);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HISNs hisn = await _hisnsRepository.GetHISNByIdAsync(dto.Id);
+        HISNs entity = HISNMapperHelper.UpdateEntity(hisn, dto);
+
+        var result = await _hisnsRepository.UpdateHISNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

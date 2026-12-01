@@ -8,8 +8,8 @@ public interface IMedalsService
     Task<List<Medals>> GetMedalsSimpleAsync();
     Task<List<Medals>> GetMedalsWithoutLimitAsync();
     Task<int> GetMedalsCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertMedalAsync(Medals entity);
-    Task<InsertOrUpdateResult<bool>> UpdateMedalAsync(Medals entity);
+    Task<InsertOrUpdateResult<bool>> InsertMedalAsync(MedalCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateMedalAsync(MedalUpdateDTO dto);
     Task<bool> IsMedalDeletedOrInactiveAsync(string id);
     Task<List<Medals>> GetMedalsWithPriceAsync(int pageSize, int offset);
     Task<int> GetMedalsWithPriceCountAsync();

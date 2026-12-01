@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class SkillsService : ISkillsService
         return await _skillsRepository.GetSkillsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertSkillAsync(Skills entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertSkillAsync(SkillCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Skills entity = SkillMapperHelper.ToEntity(dto);
+
         var result = await _skillsRepository.InsertSkillAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class SkillsService : ISkillsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateSkillAsync(Skills entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateSkillAsync(SkillUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Skills skill = await _skillsRepository.GetSkillByIdAsync(dto.Id);
+        Skills entity = SkillMapperHelper.UpdateEntity(skill, dto);
+
         var result = await _skillsRepository.UpdateSkillAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

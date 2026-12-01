@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class SpiritBeastsService : ISpiritBeastsService
         return await _spiritBeastsRepository.GetSpiritBeastCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertSpiritBeastAsync(SpiritBeasts entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertSpiritBeastAsync(SpiritBeastCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        SpiritBeasts entity = SpiritBeastMapperHelper.ToEntity(dto);
+
         var result = await _spiritBeastsRepository.InsertSpiritBeastAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class SpiritBeastsService : ISpiritBeastsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateSpiritBeastAsync(SpiritBeasts entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateSpiritBeastAsync(SpiritBeastUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        SpiritBeasts spiritBeast = await _spiritBeastsRepository.GetSpiritBeastByIdAsync(dto.Id);
+        SpiritBeasts entity = SpiritBeastMapperHelper.UpdateEntity(spiritBeast, dto);
+
         var result = await _spiritBeastsRepository.UpdateSpiritBeastAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

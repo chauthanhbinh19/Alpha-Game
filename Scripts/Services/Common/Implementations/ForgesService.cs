@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class ForgesService : IForgesService
         return await _forgesRepository.GetForgesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertForgeAsync(Forges entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertForgeAsync(ForgeCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Forges entity = ForgeMapperHelper.ToEntity(dto);
+
         var result = await _forgesRepository.InsertForgeAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class ForgesService : IForgesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateForgeAsync(Forges entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateForgeAsync(ForgeUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Forges forge = await _forgesRepository.GetForgeByIdAsync(dto.Id);
+        Forges entity = ForgeMapperHelper.UpdateEntity(forge, dto);
+
         var result = await _forgesRepository.UpdateForgeAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

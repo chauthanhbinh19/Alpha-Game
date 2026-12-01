@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class CollaborationEquipmentsService : ICollaborationEquipmentsService
         return await _collaborationEquipmentsRepository.GetCollaborationEquipmentsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCollaborationEquipmentAsync(CollaborationEquipments entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCollaborationEquipmentAsync(CollaborationEquipmentCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CollaborationEquipments entity = CollaborationEquipmentMapperHelper.ToEntity(dto);
+
         var result = await _collaborationEquipmentsRepository.InsertCollaborationEquipmentAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class CollaborationEquipmentsService : ICollaborationEquipmentsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCollaborationEquipmentAsync(CollaborationEquipments entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCollaborationEquipmentAsync(CollaborationEquipmentUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CollaborationEquipments collaborationEquipment = await _collaborationEquipmentsRepository.GetCollaborationEquipmentByIdAsync(dto.Id);
+        CollaborationEquipments entity = CollaborationEquipmentMapperHelper.UpdateEntity(collaborationEquipment, dto);
+
         var result = await _collaborationEquipmentsRepository.UpdateCollaborationEquipmentAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

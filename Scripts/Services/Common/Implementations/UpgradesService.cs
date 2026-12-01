@@ -20,13 +20,49 @@ public class UpgradesService : IUpgradesService
     {
         return await _upgradesRepository.GetUpgradeByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<Upgrades>> InsertUpgradeAsync(Upgrades upgrade)
+    public async Task<InsertOrUpdateResult<bool>> InsertUpgradeAsync(UpgradeCreateDTO dto)
     {
-        return _upgradesRepository.InsertUpgradeAsync(upgrade);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Upgrades entity = UpgradeMapperHelper.ToEntity(dto);
+
+        var result = await _upgradesRepository.InsertUpgradeAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<Upgrades>> UpdateUpgradeAsync(Upgrades upgrade)
+    public async Task<InsertOrUpdateResult<bool>> UpdateUpgradeAsync(UpgradeUpdateDTO dto)
     {
-        return _upgradesRepository.UpdateUpgradeAsync(upgrade);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Upgrades upgrade = await _upgradesRepository.GetUpgradeByIdAsync(dto.Id);
+        Upgrades entity = UpgradeMapperHelper.UpdateEntity(upgrade, dto);
+
+        var result = await _upgradesRepository.UpdateUpgradeAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

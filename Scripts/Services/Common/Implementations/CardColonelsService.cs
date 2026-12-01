@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class CardColonelsService : ICardColonelsService
         return await _cardColonelsRepository.GetCardColonelsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardColonelAsync(CardColonels entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCardColonelAsync(CardColonelCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardColonels entity = CardColonelMapperHelper.ToEntity(dto);
+
         var result = await _cardColonelsRepository.InsertCardColonelAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class CardColonelsService : ICardColonelsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardColonelAsync(CardColonels entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCardColonelAsync(CardColonelUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardColonels cardColonel = await _cardColonelsRepository.GetCardColonelByIdAsync(dto.Id);
+        CardColonels entity = CardColonelMapperHelper.UpdateEntity(cardColonel, dto);
+
         var result = await _cardColonelsRepository.UpdateCardColonelAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

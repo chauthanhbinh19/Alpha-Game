@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class SymbolsService : ISymbolsService
         return await _symbolsRepository.GetSymbolsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertSymbolAsync(Symbols entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertSymbolAsync(SymbolCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Symbols entity = SymbolMapperHelper.ToEntity(dto);
+
         var result = await _symbolsRepository.InsertSymbolAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class SymbolsService : ISymbolsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateSymbolAsync(Symbols entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateSymbolAsync(SymbolUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Symbols symbol = await _symbolsRepository.GetSymbolByIdAsync(dto.Id);
+        Symbols entity = SymbolMapperHelper.UpdateEntity(symbol, dto);
+
         var result = await _symbolsRepository.UpdateSymbolAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

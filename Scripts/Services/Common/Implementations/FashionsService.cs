@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class FashionsService : IFashionsService
         return await _fashionsRepository.GetFashionsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertFashionAsync(Fashions entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertFashionAsync(FashionCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Fashions entity = FashionMapperHelper.ToEntity(dto);
+
         var result = await _fashionsRepository.InsertFashionAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class FashionsService : IFashionsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateFashionAsync(Fashions entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateFashionAsync(FashionUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Fashions fashion = await _fashionsRepository.GetFashionByIdAsync(dto.Id);
+        Fashions entity = FashionMapperHelper.UpdateEntity(fashion, dto);
+
         var result = await _fashionsRepository.UpdateFashionAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

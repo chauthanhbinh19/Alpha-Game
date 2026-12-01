@@ -20,13 +20,49 @@ public class ModulesService : IModulesService
     {
         return await _modulesRepository.GetModuleByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<Modules>> InsertModuleAsync(Modules module)
+    public async Task<InsertOrUpdateResult<bool>> InsertModuleAsync(ModuleCreateDTO dto)
     {
-        return _modulesRepository.InsertModuleAsync(module);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Modules entity = ModuleMapperHelper.ToEntity(dto);
+
+        var result = await _modulesRepository.InsertModuleAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<Modules>> UpdateModuleAsync(Modules module)
+    public async Task<InsertOrUpdateResult<bool>> UpdateModuleAsync(ModuleUpdateDTO dto)
     {
-        return _modulesRepository.UpdateModuleAsync(module);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Modules module = await _modulesRepository.GetModuleByIdAsync(dto.Id);
+        Modules entity = ModuleMapperHelper.UpdateEntity(module, dto);
+
+        var result = await _modulesRepository.UpdateModuleAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

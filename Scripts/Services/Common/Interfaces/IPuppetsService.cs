@@ -9,8 +9,8 @@ public interface IPuppetsService
     Task<List<Puppets>> GetPuppetsSimpleAsync();
     Task<List<Puppets>> GetPuppetsWithoutLimitAsync();
     Task<int> GetPuppetsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertPuppetAsync(Puppets entity);
-    Task<InsertOrUpdateResult<bool>> UpdatePuppetAsync(Puppets entity);
+    Task<InsertOrUpdateResult<bool>> InsertPuppetAsync(PuppetCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdatePuppetAsync(PuppetUpdateDTO dto);
     Task<bool> IsPuppetDeletedOrInactiveAsync(string id);
     Task<List<Puppets>> GetPuppetsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetPuppetsWithPriceCountAsync(string type);

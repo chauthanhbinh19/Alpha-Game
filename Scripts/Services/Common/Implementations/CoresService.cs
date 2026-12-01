@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class CoresService : ICoresService
         return await _coresRepository.GetCoresCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCoreAsync(Cores entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCoreAsync(CoreCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Cores entity = CoreMapperHelper.ToEntity(dto);
+
         var result = await _coresRepository.InsertCoreAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class CoresService : ICoresService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCoreAsync(Cores entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCoreAsync(CoreUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Cores core = await _coresRepository.GetCoreByIdAsync(dto.Id);
+        Cores entity = CoreMapperHelper.UpdateEntity(core, dto);
+
         var result = await _coresRepository.UpdateCoreAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

@@ -1,6 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using UnityEditor;
 
 public class AchievementsService : IAchievementsService
 {
@@ -47,11 +49,22 @@ public class AchievementsService : IAchievementsService
         return await _achievementsRepository.GetAchievementsWithPriceCountAsync();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertAchievementAsync(Achievements entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertAchievementAsync(AchievementCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Achievements entity = AchievementMapperHelper.ToEntity(dto);
+
         var result = await _achievementsRepository.InsertAchievementAsync(entity);
 
-        if(result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
             return InsertOrUpdateResult<bool>.Inserted(true);
         }
@@ -59,11 +72,22 @@ public class AchievementsService : IAchievementsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateAchievementAsync(Achievements entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateAchievementAsync(AchievementUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Achievements achievement = await _achievementsRepository.GetAchievementByIdAsync(dto.Id);
+        Achievements entity = AchievementMapperHelper.UpdateEntity(achievement, dto);
+
         var result = await _achievementsRepository.UpdateAchievementAsync(entity);
 
-        if(result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
             return InsertOrUpdateResult<bool>.Updated(true);
         }
@@ -75,7 +99,7 @@ public class AchievementsService : IAchievementsService
     {
         return _achievementsRepository.IsAchievementDeletedOrInactiveAsync(id);
     }
-    
+
     public async Task<Achievements> SumPowerAchievementsPercentAsync(string userId)
     {
         return await _achievementsRepository.SumPowerAchievementsPercentAsync(userId);

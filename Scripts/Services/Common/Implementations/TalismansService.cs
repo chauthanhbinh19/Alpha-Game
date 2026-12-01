@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class TalismansService : ITalismansService
         return await _talismansRepository.GetTalismansCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertTalismanAsync(Talismans entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertTalismanAsync(TalismanCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Talismans entity = TalismanMapperHelper.ToEntity(dto);
+
         var result = await _talismansRepository.InsertTalismanAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,13 +53,19 @@ public class TalismansService : ITalismansService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<bool> IsTalismanDeletedOrInactiveAsync(string id)
+    public async Task<InsertOrUpdateResult<bool>> UpdateTalismanAsync(TalismanUpdateDTO dto)
     {
-        return _talismansRepository.IsTalismanDeletedOrInactiveAsync(id);
-    }
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTalismanAsync(Talismans entity)
-    {
+        Talismans talisman = await _talismansRepository.GetTalismanByIdAsync(dto.Id);
+        Talismans entity = TalismanMapperHelper.UpdateEntity(talisman, dto);
+
         var result = await _talismansRepository.UpdateTalismanAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -56,6 +74,11 @@ public class TalismansService : ITalismansService
         }
 
         return InsertOrUpdateResult<bool>.Failure();
+    }
+
+    public Task<bool> IsTalismanDeletedOrInactiveAsync(string id)
+    {
+        return _talismansRepository.IsTalismanDeletedOrInactiveAsync(id);
     }
 
     public async Task<List<Talismans>> GetTalismansWithPriceAsync(string type, int pageSize, int offset)

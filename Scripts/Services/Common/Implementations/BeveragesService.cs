@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class BeveragesService : IBeveragesService
         return await _beveragesRepository.GetBeveragesCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBeverageAsync(Beverages entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertBeverageAsync(BeverageCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Beverages entity = BeverageMapperHelper.ToEntity(dto);
+
         var result = await _beveragesRepository.InsertBeverageAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class BeveragesService : IBeveragesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBeverageAsync(Beverages entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateBeverageAsync(BeverageUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Beverages beverage = await _beveragesRepository.GetBeverageByIdAsync(dto.Id);
+        Beverages entity = BeverageMapperHelper.UpdateEntity(beverage, dto);
+
         var result = await _beveragesRepository.UpdateBeverageAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

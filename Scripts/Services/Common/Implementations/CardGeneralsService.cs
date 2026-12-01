@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class CardGeneralsService : ICardGeneralsService
         return await _cardGeneralsRepository.GetCardGeneralsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardGeneralAsync(CardGenerals entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCardGeneralAsync(CardGeneralCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardGenerals entity = CardGeneralMapperHelper.ToEntity(dto);
+
         var result = await _cardGeneralsRepository.InsertCardGeneralAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class CardGeneralsService : ICardGeneralsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardGeneralAsync(CardGenerals entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCardGeneralAsync(CardGeneralUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardGenerals cardGeneral = await _cardGeneralsRepository.GetCardGeneralByIdAsync(dto.Id);
+        CardGenerals entity = CardGeneralMapperHelper.UpdateEntity(cardGeneral, dto);
+
         var result = await _cardGeneralsRepository.UpdateCardGeneralAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

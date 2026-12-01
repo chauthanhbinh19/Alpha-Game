@@ -9,8 +9,8 @@ public interface IWeaponsService
     Task<List<Weapons>> GetWeaponsSimpleAsync();
     Task<List<Weapons>> GetWeaponsWithoutLimitAsync();
     Task<int> GetWeaponsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertWeaponAsync(Weapons entity);
-    Task<InsertOrUpdateResult<bool>> UpdateWeaponAsync(Weapons entity);
+    Task<InsertOrUpdateResult<bool>> InsertWeaponAsync(WeaponCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateWeaponAsync(WeaponUpdateDTO dto);
     Task<bool> IsWeaponDeletedOrInactiveAsync(string id);
     Task<List<Weapons>> GetWeaponsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetWeaponsWithPriceCountAsync(string type);

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 public class ScienceFictionsService : IScienceFictionsService
@@ -15,13 +16,49 @@ public class ScienceFictionsService : IScienceFictionsService
     {
         return await _scienceFictionsRepository.GetScienceFictionByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<ScienceFictions>> InsertScienceFictionAsync(ScienceFictions scienceFiction)
+    public async Task<InsertOrUpdateResult<bool>> InsertScienceFictionAsync(ScienceFictionCreateDTO dto)
     {
-        return _scienceFictionsRepository.InsertScienceFictionAsync(scienceFiction);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        ScienceFictions entity = ScienceFictionMapperHelper.ToEntity(dto);
+
+        var result = await _scienceFictionsRepository.InsertScienceFictionAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<ScienceFictions>> UpdateScienceFictionAsync(ScienceFictions scienceFiction)
+    public async Task<InsertOrUpdateResult<bool>> UpdateScienceFictionAsync(ScienceFictionUpdateDTO dto)
     {
-        return _scienceFictionsRepository.UpdateScienceFictionAsync(scienceFiction);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        ScienceFictions scienceFiction = await _scienceFictionsRepository.GetScienceFictionByIdAsync(dto.Id);
+        ScienceFictions entity = ScienceFictionMapperHelper.UpdateEntity(scienceFiction, dto);
+
+        var result = await _scienceFictionsRepository.UpdateScienceFictionAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

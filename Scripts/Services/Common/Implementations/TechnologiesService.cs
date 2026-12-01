@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class TechnologiesService : ITechnologiesService
         return await _technologiesRepository.GetTechnologiesCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertTechnologyAsync(Technologies entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertTechnologyAsync(TechnologyCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Technologies entity = TechnologyMapperHelper.ToEntity(dto);
+
         var result = await _technologiesRepository.InsertTechnologyAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class TechnologiesService : ITechnologiesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTechnologyAsync(Technologies entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateTechnologyAsync(TechnologyUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Technologies technology = await _technologiesRepository.GetTechnologyByIdAsync(dto.Id);
+        Technologies entity = TechnologyMapperHelper.UpdateEntity(technology, dto);
+
         var result = await _technologiesRepository.UpdateTechnologyAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

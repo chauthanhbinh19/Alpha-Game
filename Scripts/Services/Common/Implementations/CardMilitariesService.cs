@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class CardMilitariesService : ICardMilitariesService
         return await _cardMilitariesRepository.GetCardMilitariesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardMilitaryAsync(CardMilitaries entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCardMilitaryAsync(CardMilitaryCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardMilitaries entity = CardMilitaryMapperHelper.ToEntity(dto);
+
         var result = await _cardMilitariesRepository.InsertCardMilitaryAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class CardMilitariesService : ICardMilitariesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardMilitaryAsync(CardMilitaries entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCardMilitaryAsync(CardMilitaryUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardMilitaries cardMilitary = await _cardMilitariesRepository.GetCardMilitaryByIdAsync(dto.Id);
+        CardMilitaries entity = CardMilitaryMapperHelper.UpdateEntity(cardMilitary, dto);
+
         var result = await _cardMilitariesRepository.UpdateCardMilitaryAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

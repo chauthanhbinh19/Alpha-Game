@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class RunesService : IRunesService
         return await _runesRepository.GetRunesCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertRuneAsync(Runes entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertRuneAsync(RuneCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Runes entity = RuneMapperHelper.ToEntity(dto);
+
         var result = await _runesRepository.InsertRuneAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class RunesService : IRunesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateRuneAsync(Runes entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateRuneAsync(RuneUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Runes rune = await _runesRepository.GetRuneByIdAsync(dto.Id);
+        Runes entity = RuneMapperHelper.UpdateEntity(rune, dto);
+
         var result = await _runesRepository.UpdateRuneAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

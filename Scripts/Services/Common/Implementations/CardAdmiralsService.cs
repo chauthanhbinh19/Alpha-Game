@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class CardAdmiralsService : ICardAdmiralsService
         return await _cardAdmiralsRepository.GetCardAdmiralsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardAdmiralAsync(CardAdmirals entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCardAdmiralAsync(CardAdmiralCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardAdmirals entity = CardAdmiralMapperHelper.ToEntity(dto);
+
         var result = await _cardAdmiralsRepository.InsertCardAdmiralAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class CardAdmiralsService : ICardAdmiralsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardAdmiralAsync(CardAdmirals entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCardAdmiralAsync(CardAdmiralUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardAdmirals cardAdmiral = await _cardAdmiralsRepository.GetCardAdmiralByIdAsync(dto.Id);
+        CardAdmirals entity = CardAdmiralMapperHelper.UpdateEntity(cardAdmiral, dto);
+
         var result = await _cardAdmiralsRepository.UpdateCardAdmiralAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

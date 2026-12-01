@@ -8,8 +8,8 @@ public interface IRelicsService
     Task<List<Relics>> GetRelicsSimpleAsync();
     Task<List<Relics>> GetRelicsWithoutLimitAsync();
     Task<int> GetRelicsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertRelicAsync(Relics entity);
-    Task<InsertOrUpdateResult<bool>> UpdateRelicAsync(Relics entity);
+    Task<InsertOrUpdateResult<bool>> InsertRelicAsync(RelicCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateRelicAsync(RelicUpdateDTO dto);
     Task<bool> IsRelicDeletedOrInactiveAsync(string id);
     Task<List<Relics>> GetRelicsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetRelicsWithPriceCountAsync(string type);

@@ -9,8 +9,8 @@ public interface ICardSoldiersService
     Task<List<CardSoldiers>> GetCardSoldiersSimpleAsync();
     Task<List<CardSoldiers>> GetCardSoldiersWithoutLimitAsync();
     Task<int> GetCardSoldiersCountAsync(string search, string type, string rare);   
-    Task<InsertOrUpdateResult<bool>> InsertCardSoldierAsync(CardSoldiers entity);
-    Task<InsertOrUpdateResult<bool>> UpdateCardSoldierAsync(CardSoldiers entity); 
+    Task<InsertOrUpdateResult<bool>> InsertCardSoldierAsync(CardSoldierCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateCardSoldierAsync(CardSoldierUpdateDTO dto); 
     Task<bool> IsCardSoldierDeletedOrInactiveAsync(string id);
     Task<List<CardSoldiers>> GetCardSoldiersRandomAsync(string type, int pageSize);
     Task<List<CardSoldiers>> GetAllCardSoldiersAsync(string type);

@@ -7,26 +7,62 @@ using System.Threading.Tasks;
 
 public class PathOfLordImprintsService : IPathOfLordImprintsService
 {
-    private readonly IPathOfLordImprintsRepository _hisnsRepository;
+    private readonly IPathOfLordImprintsRepository _pathOfLordImprintsRepository;
 
-    public PathOfLordImprintsService(IPathOfLordImprintsRepository hisnsRepository)
+    public PathOfLordImprintsService(IPathOfLordImprintsRepository pathOfLordImprintsRepository)
     {
-        _hisnsRepository = hisnsRepository;
+        _pathOfLordImprintsRepository = pathOfLordImprintsRepository;
     }
 
     public static IPathOfLordImprintsService Create() => ServiceContainer.GetService<IPathOfLordImprintsService>();
 
     public async Task<PathOfLordImprints> GetPathOfLordImprintByIdAsync(string id)
     {
-        return await _hisnsRepository.GetPathOfLordImprintByIdAsync(id);
+        return await _pathOfLordImprintsRepository.GetPathOfLordImprintByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<PathOfLordImprints>> InsertPathOfLordImprintAsync(PathOfLordImprints hisn)
+    public async Task<InsertOrUpdateResult<bool>> InsertPathOfLordImprintAsync(PathOfLordImprintCreateDTO dto)
     {
-        return _hisnsRepository.InsertPathOfLordImprintAsync(hisn);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        PathOfLordImprints entity = PathOfLordImprintMapperHelper.ToEntity(dto);
+
+        var result = await _pathOfLordImprintsRepository.InsertPathOfLordImprintAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<PathOfLordImprints>> UpdatePathOfLordImprintAsync(PathOfLordImprints hisn)
+    public async Task<InsertOrUpdateResult<bool>> UpdatePathOfLordImprintAsync(PathOfLordImprintUpdateDTO dto)
     {
-        return _hisnsRepository.UpdatePathOfLordImprintAsync(hisn);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        PathOfLordImprints pathOfLordImprint = await _pathOfLordImprintsRepository.GetPathOfLordImprintByIdAsync(dto.Id);
+        PathOfLordImprints entity = PathOfLordImprintMapperHelper.UpdateEntity(pathOfLordImprint, dto);
+
+        var result = await _pathOfLordImprintsRepository.UpdatePathOfLordImprintAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

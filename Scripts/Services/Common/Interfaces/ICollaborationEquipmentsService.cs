@@ -9,8 +9,8 @@ public interface ICollaborationEquipmentsService
     Task<List<CollaborationEquipments>> GetCollaborationEquipmentsSimpleAsync();
     Task<List<CollaborationEquipments>> GetCollaborationEquipmentsWithoutLimitAsync();
     Task<int> GetCollaborationEquipmentsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertCollaborationEquipmentAsync(CollaborationEquipments entity);
-    Task<InsertOrUpdateResult<bool>> UpdateCollaborationEquipmentAsync(CollaborationEquipments entity);
+    Task<InsertOrUpdateResult<bool>> InsertCollaborationEquipmentAsync(CollaborationEquipmentCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateCollaborationEquipmentAsync(CollaborationEquipmentUpdateDTO dto);
     Task<bool> IsCollaborationEquipmentDeletedOrInactiveAsync(string id);
     Task<List<CollaborationEquipments>> GetCollaborationEquipmentsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetCollaborationEquipmentsWithPriceCountAsync(string type);

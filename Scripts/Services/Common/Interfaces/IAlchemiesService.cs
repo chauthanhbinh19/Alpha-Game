@@ -9,8 +9,8 @@ public interface IAlchemiesService
     Task<List<Alchemies>> GetAlchemiesSimpleAsync();
     Task<List<Alchemies>> GetAlchemiesWithoutLimitAsync();
     Task<int> GetAlchemiesCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertAlchemyAsync(Alchemies entity);
-    Task<InsertOrUpdateResult<bool>> UpdateAlchemyAsync(Alchemies entity);
+    Task<InsertOrUpdateResult<bool>> InsertAlchemyAsync(AlchemyCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateAlchemyAsync(AlchemyUpdateDTO dto);
     Task<bool> IsAlchemyDeletedOrInactiveAsync(string id);
     Task<List<Alchemies>> GetAlchemiesWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetAlchemiesWithPriceCountAsync(string type);

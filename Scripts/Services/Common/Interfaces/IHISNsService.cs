@@ -3,6 +3,6 @@ using System.Threading.Tasks;
 public interface IHISNsService
 {
     Task<HISNs> GetHISNByIdAsync(string id);
-    Task<InsertOrUpdateResult<HISNs>> InsertHISNAsync(HISNs hisn);
-    Task<InsertOrUpdateResult<HISNs>> UpdateHISNAsync(HISNs hisn);
+    Task<InsertOrUpdateResult<bool>> InsertHISNAsync(HISNCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateHISNAsync(HISNUpdateDTO dto);
 }

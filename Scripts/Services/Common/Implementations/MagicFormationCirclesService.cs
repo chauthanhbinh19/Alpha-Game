@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class MagicFormationCirclesService : IMagicFormationCirclesService
         return await _magicFormationCirclesRepository.GetMagicFormationCirclesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertMagicFormationCircleAsync(MagicFormationCircles entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertMagicFormationCircleAsync(MagicFormationCircleCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        MagicFormationCircles entity = MagicFormationCircleMapperHelper.ToEntity(dto);
+
         var result = await _magicFormationCirclesRepository.InsertMagicFormationCircleAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class MagicFormationCirclesService : IMagicFormationCirclesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateMagicFormationCircleAsync(MagicFormationCircles entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateMagicFormationCircleAsync(MagicFormationCircleUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        MagicFormationCircles magicFormationCircle = await _magicFormationCirclesRepository.GetMagicFormationCircleByIdAsync(dto.Id);
+        MagicFormationCircles entity = MagicFormationCircleMapperHelper.UpdateEntity(magicFormationCircle, dto);
+
         var result = await _magicFormationCirclesRepository.UpdateMagicFormationCircleAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

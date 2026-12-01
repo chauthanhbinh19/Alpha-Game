@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class ArchitecturesService : IArchitecturesService
         return await _architecturesRepository.GetArchitecturesCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertArchitectureAsync(Architectures entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertArchitectureAsync(ArchitectureCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Architectures entity = ArchitectureMapperHelper.ToEntity(dto);
+
         var result = await _architecturesRepository.InsertArchitectureAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class ArchitecturesService : IArchitecturesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateArchitectureAsync(Architectures entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateArchitectureAsync(ArchitectureUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Architectures architecture = await _architecturesRepository.GetArchitectureByIdAsync(dto.Id);
+        Architectures entity = ArchitectureMapperHelper.UpdateEntity(architecture, dto);
+
         var result = await _architecturesRepository.UpdateArchitectureAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

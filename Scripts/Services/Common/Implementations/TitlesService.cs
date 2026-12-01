@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class TitlesService : ITitlesService
         return await _titlesRepository.GetTitlesCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertTitleAsync(Titles entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertTitleAsync(TitleCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Titles entity = TitleMapperHelper.ToEntity(dto);
+
         var result = await _titlesRepository.InsertTitleAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class TitlesService : ITitlesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTitleAsync(Titles entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateTitleAsync(TitleUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Titles title = await _titlesRepository.GetTitleByIdAsync(dto.Id);
+        Titles entity = TitleMapperHelper.UpdateEntity(title, dto);
+
         var result = await _titlesRepository.UpdateTitleAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

@@ -8,8 +8,8 @@ public interface IArchitecturesService
     Task<List<Architectures>> GetArchitecturesSimpleAsync();
     Task<List<Architectures>> GetArchitecturesWithoutLimitAsync();
     Task<int> GetArchitecturesCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertArchitectureAsync(Architectures entity);
-    Task<InsertOrUpdateResult<bool>> UpdateArchitectureAsync(Architectures entity);
+    Task<InsertOrUpdateResult<bool>> InsertArchitectureAsync(ArchitectureCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateArchitectureAsync(ArchitectureUpdateDTO dto);
     Task<bool> IsArchitectureDeletedOrInactiveAsync(string id);
     Task<List<Architectures>> GetArchitecturesWithPriceAsync(int pageSize, int offset);
     Task<int> GetArchitecturesWithPriceCountAsync();

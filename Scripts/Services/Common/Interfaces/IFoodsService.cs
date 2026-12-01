@@ -8,8 +8,8 @@ public interface IFoodsService
     Task<List<Foods>> GetFoodsSimpleAsync();
     Task<List<Foods>> GetFoodsWithoutLimitAsync();
     Task<int> GetFoodsCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertFoodAsync(Foods entity);
-    Task<InsertOrUpdateResult<bool>> UpdateFoodAsync(Foods entity);
+    Task<InsertOrUpdateResult<bool>> InsertFoodAsync(FoodCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateFoodAsync(FoodUpdateDTO dto);
     Task<bool> IsFoodDeletedOrInactiveAsync(string id);
     Task<List<Foods>> GetFoodsWithPriceAsync(int pageSize, int offset);
     Task<int> GetFoodsWithPriceCountAsync();

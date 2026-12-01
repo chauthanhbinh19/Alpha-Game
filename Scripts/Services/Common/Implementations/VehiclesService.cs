@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class VehiclesService : IVehiclesService
         return await _vehiclesRepository.GetVehiclesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertVehicleAsync(Vehicles entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertVehicleAsync(VehicleCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Vehicles entity = VehicleMapperHelper.ToEntity(dto);
+
         var result = await _vehiclesRepository.InsertVehicleAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class VehiclesService : IVehiclesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateVehicleAsync(Vehicles entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateVehicleAsync(VehicleUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Vehicles vehicle = await _vehiclesRepository.GetVehicleByIdAsync(dto.Id);
+        Vehicles entity = VehicleMapperHelper.UpdateEntity(vehicle, dto);
+
         var result = await _vehiclesRepository.UpdateVehicleAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

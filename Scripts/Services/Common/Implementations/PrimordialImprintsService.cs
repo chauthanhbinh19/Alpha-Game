@@ -7,26 +7,62 @@ using System.Threading.Tasks;
 
 public class PrimordialImprintsService : IPrimordialImprintsService
 {
-    private readonly IPrimordialImprintsRepository _hisnsRepository;
+    private readonly IPrimordialImprintsRepository _primordialImprintsRepository;
 
-    public PrimordialImprintsService(IPrimordialImprintsRepository hisnsRepository)
+    public PrimordialImprintsService(IPrimordialImprintsRepository primordialImprintsRepository)
     {
-        _hisnsRepository = hisnsRepository;
+        _primordialImprintsRepository = primordialImprintsRepository;
     }
 
     public static IPrimordialImprintsService Create() => ServiceContainer.GetService<IPrimordialImprintsService>();
 
     public async Task<PrimordialImprints> GetPrimordialImprintByIdAsync(string id)
     {
-        return await _hisnsRepository.GetPrimordialImprintByIdAsync(id);
+        return await _primordialImprintsRepository.GetPrimordialImprintByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<PrimordialImprints>> InsertPrimordialImprintAsync(PrimordialImprints hisn)
+    public async Task<InsertOrUpdateResult<bool>> InsertPrimordialImprintAsync(PrimordialImprintCreateDTO dto)
     {
-        return _hisnsRepository.InsertPrimordialImprintAsync(hisn);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        PrimordialImprints entity = PrimordialImprintMapperHelper.ToEntity(dto);
+
+        var result = await _primordialImprintsRepository.InsertPrimordialImprintAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<PrimordialImprints>> UpdatePrimordialImprintAsync(PrimordialImprints hisn)
+    public async Task<InsertOrUpdateResult<bool>> UpdatePrimordialImprintAsync(PrimordialImprintUpdateDTO dto)
     {
-        return _hisnsRepository.UpdatePrimordialImprintAsync(hisn);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        PrimordialImprints primordialImprint = await _primordialImprintsRepository.GetPrimordialImprintByIdAsync(dto.Id);
+        PrimordialImprints entity = PrimordialImprintMapperHelper.UpdateEntity(primordialImprint, dto);
+
+        var result = await _primordialImprintsRepository.UpdatePrimordialImprintAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

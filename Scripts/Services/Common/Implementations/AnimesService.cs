@@ -21,13 +21,49 @@ public class AnimesService : IAnimesService
         return await _animesRepository.GetAnimeByIdAsync(id);
     }
 
-    public Task<InsertOrUpdateResult<Animes>> InsertAnimeAsync(Animes anime)
+    public async Task<InsertOrUpdateResult<bool>> InsertAnimeAsync(AnimeCreateDTO dto)
     {
-        return _animesRepository.InsertAnimeAsync(anime);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Animes entity = AnimeMapperHelper.ToEntity(dto);
+
+        var result = await _animesRepository.InsertAnimeAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<Animes>> UpdateAnimeAsync(Animes anime)
+    public async Task<InsertOrUpdateResult<bool>> UpdateAnimeAsync(AnimeUpdateDTO dto)
     {
-        return _animesRepository.UpdateAnimeAsync(anime);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Animes anime = await _animesRepository.GetAnimeByIdAsync(dto.Id);
+        Animes entity = AnimeMapperHelper.UpdateEntity(anime, dto);
+
+        var result = await _animesRepository.UpdateAnimeAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

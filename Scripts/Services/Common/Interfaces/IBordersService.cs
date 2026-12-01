@@ -8,8 +8,8 @@ public interface IBordersService
     Task<List<Borders>> GetBordersSimpleAsync();
     Task<List<Borders>> GetBordersWithoutLimitAsync();
     Task<int> GetBordersCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertBorderAsync(Borders entity);
-    Task<InsertOrUpdateResult<bool>> UpdateBorderAsync(Borders entity);
+    Task<InsertOrUpdateResult<bool>> InsertBorderAsync(BorderCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateBorderAsync(BorderUpdateDTO dto);
     Task<bool> IsBorderDeletedOrInactiveAsync(string id);
     Task<List<Borders>> GetBordersWithPriceAsync(int pageSize, int offset);
     Task<int> GetBordersWithPriceCountAsync();

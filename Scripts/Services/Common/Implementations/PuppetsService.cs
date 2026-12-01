@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class PuppetsService : IPuppetsService
         return await _puppetsRepository.GetPuppetsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertPuppetAsync(Puppets entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertPuppetAsync(PuppetCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Puppets entity = PuppetMapperHelper.ToEntity(dto);
+
         var result = await _puppetsRepository.InsertPuppetAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class PuppetsService : IPuppetsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdatePuppetAsync(Puppets entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdatePuppetAsync(PuppetUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Puppets puppet = await _puppetsRepository.GetPuppetByIdAsync(dto.Id);
+        Puppets entity = PuppetMapperHelper.UpdateEntity(puppet, dto);
+
         var result = await _puppetsRepository.UpdatePuppetAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

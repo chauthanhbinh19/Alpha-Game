@@ -20,13 +20,49 @@ public class HICBsService : IHICBsService
     {
         return await _hicbsRepository.GetHICBByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<HICBs>> InsertHICBAsync(HICBs hicb)
+    public async Task<InsertOrUpdateResult<bool>> InsertHICBAsync(HICBCreateDTO dto)
     {
-        return _hicbsRepository.InsertHICBAsync(hicb);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HICBs entity = HICBMapperHelper.ToEntity(dto);
+
+        var result = await _hicbsRepository.InsertHICBAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<HICBs>> UpdateHICBAsync(HICBs hicb)
+    public async Task<InsertOrUpdateResult<bool>> UpdateHICBAsync(HICBUpdateDTO dto)
     {
-        return _hicbsRepository.UpdateHICBAsync(hicb);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HICBs hicb = await _hicbsRepository.GetHICBByIdAsync(dto.Id);
+        HICBs entity = HICBMapperHelper.UpdateEntity(hicb, dto);
+
+        var result = await _hicbsRepository.UpdateHICBAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

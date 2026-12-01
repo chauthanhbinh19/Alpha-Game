@@ -20,13 +20,49 @@ public class HIRNsService : IHIRNsService
     {
         return await _hirnsRepository.GetHIRNByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<HIRNs>> InsertHIRNAsync(HIRNs hirn)
+    public async Task<InsertOrUpdateResult<bool>> InsertHIRNAsync(HIRNCreateDTO dto)
     {
-        return _hirnsRepository.InsertHIRNAsync(hirn);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HIRNs entity = HIRNMapperHelper.ToEntity(dto);
+
+        var result = await _hirnsRepository.InsertHIRNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<HIRNs>> UpdateHIRNAsync(HIRNs hirn)
+    public async Task<InsertOrUpdateResult<bool>> UpdateHIRNAsync(HIRNUpdateDTO dto)
     {
-        return _hirnsRepository.UpdateHIRNAsync(hirn);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HIRNs hirn = await _hirnsRepository.GetHIRNByIdAsync(dto.Id);
+        HIRNs entity = HIRNMapperHelper.UpdateEntity(hirn, dto);
+
+        var result = await _hirnsRepository.UpdateHIRNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

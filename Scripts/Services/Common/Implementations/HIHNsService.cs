@@ -20,13 +20,49 @@ public class HIHNsService : IHIHNsService
     {
         return await _hihnsRepository.GetHIHNByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<HIHNs>> InsertHIHNAsync(HIHNs hihn)
+    public async Task<InsertOrUpdateResult<bool>> InsertHIHNAsync(HIHNCreateDTO dto)
     {
-        return _hihnsRepository.InsertHIHNAsync(hihn);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HIHNs entity = HIHNMapperHelper.ToEntity(dto);
+
+        var result = await _hihnsRepository.InsertHIHNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<HIHNs>> UpdateHIHNAsync(HIHNs hihn)
+    public async Task<InsertOrUpdateResult<bool>> UpdateHIHNAsync(HIHNUpdateDTO dto)
     {
-        return _hihnsRepository.UpdateHIHNAsync(hihn);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HIHNs hihn = await _hihnsRepository.GetHIHNByIdAsync(dto.Id);
+        HIHNs entity = HIHNMapperHelper.UpdateEntity(hihn, dto);
+
+        var result = await _hihnsRepository.UpdateHIHNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

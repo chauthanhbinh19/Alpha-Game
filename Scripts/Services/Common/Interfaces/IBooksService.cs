@@ -9,8 +9,8 @@ public interface IBooksService
     Task<List<Books>> GetBooksSimpleAsync();
     Task<List<Books>> GetBooksWithoutLimitAsync();
     Task<int> GetBooksCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertBookAsync(Books entity);
-    Task<InsertOrUpdateResult<bool>> UpdateBookAsync(Books entity);
+    Task<InsertOrUpdateResult<bool>> InsertBookAsync(BookCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateBookAsync(BookUpdateDTO dto);
     Task<bool> IsBookDeletedOrInactiveAsync(string id);
     Task<List<Books>> GetBooksRandomAsync(string type, int pageSize);
     Task<List<Books>> GetAllBooksAsync(string type);

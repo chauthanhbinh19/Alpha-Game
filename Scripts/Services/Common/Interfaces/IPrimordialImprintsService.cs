@@ -3,6 +3,6 @@ using System.Threading.Tasks;
 public interface IPrimordialImprintsService
 {
     Task<PrimordialImprints> GetPrimordialImprintByIdAsync(string id);
-    Task<InsertOrUpdateResult<PrimordialImprints>> InsertPrimordialImprintAsync(PrimordialImprints hisn);
-    Task<InsertOrUpdateResult<PrimordialImprints>> UpdatePrimordialImprintAsync(PrimordialImprints hisn);
+    Task<InsertOrUpdateResult<bool>> InsertPrimordialImprintAsync(PrimordialImprintCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdatePrimordialImprintAsync(PrimordialImprintUpdateDTO dto);
 }

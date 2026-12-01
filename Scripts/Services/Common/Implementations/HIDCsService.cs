@@ -20,13 +20,49 @@ public class HIDCsService : IHIDCsService
     {
         return await _hidcsRepository.GetHIDCByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<HIDCs>> InsertHIDCAsync(HIDCs hidc)
+    public async Task<InsertOrUpdateResult<bool>> InsertHIDCAsync(HIDCCreateDTO dto)
     {
-        return _hidcsRepository.InsertHIDCAsync(hidc);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HIDCs entity = HIDCMapperHelper.ToEntity(dto);
+
+        var result = await _hidcsRepository.InsertHIDCAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<HIDCs>> UpdateHIDCAsync(HIDCs hidc)
+    public async Task<InsertOrUpdateResult<bool>> UpdateHIDCAsync(HIDCUpdateDTO dto)
     {
-        return _hidcsRepository.UpdateHIDCAsync(hidc);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HIDCs hidc = await _hidcsRepository.GetHIDCByIdAsync(dto.Id);
+        HIDCs entity = HIDCMapperHelper.UpdateEntity(hidc, dto);
+
+        var result = await _hidcsRepository.UpdateHIDCAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

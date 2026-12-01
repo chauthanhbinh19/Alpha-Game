@@ -20,13 +20,49 @@ public class HITNsService : IHITNsService
     {
         return await _hitnsRepository.GetHITNByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<HITNs>> InsertHITNAsync(HITNs hitn)
+    public async Task<InsertOrUpdateResult<bool>> InsertHITNAsync(HITNCreateDTO dto)
     {
-        return _hitnsRepository.InsertHITNAsync(hitn);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HITNs entity = HITNMapperHelper.ToEntity(dto);
+
+        var result = await _hitnsRepository.InsertHITNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<HITNs>> UpdateHITNAsync(HITNs hitn)
+    public async Task<InsertOrUpdateResult<bool>> UpdateHITNAsync(HITNUpdateDTO dto)
     {
-        return _hitnsRepository.UpdateHITNAsync(hitn);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        HITNs hitn = await _hitnsRepository.GetHITNByIdAsync(dto.Id);
+        HITNs entity = HITNMapperHelper.UpdateEntity(hitn, dto);
+
+        var result = await _hitnsRepository.UpdateHITNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

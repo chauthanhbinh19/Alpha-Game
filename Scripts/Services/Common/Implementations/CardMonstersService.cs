@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class CardMonstersService : ICardMonstersService
         return await _cardMonstersRepository.GetCardMonstersCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardMonsterAsync(CardMonsters entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCardMonsterAsync(CardMonsterCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardMonsters entity = CardMonsterMapperHelper.ToEntity(dto);
+
         var result = await _cardMonstersRepository.InsertCardMonsterAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class CardMonstersService : ICardMonstersService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardMonsterAsync(CardMonsters entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCardMonsterAsync(CardMonsterUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardMonsters cardMonster = await _cardMonstersRepository.GetCardMonsterByIdAsync(dto.Id);
+        CardMonsters entity = CardMonsterMapperHelper.UpdateEntity(cardMonster, dto);
+
         var result = await _cardMonstersRepository.UpdateCardMonsterAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

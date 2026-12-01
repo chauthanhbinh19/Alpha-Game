@@ -9,8 +9,8 @@ public interface IArtworksService
     Task<List<Artworks>> GetArtworksSimpleAsync();
     Task<List<Artworks>> GetArtworksWithoutLimitAsync();
     Task<int> GetArtworksCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertArtworkAsync(Artworks entity);
-    Task<InsertOrUpdateResult<bool>> UpdateArtworkAsync(Artworks entity);
+    Task<InsertOrUpdateResult<bool>> InsertArtworkAsync(ArtworkCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateArtworkAsync(ArtworkUpdateDTO dto);
     Task<bool> IsArtworkDeletedOrInactiveAsync(string id);
     Task<List<Artworks>> GetArtworksWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetArtworksWithPriceCountAsync(string type);

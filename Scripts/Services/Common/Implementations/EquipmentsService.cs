@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class EquipmentsService : IEquipmentsService
         return await _equipmentsRepository.GetEquipmentsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertEquipmentAsync(Equipments entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertEquipmentAsync(EquipmentCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Equipments entity = EquipmentMapperHelper.ToEntity(dto);
+
         var result = await _equipmentsRepository.InsertEquipmentAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class EquipmentsService : IEquipmentsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateEquipmentAsync(Equipments entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateEquipmentAsync(EquipmentUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Equipments equipment = await _equipmentsRepository.GetEquipmentByIdAsync(dto.Id);
+        Equipments entity = EquipmentMapperHelper.UpdateEntity(equipment, dto);
+
         var result = await _equipmentsRepository.UpdateEquipmentAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

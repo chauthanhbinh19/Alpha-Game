@@ -152,37 +152,4 @@ public class CardGeneralStatsDTO
 
     [Range(0, double.MaxValue)]
     public double SkillResistanceRate { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllHealth { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllPhysicalAttack { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllPhysicalDefense { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllMagicalAttack { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllMagicalDefense { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllChemicalAttack { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllChemicalDefense { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllAtomicAttack { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllAtomicDefense { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllMentalAttack { get; set; }
-
-    [Range(0, double.MaxValue)]
-    public double PercentAllMentalDefense { get; set; }
 }

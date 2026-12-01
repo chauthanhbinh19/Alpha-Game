@@ -8,8 +8,8 @@ public interface ITitlesService
     Task<List<Titles>> GetTitlesSimpleAsync();
     Task<List<Titles>> GetTitlesWithoutLimitAsync();
     Task<int> GetTitlesCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertTitleAsync(Titles entity);
-    Task<InsertOrUpdateResult<bool>> UpdateTitleAsync(Titles entity);
+    Task<InsertOrUpdateResult<bool>> InsertTitleAsync(TitleCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateTitleAsync(TitleUpdateDTO dto);
     Task<bool> IsTitleDeletedOrInactiveAsync(string id);
     Task<List<Titles>> GetTitlesWithPriceAsync(int pageSize, int offset);
     Task<int> GetTitlesWithPriceCountAsync();

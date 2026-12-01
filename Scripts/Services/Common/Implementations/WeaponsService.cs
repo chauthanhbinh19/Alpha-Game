@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class WeaponsService : IWeaponsService
         return await _weaponsRepository.GetWeaponsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertWeaponAsync(Weapons entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertWeaponAsync(WeaponCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Weapons entity = WeaponMapperHelper.ToEntity(dto);
+
         var result = await _weaponsRepository.InsertWeaponAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class WeaponsService : IWeaponsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateWeaponAsync(Weapons entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateWeaponAsync(WeaponUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Weapons weapon = await _weaponsRepository.GetWeaponByIdAsync(dto.Id);
+        Weapons entity = WeaponMapperHelper.UpdateEntity(weapon, dto);
+
         var result = await _weaponsRepository.UpdateWeaponAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

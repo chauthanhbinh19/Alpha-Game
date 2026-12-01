@@ -20,13 +20,49 @@ public class ArchivesService : IArchivesService
     {
         return await _archivesRepository.GetArchiveByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<Archives>> InsertArchiveAsync(Archives archive)
+    public async Task<InsertOrUpdateResult<bool>> InsertArchiveAsync(ArchiveCreateDTO dto)
     {
-        return _archivesRepository.InsertArchiveAsync(archive);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Archives entity = ArchiveMapperHelper.ToEntity(dto);
+
+        var result = await _archivesRepository.InsertArchiveAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<Archives>> UpdateArchiveAsync(Archives archive)
+    public async Task<InsertOrUpdateResult<bool>> UpdateArchiveAsync(ArchiveUpdateDTO dto)
     {
-        return _archivesRepository.UpdateArchiveAsync(archive);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Archives archive = await _archivesRepository.GetArchiveByIdAsync(dto.Id);
+        Archives entity = ArchiveMapperHelper.UpdateEntity(archive, dto);
+
+        var result = await _archivesRepository.UpdateArchiveAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

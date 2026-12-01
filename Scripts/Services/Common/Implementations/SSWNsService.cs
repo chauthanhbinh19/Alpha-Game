@@ -20,13 +20,49 @@ public class SSWNsService : ISSWNsService
     {
         return await _sswnsRepository.GetSSWNByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<SSWNs>> InsertSSWNAsync(SSWNs sswn)
+    public async Task<InsertOrUpdateResult<bool>> InsertSSWNAsync(SSWNCreateDTO dto)
     {
-        return _sswnsRepository.InsertSSWNAsync(sswn);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        SSWNs entity = SSWNMapperHelper.ToEntity(dto);
+
+        var result = await _sswnsRepository.InsertSSWNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<SSWNs>> UpdateSSWNAsync(SSWNs sswn)
+    public async Task<InsertOrUpdateResult<bool>> UpdateSSWNAsync(SSWNUpdateDTO dto)
     {
-        return _sswnsRepository.UpdateSSWNAsync(sswn);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        SSWNs sswn = await _sswnsRepository.GetSSWNByIdAsync(dto.Id);
+        SSWNs entity = SSWNMapperHelper.UpdateEntity(sswn, dto);
+
+        var result = await _sswnsRepository.UpdateSSWNAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

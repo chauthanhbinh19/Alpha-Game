@@ -8,8 +8,8 @@ public interface IArtifactsService
     Task<List<Artifacts>> GetArtifactsSimpleAsync();
     Task<List<Artifacts>> GetArtifactsWithoutLimitAsync();
     Task<int> GetArtifactsCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertArtifactAsync(Artifacts entity);
-    Task<InsertOrUpdateResult<bool>> UpdateArtifactAsync(Artifacts entity);
+    Task<InsertOrUpdateResult<bool>> InsertArtifactAsync(ArtifactCreateDTO dto);
+    Task<InsertOrUpdateResult<bool>> UpdateArtifactAsync(ArtifactUpdateDTO dto);
     Task<bool> IsArtifactDeletedOrInactiveAsync(string id);
     Task<List<Artifacts>> GetArtifactsWithPriceAsync(int pageSize, int offset);
     Task<int> GetArtifactsWithPriceCountAsync();

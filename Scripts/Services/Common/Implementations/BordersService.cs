@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class BordersService : IBordersService
         return await _bordersRepository.GetBordersCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBorderAsync(Borders entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertBorderAsync(BorderCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Borders entity = BorderMapperHelper.ToEntity(dto);
+
         var result = await _bordersRepository.InsertBorderAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class BordersService : IBordersService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBorderAsync(Borders entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateBorderAsync(BorderUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Borders border = await _bordersRepository.GetBorderByIdAsync(dto.Id);
+        Borders entity = BorderMapperHelper.UpdateEntity(border, dto);
+
         var result = await _bordersRepository.UpdateBorderAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

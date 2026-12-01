@@ -89,8 +89,19 @@ public class CardHeroesService : ICardHeroesService
         return await _cardHeroesRepository.GetCardHeroesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardHeroAsync(CardHeroes entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertCardHeroAsync(CardHeroCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardHeroes entity = CardHeroMapperHelper.ToEntity(dto);
+
         var result = await _cardHeroesRepository.InsertCardHeroAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -101,8 +112,19 @@ public class CardHeroesService : ICardHeroesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardHeroAsync(CardHeroes entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateCardHeroAsync(CardHeroUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        CardHeroes cardHero = await _cardHeroesRepository.GetCardHeroByIdAsync(dto.Id);
+        CardHeroes entity = CardHeroMapperHelper.UpdateEntity(cardHero, dto);
+
         var result = await _cardHeroesRepository.UpdateCardHeroAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

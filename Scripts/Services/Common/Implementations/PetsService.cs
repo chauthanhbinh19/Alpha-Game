@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class PetsService : IPetsService
         return await _petsRepository.GetPetsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertPetAsync(Pets entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertPetAsync(PetCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Pets entity = PetMapperHelper.ToEntity(dto);
+
         var result = await _petsRepository.InsertPetAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class PetsService : IPetsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdatePetAsync(Pets entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdatePetAsync(PetUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Pets pet = await _petsRepository.GetPetByIdAsync(dto.Id);
+        Pets entity = PetMapperHelper.UpdateEntity(pet, dto);
+
         var result = await _petsRepository.UpdatePetAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

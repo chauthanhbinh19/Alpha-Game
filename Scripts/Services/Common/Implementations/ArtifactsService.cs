@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -29,8 +30,19 @@ public class ArtifactsService : IArtifactsService
         return await _artifactsRepository.GetArtifactsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertArtifactAsync(Artifacts entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertArtifactAsync(ArtifactCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Artifacts entity = ArtifactMapperHelper.ToEntity(dto);
+
         var result = await _artifactsRepository.InsertArtifactAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -41,8 +53,19 @@ public class ArtifactsService : IArtifactsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateArtifactAsync(Artifacts entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateArtifactAsync(ArtifactUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Artifacts artifact = await _artifactsRepository.GetArtifactByIdAsync(dto.Id);
+        Artifacts entity = ArtifactMapperHelper.UpdateEntity(artifact, dto);
+
         var result = await _artifactsRepository.UpdateArtifactAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

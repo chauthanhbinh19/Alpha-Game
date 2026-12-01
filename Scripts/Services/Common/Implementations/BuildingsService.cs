@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class BuildingsService : IBuildingsService
         return await _buildingsRepository.GetBuildingsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBuildingAsync(Buildings entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertBuildingAsync(BuildingCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Buildings entity = BuildingMapperHelper.ToEntity(dto);
+
         var result = await _buildingsRepository.InsertBuildingAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class BuildingsService : IBuildingsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBuildingAsync(Buildings entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateBuildingAsync(BuildingUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Buildings building = await _buildingsRepository.GetBuildingByIdAsync(dto.Id);
+        Buildings entity = BuildingMapperHelper.UpdateEntity(building, dto);
+
         var result = await _buildingsRepository.UpdateBuildingAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

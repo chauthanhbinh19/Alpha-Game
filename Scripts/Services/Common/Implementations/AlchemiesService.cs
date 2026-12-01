@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class AlchemiesService : IAlchemiesService
         return await _alchemiesRepository.GetAlchemiesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertAlchemyAsync(Alchemies entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertAlchemyAsync(AlchemyCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Alchemies entity = AlchemyMapperHelper.ToEntity(dto);
+
         var result = await _alchemiesRepository.InsertAlchemyAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class AlchemiesService : IAlchemiesService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateAlchemyAsync(Alchemies entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateAlchemyAsync(AlchemyUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Alchemies alchemy = await _alchemiesRepository.GetAlchemyByIdAsync(dto.Id);
+        Alchemies entity = AlchemyMapperHelper.UpdateEntity(alchemy, dto);
+
         var result = await _alchemiesRepository.UpdateAlchemyAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)

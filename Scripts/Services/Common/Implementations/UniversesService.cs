@@ -20,13 +20,49 @@ public class UniversesService : IUniversesService
     {
         return await _universesRepository.GetUniverseByIdAsync(id);
     }
-    public Task<InsertOrUpdateResult<Universes>> InsertUniverseAsync(Universes universe)
+    public async Task<InsertOrUpdateResult<bool>> InsertUniverseAsync(UniverseCreateDTO dto)
     {
-        return _universesRepository.InsertUniverseAsync(universe);
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Universes entity = UniverseMapperHelper.ToEntity(dto);
+
+        var result = await _universesRepository.InsertUniverseAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Inserted(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public Task<InsertOrUpdateResult<Universes>> UpdateUniverseAsync(Universes universe)
+    public async Task<InsertOrUpdateResult<bool>> UpdateUniverseAsync(UniverseUpdateDTO dto)
     {
-        return _universesRepository.UpdateUniverseAsync(universe);
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Universes universe = await _universesRepository.GetUniverseByIdAsync(dto.Id);
+        Universes entity = UniverseMapperHelper.UpdateEntity(universe, dto);
+
+        var result = await _universesRepository.UpdateUniverseAsync(entity);
+
+        if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
+        {
+            return InsertOrUpdateResult<bool>.Updated(true);
+        }
+
+        return InsertOrUpdateResult<bool>.Failure();
     }
 }

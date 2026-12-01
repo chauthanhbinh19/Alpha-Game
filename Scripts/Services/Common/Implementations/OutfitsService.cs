@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -34,8 +35,19 @@ public class OutfitsService : IOutfitsService
         return await _outfitsRepository.GetOutfitsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOutfitAsync(Outfits entity)
+    public async Task<InsertOrUpdateResult<bool>> InsertOutfitAsync(OutfitCreateDTO dto)
     {
+        dto.Id = Guid.NewGuid().ToString("N");
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Inserted(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Outfits entity = OutfitMapperHelper.ToEntity(dto);
+
         var result = await _outfitsRepository.InsertOutfitAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
@@ -46,8 +58,19 @@ public class OutfitsService : IOutfitsService
         return InsertOrUpdateResult<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateOutfitAsync(Outfits entity)
+    public async Task<InsertOrUpdateResult<bool>> UpdateOutfitAsync(OutfitUpdateDTO dto)
     {
+        if (!ValidationHelper.Validate(dto, out var errors))
+        {
+            return InsertOrUpdateResult<bool>.Updated(
+                false,
+                ValidationHelper.GetErrorMessage(errors)
+            );
+        }
+
+        Outfits outfit = await _outfitsRepository.GetOutfitByIdAsync(dto.Id);
+        Outfits entity = OutfitMapperHelper.UpdateEntity(outfit, dto);
+
         var result = await _outfitsRepository.UpdateOutfitAsync(entity);
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
