@@ -29,9 +29,8 @@ public class GameGrowthConfigRepository : IGameGrowthConfigRepository
                 step_size
             FROM game_growth_config
             WHERE object_type = @ObjectType 
-              AND growth_type = @GrowthType 
-              AND @CurrentLevel BETWEEN min_level AND max_level
-            LIMIT 1;";
+              AND growth_type = @GrowthType
+              AND @CurrentLevel between min_level and max_level;";
 
         try
         {

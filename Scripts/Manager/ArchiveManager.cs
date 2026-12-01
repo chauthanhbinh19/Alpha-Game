@@ -35,7 +35,7 @@ public class ArchiveManager : MonoBehaviour
     {
         GameObject currentObject = Instantiate(ArchivePanelPrefab, MainPanel);
         Transform transform = currentObject.transform;
-        Transform contentPanel = transform.Find("ArchiveContent/Scroll View/Viewport/Content");
+        Transform contentPanel = transform.Find("Content/Scroll View/Viewport/Content");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
         closeButton.onClick.AddListener(() =>
         {
@@ -50,7 +50,7 @@ public class ArchiveManager : MonoBehaviour
         });
         TextMeshProUGUI titleText = transform.Find("Title").GetComponent<TextMeshProUGUI>();
         titleText.text = LocalizationManager.Get(AppDisplayConstants.Title.ARCHIVE);
-        TextMeshProUGUI titleText2 = transform.Find("ArchiveContent/TitleText").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI titleText2 = transform.Find("Content/TitleText").GetComponent<TextMeshProUGUI>();
         titleText2.text = LocalizationManager.Get(AppDisplayConstants.Title.ARCHIVE);
 
         CreateArchiveButtonUI(1, AppDisplayConstants.Archive.ARCHIVE_I, TextureHelper.LoadTexture2DCached(ImageConstants.Archive.ARCHIVE_ICON_I_URL), contentPanel);

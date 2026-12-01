@@ -35,7 +35,7 @@ public class UpgradeManager : MonoBehaviour
     {
         GameObject currentObject = Instantiate(UpgradePanelPrefab, MainPanel);
         Transform transform = currentObject.transform;
-        Transform contentPanel = transform.Find("UpgradeContent");
+        Transform contentPanel = transform.Find("Content");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
         closeButton.onClick.AddListener(() =>
         {

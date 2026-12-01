@@ -35,7 +35,7 @@ public class PrimordialImprintManager : MonoBehaviour
     {
         GameObject currentObject = Instantiate(PrimordialImprintPanelPrefab, MainPanel);
         Transform transform = currentObject.transform;
-        Transform contentPanel = transform.Find("PrimordialImprintContent/Scroll View/Viewport/Content");
+        Transform contentPanel = transform.Find("Content/Scroll View/Viewport/Content");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
         closeButton.onClick.AddListener(() =>
         {
@@ -50,7 +50,7 @@ public class PrimordialImprintManager : MonoBehaviour
         });
         TextMeshProUGUI titleText = transform.Find("Title").GetComponent<TextMeshProUGUI>();
         titleText.text = LocalizationManager.Get(AppDisplayConstants.Title.PRIMORDIAL_IMPRINT);
-        TextMeshProUGUI titleText2 = transform.Find("PrimordialImprintContent/TitleText").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI titleText2 = transform.Find("Content/TitleText").GetComponent<TextMeshProUGUI>();
         titleText2.text = LocalizationManager.Get(AppDisplayConstants.Title.PRIMORDIAL_IMPRINT);
 
         CreatePrimordialImprintButtonUI(1, AppDisplayConstants.PrimordialImprint.PRIMORDIAL_IMPRINT_I, TextureHelper.LoadTexture2DCached(ImageConstants.PrimordialImprint.PRIMORDIAL_IMPRINT_ICON_I_URL), contentPanel);

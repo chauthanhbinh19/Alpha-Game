@@ -35,7 +35,7 @@ public class PathOfLordImprintManager : MonoBehaviour
     {
         GameObject currentObject = Instantiate(PathOfLordImprintPanelPrefab, MainPanel);
         Transform transform = currentObject.transform;
-        Transform contentPanel = transform.Find("PathOfLordImprintContent/Scroll View/Viewport/Content");
+        Transform contentPanel = transform.Find("Content/Scroll View/Viewport/Content");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
         closeButton.onClick.AddListener(() =>
         {
@@ -50,7 +50,7 @@ public class PathOfLordImprintManager : MonoBehaviour
         });
         TextMeshProUGUI titleText = transform.Find("Title").GetComponent<TextMeshProUGUI>();
         titleText.text = LocalizationManager.Get(AppDisplayConstants.Title.PATH_OF_LORD_IMPRINT);
-        TextMeshProUGUI titleText2 = transform.Find("PathOfLordImprintContent/TitleText").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI titleText2 = transform.Find("Content/TitleText").GetComponent<TextMeshProUGUI>();
         titleText2.text = LocalizationManager.Get(AppDisplayConstants.Title.PATH_OF_LORD_IMPRINT);
 
         CreatePathOfLordImprintButtonUI(1, AppDisplayConstants.PathOfLordImprint.PATH_OF_LORD_IMPRINT_I, TextureHelper.LoadTexture2DCached(ImageConstants.PathOfLordImprint.PATH_OF_LORD_IMPRINT_I_URL), contentPanel);

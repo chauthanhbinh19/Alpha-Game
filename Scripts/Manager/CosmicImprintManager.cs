@@ -35,7 +35,7 @@ public class CosmicImprintManager : MonoBehaviour
     {
         GameObject currentObject = Instantiate(CosmicImprintPanelPrefab, MainPanel);
         Transform transform = currentObject.transform;
-        Transform contentPanel = transform.Find("CosmicImprintContent/Scroll View/Viewport/Content");
+        Transform contentPanel = transform.Find("Content/Scroll View/Viewport/Content");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
         closeButton.onClick.AddListener(() =>
         {
@@ -50,7 +50,7 @@ public class CosmicImprintManager : MonoBehaviour
         });
         TextMeshProUGUI titleText = transform.Find("Title").GetComponent<TextMeshProUGUI>();
         titleText.text = LocalizationManager.Get(AppDisplayConstants.Title.COSMIC_IMPRINT);
-        TextMeshProUGUI titleText2 = transform.Find("CosmicImprintContent/TitleText").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI titleText2 = transform.Find("Content/TitleText").GetComponent<TextMeshProUGUI>();
         titleText2.text = LocalizationManager.Get(AppDisplayConstants.Title.COSMIC_IMPRINT);
 
         CreateCosmicImprintButtonUI(1, AppDisplayConstants.CosmicImprint.COSMIC_IMPRINT_I, TextureHelper.LoadTexture2DCached(ImageConstants.CosmicImprint.COSMIC_IMPRINT_ICON_I_URL), contentPanel);

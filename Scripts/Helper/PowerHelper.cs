@@ -57,43 +57,43 @@ public static class PowerHelper
         double totalDefense = (physicalDefense + magicalDefense + chemicalDefense + atomicDefense + mentalDefense) * weight + shieldStrength * weight;
 
         // Điều chỉnh các chỉ số tỷ lệ
-        double adjusted_critical_rate = (criticalRate / 100) * totalAttack / 100;
-        double adjusted_critical_damage = (criticalDamageRate / 100) * totalAttack / 100;
-        double adjusted_critical_resistance_rate = (criticalResistanceRate / 100) * totalDefense / 100;
-        double adjusted_ignore_critical_rate = (ignoreCriticalRate / 100) * totalAttack / 100;
-        double adjusted_penetration = (penetrationRate / 100) * totalAttack / 100;
-        double adjusted_penetration_resistance_rate = (penetrationResistanceRate / 100) * totalDefense / 100;
-        double adjusted_evasion = (evasionRate / 100) * totalDefense / 100;
-        double adjusted_absorption = (damageAbsorptionRate / 100) * totalDefense / 100;
-        double adjusted_ignore_damage_absorption_rate = (ignoreDamageAbsorptionRate / 100) * totalDefense / 100;
-        double adjusted_absorbed_damage_rate = (absorbedDamageRate / 100) * totalDefense / 100;
-        double adjusted_regeneration = (vitalityRegenerationRate / 100) * health / 100;
-        double adjusted_vitality_regeneration_resistance_rate = (vitalityRegenerationResistanceRate / 100) * health / 100;
-        double adjusted_accuracy = (accuracyRate / 100) * totalAttack / 100;
-        double adjusted_lifesteal = (lifestealRate / 100) * totalAttack / 100;
-        double adjusted_tenacity = (tenacity / 100) * totalDefense / 100;
-        double adjusted_resistance = (resistanceRate / 100) * (totalDefense + health * 0.5) / 100;
-        double adjusted_combo = (comboRate / 100) * totalAttack / 100;
-        double adjusted_ignore_combo_rate = (ignoreComboRate / 100) * totalAttack / 100;
-        double adjusted_combo_damage_rate = (comboDamageRate / 100) * totalAttack / 100;
-        double adjusted_combo_resistance_rate = (comboResistanceRate / 100) * totalDefense / 100;
-        double adjusted_stun_rate = (stunRate / 100) * totalAttack / 100;
-        double adjusted_ignore_stun_rate = (ignoreStunRate / 100) * totalAttack / 100;
-        double adjusted_reflection = (reflectionRate / 100) * (totalDefense + health * 0.5) / 100;
-        double adjusted_ignore_reflection_rate = (ignoreReflectionRate / 100) * totalAttack / 100;
-        double adjusted_reflection_damage_rate = (reflectionDamageRate / 100) * totalAttack / 100;
-        double adjusted_reflection_resistance_rate = (reflectionResistanceRate / 100) * totalDefense / 100;
+        double adjustedCriticalRate = (criticalRate / 100) * totalAttack / 100;
+        double adjustedCriticalDamageRate = (criticalDamageRate / 100) * totalAttack / 100;
+        double adjustedCriticalResistanceRate = (criticalResistanceRate / 100) * totalDefense / 100;
+        double adjustedIgnoreCriticalRate = (ignoreCriticalRate / 100) * totalAttack / 100;
+        double adjustedPenetrationRate = (penetrationRate / 100) * totalAttack / 100;
+        double adjustedPenetrationResistanceRate = (penetrationResistanceRate / 100) * totalDefense / 100;
+        double adjustedEvasionRate = (evasionRate / 100) * totalDefense / 100;
+        double adjustedAbsorptionRate = (damageAbsorptionRate / 100) * totalDefense / 100;
+        double adjusteIgnoreDamageAbsorptionRate = (ignoreDamageAbsorptionRate / 100) * totalDefense / 100;
+        double adjustedAbsorbedDamageRate = (absorbedDamageRate / 100) * totalDefense / 100;
+        double adjustedRegenerationRate = (vitalityRegenerationRate / 100) * health / 100;
+        double adjustedVitalityRegenerationResistanceRate = (vitalityRegenerationResistanceRate / 100) * health / 100;
+        double adjustedAccuracy = (accuracyRate / 100) * totalAttack / 100;
+        double adjustedLifesteal = (lifestealRate / 100) * totalAttack / 100;
+        double adjustedTenacity = (tenacity / 100) * totalDefense / 100;
+        double adjustedResistanceRate = (resistanceRate / 100) * (totalDefense + health * 0.5) / 100;
+        double adjustedComboRate = (comboRate / 100) * totalAttack / 100;
+        double adjustedIgnoreComboRate = (ignoreComboRate / 100) * totalAttack / 100;
+        double adjustedComboDamageRate = (comboDamageRate / 100) * totalAttack / 100;
+        double adjustedComboResistanceRate = (comboResistanceRate / 100) * totalDefense / 100;
+        double adjustedStunRate = (stunRate / 100) * totalAttack / 100;
+        double adjustedIgnoreStunRate = (ignoreStunRate / 100) * totalAttack / 100;
+        double adjustedReflectionRate = (reflectionRate / 100) * (totalDefense + health * 0.5) / 100;
+        double adjustedIgnoreReflectionRate = (ignoreReflectionRate / 100) * totalAttack / 100;
+        double adjustedReflectionDamageRate = (reflectionDamageRate / 100) * totalAttack / 100;
+        double adjustedReflectionResistanceRate = (reflectionResistanceRate / 100) * totalDefense / 100;
 
         // Điều chỉnh thuộc tính faction
-        double adjusted_damage_to_different_faction = (damageToDifferentFactionRate / 100) * totalAttack / 100;
-        double adjusted_resistance_to_different_faction = (resistanceToDifferentFactionRate / 100) * totalDefense / 100;
-        double adjusted_damage_to_same_faction = (damageToSameFactionRate / 100) * totalAttack / 100;
-        double adjusted_resistance_to_same_faction = (resistanceToSameFactionRate / 100) * totalDefense / 100;
+        double adjustedDamageToDifferentFactionRate = (damageToDifferentFactionRate / 100) * totalAttack / 100;
+        double adjustedResistanceToDifferentFactionRate = (resistanceToDifferentFactionRate / 100) * totalDefense / 100;
+        double adjustedDamageToSameFactionRate = (damageToSameFactionRate / 100) * totalAttack / 100;
+        double adjustedResistanceToSameFactionRate = (resistanceToSameFactionRate / 100) * totalDefense / 100;
 
-        double adjusted_normal_damage_rate = (normalDamageRate / 100) * totalAttack / 100;
-        double adjusted_normal_resistance_rate = (normalResistanceRate / 100) * totalDefense / 100;
-        double adjusted_skill_damage_rate = (skillDamageRate / 100) * totalAttack / 100;
-        double adjusted_skill_resistance_rate = (skillResistanceRate / 100) * totalDefense / 100;
+        double adjustedNormalDamageRate = (normalDamageRate / 100) * totalAttack / 100;
+        double adjustedNormalResistanceRate = (normalResistanceRate / 100) * totalDefense / 100;
+        double adjustedSkillDamageRate = (skillDamageRate / 100) * totalAttack / 100;
+        double adjustedSkillResistanceRate = (skillResistanceRate / 100) * totalDefense / 100;
 
         // Điều chỉnh mana
         double adjustedMana = mana * 0.5;
@@ -101,19 +101,19 @@ public static class PowerHelper
 
         // Tổng sức mạnh
         return (health * weight + totalAttack + totalDefense + speed * weight +
-        adjusted_critical_rate + adjusted_critical_damage + adjusted_critical_resistance_rate + adjusted_ignore_critical_rate +
-        adjusted_penetration + adjusted_penetration_resistance_rate +
-        adjusted_evasion + adjusted_absorption + adjusted_ignore_damage_absorption_rate + adjusted_absorbed_damage_rate +
-        adjusted_regeneration + adjusted_vitality_regeneration_resistance_rate + adjusted_accuracy +
-        adjusted_lifesteal + adjusted_tenacity + adjusted_resistance +
-        adjusted_combo + adjusted_ignore_combo_rate + adjusted_combo_damage_rate + adjusted_combo_resistance_rate +
-        adjusted_stun_rate + adjusted_ignore_stun_rate +
-        adjusted_reflection + adjusted_ignore_reflection_rate + adjusted_reflection_damage_rate + adjusted_reflection_resistance_rate +
-        adjusted_damage_to_different_faction + adjusted_resistance_to_different_faction +
-        adjusted_damage_to_same_faction + adjusted_resistance_to_same_faction +
+        adjustedCriticalRate + adjustedCriticalDamageRate + adjustedCriticalResistanceRate + adjustedIgnoreCriticalRate +
+        adjustedPenetrationRate + adjustedPenetrationResistanceRate +
+        adjustedEvasionRate + adjustedAbsorptionRate + adjusteIgnoreDamageAbsorptionRate + adjustedAbsorbedDamageRate +
+        adjustedRegenerationRate + adjustedVitalityRegenerationResistanceRate + adjustedAccuracy +
+        adjustedLifesteal + adjustedTenacity + adjustedResistanceRate +
+        adjustedComboRate + adjustedIgnoreComboRate + adjustedComboDamageRate + adjustedComboResistanceRate +
+        adjustedStunRate + adjustedIgnoreStunRate +
+        adjustedReflectionRate + adjustedIgnoreReflectionRate + adjustedReflectionDamageRate + adjustedReflectionResistanceRate +
+        adjustedDamageToDifferentFactionRate + adjustedResistanceToDifferentFactionRate +
+        adjustedDamageToSameFactionRate + adjustedResistanceToSameFactionRate +
         adjustedMana + adjustedManaRegeneration +
-        adjusted_normal_damage_rate + adjusted_normal_resistance_rate +
-        adjusted_skill_damage_rate + adjusted_skill_resistance_rate) / 10;
+        adjustedNormalDamageRate + adjustedNormalResistanceRate +
+        adjustedSkillDamageRate + adjustedSkillResistanceRate) / 10;
     }
     /// <summary>
     /// Hàm khởi tạo gọi 1 LẦN DUY NHẤT khi vào game:

@@ -119,7 +119,7 @@ public static class QualityEvaluatorHelper
             case AppConstants.Rare.SSP_PLUS:
                 return ImageConstants.Rare.SSP_PLUS_URL;
             case AppConstants.Rare.SRP:
-                return ImageConstants.Rare.SP_URL;
+                return ImageConstants.Rare.SRP_URL;
             case AppConstants.Rare.SRP_PLUS:
                 return ImageConstants.Rare.SRP_PLUS_URL;
             case AppConstants.Rare.SUP:

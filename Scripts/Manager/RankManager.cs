@@ -42,7 +42,7 @@ public class RankManager : MonoBehaviour
     {
         GameObject currentObject = Instantiate(RankPanelPrefab, MainPanel);
         Transform transform = currentObject.transform;
-        Transform contentPanel = transform.Find("RankContent/Scroll View/Viewport/Content");
+        Transform contentPanel = transform.Find("ontent/Scroll View/Viewport/Content");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
         closeButton.onClick.AddListener(() =>
         {
@@ -57,7 +57,7 @@ public class RankManager : MonoBehaviour
         });
         TextMeshProUGUI titleText = transform.Find("Title").GetComponent<TextMeshProUGUI>();
         titleText.text = LocalizationManager.Get(AppDisplayConstants.Title.RANK);
-        TextMeshProUGUI titleText2 = transform.Find("RankContent/TitleText").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI titleText2 = transform.Find("Content/TitleText").GetComponent<TextMeshProUGUI>();
         titleText2.text = LocalizationManager.Get(AppDisplayConstants.Title.RANK);
 
         CreateRankButtonUI(1, "Set 1", TextureHelper.LoadTexture2DCached(ImageConstants.Set.SET_1_URL), contentPanel);

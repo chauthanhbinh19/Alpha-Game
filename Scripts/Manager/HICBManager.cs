@@ -35,7 +35,7 @@ public class HICBManager : MonoBehaviour
     {
         GameObject currentObject = Instantiate(HICBPanelPrefab, MainPanel);
         Transform transform = currentObject.transform;
-        Transform contentPanel = transform.Find("HICBContent/Scroll View/Viewport/Content");
+        Transform contentPanel = transform.Find("Content/Scroll View/Viewport/Content");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
         closeButton.onClick.AddListener(() =>
         {
@@ -50,7 +50,7 @@ public class HICBManager : MonoBehaviour
         });
         TextMeshProUGUI titleText = transform.Find("Title").GetComponent<TextMeshProUGUI>();
         titleText.text = LocalizationManager.Get(AppDisplayConstants.Title.HICB);
-        TextMeshProUGUI titleText2 = transform.Find("HICBContent/TitleText").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI titleText2 = transform.Find("Content/TitleText").GetComponent<TextMeshProUGUI>();
         titleText2.text = LocalizationManager.Get(AppDisplayConstants.Title.HICB);
 
         CreateHICBButtonUI(1, AppDisplayConstants.HICB.HICB_I, TextureHelper.LoadTexture2DCached(ImageConstants.HICB.HICB_ICON_I_URL), contentPanel);

@@ -288,14 +288,14 @@ public class UserCardMilitariesService : IUserCardMilitariesService
         {
             item.BaseStats = new BaseStats(item);
         }
-        result = PowerEvaluatorHelper.EvaluatePower(result);
+        // result = PowerEvaluatorHelper.EvaluatePower(result);
         foreach (var card in result)
         {
             if (card == null) continue; // Phòng hờ phần tử trong result bị null
 
             // Áp dụng tổng buff (Flat + % Base stats)
             card.ApplyTotalBuffs(totalBuffs);
-
+            card.EvaluatePower();
             // Gán Skills an toàn, tránh tạo List thừa
             // card.Skills = skillsLookup.Contains(card.Id)
             //     ? skillsLookup[card.Id].ToList()
@@ -319,14 +319,14 @@ public class UserCardMilitariesService : IUserCardMilitariesService
         TotalBuffs totalBuffs = new TotalBuffs();
         totalBuffs.AddBuff(User.UserPower);
 
-        result = PowerEvaluatorHelper.EvaluatePower(result);
+        // result = PowerEvaluatorHelper.EvaluatePower(result);
         foreach (var card in result)
         {
             if (card == null) continue; // Phòng hờ phần tử trong result bị null
 
             // Áp dụng tổng buff (Flat + % Base stats)
             card.ApplyTotalBuffs(totalBuffs);
-
+            card.EvaluatePower();
             // Gán Skills an toàn, tránh tạo List thừa
             // card.Skills = skillsLookup.Contains(card.Id)
             //     ? skillsLookup[card.Id].ToList()
@@ -350,14 +350,14 @@ public class UserCardMilitariesService : IUserCardMilitariesService
         TotalBuffs totalBuffs = new TotalBuffs();
         totalBuffs.AddBuff(User.UserPower);
 
-        result = PowerEvaluatorHelper.EvaluatePower(result);
+        // result = PowerEvaluatorHelper.EvaluatePower(result);
         foreach (var card in result)
         {
             if (card == null) continue; // Phòng hờ phần tử trong result bị null
 
             // Áp dụng tổng buff (Flat + % Base stats)
             card.ApplyTotalBuffs(totalBuffs);
-
+            card.EvaluatePower();
             // Gán Skills an toàn, tránh tạo List thừa
             // card.Skills = skillsLookup.Contains(card.Id)
             //     ? skillsLookup[card.Id].ToList()
@@ -381,14 +381,14 @@ public class UserCardMilitariesService : IUserCardMilitariesService
         TotalBuffs totalBuffs = new TotalBuffs();
         totalBuffs.AddBuff(User.UserPower);
 
-        result = PowerEvaluatorHelper.EvaluatePower(result);
+        // result = PowerEvaluatorHelper.EvaluatePower(result);
         foreach (var card in result)
         {
             if (card == null) continue; // Phòng hờ phần tử trong result bị null
 
             // Áp dụng tổng buff (Flat + % Base stats)
             card.ApplyTotalBuffs(totalBuffs);
-
+            card.EvaluatePower();
             // Gán Skills an toàn, tránh tạo List thừa
             // card.Skills = skillsLookup.Contains(card.Id)
             //     ? skillsLookup[card.Id].ToList()
@@ -669,35 +669,21 @@ public class UserCardMilitariesService : IUserCardMilitariesService
         var skillsLookup = skillData.ToLookup(s => s.CardId);
 
         TotalBuffs totalBuffs = new TotalBuffs();
-        totalBuffs.AddBuff(User.UserPower);
-        // totalBuffs.AddBuff(context.ScienceFictionData);
-        // totalBuffs.AddBuff(context.ResearchData);
-        // totalBuffs.AddBuff(context.ArchiveData);
-        // totalBuffs.AddBuff(context.UniverseData);
-        // totalBuffs.AddBuff(context.HiinData);
-        // totalBuffs.AddBuff(context.SswnData);
-        // totalBuffs.AddBuff(context.HitnData);
-        // totalBuffs.AddBuff(context.HihnData);
-        // totalBuffs.AddBuff(context.HienData);
-        // totalBuffs.AddBuff(context.HicaData);
-        // totalBuffs.AddBuff(context.HirnData);
-        // totalBuffs.AddBuff(context.HidcData);
-        // totalBuffs.AddBuff(context.HicbData);
-        // totalBuffs.AddBuff(context.HisnData);
-        // totalBuffs.AddBuff(context.AnimeStatsData);
+        // totalBuffs.AddBuff(User.UserPower);
+
 
         foreach (var item in result)
         {
             item.BaseStats = new BaseStats(item);
         }
-        result = PowerEvaluatorHelper.EvaluatePower(result);
+        // result = PowerEvaluatorHelper.EvaluatePower(result);
         foreach (var card in result)
         {
             if (card == null) continue; // Phòng hờ phần tử trong result bị null
 
             // Áp dụng tổng buff (Flat + % Base stats)
             card.ApplyTotalBuffs(totalBuffs);
-
+            card.EvaluatePower();
             // Gán Skills an toàn, tránh tạo List thừa
             card.Skills = skillsLookup.Contains(card.Id)
                 ? skillsLookup[card.Id].ToList()

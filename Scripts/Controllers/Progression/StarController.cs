@@ -166,9 +166,19 @@ public class StarController : MonoBehaviour
         }
 
         GameConfig gameConfig = await GameConfigService.Create().GetGameConfigAsync(objectType, StarObjectColumn);
-        List<GameGrowthConfig> growthConfigs = await GameGrowthConfigService.Create().GetConfigAsync(objectType, StarGrowthType, currentStar)
+        List<GameGrowthConfig> growthConfigs = await GameGrowthConfigService.Create().GetConfigAsync(objectType, StarGrowthType, currentStar + 1)
                                                ?? new List<GameGrowthConfig>();
+//         Debug.Log($"[Debug GrowthConfigs] objectType='{objectType}', growthType='{StarGrowthType}', currentStar={currentStar}, count={growthConfigs.Count}");
 
+// for (int i = 0; i < growthConfigs.Count; i++)
+// {
+//     var c = growthConfigs[i];
+//     Debug.Log(
+//         $"  [{i}] Obj={c.ObjectType} | Growth={c.GrowthType} | Range={c.MinLevel}-{c.MaxLevel} | " +
+//         $"Formula={c.FormulaType} | BaseExp={c.BaseExp} | Mult={c.BaseMultiplier} | " +
+//         $"Pow={c.PowerFactor} | Lin={c.LinearFactor} | Step={c.StepSize}"
+//     );
+// }
         double maxStarConfig = 0;
         if (gameConfig == null || !double.TryParse(gameConfig.MaxValue, out maxStarConfig))
         {
@@ -328,6 +338,7 @@ public class StarController : MonoBehaviour
             if (calc.GainedStars <= 0 || !calc.IsEnough)
             {
                 SetNotification(MessageConstants.INSUFFICIENT_MATERIALS_OR_ZERO_TRANSACTIONS, false);
+                NotificationManager.Instance.ShowErrorNotification(LocalizationManager.Get(MessageConstants.INSUFFICIENT_MATERIALS_OR_ZERO_TRANSACTIONS));
                 return;
             }
 
@@ -345,7 +356,7 @@ public class StarController : MonoBehaviour
             if (result != null && result.IsSuccess)
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.LEVEL_UP_SOUND);
-                NotificationManager.Instance.ShowSuccessNotification(result.Message);
+                NotificationManager.Instance.ShowSuccessNotification(LocalizationManager.Get(result.Message));
                 Destroy(gameObject);
                 return;
             }
@@ -353,7 +364,7 @@ public class StarController : MonoBehaviour
             stat.Star = oldStar;
             stat.Quantity = oldQuantity;
 
-            NotificationManager.Instance.ShowErrorNotification(result?.Message ?? "Nâng sao thất bại.");
+            NotificationManager.Instance.ShowErrorNotification(LocalizationManager.Get(result?.Message ?? "Nâng sao thất bại."));
             confirmButton.interactable = true;
             closeButton.interactable = true;
             UpdatePreview();

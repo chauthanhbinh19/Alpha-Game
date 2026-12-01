@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public class LevelController : MonoBehaviour
 {
-    private const string UpgradeLevelFeatureType = "Upgrade Level";
+    // private const string UpgradeLevelFeatureType = "Upgrade Level";
     private const string LevelObjectColumn = "LEVEL";
     private const string LevelGrowthType = "LEVEL";
 
@@ -152,7 +152,7 @@ public class LevelController : MonoBehaviour
         }
 
         GameConfig gameConfig = await GameConfigService.Create().GetGameConfigAsync(objectType, LevelObjectColumn);
-        List<GameGrowthConfig> growthConfig = await GameGrowthConfigService.Create().GetConfigAsync(objectType, LevelGrowthType, popupCurrentLevel);
+        List<GameGrowthConfig> growthConfig = await GameGrowthConfigService.Create().GetConfigAsync(objectType, LevelGrowthType, popupCurrentLevel + 1);
 
         RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsByFeatureCodeNameAsync(featureCodeName, popupCurrentLevel + 1, User.CurrentUserId);
 

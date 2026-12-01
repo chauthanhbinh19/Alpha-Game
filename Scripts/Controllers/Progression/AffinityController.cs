@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public class AffinityController : MonoBehaviour
 {
-    private const string UpgradeLevelFeatureType = "Upgrade Affinity";
+    // private const string UpgradeLevelFeatureType = "Upgrade Affinity";
     private const string LevelObjectColumn = "AFFINITY";
     private const string LevelGrowthType = "AFFINITY";
 
@@ -152,7 +152,7 @@ public class AffinityController : MonoBehaviour
         }
 
         GameConfig gameConfig = await GameConfigService.Create().GetGameConfigAsync(objectType, LevelObjectColumn);
-        List<GameGrowthConfig> growthConfig = await GameGrowthConfigService.Create().GetConfigAsync(objectType, LevelGrowthType, popupCurrentLevel);
+        List<GameGrowthConfig> growthConfig = await GameGrowthConfigService.Create().GetConfigAsync(objectType, LevelGrowthType, popupCurrentLevel + 1);
 
         RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsByFeatureCodeNameAsync(featureCodeName, popupCurrentLevel + 1, User.CurrentUserId);
 

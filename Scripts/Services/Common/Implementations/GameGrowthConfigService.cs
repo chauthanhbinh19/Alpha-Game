@@ -6,12 +6,12 @@ using System.Threading.Tasks;
 
 public class GameGrowthConfigService : IGameGrowthConfigService
 {
-    private readonly IGameGrowthConfigRepository _repository;
+    private readonly IGameGrowthConfigRepository _gameGrowthConfigRepository;
     private List<GameGrowthConfig> _cachedConfigs;
 
-    public GameGrowthConfigService(IGameGrowthConfigRepository repository)
+    public GameGrowthConfigService(IGameGrowthConfigRepository gameGrowthConfigRepository)
     {
-        _repository = repository;
+        _gameGrowthConfigRepository = gameGrowthConfigRepository;
     }
 
     public static IGameGrowthConfigService Create() => ServiceContainer.GetService<IGameGrowthConfigService>();
@@ -23,7 +23,7 @@ public class GameGrowthConfigService : IGameGrowthConfigService
     {
         if (_cachedConfigs == null)
         {
-            _cachedConfigs = (await _repository.GetAllConfigsAsync()).ToList();
+            _cachedConfigs = (await _gameGrowthConfigRepository.GetAllConfigsAsync()).ToList();
         }
 
         return _cachedConfigs;
@@ -34,7 +34,7 @@ public class GameGrowthConfigService : IGameGrowthConfigService
     /// </summary>
     public async Task<List<GameGrowthConfig>> GetConfigAsync(string objectType, string growthType, int currentLevel)
     {
-        var configs = await GetCachedConfigsAsync();
+        var configs = await _gameGrowthConfigRepository.GetConfigAsync(objectType, growthType, currentLevel);
         return configs;
     }
 

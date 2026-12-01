@@ -35,7 +35,7 @@ public class HISNManager : MonoBehaviour
     {
         GameObject currentObject = Instantiate(HISNPanelPrefab, MainPanel);
         Transform transform = currentObject.transform;
-        Transform contentPanel = transform.Find("HISNContent/Scroll View/Viewport/Content");
+        Transform contentPanel = transform.Find("Content/Scroll View/Viewport/Content");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
         closeButton.onClick.AddListener(() =>
         {
@@ -50,7 +50,7 @@ public class HISNManager : MonoBehaviour
         });
         TextMeshProUGUI titleText = transform.Find("Title").GetComponent<TextMeshProUGUI>();
         titleText.text = LocalizationManager.Get(AppDisplayConstants.Title.HISN);
-        TextMeshProUGUI titleText2 = transform.Find("HISNContent/TitleText").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI titleText2 = transform.Find("Content/TitleText").GetComponent<TextMeshProUGUI>();
         titleText2.text = LocalizationManager.Get(AppDisplayConstants.Title.HISN);
 
         CreateHISNButtonUI(1, AppDisplayConstants.HISN.HISN_I, TextureHelper.LoadTexture2DCached(ImageConstants.HISN.HISN_ICON_I_URL), contentPanel);

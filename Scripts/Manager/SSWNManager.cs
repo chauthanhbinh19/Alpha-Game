@@ -35,7 +35,7 @@ public class SSWNManager : MonoBehaviour
     {
         GameObject currentObject = Instantiate(SSWNPanelPrefab, MainPanel);
         Transform transform = currentObject.transform;
-        Transform contentPanel = transform.Find("SSWNContent/Scroll View/Viewport/Content");
+        Transform contentPanel = transform.Find("Content/Scroll View/Viewport/Content");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
         closeButton.onClick.AddListener(() =>
         {
@@ -50,7 +50,7 @@ public class SSWNManager : MonoBehaviour
         });
         TextMeshProUGUI titleText = transform.Find("Title").GetComponent<TextMeshProUGUI>();
         titleText.text = LocalizationManager.Get(AppDisplayConstants.Title.SSWN);
-        TextMeshProUGUI titleText2 = transform.Find("SSWNContent/TitleText").GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI titleText2 = transform.Find("Content/TitleText").GetComponent<TextMeshProUGUI>();
         titleText2.text = LocalizationManager.Get(AppDisplayConstants.Title.SSWN);
 
         CreateSSWNButtonUI(1, AppDisplayConstants.SSWN.SSWN_I, TextureHelper.LoadTexture2DCached(ImageConstants.SSWN.SSWN_ICON_I_URL), contentPanel);
