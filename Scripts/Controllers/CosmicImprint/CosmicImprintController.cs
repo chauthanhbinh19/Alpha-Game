@@ -170,7 +170,7 @@ public class CosmicImprintController : MonoBehaviour
         int start = CurrentPage * ITEMS_PER_PAGE;
         int end = Mathf.Min(start + ITEMS_PER_PAGE, FeatureList.Count);
 
-        int userLevel = User.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
+        int userLevel = UserSession.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
 
         for (int i = start; i < end; i++)
         {
@@ -316,10 +316,10 @@ public class CosmicImprintController : MonoBehaviour
         AnimationController.Instance.CreateCosmicImprintAnimation(currentObject);
 
         CosmicImprints cosmicImprint = await CosmicImprintsService.Create().GetCosmicImprintByIdAsync(featureId);
-        UserCosmicImprints userCosmicImprint = await UserCosmicImprintsService.Create().GetUserCosmicImprintsAsync(User.CurrentUserId, featureId);
+        UserCosmicImprints userCosmicImprint = await UserCosmicImprintsService.Create().GetUserCosmicImprintsAsync(UserSession.CurrentUserId, featureId);
 
         int currentLevel = userCosmicImprint?.Level ?? 0;
-        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
 
         if (recipeData == null || recipeData.Recipes == null || recipeData.Recipes.Count == 0)
             return;
@@ -346,11 +346,11 @@ public class CosmicImprintController : MonoBehaviour
 
         async Task RefreshPanelAsync()
         {
-            userCosmicImprint = await UserCosmicImprintsService.Create().GetUserCosmicImprintsAsync(User.CurrentUserId, featureId);
+            userCosmicImprint = await UserCosmicImprintsService.Create().GetUserCosmicImprintsAsync(UserSession.CurrentUserId, featureId);
             currentLevel = userCosmicImprint?.Level ?? 0;
             levelText.text = currentLevel.ToString();
 
-            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
             if (recipeData != null && recipeData.Recipes != null)
             {
                 RenderMainRecipes(recipeData.Recipes);
@@ -399,7 +399,7 @@ public class CosmicImprintController : MonoBehaviour
             int popupCurrentLevel = currentLevel;
 
             // Fetch DTO Recipe duy nhất 1 lần
-            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, User.CurrentUserId);
+            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, UserSession.CurrentUserId);
 
             // Max level của Recipe dùng làm maxValue cho Slider
             double recipeMaxLevel = popupRecipeData?.Recipes != null && popupRecipeData.Recipes.Count > 0
@@ -735,7 +735,7 @@ public class CosmicImprintController : MonoBehaviour
                 EnhanceHelper.EnhanceCosmicImprints(updatedCosmicImprint, calcResult.GainedLevels, cosmicImprint.BaseMultiplier);
 
                 var insertOrUpdateResult = await UserCosmicImprintsService.Create().InsertOrUpdateUserCosmicImprintsAsync(
-                    User.CurrentUserId,
+                    UserSession.CurrentUserId,
                     updatedCosmicImprint,
                     featureId,
                     calcResult.TotalDeductions

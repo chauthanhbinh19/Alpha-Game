@@ -101,7 +101,7 @@ public class ForgesGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var forgeGalleryService = ForgesGalleryService.Create();
-                    await forgeGalleryService.UpdateStatusForgeGalleryAsync(User.CurrentUserId, forge.Id);
+                    await forgeGalleryService.UpdateStatusForgeGalleryAsync(UserSession.CurrentUserId, forge.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -137,7 +137,7 @@ public class ForgesGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await ForgesGalleryService.Create().UpdateForgeGalleryPowerAsync(User.CurrentUserId, forge.Id);
+                    await ForgesGalleryService.Create().UpdateForgeGalleryPowerAsync(UserSession.CurrentUserId, forge.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

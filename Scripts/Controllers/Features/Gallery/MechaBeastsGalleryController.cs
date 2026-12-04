@@ -98,7 +98,7 @@ public class MechaBeastsGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var mechaBeastGalleryService = MechaBeastsGalleryService.Create();
-                    await mechaBeastGalleryService.UpdateStatusMechaBeastGalleryAsync(User.CurrentUserId, mechaBeast.Id);
+                    await mechaBeastGalleryService.UpdateStatusMechaBeastGalleryAsync(UserSession.CurrentUserId, mechaBeast.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -134,7 +134,7 @@ public class MechaBeastsGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await MechaBeastsGalleryService.Create().UpdateMechaBeastGalleryPowerAsync(User.CurrentUserId, mechaBeast.Id);
+                    await MechaBeastsGalleryService.Create().UpdateMechaBeastGalleryPowerAsync(UserSession.CurrentUserId, mechaBeast.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

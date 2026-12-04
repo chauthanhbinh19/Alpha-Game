@@ -282,7 +282,7 @@ public class UserCardColonelsService : IUserCardColonelsService
         // var equipments = await _userEquipmentsService.GetUserCardHeroesEquipmentsAsync(userId, cardColonelIds, "All");
 
         TotalBuffs totalBuffs = new TotalBuffs();
-        totalBuffs.AddBuff(User.UserPower);
+        totalBuffs.AddBuff(UserGameDataCache.UserPower);
 
         foreach (var item in result)
         {
@@ -317,7 +317,7 @@ public class UserCardColonelsService : IUserCardColonelsService
         // var equipments = await _userEquipmentsService.GetUserCardHeroesEquipmentsAsync(userId, cardColonelIds, "All");
 
         TotalBuffs totalBuffs = new TotalBuffs();
-        totalBuffs.AddBuff(User.UserPower);
+        totalBuffs.AddBuff(UserGameDataCache.UserPower);
 
         // result = PowerEvaluatorHelper.EvaluatePower(result);
         foreach (var card in result)
@@ -348,7 +348,7 @@ public class UserCardColonelsService : IUserCardColonelsService
         // var equipments = await _userEquipmentsService.GetUserCardHeroesEquipmentsAsync(userId, cardColonelIds, "All");
 
         TotalBuffs totalBuffs = new TotalBuffs();
-        totalBuffs.AddBuff(User.UserPower);
+        totalBuffs.AddBuff(UserGameDataCache.UserPower);
 
         // result = PowerEvaluatorHelper.EvaluatePower(result);
 
@@ -380,7 +380,7 @@ public class UserCardColonelsService : IUserCardColonelsService
         // var equipments = await _userEquipmentsService.GetUserCardHeroesEquipmentsAsync(userId, cardColonelIds, "All");
 
         TotalBuffs totalBuffs = new TotalBuffs();
-        totalBuffs.AddBuff(User.UserPower);
+        totalBuffs.AddBuff(UserGameDataCache.UserPower);
 
         // result = PowerEvaluatorHelper.EvaluatePower(result);
 
@@ -671,7 +671,7 @@ public class UserCardColonelsService : IUserCardColonelsService
         var skillsLookup = skillData.ToLookup(s => s.CardId);
 
         TotalBuffs totalBuffs = new TotalBuffs();
-        totalBuffs.AddBuff(User.UserPower);
+        totalBuffs.AddBuff(UserGameDataCache.UserPower);
 
         foreach (var item in result)
         {
@@ -703,7 +703,7 @@ public class UserCardColonelsService : IUserCardColonelsService
         var baseStats = await _userCardColonelsRepository.GetTeamTotalStatsWithoutQualityAsync(userId);
 
         TotalBuffs totalBuffs = new TotalBuffs();
-        totalBuffs.AddBuff(User.UserPower);
+        totalBuffs.AddBuff(UserGameDataCache.UserPower);
 
         totalStats.ApplyTotalBuffs(baseStats, totalBuffs);
         totalStats.RecalculatePower();

@@ -46,37 +46,37 @@ public class TeamsService : ITeamsService
         );
 
         // 2. Gán dữ liệu thô vào User
-        User.CardHeroes = heroesTask.Result;
-        User.CardCaptains = captainsTask.Result;
-        User.CardColonels = colonelsTask.Result;
-        User.CardGenerals = generalsTask.Result;
-        User.CardAdmirals = admiralsTask.Result;
-        User.CardMonsters = monstersTask.Result;
-        User.CardMilitaries = militariesTask.Result;
-        User.CardSoldiers = soldiersTask.Result;
-        User.CardSpells = spellsTask.Result;
+        UserGameDataCache.CardHeroes = heroesTask.Result;
+        UserGameDataCache.CardCaptains = captainsTask.Result;
+        UserGameDataCache.CardColonels = colonelsTask.Result;
+        UserGameDataCache.CardGenerals = generalsTask.Result;
+        UserGameDataCache.CardAdmirals = admiralsTask.Result;
+        UserGameDataCache.CardMonsters = monstersTask.Result;
+        UserGameDataCache.CardMilitaries = militariesTask.Result;
+        UserGameDataCache.CardSoldiers = soldiersTask.Result;
+        UserGameDataCache.CardSpells = spellsTask.Result;
 
         // 3. Chạy tính toán lực chiến thẻ bài ngay lần đầu
         RecalculateTeamStats();
     }
 
     /// <summary>
-    /// Chạy hoàn toàn trên RAM mỗi khi User.UserPower thay đổi (Không gọi DB)
+    /// Chạy hoàn toàn trên RAM mỗi khi UserGameDataCache.UserPower thay đổi (Không gọi DB)
     /// </summary>
     public void RecalculateTeamStats()
     {
         TotalBuffs totalBuffs = new TotalBuffs();
-        totalBuffs.AddBuff(User.UserPower);
+        totalBuffs.AddBuff(UserGameDataCache.UserPower);
 
-        User.CardHeroes = EvaluateAndApplyBuffs(User.CardHeroes, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        User.CardCaptains = EvaluateAndApplyBuffs(User.CardCaptains, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        User.CardColonels = EvaluateAndApplyBuffs(User.CardColonels, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        User.CardGenerals = EvaluateAndApplyBuffs(User.CardGenerals, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        User.CardAdmirals = EvaluateAndApplyBuffs(User.CardAdmirals, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        User.CardMonsters = EvaluateAndApplyBuffs(User.CardMonsters, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        User.CardMilitaries = EvaluateAndApplyBuffs(User.CardMilitaries, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        User.CardSoldiers = EvaluateAndApplyBuffs(User.CardSoldiers, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        User.CardSpells = EvaluateAndApplyBuffs(User.CardSpells, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardHeroes = EvaluateAndApplyBuffs(UserGameDataCache.CardHeroes, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardCaptains = EvaluateAndApplyBuffs(UserGameDataCache.CardCaptains, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardColonels = EvaluateAndApplyBuffs(UserGameDataCache.CardColonels, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardGenerals = EvaluateAndApplyBuffs(UserGameDataCache.CardGenerals, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardAdmirals = EvaluateAndApplyBuffs(UserGameDataCache.CardAdmirals, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardMonsters = EvaluateAndApplyBuffs(UserGameDataCache.CardMonsters, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardMilitaries = EvaluateAndApplyBuffs(UserGameDataCache.CardMilitaries, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardSoldiers = EvaluateAndApplyBuffs(UserGameDataCache.CardSoldiers, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardSpells = EvaluateAndApplyBuffs(UserGameDataCache.CardSpells, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
     }
 
     private List<T> EvaluateAndApplyBuffs<T>(List<T> cards, Action<T> applyBuffAndRecalculate) where T : IStats
@@ -98,20 +98,20 @@ public class TeamsService : ITeamsService
     {
         double totalPower = 0;
 
-        totalPower += User.CardAdmirals?.Sum(c => c.Power) ?? 0;
-        totalPower += User.CardCaptains?.Sum(c => c.Power) ?? 0;
-        totalPower += User.CardColonels?.Sum(c => c.Power) ?? 0;
-        totalPower += User.CardGenerals?.Sum(c => c.Power) ?? 0;
-        totalPower += User.CardHeroes?.Sum(c => c.Power) ?? 0;
-        totalPower += User.CardMilitaries?.Sum(c => c.Power) ?? 0;
-        totalPower += User.CardMonsters?.Sum(c => c.Power) ?? 0;
-        totalPower += User.CardSoldiers?.Sum(c => c.Power) ?? 0;
-        totalPower += User.CardSpells?.Sum(c => c.Power) ?? 0;
+        totalPower += UserGameDataCache.CardAdmirals?.Sum(c => c.Power) ?? 0;
+        totalPower += UserGameDataCache.CardCaptains?.Sum(c => c.Power) ?? 0;
+        totalPower += UserGameDataCache.CardColonels?.Sum(c => c.Power) ?? 0;
+        totalPower += UserGameDataCache.CardGenerals?.Sum(c => c.Power) ?? 0;
+        totalPower += UserGameDataCache.CardHeroes?.Sum(c => c.Power) ?? 0;
+        totalPower += UserGameDataCache.CardMilitaries?.Sum(c => c.Power) ?? 0;
+        totalPower += UserGameDataCache.CardMonsters?.Sum(c => c.Power) ?? 0;
+        totalPower += UserGameDataCache.CardSoldiers?.Sum(c => c.Power) ?? 0;
+        totalPower += UserGameDataCache.CardSpells?.Sum(c => c.Power) ?? 0;
 
         // Chỉ ghi DB khi tổng lực chiến thực sự thay đổi
-        if (Math.Abs(User.CurrentUserPower - totalPower) > 0.0001)
+        if (Math.Abs(UserSession.CurrentUserPower - totalPower) > 0.0001)
         {
-            User.CurrentUserPower = totalPower;
+            UserSession.CurrentUserPower = totalPower;
             await UserService.Create().UpdateUserPowerAsync(userId, totalPower);
         }
 

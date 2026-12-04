@@ -54,7 +54,7 @@ public class EmployeesController : MonoBehaviour
             ButtonEvent.Instance.Close(MainPanel);
         });
 
-        var Employees = await EmployeesService.Create().GetEmployeesAsync(User.CurrentUserId, 1000, 0);
+        var Employees = await EmployeesService.Create().GetEmployeesAsync(UserSession.CurrentUserId, 1000, 0);
         CreateEmployees(Employees, contentPanel);
     }
     public void CreateEmployees(List<Employees> employees, Transform contentPanel)

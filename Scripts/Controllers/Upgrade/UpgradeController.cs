@@ -196,7 +196,7 @@ public class UpgradeController : MonoBehaviour
         int start = CurrentPage * ITEMS_PER_PAGE;
         int end = Mathf.Min(start + ITEMS_PER_PAGE, FeatureList.Count);
 
-        int userLevel = User.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
+        int userLevel = UserSession.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
 
         for (int i = start; i < end; i++)
         {
@@ -342,10 +342,10 @@ public class UpgradeController : MonoBehaviour
         AnimationController.Instance.CreateUpgradeAnimation(currentObject);
 
         Upgrades upgrade = await UpgradesService.Create().GetUpgradeByIdAsync(featureId);
-        UserUpgrades userUpgrade = await UserUpgradesService.Create().GetUserUpgradesAsync(User.CurrentUserId, featureId, Stat);
+        UserUpgrades userUpgrade = await UserUpgradesService.Create().GetUserUpgradesAsync(UserSession.CurrentUserId, featureId, Stat);
 
         int currentLevel = userUpgrade?.Level ?? 0;
-        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
 
         if (recipeData == null || recipeData.Recipes == null || recipeData.Recipes.Count == 0)
             return;
@@ -372,11 +372,11 @@ public class UpgradeController : MonoBehaviour
 
         async Task RefreshPanelAsync()
         {
-            userUpgrade = await UserUpgradesService.Create().GetUserUpgradesAsync(User.CurrentUserId, featureId, Stat);
+            userUpgrade = await UserUpgradesService.Create().GetUserUpgradesAsync(UserSession.CurrentUserId, featureId, Stat);
             currentLevel = userUpgrade?.Level ?? 0;
             levelText.text = currentLevel.ToString();
 
-            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
             if (recipeData != null && recipeData.Recipes != null)
             {
                 RenderMainRecipes(recipeData.Recipes);
@@ -425,7 +425,7 @@ public class UpgradeController : MonoBehaviour
             int popupCurrentLevel = currentLevel;
 
             // Fetch DTO Recipe duy nhất 1 lần
-            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, User.CurrentUserId);
+            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, UserSession.CurrentUserId);
 
             // Max level của Recipe dùng làm maxValue cho Slider
             double recipeMaxLevel = popupRecipeData?.Recipes != null && popupRecipeData.Recipes.Count > 0
@@ -761,7 +761,7 @@ public class UpgradeController : MonoBehaviour
                 EnhanceHelper.EnhanceUpgrades(updatedUpgrade, calcResult.GainedLevels, upgrade.BaseMultiplier);
 
                 var insertOrUpdateResult = await UserUpgradesService.Create().InsertOrUpdateUserUpgradesAsync(
-                    User.CurrentUserId,
+                    UserSession.CurrentUserId,
                     updatedUpgrade,
                     Stat,
                     calcResult.TotalDeductions

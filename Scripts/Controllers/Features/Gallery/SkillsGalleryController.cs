@@ -100,7 +100,7 @@ public class SkillsGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var skillGalleryService = SkillsGalleryService.Create();
-                    await skillGalleryService.UpdateStatusSkillGalleryAsync(User.CurrentUserId, skill.Id);
+                    await skillGalleryService.UpdateStatusSkillGalleryAsync(UserSession.CurrentUserId, skill.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -136,7 +136,7 @@ public class SkillsGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await SkillsGalleryService.Create().UpdateSkillGalleryPowerAsync(User.CurrentUserId, skill.Id);
+                    await SkillsGalleryService.Create().UpdateSkillGalleryPowerAsync(UserSession.CurrentUserId, skill.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

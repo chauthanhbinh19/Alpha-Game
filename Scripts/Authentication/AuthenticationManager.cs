@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -47,48 +48,61 @@ public class AuthenticationManager : MonoBehaviour
 
     public async void CheckLoggedIn()
     {
-        if (AuthManager.IsLoggedIn())
-        {
-            string savedUserId = AuthManager.GetUserId();
-
-            var authResult = await UserService.Create().SignInWithoutUsernameAndPasswordAsync(savedUserId);
-
-            if (!authResult.Success)
-            {
-                Debug.LogWarning("Saved user ID is invalid. Logging out...");
-                AuthManager.Logout();
-
-                if (waitingPanel.Find("SignInPanelPrefab(Clone)") == null)
-                {
-                    OpenSignInPanel();
-                }
-            }
-            else
-            {
-                if (string.IsNullOrWhiteSpace(authResult.User.Name))
-                {
-                    OpenCreateNamePanel(User.SavedUsername, User.SavedPassword);
-                }
-            }
-
+        if (startButton != null)
             startButton.onClick.RemoveAllListeners();
-            startButton.onClick.AddListener(async () =>
-            {
-                AudioManager.Instance?.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                // await PowerManagerService.Create().UpdateUserStatsAsync(User.CurrentUserId);
-                await GameDataCacheConfig.Instance.LoadDataAsync();
-                MainMenuManager.Instance.CreateMainPanel();
-                MainMenuManager.Instance.CreateMainPanelUserInformation(authResult);
-                FindFirstObjectByType<LoadingSystem>()?.Loading(waitingPanel, rootPanel);
-            });
-        }
-        else
+
+        if (!AuthManager.IsLoggedIn())
         {
             if (waitingPanel.Find("SignInPanelPrefab(Clone)") == null)
-            {
                 OpenSignInPanel();
+            return;
+        }
+
+        string savedUserId = AuthManager.GetUserId();
+        User authenticatedUser = AuthManager.GetAuthenticatedUser();
+        AuthResult authResult = authenticatedUser != null
+            && string.Equals(authenticatedUser.Id, savedUserId, StringComparison.Ordinal)
+                ? new AuthResult { Success = true, User = authenticatedUser }
+                : null;
+
+        if (authResult == null)
+        {
+            try
+            {
+                authResult = await UserService.Create()
+                    .SignInWithoutUsernameAndPasswordAsync(savedUserId);
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError("[AuthenticationManager.CheckLoggedIn] " + exception);
             }
         }
+
+        if (authResult == null || !authResult.Success || authResult.User == null)
+        {
+            Debug.LogWarning("Saved user session could not be restored. Logging out...");
+            AuthManager.Logout();
+            OpenSignInPanel();
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(authResult.User.Name))
+        {
+            OpenCreateNamePanel();
+            return;
+        }
+
+        if (startButton == null)
+            return;
+
+        startButton.onClick.AddListener(async () =>
+        {
+            AudioManager.Instance?.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+            await GameDataCacheConfig.Instance.LoadDataAsync();
+            MainMenuManager.Instance.CreateMainPanel();
+            MainMenuManager.Instance.CreateMainPanelUserInformation(authResult);
+            FindFirstObjectByType<LoadingSystem>()?.Loading(waitingPanel, rootPanel);
+        });
     }
 
     public void OpenSignInPanel()
@@ -103,10 +117,10 @@ public class AuthenticationManager : MonoBehaviour
         signUpHandler.Show(waitingPanel);
     }
 
-    public void OpenCreateNamePanel(string username, string password)
+    public void OpenCreateNamePanel()
     {
         CloseAllPanels();
-        createNameHandler.Show(waitingPanel, username, password);
+        createNameHandler.Show(waitingPanel);
     }
 
     private void CloseAllPanels()

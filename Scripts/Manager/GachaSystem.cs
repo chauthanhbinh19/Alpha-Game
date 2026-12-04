@@ -279,7 +279,7 @@ public class GachaSystem : MonoBehaviour
             if (item.Quantity < quantity) return false;
 
             item.Quantity -= quantity;
-            await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, item);
+            await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, item);
         }
         return true;
     }
@@ -317,63 +317,63 @@ public class GachaSystem : MonoBehaviour
                 if (card is CardHeroes cardHero)
                 {
                     cardHero.Quantity += 1;
-                    await UserCardHeroesService.Create().InsertOrUpdateUserCardHeroAsync(User.CurrentUserId, cardHero);
+                    await UserCardHeroesService.Create().InsertOrUpdateUserCardHeroAsync(UserSession.CurrentUserId, cardHero);
                 }
                 break;
             case AppConstants.MainType.SUMMON_BOOK:
                 if (card is Books book)
                 {
                     book.Quantity += 1;
-                    await UserBooksService.Create().InsertOrUpdateUserBookAsync(User.CurrentUserId, book);
+                    await UserBooksService.Create().InsertOrUpdateUserBookAsync(UserSession.CurrentUserId, book);
                 }
                 break;
             case AppConstants.MainType.SUMMON_CARD_CAPTAIN:
                 if (card is CardCaptains cardCaptain)
                 {
                     cardCaptain.Quantity += 1;
-                    await UserCardCaptainsService.Create().InsertOrUpdateUserCardCaptainAsync(User.CurrentUserId, cardCaptain);
+                    await UserCardCaptainsService.Create().InsertOrUpdateUserCardCaptainAsync(UserSession.CurrentUserId, cardCaptain);
                 }
                 break;
             case AppConstants.MainType.SUMMON_CARD_MONSTER:
                 if (card is CardMonsters cardMonster)
                 {
                     cardMonster.Quantity += 1;
-                    await UserCardMonstersService.Create().InsertOrUpdateUserCardMonsterAsync(User.CurrentUserId, cardMonster);
+                    await UserCardMonstersService.Create().InsertOrUpdateUserCardMonsterAsync(UserSession.CurrentUserId, cardMonster);
                 }
                 break;
             case AppConstants.MainType.SUMMON_CARD_MILITARY:
                 if (card is CardMilitaries cardMilitary)
                 {
                     cardMilitary.Quantity += 1;
-                    await UserCardMilitariesService.Create().InsertOrUpdateUserCardMilitaryAsync(User.CurrentUserId, cardMilitary);
+                    await UserCardMilitariesService.Create().InsertOrUpdateUserCardMilitaryAsync(UserSession.CurrentUserId, cardMilitary);
                 }
                 break;
             case AppConstants.MainType.SUMMON_CARD_SPELL:
                 if (card is CardSpells cardSpell)
                 {
                     cardSpell.Quantity += 1;
-                    await UserCardSpellsService.Create().InsertOrUpdateUserCardSpellAsync(User.CurrentUserId, cardSpell);
+                    await UserCardSpellsService.Create().InsertOrUpdateUserCardSpellAsync(UserSession.CurrentUserId, cardSpell);
                 }
                 break;
             case AppConstants.MainType.SUMMON_CARD_COLONEL:
                 if (card is CardColonels cardColonel)
                 {
                     cardColonel.Quantity += 1;
-                    await UserCardColonelsService.Create().InsertOrUpdateUserCardColonelAsync(User.CurrentUserId, cardColonel);
+                    await UserCardColonelsService.Create().InsertOrUpdateUserCardColonelAsync(UserSession.CurrentUserId, cardColonel);
                 }
                 break;
             case AppConstants.MainType.SUMMON_CARD_GENERAL:
                 if (card is CardGenerals cardGeneral)
                 {
                     cardGeneral.Quantity += 1;
-                    await UserCardGeneralsService.Create().InsertOrUpdateUserCardGeneralAsync(User.CurrentUserId, cardGeneral);
+                    await UserCardGeneralsService.Create().InsertOrUpdateUserCardGeneralAsync(UserSession.CurrentUserId, cardGeneral);
                 }
                 break;
             case AppConstants.MainType.SUMMON_CARD_ADMIRAL:
                 if (card is CardAdmirals cardAdmiral)
                 {
                     cardAdmiral.Quantity += 1;
-                    await UserCardAdmiralsService.Create().InsertOrUpdateUserCardAdmiralAsync(User.CurrentUserId, cardAdmiral);
+                    await UserCardAdmiralsService.Create().InsertOrUpdateUserCardAdmiralAsync(UserSession.CurrentUserId, cardAdmiral);
                 }
                 break;
         }

@@ -171,7 +171,7 @@ public class HICAController : MonoBehaviour
         int start = CurrentPage * ITEMS_PER_PAGE;
         int end = Mathf.Min(start + ITEMS_PER_PAGE, FeatureList.Count);
 
-        int userLevel = User.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
+        int userLevel = UserSession.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
 
         for (int i = start; i < end; i++)
         {
@@ -317,10 +317,10 @@ public class HICAController : MonoBehaviour
         AnimationController.Instance.CreateHICAAnimation(currentObject);
 
         HICAs hica = await HICAsService.Create().GetHICAByIdAsync(featureId);
-        UserHICAs userHICA = await UserHICAsService.Create().GetUserHICAsAsync(User.CurrentUserId, featureId);
+        UserHICAs userHICA = await UserHICAsService.Create().GetUserHICAsAsync(UserSession.CurrentUserId, featureId);
 
         int currentLevel = userHICA?.Level ?? 0;
-        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
 
         if (recipeData == null || recipeData.Recipes == null || recipeData.Recipes.Count == 0)
             return;
@@ -347,11 +347,11 @@ public class HICAController : MonoBehaviour
 
         async Task RefreshPanelAsync()
         {
-            userHICA = await UserHICAsService.Create().GetUserHICAsAsync(User.CurrentUserId, featureId);
+            userHICA = await UserHICAsService.Create().GetUserHICAsAsync(UserSession.CurrentUserId, featureId);
             currentLevel = userHICA?.Level ?? 0;
             levelText.text = currentLevel.ToString();
 
-            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
             if (recipeData != null && recipeData.Recipes != null)
             {
                 RenderMainRecipes(recipeData.Recipes);
@@ -400,7 +400,7 @@ public class HICAController : MonoBehaviour
             int popupCurrentLevel = currentLevel;
 
             // Fetch DTO Recipe duy nhất 1 lần
-            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, User.CurrentUserId);
+            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, UserSession.CurrentUserId);
 
             // Max level của Recipe dùng làm maxValue cho Slider
             double recipeMaxLevel = popupRecipeData?.Recipes != null && popupRecipeData.Recipes.Count > 0
@@ -736,7 +736,7 @@ public class HICAController : MonoBehaviour
                 EnhanceHelper.EnhanceHICAs(updatedHICA, calcResult.GainedLevels, hica.BaseMultiplier);
 
                 var insertOrUpdateResult = await UserHICAsService.Create().InsertOrUpdateUserHICAsAsync(
-                    User.CurrentUserId,
+                    UserSession.CurrentUserId,
                     updatedHICA,
                     featureId,
                     calcResult.TotalDeductions

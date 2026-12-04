@@ -151,10 +151,10 @@ public class GameDataCacheConfig
             // (AppDisplayConstants.Title.VEHICLES, async () => AllVehicles = await VehiclesService.Create().GetVehiclesWithoutLimitAsync()),
             // (AppDisplayConstants.Title.WEAPONS, async () => AllWeapons = await WeaponsService.Create().GetWeaponsWithoutLimitAsync()),
             // (AppDisplayConstants.Title.OUTFITS, async () => AllOutfits = await OutfitsService.Create().GetOutfitsWithoutLimitAsync()),
-            (AppDisplayConstants.Title.OUTFITS, async () => await PowerHelper.InitializeGamePowersAsync(User.CurrentUserId)),
-            (AppDisplayConstants.Title.OUTFITS, async () => await TeamsService.Create().InitializeCardAsync(User.CurrentUserId)),
+            (AppDisplayConstants.Title.OUTFITS, async () => await PowerHelper.InitializeGamePowersAsync(UserSession.CurrentUserId)),
+            (AppDisplayConstants.Title.OUTFITS, async () => await TeamsService.Create().InitializeCardAsync(UserSession.CurrentUserId)),
         };
-        // await PowerHelper.InitializeGamePowersAsync(User.CurrentUserId);
+        // await PowerHelper.InitializeGamePowersAsync(UserSession.CurrentUserId);
 
         int total = loadingTasks.Count;
         int completedCount = 0;

@@ -101,7 +101,7 @@ public class MagicFormationCirclesGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var magicFormationCircleGallery = MagicFormationCirclesGalleryService.Create();
-                    await magicFormationCircleGallery.UpdateStatusMagicFormationCircleGalleryAsync(User.CurrentUserId, magicFormationCircle.Id);
+                    await magicFormationCircleGallery.UpdateStatusMagicFormationCircleGalleryAsync(UserSession.CurrentUserId, magicFormationCircle.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -137,7 +137,7 @@ public class MagicFormationCirclesGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await MagicFormationCirclesGalleryService.Create().UpdateMagicFormationCircleGalleryPowerAsync(User.CurrentUserId, magicFormationCircle.Id);
+                    await MagicFormationCirclesGalleryService.Create().UpdateMagicFormationCircleGalleryPowerAsync(UserSession.CurrentUserId, magicFormationCircle.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

@@ -70,7 +70,7 @@ public class TeamsRepository : ITeamsRepository
         string selectSQL = "SELECT MAX(team_id) FROM teams WHERE user_id = @user_id";
         using (var selectCommand = new MySqlCommand(selectSQL, connection))
         {
-            selectCommand.Parameters.AddWithValue("@user_id", User.CurrentUserId);
+            selectCommand.Parameters.AddWithValue("@user_id", UserSession.CurrentUserId);
 
             object result = await selectCommand.ExecuteScalarAsync(); // async call
 

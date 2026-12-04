@@ -343,7 +343,7 @@ public class UserCardSpellsController : MonoBehaviour
         Button setUpButton = transform.Find("DictionaryCards/Content/SkillsPanel/SetUpButton").GetComponent<Button>();
         if (obj is CardSpells cardSpell)
         {
-            var skills = await UserSkillsService.Create().GetUserCardSpellsSkillsAsync(User.CurrentUserId, cardSpell.Id);
+            var skills = await UserSkillsService.Create().GetUserCardSpellsSkillsAsync(UserSession.CurrentUserId, cardSpell.Id);
             skills = skills.Where(x => x.Position != 0).ToList();
             foreach (var skill in skills)
             {
@@ -391,7 +391,7 @@ public class UserCardSpellsController : MonoBehaviour
         int passiveSkill2Position = 3;
 
         List<string> uniqueTypes = await TypeManager.GetUniqueTypesAsync(AppConstants.MainType.SKILL);
-        var skills = await UserSkillsService.Create().GetUserCardHeroesSkillsAsync(User.CurrentUserId, cardId);
+        var skills = await UserSkillsService.Create().GetUserCardHeroesSkillsAsync(UserSession.CurrentUserId, cardId);
         for (int i = 0; i < uniqueTypes.Count; i++)
         {
             string currentType = uniqueTypes[i];
@@ -495,7 +495,7 @@ public class UserCardSpellsController : MonoBehaviour
             Destroy(skillPopupObject);
         });
 
-        var skills = await UserSkillsService.Create().GetUserCardHeroesSkillsAsync(User.CurrentUserId, cardId);
+        var skills = await UserSkillsService.Create().GetUserCardHeroesSkillsAsync(UserSession.CurrentUserId, cardId);
         skills = skills.Where(x => x.Type.Equals(type)
                                 && x.Position != 1
                                 && x.Position != 2
@@ -526,12 +526,12 @@ public class UserCardSpellsController : MonoBehaviour
                 Destroy(SkillPanelObject);
                 if (oldSkill != null)
                 {
-                    await UserSkillsService.Create().DeleteUserCardHeroSkillsAsync(User.CurrentUserId, cardId, oldSkill.Id, position);
-                    await UserSkillsService.Create().InsertUserCardHeroSkillsAsync(User.CurrentUserId, cardId, skill.Id, position);
+                    await UserSkillsService.Create().DeleteUserCardHeroSkillsAsync(UserSession.CurrentUserId, cardId, oldSkill.Id, position);
+                    await UserSkillsService.Create().InsertUserCardHeroSkillsAsync(UserSession.CurrentUserId, cardId, skill.Id, position);
                 }
                 else
                 {
-                    await UserSkillsService.Create().InsertUserCardHeroSkillsAsync(User.CurrentUserId, cardId, skill.Id, position);
+                    await UserSkillsService.Create().InsertUserCardHeroSkillsAsync(UserSession.CurrentUserId, cardId, skill.Id, position);
                 }
                 await CreateSkillPanelAsync(cardId);
             }));
@@ -561,7 +561,7 @@ public class UserCardSpellsController : MonoBehaviour
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
             Destroy(popupSkillDetailObject);
             Destroy(SkillPanelObject);
-            await UserSkillsService.Create().DeleteUserCardHeroSkillsAsync(User.CurrentUserId, cardId, skill.Id, position);
+            await UserSkillsService.Create().DeleteUserCardHeroSkillsAsync(UserSession.CurrentUserId, cardId, skill.Id, position);
             await CreateSkillPanelAsync(cardId);
         });
 

@@ -170,7 +170,7 @@ public class HIHNController : MonoBehaviour
         int start = CurrentPage * ITEMS_PER_PAGE;
         int end = Mathf.Min(start + ITEMS_PER_PAGE, FeatureList.Count);
 
-        int userLevel = User.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
+        int userLevel = UserSession.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
 
         for (int i = start; i < end; i++)
         {
@@ -316,10 +316,10 @@ public class HIHNController : MonoBehaviour
         AnimationController.Instance.CreateHIHNAnimation(currentObject);
 
         HIHNs hihn = await HIHNsService.Create().GetHIHNByIdAsync(featureId);
-        UserHIHNs userHIHN = await UserHIHNsService.Create().GetUserHIHNsAsync(User.CurrentUserId, featureId);
+        UserHIHNs userHIHN = await UserHIHNsService.Create().GetUserHIHNsAsync(UserSession.CurrentUserId, featureId);
 
         int currentLevel = userHIHN?.Level ?? 0;
-        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
 
         if (recipeData == null || recipeData.Recipes == null || recipeData.Recipes.Count == 0)
             return;
@@ -346,11 +346,11 @@ public class HIHNController : MonoBehaviour
 
         async Task RefreshPanelAsync()
         {
-            userHIHN = await UserHIHNsService.Create().GetUserHIHNsAsync(User.CurrentUserId, featureId);
+            userHIHN = await UserHIHNsService.Create().GetUserHIHNsAsync(UserSession.CurrentUserId, featureId);
             currentLevel = userHIHN?.Level ?? 0;
             levelText.text = currentLevel.ToString();
 
-            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
             if (recipeData != null && recipeData.Recipes != null)
             {
                 RenderMainRecipes(recipeData.Recipes);
@@ -399,7 +399,7 @@ public class HIHNController : MonoBehaviour
             int popupCurrentLevel = currentLevel;
 
             // Fetch DTO Recipe duy nhất 1 lần
-            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, User.CurrentUserId);
+            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, UserSession.CurrentUserId);
 
             // Max level của Recipe dùng làm maxValue cho Slider
             double recipeMaxLevel = popupRecipeData?.Recipes != null && popupRecipeData.Recipes.Count > 0
@@ -735,7 +735,7 @@ public class HIHNController : MonoBehaviour
                 EnhanceHelper.EnhanceHIHNs(updatedHIHN, calcResult.GainedLevels, hihn.BaseMultiplier);
 
                 var insertOrUpdateResult = await UserHIHNsService.Create().InsertOrUpdateUserHIHNsAsync(
-                    User.CurrentUserId,
+                    UserSession.CurrentUserId,
                     updatedHIHN,
                     featureId,
                     calcResult.TotalDeductions

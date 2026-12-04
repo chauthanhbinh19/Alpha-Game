@@ -6,21 +6,21 @@ using System;
 public class UserCampaign
 {
     private int userId1;
-    private int campaignId1;
-    private int campaignDetailId1;
+    private string campaignId1;
+    private string campaignDetailId1;
     private int stars1;
     private DateTime completionTime1;
     private bool isCompleted1;
 
     public int userId { get => userId1; set => userId1 = value; }
-    public int campaignId { get => campaignId1; set => campaignId1 = value; }
-    public int campaignDetailId { get => campaignDetailId1; set => campaignDetailId1 = value; }
+    public string campaignId { get => campaignId1; set => campaignId1 = value; }
+    public string campaignDetailId { get => campaignDetailId1; set => campaignDetailId1 = value; }
     public int stars { get => stars1; set => stars1 = value; }
     public DateTime completionTime { get => completionTime1; set => completionTime1 = value; }
     public bool isCompleted { get => isCompleted1; set => isCompleted1 = value; }
 
     // Constructor
-    public UserCampaign(int userId, int campaignId, int campaignDetailId, int stars, System.DateTime completionTime, bool isCompleted)
+    public UserCampaign(int userId, string campaignId, string campaignDetailId, int stars, System.DateTime completionTime, bool isCompleted)
     {
         this.userId = userId;
         this.campaignId = campaignId;
@@ -80,7 +80,7 @@ public class UserCampaign
     //             {
     //                 campaign = new Campaigns
     //                 {
-    //                     Id = reader.GetInt32("id"),
+    //                     Id = reader.GetString("id"),
     //                     Chapter = reader.GetString("chapter"),
     //                     Type = reader.GetString("type"),
     //                     SubType = reader.GetString("sub_type"),
@@ -97,7 +97,7 @@ public class UserCampaign
     //             LEFT JOIN user_campaign uc ON uc.campaign_id = c.id AND uc.campaign_detail_id = cd.id AND uc.user_id = @user_id
     //             WHERE c.chapter = @chapter AND c.type = @type ;";
     //             command = new MySqlCommand(query, connection);
-    //             command.Parameters.AddWithValue("@user_id", User.CurrentUserId);
+    //             command.Parameters.AddWithValue("@user_id", UserSession.CurrentUserId);
     //             command.Parameters.AddWithValue("@chapter", chapter);
     //             command.Parameters.AddWithValue("@type", type);
     //             reader = command.ExecuteReader();
@@ -105,8 +105,8 @@ public class UserCampaign
     //             {
     //                 CampaignDetail campaignDetail = new CampaignDetail
     //                 {
-    //                     CampaignId = reader.GetInt32("campaign_id"),
-    //                     Id = reader.GetInt32("id"),
+    //                     CampaignId = reader.GetString("campaign_id"),
+    //                     Id = reader.GetString("id"),
     //                     Chapter = reader.GetString("chapter"),
     //                     Name = reader.GetString("name"),
     //                     Difficulty = reader.GetString("difficulty"),
@@ -137,8 +137,8 @@ public class UserCampaign
     //                 {
     //                     CampaignReward campaignReward = new CampaignReward
     //                     {
-    //                         CampaignId = reader.GetInt32("campaign_id"),
-    //                         CampaignDetailId = reader.GetInt32("campaign_detail_id"),
+    //                         CampaignId = reader.GetString("campaign_id"),
+    //                         CampaignDetailId = reader.GetString("campaign_detail_id"),
     //                         ItemId = reader.GetInt32("item_id"),
     //                         Quantity = reader.GetInt32("quantity"),
     //                         Chapter = reader.GetString("chapter"),
@@ -170,8 +170,8 @@ public class UserCampaign
     //                 {
     //                     CampaignDetailCard campaignDetailCard = new CampaignDetailCard
     //                     {
-    //                         CampaignId = reader.GetInt32("campaign_id"),
-    //                         CampaignDetailId = reader.GetInt32("campaign_detail_id"),
+    //                         CampaignId = reader.GetString("campaign_id"),
+    //                         CampaignDetailId = reader.GetString("campaign_detail_id"),
     //                         CardId = reader.GetInt32("card_hero_id"),
     //                         Chapter = reader.GetString("chapter"),
     //                     };

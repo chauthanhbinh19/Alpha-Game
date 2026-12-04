@@ -54,7 +54,7 @@ public class CitiesController : MonoBehaviour
             ButtonEvent.Instance.Close(MainPanel);
         });
 
-        var Cities = await CitiesService.Create().GetCitiesAsync(User.CurrentUserId, 1000, 0);
+        var Cities = await CitiesService.Create().GetCitiesAsync(UserSession.CurrentUserId, 1000, 0);
         CreateCity(Cities, contentPanel);
     }
     public void CreateCity(List<Cities> cities, Transform contentPanel)

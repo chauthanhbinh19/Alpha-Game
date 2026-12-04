@@ -386,7 +386,7 @@ public class BeveragesController : MonoBehaviour
             };
 
             // 2. Lấy dữ liệu Shop
-            ShopDTO shopDTO = await shopService.GetUserShopsAsync(User.CurrentUserId, shopRequestDTO);
+            ShopDTO shopDTO = await shopService.GetUserShopsAsync(UserSession.CurrentUserId, shopRequestDTO);
 
             // Kiểm tra null cả DTO lẫn ShopId
             if (shopDTO == null || string.IsNullOrEmpty(shopDTO.ShopId))
@@ -439,7 +439,7 @@ public class BeveragesController : MonoBehaviour
         };
 
         // Lấy danh sách tiền tệ của Shop
-        List<Currencies> currencies = await ShopsService.Create().GetCurrenciesByShopAsync(User.CurrentUserId, shopRequestDTO);
+        List<Currencies> currencies = await ShopsService.Create().GetCurrenciesByShopAsync(UserSession.CurrentUserId, shopRequestDTO);
 
         if (currencies == null)
         {
@@ -675,7 +675,7 @@ public class BeveragesController : MonoBehaviour
             // Khóa nút mua tránh spam bấm nhiều lần
             confirmButton.interactable = false;
 
-            string currentUserId = User.CurrentUserId; // Lấy ID người dùng hiện tại
+            string currentUserId = UserSession.CurrentUserId; // Lấy ID người dùng hiện tại
 
             // Gọi API mua thẻ Hero
             var resultData = await UserShopPurchaseService.Create().PurchaseObjectFromShop(currentUserId, shopDTO, currentQuantity);

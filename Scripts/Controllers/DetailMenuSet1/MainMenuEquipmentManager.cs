@@ -277,61 +277,61 @@ public class MainMenuEquipmentManager : MonoBehaviour
         if (data is CardHeroes cardHero)
         {
             cardIdList.Add(cardHero.Id);
-            equipments = await UserEquipmentsService.Create().GetUserCardHeroesEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserCardHeroesEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
         else if (data is Books book)
         {
             cardIdList.Add(book.Id);
-            equipments = await UserEquipmentsService.Create().GetUserBooksEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserBooksEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
         else if (data is CardCaptains cardCaptain)
         {
             cardIdList.Add(cardCaptain.Id);
-            equipments = await UserEquipmentsService.Create().GetUserCardCaptainsEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserCardCaptainsEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
         else if (data is Pets pet)
         {
             cardIdList.Add(pet.Id);
-            equipments = await UserEquipmentsService.Create().GetUserPetsEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserPetsEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
         else if (data is CardMilitaries cardMilitary)
         {
             cardIdList.Add(cardMilitary.Id);
-            equipments = await UserEquipmentsService.Create().GetUserCardMilitariesEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserCardMilitariesEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
         else if (data is CardSpells cardSpell)
         {
             cardIdList.Add(cardSpell.Id);
-            equipments = await UserEquipmentsService.Create().GetUserCardSpellsEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserCardSpellsEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
         else if (data is CardMonsters cardMonster)
         {
             cardIdList.Add(cardMonster.Id);
-            equipments = await UserEquipmentsService.Create().GetUserCardMonstersEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserCardMonstersEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
         else if (data is CardColonels cardColonel)
         {
             cardIdList.Add(cardColonel.Id);
-            equipments = await UserEquipmentsService.Create().GetUserCardColonelsEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserCardColonelsEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
         else if (data is CardGenerals cardGeneral)
         {
             cardIdList.Add(cardGeneral.Id);
-            equipments = await UserEquipmentsService.Create().GetUserCardGeneralsEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserCardGeneralsEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
         else if (data is CardAdmirals cardAdmiral)
         {
             cardIdList.Add(cardAdmiral.Id);
-            equipments = await UserEquipmentsService.Create().GetUserCardAdmiralsEquipmentsAsync(User.CurrentUserId, cardIdList, type);
+            equipments = await UserEquipmentsService.Create().GetUserCardAdmiralsEquipmentsAsync(UserSession.CurrentUserId, cardIdList, type);
             equipments = equipments.Where(e => e.Set == set).ToList();
         }
 
@@ -458,7 +458,7 @@ public class MainMenuEquipmentManager : MonoBehaviour
 
 
         // equipments = equipments.Where(e => e.Set == Set).ToList();
-        // int totalRecord = await UserEquipmentsService.Create().GetUserEquipmentsCountAsync(User.CurrentUserId, Search, MainType, Rare);
+        // int totalRecord = await UserEquipmentsService.Create().GetUserEquipmentsCountAsync(UserSession.CurrentUserId, Search, MainType, Rare);
 
         // CreatePopupEquipmentsUI(data, equipments, contentPanel, position);
         Data = data;
@@ -473,8 +473,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         List<Equipments> equipments = new List<Equipments>();
         if (data is CardHeroes cardHero)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserCardHeroesEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserCardHeroesEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserCardHeroesEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserCardHeroesEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -487,8 +487,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         }
         else if (data is CardCaptains cardCaptain)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserCardCaptainsEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserCardCaptainsEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserCardCaptainsEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserCardCaptainsEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -501,8 +501,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         }
         else if (data is CardColonels cardColonel)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserCardColonelsEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserCardColonelsEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserCardColonelsEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserCardColonelsEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -515,8 +515,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         }
         else if (data is CardGenerals cardGeneral)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserCardGeneralsEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserCardGeneralsEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserCardGeneralsEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserCardGeneralsEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -529,8 +529,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         }
         else if (data is CardAdmirals cardAdmiral)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserCardAdmiralsEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserCardAdmiralsEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserCardAdmiralsEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserCardAdmiralsEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -543,8 +543,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         }
         else if (data is CardMonsters cardMonster)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserCardMonstersEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserCardMonstersEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserCardMonstersEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserCardMonstersEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -557,8 +557,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         }
         else if (data is CardMilitaries cardMilitary)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserCardMilitariesEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserCardMilitariesEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserCardMilitariesEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserCardMilitariesEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -571,8 +571,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         }
         else if (data is CardSpells cardSpell)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserCardSpellsEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserCardSpellsEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserCardSpellsEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserCardSpellsEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -585,8 +585,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         }
         else if (data is Books book)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserBooksEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserBooksEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserBooksEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserBooksEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -599,8 +599,8 @@ public class MainMenuEquipmentManager : MonoBehaviour
         }
         else if (data is Pets pet)
         {
-            equipments = await UserEquipmentsService.Create().GetAllUserPetsEquipmentsAsync(User.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
-            totalRecord = await UserEquipmentsService.Create().GetUserPetsEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare, Set);
+            equipments = await UserEquipmentsService.Create().GetAllUserPetsEquipmentsAsync(UserSession.CurrentUserId, Search, Type, Rare, Set, PAGE_SIZE, Offset, "ALL");
+            totalRecord = await UserEquipmentsService.Create().GetUserPetsEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare, Set);
 
             if (!PopupType.Equals("ADD", StringComparison.OrdinalIgnoreCase))
             {
@@ -656,92 +656,92 @@ public class MainMenuEquipmentManager : MonoBehaviour
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 if (data is CardHeroes cardHero)
                 {
-                    await UserEquipmentsService.Create().InsertUserCardHeroEquipmentsAsync(User.CurrentUserId, cardHero.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserCardHeroEquipmentsAsync(UserSession.CurrentUserId, cardHero.Id, equipment, position);
                     // await CreateCardHeroesEquipmentsAsync(cardHero);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
                 else if (data is CardCaptains cardCaptain)
                 {
-                    await UserEquipmentsService.Create().InsertUserCardCaptainEquipmentsAsync(User.CurrentUserId, cardCaptain.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserCardCaptainEquipmentsAsync(UserSession.CurrentUserId, cardCaptain.Id, equipment, position);
                     // await CreateCardCaptainsEquipmentsAsync(cardCaptain);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
                 else if (data is CardColonels cardColonel)
                 {
-                    await UserEquipmentsService.Create().InsertUserCardColonelEquipmentsAsync(User.CurrentUserId, cardColonel.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserCardColonelEquipmentsAsync(UserSession.CurrentUserId, cardColonel.Id, equipment, position);
                     // await CreateCardColonelsEquipmentsAsync(cardColonel);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
                 else if (data is CardGenerals cardGeneral)
                 {
-                    await UserEquipmentsService.Create().InsertUserCardGeneralEquipmentsAsync(User.CurrentUserId, cardGeneral.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserCardGeneralEquipmentsAsync(UserSession.CurrentUserId, cardGeneral.Id, equipment, position);
                     // await CreateCardGeneralsEquipmentsAsync(cardGeneral);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
                 else if (data is CardAdmirals cardAdmiral)
                 {
-                    await UserEquipmentsService.Create().InsertUserCardAdmiralEquipmentsAsync(User.CurrentUserId, cardAdmiral.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserCardAdmiralEquipmentsAsync(UserSession.CurrentUserId, cardAdmiral.Id, equipment, position);
                     // await CreateCardAdmiralsEquipmentsAsync(cardAdmiral);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
                 else if (data is CardMonsters cardMonster)
                 {
-                    await UserEquipmentsService.Create().InsertUserCardMonsterEquipmentsAsync(User.CurrentUserId, cardMonster.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserCardMonsterEquipmentsAsync(UserSession.CurrentUserId, cardMonster.Id, equipment, position);
                     // await CreateCardMonstersEquipmentsAsync(cardMonster);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
                 else if (data is CardMilitaries cardMilitary)
                 {
-                    await UserEquipmentsService.Create().InsertUserCardMilitaryEquipmentsAsync(User.CurrentUserId, cardMilitary.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserCardMilitaryEquipmentsAsync(UserSession.CurrentUserId, cardMilitary.Id, equipment, position);
                     // await CreateCardMilitaryEquipmentsAsync(cardMilitary);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
                 else if (data is CardSpells cardSpell)
                 {
-                    await UserEquipmentsService.Create().InsertUserCardSpellEquipmentsAsync(User.CurrentUserId, cardSpell.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserCardSpellEquipmentsAsync(UserSession.CurrentUserId, cardSpell.Id, equipment, position);
                     // await CreateCardSpellEquipmentsAsync(cardSpell);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
                 else if (data is Books book)
                 {
-                    await UserEquipmentsService.Create().InsertUserBookEquipmentsAsync(User.CurrentUserId, book.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserBookEquipmentsAsync(UserSession.CurrentUserId, book.Id, equipment, position);
                     // await CreateBooksEquipmentsAsync(book);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
                 else if (data is Pets pet)
                 {
-                    await UserEquipmentsService.Create().InsertUserPetEquipmentsAsync(User.CurrentUserId, pet.Id, equipment, position);
+                    await UserEquipmentsService.Create().InsertUserPetEquipmentsAsync(UserSession.CurrentUserId, pet.Id, equipment, position);
                     // await CreatePetsEquipmentsAsync(pet);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     PowerController.Instance.ShowPower(currentPower, newPower - currentPower, 1);
                 }
 

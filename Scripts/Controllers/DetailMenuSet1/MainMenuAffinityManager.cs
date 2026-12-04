@@ -132,7 +132,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     }
     public async Task CreateCardHeroesEquipmentsAsync(CardHeroes cardHero)
     {
-        UserRanks rank = await UserCardHeroesRankService.Create().GetUserCardHeroRankAsync(User.CurrentUserId, MainType, cardHero.Id);
+        UserRanks rank = await UserCardHeroesRankService.Create().GetUserCardHeroRankAsync(UserSession.CurrentUserId, MainType, cardHero.Id);
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(cardHero.Image)}");
         MainImage.texture = texture;
         MainLevelText.text = rank.Level.ToString();
@@ -206,7 +206,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -216,9 +216,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(cardHero, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardHeroesEquipmentsAsync(cardHero);
@@ -281,7 +281,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -291,9 +291,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(cardHero, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardHeroesEquipmentsAsync(cardHero);
@@ -303,7 +303,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(book.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserBooksRankService.Create().GetUserBookRankAsync(User.CurrentUserId, MainType, book.Id);
+        UserRanks rank = await UserBooksRankService.Create().GetUserBookRankAsync(UserSession.CurrentUserId, MainType, book.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -375,7 +375,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -385,9 +385,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(book, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateBooksEquipmentsAsync(book);
@@ -450,7 +450,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -460,9 +460,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(book, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateBooksEquipmentsAsync(book);
@@ -472,7 +472,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(cardCaptain.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserCardCaptainsRankService.Create().GetUserCardCaptainRankAsync(User.CurrentUserId, MainType, cardCaptain.Id);
+        UserRanks rank = await UserCardCaptainsRankService.Create().GetUserCardCaptainRankAsync(UserSession.CurrentUserId, MainType, cardCaptain.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -544,7 +544,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -554,9 +554,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(cardCaptain, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardCaptainsEquipmentsAsync(cardCaptain);
@@ -619,7 +619,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -629,9 +629,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(cardCaptain, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardCaptainsEquipmentsAsync(cardCaptain);
@@ -641,7 +641,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(pet.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserPetsRankService.Create().GetUserPetRankAsync(User.CurrentUserId, MainType, pet.Id);
+        UserRanks rank = await UserPetsRankService.Create().GetUserPetRankAsync(UserSession.CurrentUserId, MainType, pet.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -713,7 +713,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -723,9 +723,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(pet, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreatePetsEquipmentsAsync(pet);
@@ -788,7 +788,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -798,9 +798,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(pet, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreatePetsEquipmentsAsync(pet);
@@ -810,7 +810,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(cardMilitary.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserCardMilitariesRankService.Create().GetUserCardMilitaryRankAsync(User.CurrentUserId, MainType, cardMilitary.Id);
+        UserRanks rank = await UserCardMilitariesRankService.Create().GetUserCardMilitaryRankAsync(UserSession.CurrentUserId, MainType, cardMilitary.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -882,7 +882,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -892,9 +892,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(cardMilitary, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardMilitaryEquipmentsAsync(cardMilitary);
@@ -957,7 +957,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -967,9 +967,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(cardMilitary, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardMilitaryEquipmentsAsync(cardMilitary);
@@ -979,7 +979,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(cardSpell.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserCardSpellsRankService.Create().GetUserCardSpellRankAsync(User.CurrentUserId, MainType, cardSpell.Id);
+        UserRanks rank = await UserCardSpellsRankService.Create().GetUserCardSpellRankAsync(UserSession.CurrentUserId, MainType, cardSpell.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -1051,7 +1051,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -1061,9 +1061,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(cardSpell, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardSpellEquipmentsAsync(cardSpell);
@@ -1126,7 +1126,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -1136,9 +1136,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(cardSpell, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardSpellEquipmentsAsync(cardSpell);
@@ -1148,7 +1148,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(cardMonster.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserCardMonstersRankService.Create().GetUserCardMonsterRankAsync(User.CurrentUserId, MainType, cardMonster.Id);
+        UserRanks rank = await UserCardMonstersRankService.Create().GetUserCardMonsterRankAsync(UserSession.CurrentUserId, MainType, cardMonster.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -1220,7 +1220,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -1230,9 +1230,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(cardMonster, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardMonstersEquipmentsAsync(cardMonster);
@@ -1295,7 +1295,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -1306,9 +1306,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             
 
             await UpLevelAsync(cardMonster, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardMonstersEquipmentsAsync(cardMonster);
@@ -1318,7 +1318,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(cardColonel.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserCardColonelsRankService.Create().GetUserCardColonelRankAsync(User.CurrentUserId, MainType, cardColonel.Id);
+        UserRanks rank = await UserCardColonelsRankService.Create().GetUserCardColonelRankAsync(UserSession.CurrentUserId, MainType, cardColonel.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -1390,7 +1390,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -1400,9 +1400,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(cardColonel, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardColonelsEquipmentsAsync(cardColonel);
@@ -1465,7 +1465,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -1475,9 +1475,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(cardColonel, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardColonelsEquipmentsAsync(cardColonel);
@@ -1487,7 +1487,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(cardGeneral.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserCardGeneralsRankService.Create().GetUserCardGeneralRankAsync(User.CurrentUserId, MainType, cardGeneral.Id);
+        UserRanks rank = await UserCardGeneralsRankService.Create().GetUserCardGeneralRankAsync(UserSession.CurrentUserId, MainType, cardGeneral.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -1559,7 +1559,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -1569,9 +1569,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(cardGeneral, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardGeneralsEquipmentsAsync(cardGeneral);
@@ -1634,7 +1634,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -1644,9 +1644,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(cardGeneral, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardGeneralsEquipmentsAsync(cardGeneral);
@@ -1656,7 +1656,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(cardAdmiral.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserCardAdmiralsRankService.Create().GetUserCardAdmiralRankAsync(User.CurrentUserId, MainType, cardAdmiral.Id);
+        UserRanks rank = await UserCardAdmiralsRankService.Create().GetUserCardAdmiralRankAsync(UserSession.CurrentUserId, MainType, cardAdmiral.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -1728,7 +1728,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -1738,9 +1738,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(cardAdmiral, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardAdmiralsEquipmentsAsync(cardAdmiral);
@@ -1803,7 +1803,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -1813,9 +1813,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(cardAdmiral, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardAdmiralsEquipmentsAsync(cardAdmiral);
@@ -1825,7 +1825,7 @@ public class MainMenuAffinityManager : MonoBehaviour
     {
         Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(cardSoldier.Image)}");
         MainImage.texture = texture;
-        UserRanks rank = await UserCardAdmiralsRankService.Create().GetUserCardAdmiralRankAsync(User.CurrentUserId, MainType, cardSoldier.Id);
+        UserRanks rank = await UserCardAdmiralsRankService.Create().GetUserCardAdmiralRankAsync(UserSession.CurrentUserId, MainType, cardSoldier.Id);
         MainLevelText.text = rank.Level.ToString();
         await CreateMaterialUIAsync();
         UpLevelButton.onClick.RemoveAllListeners();
@@ -1897,7 +1897,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Gọi EnhanceRank với cấp tạm thời, không chỉnh rank.level trực tiếp
@@ -1907,9 +1907,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
             
             await UpLevelAsync(cardSoldier, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardSoldiersEquipmentsAsync(cardSoldier);
@@ -1972,7 +1972,7 @@ public class MainMenuAffinityManager : MonoBehaviour
             foreach (var (usedItem, usedQuantity) in usedItems)
             {
                 usedItem.Quantity -= usedQuantity;
-                await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, usedItem);
+                await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, usedItem);
             }
 
             // Cập nhật rank sau khi tính toán xong
@@ -1982,9 +1982,9 @@ public class MainMenuAffinityManager : MonoBehaviour
             // Cập nhật sức mạnh đội hình
 
             await UpLevelAsync(cardSoldier, newRank, MainType);
-            double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-            double currentPower = User.CurrentUserPower;
-            User.CurrentUserPower = newPower;
+            double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+            double currentPower = UserSession.CurrentUserPower;
+            UserSession.CurrentUserPower = newPower;
             FindObjectOfType<PowerController>().ShowPower(currentPower, newPower - currentPower, 1);
 
             await CreateCardSoldiersEquipmentsAsync(cardSoldier);
@@ -1995,7 +1995,7 @@ public class MainMenuAffinityManager : MonoBehaviour
         Close(MateriralPanel);
         Items items = new Items();
         ItemsList = new List<Items>();
-        ItemsList = await UserItemsService.Create().GetItemForRankAsync(User.CurrentUserId, "Affinity");
+        ItemsList = await UserItemsService.Create().GetItemForRankAsync(UserSession.CurrentUserId, "Affinity");
         foreach (Items item in ItemsList)
         {
             GameObject itemObject = Instantiate(ItemPopupPrefab, MateriralPanel);

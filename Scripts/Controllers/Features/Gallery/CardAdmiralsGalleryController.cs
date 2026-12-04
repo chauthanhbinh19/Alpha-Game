@@ -100,7 +100,7 @@ public class CardAdmiralsGalleryController : MonoBehaviour
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 var admiralGalleryService = CardAdmiralsGalleryService.Create();
-                await admiralGalleryService.UpdateStatusCardAdmiralGalleryAsync(User.CurrentUserId, cardAdmiral.Id);
+                await admiralGalleryService.UpdateStatusCardAdmiralGalleryAsync(UserSession.CurrentUserId, cardAdmiral.Id);
                 blockImage.gameObject.SetActive(false);
                 unlockButton.gameObject.SetActive(false);
                 image.color = Color.white;
@@ -136,7 +136,7 @@ public class CardAdmiralsGalleryController : MonoBehaviour
             upgradeButton.onClick.AddListener(async () =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                await CardAdmiralsGalleryService.Create().UpdateCardAdmiralGalleryPowerAsync(User.CurrentUserId, cardAdmiral.Id);
+                await CardAdmiralsGalleryService.Create().UpdateCardAdmiralGalleryPowerAsync(UserSession.CurrentUserId, cardAdmiral.Id);
                 NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
             });
         }

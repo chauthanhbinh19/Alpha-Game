@@ -100,7 +100,7 @@ public class CardMilitariesGalleryController : MonoBehaviour
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 var militaryGalleryService = CardMilitariesGalleryService.Create();
-                await militaryGalleryService.UpdateStatusCardMilitaryGalleryAsync(User.CurrentUserId, cardMilitary.Id);
+                await militaryGalleryService.UpdateStatusCardMilitaryGalleryAsync(UserSession.CurrentUserId, cardMilitary.Id);
                 blockImage.gameObject.SetActive(false);
                 unlockButton.gameObject.SetActive(false);
                 image.color = Color.white;
@@ -136,7 +136,7 @@ public class CardMilitariesGalleryController : MonoBehaviour
             upgradeButton.onClick.AddListener(async () =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                await CardMilitariesGalleryService.Create().UpdateCardMilitaryGalleryPowerAsync(User.CurrentUserId, cardMilitary.Id);
+                await CardMilitariesGalleryService.Create().UpdateCardMilitaryGalleryPowerAsync(UserSession.CurrentUserId, cardMilitary.Id);
                 NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
             });
         }

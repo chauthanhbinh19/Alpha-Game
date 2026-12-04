@@ -98,7 +98,7 @@ public class SpiritBeastsGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var spiritBeastGalleryService = SpiritBeastsGalleryService.Create();
-                    await spiritBeastGalleryService.UpdateStatusSpiritBeastGalleryAsync(User.CurrentUserId, spiritBeast.Id);
+                    await spiritBeastGalleryService.UpdateStatusSpiritBeastGalleryAsync(UserSession.CurrentUserId, spiritBeast.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -134,7 +134,7 @@ public class SpiritBeastsGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await TitlesGalleryService.Create().UpdateTitleGalleryPowerAsync(User.CurrentUserId, spiritBeast.Id);
+                    await TitlesGalleryService.Create().UpdateTitleGalleryPowerAsync(UserSession.CurrentUserId, spiritBeast.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

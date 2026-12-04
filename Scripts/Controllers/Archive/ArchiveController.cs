@@ -351,7 +351,7 @@ public class ArchiveController : MonoBehaviour
         int start = CurrentPage * ITEMS_PER_PAGE;
         int end = Mathf.Min(start + ITEMS_PER_PAGE, FeatureList.Count);
 
-        int userLevel = User.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
+        int userLevel = UserSession.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
 
         for (int i = start; i < end; i++)
         {
@@ -497,10 +497,10 @@ public class ArchiveController : MonoBehaviour
         AnimationController.Instance.CreateArchiveAnimation(currentObject);
 
         Archives archive = await ArchivesService.Create().GetArchiveByIdAsync(featureId);
-        UserArchives userArchive = await UserArchivesService.Create().GetUserArchivesAsync(User.CurrentUserId, featureId);
+        UserArchives userArchive = await UserArchivesService.Create().GetUserArchivesAsync(UserSession.CurrentUserId, featureId);
 
         int currentLevel = userArchive?.Level ?? 0;
-        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
 
         if (recipeData == null || recipeData.Recipes == null || recipeData.Recipes.Count == 0)
             return;
@@ -527,11 +527,11 @@ public class ArchiveController : MonoBehaviour
 
         async Task RefreshPanelAsync()
         {
-            userArchive = await UserArchivesService.Create().GetUserArchivesAsync(User.CurrentUserId, featureId);
+            userArchive = await UserArchivesService.Create().GetUserArchivesAsync(UserSession.CurrentUserId, featureId);
             currentLevel = userArchive?.Level ?? 0;
             levelText.text = currentLevel.ToString();
 
-            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
             if (recipeData != null && recipeData.Recipes != null)
             {
                 RenderMainRecipes(recipeData.Recipes);
@@ -580,7 +580,7 @@ public class ArchiveController : MonoBehaviour
             int popupCurrentLevel = currentLevel;
 
             // Fetch DTO Recipe duy nhất 1 lần
-            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, User.CurrentUserId);
+            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, UserSession.CurrentUserId);
 
             // Max level của Recipe dùng làm maxValue cho Slider
             double recipeMaxLevel = popupRecipeData?.Recipes != null && popupRecipeData.Recipes.Count > 0
@@ -916,7 +916,7 @@ public class ArchiveController : MonoBehaviour
                 EnhanceHelper.EnhanceArchives(updatedArchive, calcResult.GainedLevels, archive.BaseMultiplier);
 
                 var insertOrUpdateResult = await UserArchivesService.Create().InsertOrUpdateUserArchivesAsync(
-                    User.CurrentUserId,
+                    UserSession.CurrentUserId,
                     updatedArchive,
                     featureId,
                     calcResult.TotalDeductions

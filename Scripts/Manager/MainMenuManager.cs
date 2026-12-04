@@ -798,11 +798,11 @@ public class MainMenuManager : MonoBehaviour
 
         CreateMainMenuButtonUI(1, AppDisplayConstants.Title.Social.GUILD, TextureHelper.LoadTexture2DCached(ImageConstants.Social.GUILD_URL), socialTransform);
 
-        ButtonEvent.Instance.AssignButtonEvent("Button_1", socialTransform, async () =>
-        {
-            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-            ButtonEvent.Instance.Close(MainPanel);
-        });
+        // ButtonEvent.Instance.AssignButtonEvent("Button_1", socialTransform, async () =>
+        // {
+        //     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+        //     ButtonEvent.Instance.Close(MainPanel);
+        // });
     }
     private void CreateMainMenuButtonUI(int index, string itemName, Texture2D _itemImage, Transform panel)
     {
@@ -1115,7 +1115,7 @@ public class MainMenuManager : MonoBehaviour
 
 
             // List<Currencies> currencies = new List<Currencies>();
-            // currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+            // currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
             // FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
             searchButton.onClick.AddListener(() =>
             {
@@ -1193,452 +1193,452 @@ public class MainMenuManager : MonoBehaviour
         if (MainType.Equals(AppConstants.MainType.CARD_HERO))
         {
 
-            List<CardHeroes> cardHeroes = await UserCardHeroesService.Create().GetUserCardHeroesAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardHeroes> cardHeroes = await UserCardHeroesService.Create().GetUserCardHeroesAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardHeroesController.Instance.CreateUserCardHeroes(cardHeroes, DictionaryContentPanel);
             listCount = cardHeroes.Count;
 
-            totalRecord = await UserCardHeroesService.Create().GetUserCardHeroesCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardHeroesService.Create().GetUserCardHeroesCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.BOOK))
         {
-            List<Books> books = await UserBooksService.Create().GetUserBooksAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Books> books = await UserBooksService.Create().GetUserBooksAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserBooksController.Instance.CreateUserBooks(books, DictionaryContentPanel);
             listCount = books.Count;
 
-            totalRecord = await UserBooksService.Create().GetUserBooksCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserBooksService.Create().GetUserBooksCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_CAPTAIN))
         {
 
-            List<CardCaptains> cardCaptains = await UserCardCaptainsService.Create().GetUserCardCaptainsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardCaptains> cardCaptains = await UserCardCaptainsService.Create().GetUserCardCaptainsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardCaptainsController.Instance.CreateUserCardCaptains(cardCaptains, DictionaryContentPanel);
             listCount = cardCaptains.Count;
 
-            totalRecord = await UserCardCaptainsService.Create().GetUserCardCaptainsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardCaptainsService.Create().GetUserCardCaptainsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.COLLABORATION_EQUIPMENT))
         {
-            List<CollaborationEquipments> collaborationEquipments = await UserCollaborationEquipmentsService.Create().GetUserCollaborationEquipmentsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CollaborationEquipments> collaborationEquipments = await UserCollaborationEquipmentsService.Create().GetUserCollaborationEquipmentsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCollaborationEquipmentsController.Instance.CreateUserCollaborationEquipments(collaborationEquipments, DictionaryContentPanel);
             listCount = collaborationEquipments.Count;
 
-            totalRecord = await UserCollaborationEquipmentsService.Create().GetUserCollaborationEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCollaborationEquipmentsService.Create().GetUserCollaborationEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.ITEM))
         {
-            List<Items> items = await UserItemsService.Create().GetUserItemsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset);
+            List<Items> items = await UserItemsService.Create().GetUserItemsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset);
             Close(DictionaryContentPanel);
             UserItemsController.Instance.CreateUserItems(items, DictionaryContentPanel);
             listCount = items.Count;
 
-            totalRecord = await UserItemsService.Create().GetUserItemsCountAsync(User.CurrentUserId, Search, Type);
+            totalRecord = await UserItemsService.Create().GetUserItemsCountAsync(UserSession.CurrentUserId, Search, Type);
         }
         else if (MainType.Equals(AppConstants.MainType.PET))
         {
-            List<Pets> pets = await UserPetsService.Create().GetUserPetsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Pets> pets = await UserPetsService.Create().GetUserPetsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserPetsController.Instance.CreateUserPets(pets, DictionaryContentPanel);
             listCount = pets.Count;
 
-            totalRecord = await UserPetsService.Create().GetUserPetsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserPetsService.Create().GetUserPetsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.SKILL))
         {
-            List<Skills> skills = await UserSkillsService.Create().GetUserSkillsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Skills> skills = await UserSkillsService.Create().GetUserSkillsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserSkillsController.Instance.CreateUserSkills(skills, DictionaryContentPanel);
             listCount = skills.Count;
 
-            totalRecord = await UserSkillsService.Create().GetUserSkillsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserSkillsService.Create().GetUserSkillsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.SYMBOL))
         {
-            List<Symbols> symbols = await UserSymbolsService.Create().GetUserSymbolsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Symbols> symbols = await UserSymbolsService.Create().GetUserSymbolsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserSymbolsController.Instance.CreateUserSymbols(symbols, DictionaryContentPanel);
             listCount = symbols.Count;
 
-            totalRecord = await UserSymbolsService.Create().GetUserSymbolsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserSymbolsService.Create().GetUserSymbolsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_MILITARY))
         {
 
-            List<CardMilitaries> cardMilitaries = await UserCardMilitariesService.Create().GetUserCardMilitariesAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardMilitaries> cardMilitaries = await UserCardMilitariesService.Create().GetUserCardMilitariesAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardMilitariesController.Instance.CreateUserCardMilitaries(cardMilitaries, DictionaryContentPanel);
             listCount = cardMilitaries.Count;
 
-            totalRecord = await UserCardMilitariesService.Create().GetUserCardMilitariesCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardMilitariesService.Create().GetUserCardMilitariesCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_SPELL))
         {
 
-            List<CardSpells> cardSpells = await UserCardSpellsService.Create().GetUserCardSpellsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardSpells> cardSpells = await UserCardSpellsService.Create().GetUserCardSpellsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardSpellsController.Instance.CreateUserCardSpells(cardSpells, DictionaryContentPanel);
             listCount = cardSpells.Count;
 
-            totalRecord = await UserCardSpellsService.Create().GetUserCardSpellsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardSpellsService.Create().GetUserCardSpellsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.COLLABORATION))
         {
-            List<Collaborations> collaborations = await UserCollaborationsService.Create().GetUserCollaborationsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Collaborations> collaborations = await UserCollaborationsService.Create().GetUserCollaborationsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCollaborationsController.Instance.CreateUserCollaborations(collaborations, DictionaryContentPanel);
             listCount = collaborations.Count;
 
-            totalRecord = await UserCollaborationsService.Create().GetUserCollaborationsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserCollaborationsService.Create().GetUserCollaborationsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.MEDAL))
         {
-            List<Medals> medals = await UserMedalsService.Create().GetUserMedalsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Medals> medals = await UserMedalsService.Create().GetUserMedalsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserMedalsController.Instance.CreateUserMedals(medals, DictionaryContentPanel);
             listCount = medals.Count;
 
-            totalRecord = await UserMedalsService.Create().GetUserMedalsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserMedalsService.Create().GetUserMedalsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.TITLE))
         {
-            List<Titles> titles = await UserTitlesService.Create().GetUserTitlesAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Titles> titles = await UserTitlesService.Create().GetUserTitlesAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserTitlesController.Instance.CreateUserTitles(titles, DictionaryContentPanel);
             listCount = titles.Count;
 
-            totalRecord = await UserTitlesService.Create().GetUserTitlesCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserTitlesService.Create().GetUserTitlesCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.MAGIC_FORMATION_CIRCLE))
         {
-            List<MagicFormationCircles> magicFormationCircles = await UserMagicFormationCirclesService.Create().GetUserMagicFormationCirclesAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<MagicFormationCircles> magicFormationCircles = await UserMagicFormationCirclesService.Create().GetUserMagicFormationCirclesAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserMagicFormationCirclesController.Instance.CreateUserMagicFormationCircles(magicFormationCircles, DictionaryContentPanel);
             listCount = magicFormationCircles.Count;
 
-            totalRecord = await UserMagicFormationCirclesService.Create().GetUserMagicFormationCirclesCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserMagicFormationCirclesService.Create().GetUserMagicFormationCirclesCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.RELIC))
         {
-            List<Relics> relics = await UserRelicsService.Create().GetUserRelicsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Relics> relics = await UserRelicsService.Create().GetUserRelicsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserRelicsController.Instance.CreateUserRelics(relics, DictionaryContentPanel);
             listCount = relics.Count;
 
-            totalRecord = await UserRelicsService.Create().GetUserRelicsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserRelicsService.Create().GetUserRelicsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_MONSTER))
         {
 
-            List<CardMonsters> cardMonsters = await UserCardMonstersService.Create().GetUserCardMonstersAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardMonsters> cardMonsters = await UserCardMonstersService.Create().GetUserCardMonstersAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardMonstersController.Instance.CreateUserCardMonsters(cardMonsters, DictionaryContentPanel);
             listCount = cardMonsters.Count;
 
-            totalRecord = await UserCardMonstersService.Create().GetUserCardMonstersCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardMonstersService.Create().GetUserCardMonstersCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_COLONEL))
         {
 
-            List<CardColonels> cardColonels = await UserCardColonelsService.Create().GetUserCardColonelsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardColonels> cardColonels = await UserCardColonelsService.Create().GetUserCardColonelsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardColonelsController.Instance.CreateUserCardColonels(cardColonels, DictionaryContentPanel);
             listCount = cardColonels.Count;
 
-            totalRecord = await UserCardColonelsService.Create().GetUserCardColonelsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardColonelsService.Create().GetUserCardColonelsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_GENERAL))
         {
 
-            List<CardGenerals> cardGenerals = await UserCardGeneralsService.Create().GetUserCardGeneralsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardGenerals> cardGenerals = await UserCardGeneralsService.Create().GetUserCardGeneralsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardGeneralsController.Instance.CreateUserCardGenerals(cardGenerals, DictionaryContentPanel);
             listCount = cardGenerals.Count;
 
-            totalRecord = await UserCardGeneralsService.Create().GetUserCardGeneralsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardGeneralsService.Create().GetUserCardGeneralsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_ADMIRAL))
         {
 
-            List<CardAdmirals> cardAdmirals = await UserCardAdmiralsService.Create().GetUserCardAdmiralsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardAdmirals> cardAdmirals = await UserCardAdmiralsService.Create().GetUserCardAdmiralsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardAdmiralsController.Instance.CreateUserCardAdmirals(cardAdmirals, DictionaryContentPanel);
             listCount = cardAdmirals.Count;
 
-            totalRecord = await UserCardAdmiralsService.Create().GetUserCardAdmiralsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardAdmiralsService.Create().GetUserCardAdmiralsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.TALISMAN))
         {
-            List<Talismans> talismans = await UserTalismansService.Create().GetUserTalismansAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Talismans> talismans = await UserTalismansService.Create().GetUserTalismansAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserTalismansController.Instance.CreateUserTalismans(talismans, DictionaryContentPanel);
             listCount = talismans.Count;
 
-            totalRecord = await UserTalismansService.Create().GetUserTalismansCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserTalismansService.Create().GetUserTalismansCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.PUPPET))
         {
-            List<Puppets> puppets = await UserPuppetsService.Create().GetUserPuppetsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Puppets> puppets = await UserPuppetsService.Create().GetUserPuppetsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserPuppetsController.Instance.CreateUserPuppets(puppets, DictionaryContentPanel);
             listCount = puppets.Count;
 
-            totalRecord = await UserPuppetsService.Create().GetUserPuppetsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserPuppetsService.Create().GetUserPuppetsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.ALCHEMY))
         {
-            List<Alchemies> alchemies = await UserAlchemiesService.Create().GetUserAlchemiesAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Alchemies> alchemies = await UserAlchemiesService.Create().GetUserAlchemiesAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserAlchemiesController.Instance.CreateUserAlchemies(alchemies, DictionaryContentPanel);
             listCount = alchemies.Count;
 
-            totalRecord = await UserAlchemiesService.Create().GetUserAlchemiesCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserAlchemiesService.Create().GetUserAlchemiesCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.FORGE))
         {
-            List<Forges> forges = await UserForgesService.Create().GetUserForgesAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Forges> forges = await UserForgesService.Create().GetUserForgesAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserForgesController.Instance.CreateUserForges(forges, DictionaryContentPanel);
             listCount = forges.Count;
 
-            totalRecord = await UserForgesService.Create().GetUserForgesCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserForgesService.Create().GetUserForgesCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_LIFE))
         {
-            List<CardLives> cardLives = await UserCardLivesService.Create().GetUserCardLivesAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardLives> cardLives = await UserCardLivesService.Create().GetUserCardLivesAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardLivesController.Instance.CreateUserCardLives(cardLives, DictionaryContentPanel);
             listCount = cardLives.Count;
 
-            totalRecord = await UserCardLivesService.Create().GetUserCardLivesCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardLivesService.Create().GetUserCardLivesCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.ARTWORK))
         {
-            List<Artworks> artworks = await UserArtworksService.Create().GetUserArtworksAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Artworks> artworks = await UserArtworksService.Create().GetUserArtworksAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserArtworksController.Instance.CreateUserArtworks(artworks, DictionaryContentPanel);
             listCount = artworks.Count;
 
-            totalRecord = await UserArtworksService.Create().GetUserArtworksCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserArtworksService.Create().GetUserArtworksCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.SPIRIT_BEAST))
         {
-            List<SpiritBeasts> spiritBeasts = await UserSpiritBeastsService.Create().GetUserSpiritBeastsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<SpiritBeasts> spiritBeasts = await UserSpiritBeastsService.Create().GetUserSpiritBeastsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserSpiritBeastsController.Instance.CreateUserSpiritBeasts(spiritBeasts, DictionaryContentPanel);
             listCount = spiritBeasts.Count;
 
-            totalRecord = await UserSpiritBeastsService.Create().GetUserSpiritBeastsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserSpiritBeastsService.Create().GetUserSpiritBeastsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.SPIRIT_CARD))
         {
-            List<SpiritCards> spiritCards = await UserSpiritCardsService.Create().GetUserSpiritCardAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<SpiritCards> spiritCards = await UserSpiritCardsService.Create().GetUserSpiritCardAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserSpiritCardsController.Instance.CreateUserSpiritCards(spiritCards, DictionaryContentPanel);
             listCount = spiritCards.Count;
 
-            totalRecord = await UserSpiritCardsService.Create().GetUserSpiritCardCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserSpiritCardsService.Create().GetUserSpiritCardCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.ARTIFACT))
         {
-            List<Artifacts> artifacts = await UserArtifactsService.Create().GetUserArtifactsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Artifacts> artifacts = await UserArtifactsService.Create().GetUserArtifactsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserArtifactsController.Instance.CreateUserArtifacts(artifacts, DictionaryContentPanel);
             listCount = artifacts.Count;
 
-            totalRecord = await UserArtifactsService.Create().GetUserArtifactsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserArtifactsService.Create().GetUserArtifactsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.ARCHITECTURE))
         {
-            List<Architectures> architectures = await UserArchitecturesService.Create().GetUserArchitecturesAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Architectures> architectures = await UserArchitecturesService.Create().GetUserArchitecturesAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserArchitecturesController.Instance.CreateUserArchitectures(architectures, DictionaryContentPanel);
             listCount = architectures.Count;
 
-            totalRecord = await UserArchitecturesService.Create().GetUserArchitecturesCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserArchitecturesService.Create().GetUserArchitecturesCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.TECHNOLOGY))
         {
-            List<Technologies> technologies = await UserTechnologiesService.Create().GetUserTechnologiesAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Technologies> technologies = await UserTechnologiesService.Create().GetUserTechnologiesAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserTechnologiesController.Instance.CreateUserTechnologies(technologies, DictionaryContentPanel);
             listCount = technologies.Count;
 
-            totalRecord = await UserTechnologiesService.Create().GetUserTechnologiesCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserTechnologiesService.Create().GetUserTechnologiesCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.VEHICLE))
         {
-            List<Vehicles> vehicles = await UserVehiclesService.Create().GetUserVehiclesAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Vehicles> vehicles = await UserVehiclesService.Create().GetUserVehiclesAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserVehiclesController.Instance.CreateUserVehicles(vehicles, DictionaryContentPanel);
             listCount = vehicles.Count;
 
-            totalRecord = await UserVehiclesService.Create().GetUserVehiclesCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserVehiclesService.Create().GetUserVehiclesCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CORE))
         {
-            List<Cores> cores = await UserCoresService.Create().GetUserCoresAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Cores> cores = await UserCoresService.Create().GetUserCoresAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCoresController.Instance.CreateUserCores(cores, DictionaryContentPanel);
             listCount = cores.Count;
 
-            totalRecord = await UserCoresService.Create().GetUserCoresCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserCoresService.Create().GetUserCoresCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.WEAPON))
         {
-            List<Weapons> weapons = await UserWeaponsService.Create().GetUserWeaponsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Weapons> weapons = await UserWeaponsService.Create().GetUserWeaponsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserWeaponsController.Instance.CreateUserWeapons(weapons, DictionaryContentPanel);
             listCount = weapons.Count;
 
-            totalRecord = await UserWeaponsService.Create().GetUserWeaponsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserWeaponsService.Create().GetUserWeaponsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.ROBOT))
         {
-            List<Robots> robots = await UserRobotsService.Create().GetUserRobotsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Robots> robots = await UserRobotsService.Create().GetUserRobotsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserRobotsController.Instance.CreateUserRobots(robots, DictionaryContentPanel);
             listCount = robots.Count;
 
-            totalRecord = await UserRobotsService.Create().GetUserRobotsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserRobotsService.Create().GetUserRobotsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.BADGE))
         {
-            List<Badges> badges = await UserBadgesService.Create().GetUserBadgesAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Badges> badges = await UserBadgesService.Create().GetUserBadgesAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserBadgesController.Instance.CreateUserBadges(badges, DictionaryContentPanel);
             listCount = badges.Count;
 
-            totalRecord = await UserBadgesService.Create().GetUserBadgesCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserBadgesService.Create().GetUserBadgesCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.MECHA_BEAST))
         {
-            List<MechaBeasts> mechaBeasts = await UserMechaBeastsService.Create().GetUserMechaBeastsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<MechaBeasts> mechaBeasts = await UserMechaBeastsService.Create().GetUserMechaBeastsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserMechaBeastsController.Instance.CreateUserMechaBeasts(mechaBeasts, DictionaryContentPanel);
             listCount = mechaBeasts.Count;
 
-            totalRecord = await UserMechaBeastsService.Create().GetUserMechaBeastsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserMechaBeastsService.Create().GetUserMechaBeastsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.RUNE))
         {
-            List<Runes> runes = await UserRunesService.Create().GetUserRunesAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Runes> runes = await UserRunesService.Create().GetUserRunesAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserRunesController.Instance.CreateUserRunes(runes, DictionaryContentPanel);
             listCount = runes.Count;
 
-            totalRecord = await UserRunesService.Create().GetUserRunesCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserRunesService.Create().GetUserRunesCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.FURNITURE))
         {
-            List<Furnitures> furnitures = await UserFurnituresService.Create().GetUserFurnituresAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Furnitures> furnitures = await UserFurnituresService.Create().GetUserFurnituresAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserFurnituresController.Instance.CreateUserFurnitures(furnitures, DictionaryContentPanel);
             listCount = furnitures.Count;
 
-            totalRecord = await UserFurnituresService.Create().GetUserFurnituresCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserFurnituresService.Create().GetUserFurnituresCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.FOOD))
         {
-            List<Foods> foods = await UserFoodsService.Create().GetUserFoodsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Foods> foods = await UserFoodsService.Create().GetUserFoodsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserFoodsController.Instance.CreateUserFoods(foods, DictionaryContentPanel);
             listCount = foods.Count;
 
-            totalRecord = await UserFoodsService.Create().GetUserFoodsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserFoodsService.Create().GetUserFoodsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.BEVERAGE))
         {
-            List<Beverages> beverages = await UserBeveragesService.Create().GetUserBeveragesAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Beverages> beverages = await UserBeveragesService.Create().GetUserBeveragesAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserBeveragesController.Instance.CreateUserBeverages(beverages, DictionaryContentPanel);
             listCount = beverages.Count;
 
-            totalRecord = await UserBeveragesService.Create().GetUserBeveragesCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserBeveragesService.Create().GetUserBeveragesCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.BUILDING))
         {
-            List<Buildings> buildings = await UserBuildingsService.Create().GetUserBuildingsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Buildings> buildings = await UserBuildingsService.Create().GetUserBuildingsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserBuildingsController.Instance.CreateUserBuildings(buildings, DictionaryContentPanel);
             listCount = buildings.Count;
 
-            totalRecord = await UserBuildingsService.Create().GetUserBuildingsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserBuildingsService.Create().GetUserBuildingsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.PLANT))
         {
-            List<Plants> plants = await UserPlantsService.Create().GetUserPlantsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Plants> plants = await UserPlantsService.Create().GetUserPlantsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserPlantsController.Instance.CreateUserPlants(plants, DictionaryContentPanel);
             listCount = plants.Count;
 
-            totalRecord = await UserPlantsService.Create().GetUserPlantsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserPlantsService.Create().GetUserPlantsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.FASHION))
         {
-            List<Fashions> fashions = await UserFashionsService.Create().GetUserFashionsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Fashions> fashions = await UserFashionsService.Create().GetUserFashionsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserFashionsController.Instance.CreateUserFashions(fashions, DictionaryContentPanel);
             listCount = fashions.Count;
 
-            totalRecord = await UserFashionsService.Create().GetUserFashionsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserFashionsService.Create().GetUserFashionsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.ACHIEVEMENT))
         {
-            List<Achievements> achievements = await UserAchievementsService.Create().GetUserAchievementsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Achievements> achievements = await UserAchievementsService.Create().GetUserAchievementsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserAchievementsController.Instance.CreateUserAchievements(achievements, DictionaryContentPanel);
             listCount = achievements.Count;
 
-            totalRecord = await UserAchievementsService.Create().GetUserAchievementsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserAchievementsService.Create().GetUserAchievementsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.AVATAR))
         {
-            List<Avatars> avatars = await UserAvatarsService.Create().GetUserAvatarsAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Avatars> avatars = await UserAvatarsService.Create().GetUserAvatarsAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserAvatarsController.Instance.CreateUserAvatars(avatars, DictionaryContentPanel);
             listCount = avatars.Count;
 
-            totalRecord = await UserAvatarsService.Create().GetUserAvatarsCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserAvatarsService.Create().GetUserAvatarsCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.BORDER))
         {
-            List<Borders> borders = await UserBordersService.Create().GetUserBordersAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Borders> borders = await UserBordersService.Create().GetUserBordersAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserBordersController.Instance.CreateUserBorders(borders, DictionaryContentPanel);
             listCount = borders.Count;
 
-            totalRecord = await UserBordersService.Create().GetUserBordersCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserBordersService.Create().GetUserBordersCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.EMOJI))
         {
-            List<Emojis> emojis = await UserEmojisService.Create().GetUserEmojisAsync(User.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
+            List<Emojis> emojis = await UserEmojisService.Create().GetUserEmojisAsync(UserSession.CurrentUserId, Search, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserEmojisController.Instance.CreateUserEmojis(emojis, DictionaryContentPanel);
             listCount = emojis.Count;
 
-            totalRecord = await UserEmojisService.Create().GetUserEmojisCountAsync(User.CurrentUserId, Search, Rare);
+            totalRecord = await UserEmojisService.Create().GetUserEmojisCountAsync(UserSession.CurrentUserId, Search, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_SOLDIER))
         {
 
-            List<CardSoldiers> cardSoldiers = await UserCardSoldiersService.Create().GetUserCardSoldiersAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<CardSoldiers> cardSoldiers = await UserCardSoldiersService.Create().GetUserCardSoldiersAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserCardSoldiersController.Instance.CreateUserCardSoldiers(cardSoldiers, DictionaryContentPanel);
             listCount = cardSoldiers.Count;
 
-            totalRecord = await UserCardSoldiersService.Create().GetUserCardSoldiersCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserCardSoldiersService.Create().GetUserCardSoldiersCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
         else if (MainType.Equals(AppConstants.MainType.OUTFIT))
         {
-            List<Outfits> outfits = await UserOutfitsService.Create().GetUserOutfitsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            List<Outfits> outfits = await UserOutfitsService.Create().GetUserOutfitsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             Close(DictionaryContentPanel);
             UserOutfitsController.Instance.CreateUserOutfits(outfits, DictionaryContentPanel);
             listCount = outfits.Count;
 
-            totalRecord = await UserOutfitsService.Create().GetUserOutfitsCountAsync(User.CurrentUserId, Search, Type, Rare);
+            totalRecord = await UserOutfitsService.Create().GetUserOutfitsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
         }
 
         if (listCount > 0)

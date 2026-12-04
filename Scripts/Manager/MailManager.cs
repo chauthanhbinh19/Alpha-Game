@@ -57,7 +57,7 @@ public class MailManager : MonoBehaviour
             ButtonEvent.Instance.Close(MainPanel);
         });
 
-        // var mails = await MailService.Create().GetUserMailsAsync(User.CurrentUserId);
+        // var mails = await MailService.Create().GetUserMailsAsync(UserSession.CurrentUserId);
 
         List<string> mailTypes = new List<string>
         {
@@ -124,7 +124,7 @@ public class MailManager : MonoBehaviour
     }
     public async Task CreateMailButtonAsync(string type, Transform contentTransform)
     {
-        // var mails = await MailService.Create().GetUserMailsAsync(User.CurrentUserId, type);
+        // var mails = await MailService.Create().GetUserMailsAsync(UserSession.CurrentUserId, type);
 
         // foreach(var mail in mails)
         // {

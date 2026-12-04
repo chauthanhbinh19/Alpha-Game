@@ -54,7 +54,7 @@ public class WorldsController : MonoBehaviour
             ButtonEvent.Instance.Close(MainPanel);
         });
 
-        var worlds = await WorldsService.Create().GetWorldsAsync(User.CurrentUserId, 1000, 0);
+        var worlds = await WorldsService.Create().GetWorldsAsync(UserSession.CurrentUserId, 1000, 0);
         CreateWorlds(worlds, contentPanel);
     }
     public void CreateWorlds(List<Worlds> worlds, Transform contentPanel)

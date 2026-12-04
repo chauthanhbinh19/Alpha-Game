@@ -196,7 +196,7 @@ public class DailyCheckinManager : MonoBehaviour
                     UIManager.Instance.ChangeButtonBackground(button, ImageConstants.Button.TAB_BUTTON_AFTER_CLICK_URL);
                     if (MainType.Equals("daily_checkin"))
                     {
-                        List<UserDailyCheckin> userDailyCheckins = await UserDailyCheckinService.Create().GetUserDailyCheckinAsync(User.CurrentUserId);
+                        List<UserDailyCheckin> userDailyCheckins = await UserDailyCheckinService.Create().GetUserDailyCheckinAsync(UserSession.CurrentUserId);
                         _=CheckObjectTypeAsync(userDailyCheckins);
                     }
                 }
@@ -225,7 +225,7 @@ public class DailyCheckinManager : MonoBehaviour
         UIManager.Instance.ChangeButtonBackground(clickedButton, ImageConstants.Button.TAB_BUTTON_AFTER_CLICK_URL);
         if (MainType.Equals("daily_checkin"))
         {
-            List<UserDailyCheckin> userDailyCheckins = await UserDailyCheckinService.Create().GetUserDailyCheckinAsync(User.CurrentUserId);
+            List<UserDailyCheckin> userDailyCheckins = await UserDailyCheckinService.Create().GetUserDailyCheckinAsync(UserSession.CurrentUserId);
             _=CheckObjectTypeAsync(userDailyCheckins);
         }
     }

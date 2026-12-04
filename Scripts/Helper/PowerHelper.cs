@@ -136,8 +136,8 @@ public static class PowerHelper
     {
         _powerCache.Clear();
 
-        // QUAN TRỌNG: Phải reset User.UserPower về object trắng trước khi Sum để tránh cộng dồn đè lên dữ liệu cũ
-        User.UserPower = new UserPowers();
+        // QUAN TRỌNG: Phải reset UserGameDataCache.UserPower về object trắng trước khi Sum để tránh cộng dồn đè lên dữ liệu cũ
+        UserGameDataCache.UserPower = new UserPowers();
 
         await Task.WhenAll(
             CalculatePercentPowerAsync(userId),
@@ -147,7 +147,7 @@ public static class PowerHelper
         );
 
         SumPowersFromCache();
-        User.UserPower.RecalculatePower();
+        UserGameDataCache.UserPower.RecalculatePower();
 
         _isInitialized = true;
     }
@@ -161,7 +161,7 @@ public static class PowerHelper
         _powerCache.Clear();
         _isInitialized = false; // Reset lại cờ khi Clear (đăng xuất / đổi nhân vật)
         _initializingTask = null;
-        User.UserPower = new UserPowers();
+        UserGameDataCache.UserPower = new UserPowers();
     }
 
     /// <summary>
@@ -185,13 +185,13 @@ public static class PowerHelper
             return new PowerResultDTO
             {
                 HasChanged = false,
-                CurrentPower = User.CurrentUserPower,
-                NewPower = User.CurrentUserPower
+                CurrentPower = UserSession.CurrentUserPower,
+                NewPower = UserSession.CurrentUserPower
             };
         }
 
-        string userId = User.CurrentUserId;
-        double oldPower = User.CurrentUserPower;
+        string userId = UserSession.CurrentUserId;
+        double oldPower = UserSession.CurrentUserPower;
 
         // 1. Nếu chưa khởi tạo cache lần nào thì khởi tạo toàn bộ (đã bao gồm tất cả nguồn)
         if (!_isInitialized)
@@ -209,7 +209,7 @@ public static class PowerHelper
 
             UserPowers[] results = await Task.WhenAll(fetchTasks);
 
-            // Cập nhật Delta cho từng nguồn vào User.UserPower
+            // Cập nhật Delta cho từng nguồn vào UserGameDataCache.UserPower
             bool anySourceChanged = false;
             for (int i = 0; i < sources.Length; i++)
             {
@@ -302,15 +302,15 @@ public static class PowerHelper
     /// <param name="cacheKey">Khóa trong Dictionary (VD: "User_Books", "Percent_Achievements")</param>
     /// <param name="newPower">Đối tượng UserPowers mới sau khi thay đổi/nâng cấp</param>
     /// <summary>
-    /// Cập nhật cache, cộng dồn chênh lệch vào User.UserPower và trả về lượng Lực Chiến (Power) tăng/giảm.
+    /// Cập nhật cache, cộng dồn chênh lệch vào UserGameDataCache.UserPower và trả về lượng Lực Chiến (Power) tăng/giảm.
     /// </summary>
     public static double UpdateAndApplyDelta(string cacheKey, UserPowers newPower)
     {
         if (newPower == null) return 0;
 
         // 1. Lưu lại tổng lực chiến TRƯỚC khi cập nhật
-        User.UserPower.RecalculatePower();
-        double oldTotalPower = User.UserPower.Power;
+        UserGameDataCache.UserPower.RecalculatePower();
+        double oldTotalPower = UserGameDataCache.UserPower.Power;
 
         UserPowers deltaPower;
 
@@ -330,12 +330,12 @@ public static class PowerHelper
             _powerCache[cacheKey] = newPower;
         }
 
-        // 3. Cộng dồn Delta vào User.UserPower tổng
+        // 3. Cộng dồn Delta vào UserGameDataCache.UserPower tổng
         AddPower(deltaPower);
 
         // 4. Tính lại tổng lực chiến SAU khi đã cộng dồn đầy đủ chỉ số (cả chỉ số thường lẫn %)
-        User.UserPower.RecalculatePower();
-        double newTotalPower = User.UserPower.Power;
+        UserGameDataCache.UserPower.RecalculatePower();
+        double newTotalPower = UserGameDataCache.UserPower.Power;
 
         // 5. Trả về chính xác mức tăng (+) hoặc giảm (-) lực chiến để hiển thị UI
         return newTotalPower - oldTotalPower;
@@ -653,68 +653,68 @@ public static class PowerHelper
     {
         if (source == null) return;
 
-        User.UserPower.Power += source.Power;
-        User.UserPower.Health += source.Health;
-        User.UserPower.PhysicalAttack += source.PhysicalAttack;
-        User.UserPower.PhysicalDefense += source.PhysicalDefense;
-        User.UserPower.MagicalAttack += source.MagicalAttack;
-        User.UserPower.MagicalDefense += source.MagicalDefense;
-        User.UserPower.ChemicalAttack += source.ChemicalAttack;
-        User.UserPower.ChemicalDefense += source.ChemicalDefense;
-        User.UserPower.AtomicAttack += source.AtomicAttack;
-        User.UserPower.AtomicDefense += source.AtomicDefense;
-        User.UserPower.MentalAttack += source.MentalAttack;
-        User.UserPower.MentalDefense += source.MentalDefense;
-        User.UserPower.Speed += source.Speed;
-        User.UserPower.CriticalDamageRate += source.CriticalDamageRate;
-        User.UserPower.CriticalRate += source.CriticalRate;
-        User.UserPower.CriticalResistanceRate += source.CriticalResistanceRate;
-        User.UserPower.IgnoreCriticalRate += source.IgnoreCriticalRate;
-        User.UserPower.PenetrationRate += source.PenetrationRate;
-        User.UserPower.PenetrationResistanceRate += source.PenetrationResistanceRate;
-        User.UserPower.EvasionRate += source.EvasionRate;
-        User.UserPower.DamageAbsorptionRate += source.DamageAbsorptionRate;
-        User.UserPower.IgnoreDamageAbsorptionRate += source.IgnoreDamageAbsorptionRate;
-        User.UserPower.AbsorbedDamageRate += source.AbsorbedDamageRate;
-        User.UserPower.VitalityRegenerationRate += source.VitalityRegenerationRate;
-        User.UserPower.VitalityRegenerationResistanceRate += source.VitalityRegenerationResistanceRate;
-        User.UserPower.AccuracyRate += source.AccuracyRate;
-        User.UserPower.LifestealRate += source.LifestealRate;
-        User.UserPower.ShieldStrength += source.ShieldStrength;
-        User.UserPower.Tenacity += source.Tenacity;
-        User.UserPower.ResistanceRate += source.ResistanceRate;
-        User.UserPower.ComboRate += source.ComboRate;
-        User.UserPower.IgnoreComboRate += source.IgnoreComboRate;
-        User.UserPower.ComboDamageRate += source.ComboDamageRate;
-        User.UserPower.ComboResistanceRate += source.ComboResistanceRate;
-        User.UserPower.StunRate += source.StunRate;
-        User.UserPower.IgnoreStunRate += source.IgnoreStunRate;
-        User.UserPower.ReflectionRate += source.ReflectionRate;
-        User.UserPower.IgnoreReflectionRate += source.IgnoreReflectionRate;
-        User.UserPower.ReflectionDamageRate += source.ReflectionDamageRate;
-        User.UserPower.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        User.UserPower.Mana += source.Mana;
-        User.UserPower.ManaRegenerationRate += source.ManaRegenerationRate;
-        User.UserPower.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
-        User.UserPower.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
-        User.UserPower.DamageToSameFactionRate += source.DamageToSameFactionRate;
-        User.UserPower.ResistanceToSameFactionRate += source.ResistanceToSameFactionRate;
-        User.UserPower.NormalDamageRate += source.NormalDamageRate;
-        User.UserPower.NormalResistanceRate += source.NormalResistanceRate;
-        User.UserPower.SkillDamageRate += source.SkillDamageRate;
-        User.UserPower.SkillResistanceRate += source.SkillResistanceRate;
+        UserGameDataCache.UserPower.Power += source.Power;
+        UserGameDataCache.UserPower.Health += source.Health;
+        UserGameDataCache.UserPower.PhysicalAttack += source.PhysicalAttack;
+        UserGameDataCache.UserPower.PhysicalDefense += source.PhysicalDefense;
+        UserGameDataCache.UserPower.MagicalAttack += source.MagicalAttack;
+        UserGameDataCache.UserPower.MagicalDefense += source.MagicalDefense;
+        UserGameDataCache.UserPower.ChemicalAttack += source.ChemicalAttack;
+        UserGameDataCache.UserPower.ChemicalDefense += source.ChemicalDefense;
+        UserGameDataCache.UserPower.AtomicAttack += source.AtomicAttack;
+        UserGameDataCache.UserPower.AtomicDefense += source.AtomicDefense;
+        UserGameDataCache.UserPower.MentalAttack += source.MentalAttack;
+        UserGameDataCache.UserPower.MentalDefense += source.MentalDefense;
+        UserGameDataCache.UserPower.Speed += source.Speed;
+        UserGameDataCache.UserPower.CriticalDamageRate += source.CriticalDamageRate;
+        UserGameDataCache.UserPower.CriticalRate += source.CriticalRate;
+        UserGameDataCache.UserPower.CriticalResistanceRate += source.CriticalResistanceRate;
+        UserGameDataCache.UserPower.IgnoreCriticalRate += source.IgnoreCriticalRate;
+        UserGameDataCache.UserPower.PenetrationRate += source.PenetrationRate;
+        UserGameDataCache.UserPower.PenetrationResistanceRate += source.PenetrationResistanceRate;
+        UserGameDataCache.UserPower.EvasionRate += source.EvasionRate;
+        UserGameDataCache.UserPower.DamageAbsorptionRate += source.DamageAbsorptionRate;
+        UserGameDataCache.UserPower.IgnoreDamageAbsorptionRate += source.IgnoreDamageAbsorptionRate;
+        UserGameDataCache.UserPower.AbsorbedDamageRate += source.AbsorbedDamageRate;
+        UserGameDataCache.UserPower.VitalityRegenerationRate += source.VitalityRegenerationRate;
+        UserGameDataCache.UserPower.VitalityRegenerationResistanceRate += source.VitalityRegenerationResistanceRate;
+        UserGameDataCache.UserPower.AccuracyRate += source.AccuracyRate;
+        UserGameDataCache.UserPower.LifestealRate += source.LifestealRate;
+        UserGameDataCache.UserPower.ShieldStrength += source.ShieldStrength;
+        UserGameDataCache.UserPower.Tenacity += source.Tenacity;
+        UserGameDataCache.UserPower.ResistanceRate += source.ResistanceRate;
+        UserGameDataCache.UserPower.ComboRate += source.ComboRate;
+        UserGameDataCache.UserPower.IgnoreComboRate += source.IgnoreComboRate;
+        UserGameDataCache.UserPower.ComboDamageRate += source.ComboDamageRate;
+        UserGameDataCache.UserPower.ComboResistanceRate += source.ComboResistanceRate;
+        UserGameDataCache.UserPower.StunRate += source.StunRate;
+        UserGameDataCache.UserPower.IgnoreStunRate += source.IgnoreStunRate;
+        UserGameDataCache.UserPower.ReflectionRate += source.ReflectionRate;
+        UserGameDataCache.UserPower.IgnoreReflectionRate += source.IgnoreReflectionRate;
+        UserGameDataCache.UserPower.ReflectionDamageRate += source.ReflectionDamageRate;
+        UserGameDataCache.UserPower.ReflectionResistanceRate += source.ReflectionResistanceRate;
+        UserGameDataCache.UserPower.Mana += source.Mana;
+        UserGameDataCache.UserPower.ManaRegenerationRate += source.ManaRegenerationRate;
+        UserGameDataCache.UserPower.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
+        UserGameDataCache.UserPower.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
+        UserGameDataCache.UserPower.DamageToSameFactionRate += source.DamageToSameFactionRate;
+        UserGameDataCache.UserPower.ResistanceToSameFactionRate += source.ResistanceToSameFactionRate;
+        UserGameDataCache.UserPower.NormalDamageRate += source.NormalDamageRate;
+        UserGameDataCache.UserPower.NormalResistanceRate += source.NormalResistanceRate;
+        UserGameDataCache.UserPower.SkillDamageRate += source.SkillDamageRate;
+        UserGameDataCache.UserPower.SkillResistanceRate += source.SkillResistanceRate;
 
-        User.UserPower.PercentAllHealth += source.PercentAllHealth;
-        User.UserPower.PercentAllPhysicalAttack += source.PercentAllPhysicalAttack;
-        User.UserPower.PercentAllPhysicalDefense += source.PercentAllPhysicalDefense;
-        User.UserPower.PercentAllMagicalAttack += source.PercentAllMagicalAttack;
-        User.UserPower.PercentAllMagicalDefense += source.PercentAllMagicalDefense;
-        User.UserPower.PercentAllChemicalAttack += source.PercentAllChemicalAttack;
-        User.UserPower.PercentAllChemicalDefense += source.PercentAllChemicalDefense;
-        User.UserPower.PercentAllAtomicAttack += source.PercentAllAtomicAttack;
-        User.UserPower.PercentAllAtomicDefense += source.PercentAllAtomicDefense;
-        User.UserPower.PercentAllMentalAttack += source.PercentAllMentalAttack;
-        User.UserPower.PercentAllMentalDefense += source.PercentAllMentalDefense;
+        UserGameDataCache.UserPower.PercentAllHealth += source.PercentAllHealth;
+        UserGameDataCache.UserPower.PercentAllPhysicalAttack += source.PercentAllPhysicalAttack;
+        UserGameDataCache.UserPower.PercentAllPhysicalDefense += source.PercentAllPhysicalDefense;
+        UserGameDataCache.UserPower.PercentAllMagicalAttack += source.PercentAllMagicalAttack;
+        UserGameDataCache.UserPower.PercentAllMagicalDefense += source.PercentAllMagicalDefense;
+        UserGameDataCache.UserPower.PercentAllChemicalAttack += source.PercentAllChemicalAttack;
+        UserGameDataCache.UserPower.PercentAllChemicalDefense += source.PercentAllChemicalDefense;
+        UserGameDataCache.UserPower.PercentAllAtomicAttack += source.PercentAllAtomicAttack;
+        UserGameDataCache.UserPower.PercentAllAtomicDefense += source.PercentAllAtomicDefense;
+        UserGameDataCache.UserPower.PercentAllMentalAttack += source.PercentAllMentalAttack;
+        UserGameDataCache.UserPower.PercentAllMentalDefense += source.PercentAllMentalDefense;
     }
     public static async Task<UserPowers> GetSumUserPowersAsync(string userId)
     {

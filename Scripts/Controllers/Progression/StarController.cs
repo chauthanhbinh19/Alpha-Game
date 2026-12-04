@@ -351,7 +351,7 @@ public class StarController : MonoBehaviour
             stat.Star = calc.TargetStar;
             stat.Quantity -= (int)calc.TotalRequiredQuantity;
 
-            InsertOrUpdateResult<bool> result = await ExecuteUpgradeStarAsync(User.CurrentUserId, stat);
+            InsertOrUpdateResult<bool> result = await ExecuteUpgradeStarAsync(UserSession.CurrentUserId, stat);
 
             if (result != null && result.IsSuccess)
             {

@@ -35,20 +35,20 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
             }
             object obj = draggedCard.obj;
             string position = draggedCard.mainPosition + "-" + PositionId;
-            double currentPower = User.CurrentUserPower;
+            double currentPower = UserSession.CurrentUserPower;
             if (obj is Equipments cardHero)
             {
                 if (!string.IsNullOrEmpty(CardId))
                 {
-                    await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(User.CurrentUserId, null, null, CardId);
-                    await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(User.CurrentUserId, draggedCard.team_id, position, cardHero.Id);
+                    await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(UserSession.CurrentUserId, null, null, CardId);
+                    await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardHero.Id);
                     if (cardHero.Power >= CardPower)
                     {
                         double diffPower = cardHero.Power - CardPower;
                         double updatedPower = currentPower + diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                     }
@@ -57,18 +57,18 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
                         double diffPower = CardPower - cardHero.Power;
                         double updatedPower = currentPower - diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                     }
                 }
                 else
                 {
-                    await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(User.CurrentUserId, draggedCard.team_id, position, cardHero.Id);
+                    await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardHero.Id);
                     double updatedPower = currentPower + cardHero.Power;
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, cardHero.Power, 1);
                 }
@@ -77,15 +77,15 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
             {
                 if (!string.IsNullOrEmpty(CardId))
                 {
-                    await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(User.CurrentUserId, null, null, CardId);
-                    await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(User.CurrentUserId, draggedCard.team_id, position, cardCaptain.Id);
+                    await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(UserSession.CurrentUserId, null, null, CardId);
+                    await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardCaptain.Id);
                     if (cardCaptain.Power >= CardPower)
                     {
                         double diffPower = cardCaptain.Power - CardPower;
                         double updatedPower = currentPower + diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                     }
@@ -94,18 +94,18 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
                         double diffPower = CardPower - cardCaptain.Power;
                         double updatedPower = currentPower - diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                     }
                 }
                 else
                 {
-                    await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(User.CurrentUserId, draggedCard.team_id, position, cardCaptain.Id);
+                    await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardCaptain.Id);
                     double updatedPower = currentPower + cardCaptain.Power;
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, cardCaptain.Power, 1);
                 }
@@ -114,15 +114,15 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
             {
                 if (!string.IsNullOrEmpty(CardId))
                 {
-                    await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(User.CurrentUserId, null, null, CardId);
-                    await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(User.CurrentUserId, draggedCard.team_id, position, cardColonel.Id);
+                    await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(UserSession.CurrentUserId, null, null, CardId);
+                    await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardColonel.Id);
                     if (cardColonel.Power >= CardPower)
                     {
                         double diffPower = cardColonel.Power - CardPower;
                         double updatedPower = currentPower + diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                     }
@@ -131,18 +131,18 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
                         double diffPower = CardPower - cardColonel.Power;
                         double updatedPower = currentPower - diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                     }
                 }
                 else
                 {
-                    await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(User.CurrentUserId, draggedCard.team_id, position, cardColonel.Id);
+                    await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardColonel.Id);
                     double updatedPower = currentPower + cardColonel.Power;
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, cardColonel.Power, 1);
                 }
@@ -151,15 +151,15 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
             {
                 if (!string.IsNullOrEmpty(CardId))
                 {
-                    await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(User.CurrentUserId, null, null, CardId);
-                    await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(User.CurrentUserId, draggedCard.team_id, position, cardGeneral.Id);
+                    await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(UserSession.CurrentUserId, null, null, CardId);
+                    await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardGeneral.Id);
                     if (cardGeneral.Power >= CardPower)
                     {
                         double diffPower = cardGeneral.Power - CardPower;
                         double updatedPower = currentPower + diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                     }
@@ -168,18 +168,18 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
                         double diffPower = CardPower - cardGeneral.Power;
                         double updatedPower = currentPower - diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                     }
                 }
                 else
                 {
-                    await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(User.CurrentUserId, draggedCard.team_id, position, cardGeneral.Id);
+                    await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardGeneral.Id);
                     double updatedPower = currentPower + cardGeneral.Power;
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, cardGeneral.Power, 1);
                 }
@@ -188,15 +188,15 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
             {
                 if (!string.IsNullOrEmpty(CardId))
                 {
-                    await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(User.CurrentUserId, null, null, CardId);
-                    await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(User.CurrentUserId, draggedCard.team_id, position, cardAdmiral.Id);
+                    await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(UserSession.CurrentUserId, null, null, CardId);
+                    await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardAdmiral.Id);
                     if (cardAdmiral.Power >= CardPower)
                     {
                         double diffPower = cardAdmiral.Power - CardPower;
                         double updatedPower = currentPower + diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                     }
@@ -205,18 +205,18 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
                         double diffPower = CardPower - cardAdmiral.Power;
                         double updatedPower = currentPower - diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                     }
                 }
                 else
                 {
-                    await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(User.CurrentUserId, draggedCard.team_id, position, cardAdmiral.Id);
+                    await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardAdmiral.Id);
                     double updatedPower = currentPower + cardAdmiral.Power;
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, cardAdmiral.Power, 1);
                 }
@@ -225,15 +225,15 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
             {
                 if (!string.IsNullOrEmpty(CardId))
                 {
-                    await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(User.CurrentUserId, null, null, CardId);
-                    await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(User.CurrentUserId, draggedCard.team_id, position, cardMonster.Id);
+                    await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(UserSession.CurrentUserId, null, null, CardId);
+                    await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardMonster.Id);
                     if (cardMonster.Power >= CardPower)
                     {
                         double diffPower = cardMonster.Power - CardPower;
                         double updatedPower = currentPower + diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                     }
@@ -242,18 +242,18 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
                         double diffPower = CardPower - cardMonster.Power;
                         double updatedPower = currentPower - diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                     }
                 }
                 else
                 {
-                    await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(User.CurrentUserId, draggedCard.team_id, position, cardMonster.Id);
+                    await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardMonster.Id);
                     double updatedPower = currentPower + cardMonster.Power;
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, cardMonster.Power, 1);
                 }
@@ -262,15 +262,15 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
             {
                 if (!string.IsNullOrEmpty(CardId))
                 {
-                    await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(User.CurrentUserId, null, null, CardId);
-                    await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(User.CurrentUserId, draggedCard.team_id, position, cardMilitary.Id);
+                    await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(UserSession.CurrentUserId, null, null, CardId);
+                    await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardMilitary.Id);
                     if (cardMilitary.Power >= CardPower)
                     {
                         double diffPower = cardMilitary.Power - CardPower;
                         double updatedPower = currentPower + diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                     }
@@ -279,18 +279,18 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
                         double diffPower = CardPower - cardMilitary.Power;
                         double updatedPower = currentPower - diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                     }
                 }
                 else
                 {
-                    await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(User.CurrentUserId, draggedCard.team_id, position, cardMilitary.Id);
+                    await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardMilitary.Id);
                     double updatedPower = currentPower + cardMilitary.Power;
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, cardMilitary.Power, 1);
                 }
@@ -299,15 +299,15 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
             {
                 if (!string.IsNullOrEmpty(CardId))
                 {
-                    await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(User.CurrentUserId, null, null, CardId);
-                    await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(User.CurrentUserId, draggedCard.team_id, position, cardSpell.Id);
+                    await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(UserSession.CurrentUserId, null, null, CardId);
+                    await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardSpell.Id);
                     if (cardSpell.Power >= CardPower)
                     {
                         double diffPower = cardSpell.Power - CardPower;
                         double updatedPower = currentPower + diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                     }
@@ -316,18 +316,18 @@ public class CardDropHandler : MonoBehaviour, IDropHandler
                         double diffPower = CardPower - cardSpell.Power;
                         double updatedPower = currentPower - diffPower;
 
-                        await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                        User.CurrentUserPower = updatedPower;
+                        await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                        UserSession.CurrentUserPower = updatedPower;
 
                         FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                     }
                 }
                 else
                 {
-                    await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(User.CurrentUserId, draggedCard.team_id, position, cardSpell.Id);
+                    await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(UserSession.CurrentUserId, draggedCard.team_id, position, cardSpell.Id);
                     double updatedPower = currentPower + cardSpell.Power;
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, cardSpell.Power, 1);
                 }

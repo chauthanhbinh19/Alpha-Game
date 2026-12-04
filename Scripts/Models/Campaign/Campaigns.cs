@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Campaigns 
 {
-    public int Id { get; set; }
+    public string Id { get; set; }
     public string Chapter { get; set; }
     public string Type { get; set; }
     public string SubType { get; set; }
@@ -14,7 +14,7 @@ public class Campaigns
     public List<CampaignDetail> CampaignDetails { get; set; }
 
     // Constructor
-    public Campaigns(int id, string chapter, string type, string subType, string difficulty, int levelRequired, string description)
+    public Campaigns(string id, string chapter, string type, string subType, string difficulty, int levelRequired, string description)
     {
         this.Id = id;
         this.Chapter = chapter;
@@ -29,7 +29,7 @@ public class Campaigns
         CampaignDetails = new List<CampaignDetail>();
     }
     // Phương thức truy vấn các CampaignDetails của chiến dịch
-    public CampaignDetail GetCampaignDetailById(int detailId)
+    public CampaignDetail GetCampaignDetailById(string detailId)
     {
         return CampaignDetails.Find(detail => detail.Id == detailId);
     }

@@ -71,8 +71,8 @@ public class SignInHandler
             signInButton.onClick.AddListener(async () =>
             {
                 PlayClickSound();
-                await OnSignInClick();
-                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.SIGN_IN_SUCCESSFULLY);
+                if (await OnSignInClick())
+                    NotificationManager.Instance.ShowSuccessNotification(MessageConstants.SIGN_IN_SUCCESSFULLY);
             });
         }
 
@@ -102,7 +102,7 @@ public class SignInHandler
         }
     }
 
-    private async Task OnSignInClick()
+    private async Task<bool> OnSignInClick()
     {
         ClearErrors();
 
@@ -123,37 +123,46 @@ public class SignInHandler
             isValid = false;
         }
 
-        if (!isValid) return;
+        if (!isValid) return false;
 
         SetInteractable(false);
-
-        IUserRepository userRepository = new UserRepository();
-        AuthResult authResult = await UserService.Create().SignInWithUsernameAndPasswordAsync(username, password);
-
-        SetInteractable(true);
-
-        if (authResult.Success)
+        try
         {
-            Close();
+            AuthResult authResult = await UserService.Create()
+                .SignInWithUsernameAndPasswordAsync(username, password);
 
-            if (string.IsNullOrWhiteSpace(authResult.User.Name))
+            if (authResult != null && authResult.Success && authResult.User != null)
             {
-                AuthenticationManager.Instance.OpenCreateNamePanel(username, password);
+                Close();
+                AuthenticationManager.Instance.CheckLoggedIn();
+                return true;
             }
 
-            AuthenticationManager.Instance.CheckLoggedIn();
-        }
-        else
-        {
-            if (authResult.ErrorField != null && authResult.ErrorField.Equals(AppConstants.MainType.USERNAME))
+            if (authResult != null
+                && authResult.ErrorField != null
+                && authResult.ErrorField.Equals(AppConstants.MainType.USERNAME))
             {
                 if (errorUsernameText != null) errorUsernameText.text = authResult.ErrorMessage;
             }
-            else
+            else if (errorPasswordText != null)
             {
-                if (errorPasswordText != null) errorPasswordText.text = authResult.ErrorMessage;
+                errorPasswordText.text = authResult != null
+                    ? authResult.ErrorMessage
+                    : LocalizationManager.Get(MessageConstants.SERVER_ERROR);
             }
         }
+        catch (System.Exception exception)
+        {
+            Debug.LogError("[SignInHandler.OnSignInClick] " + exception);
+            if (errorPasswordText != null)
+                errorPasswordText.text = LocalizationManager.Get(MessageConstants.SERVER_ERROR);
+        }
+        finally
+        {
+            SetInteractable(true);
+        }
+
+        return false;
     }
 
     private void SetInteractable(bool state)

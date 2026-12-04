@@ -98,7 +98,7 @@ public class RobotsGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var robotGalleryService = RobotsGalleryService.Create();
-                    await robotGalleryService.UpdateStatusRobotGalleryAsync(User.CurrentUserId, robot.Id);
+                    await robotGalleryService.UpdateStatusRobotGalleryAsync(UserSession.CurrentUserId, robot.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -134,7 +134,7 @@ public class RobotsGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await RobotsGalleryService.Create().UpdateRobotGalleryPowerAsync(User.CurrentUserId, robot.Id);
+                    await RobotsGalleryService.Create().UpdateRobotGalleryPowerAsync(UserSession.CurrentUserId, robot.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

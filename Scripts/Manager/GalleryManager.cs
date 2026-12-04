@@ -418,7 +418,7 @@ public class GalleryManager : MonoBehaviour
 
         // Transform CurrencyPanel = mainMenuObject.transform.Find("DictionaryCards/Currency");
         // List<Currencies> currencies = new List<Currencies>();
-        // currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        // currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         // FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         searchButton.onClick.AddListener(() =>

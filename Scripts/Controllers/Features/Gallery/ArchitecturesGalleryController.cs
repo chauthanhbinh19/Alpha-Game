@@ -97,7 +97,7 @@ public class ArchitecturesGalleryController : MonoBehaviour
                 unlockButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await ArchitecturesGalleryService.Create().UpdateStatusArchitectureGalleryAsync(User.CurrentUserId, architecture.Id);
+                    await ArchitecturesGalleryService.Create().UpdateStatusArchitectureGalleryAsync(UserSession.CurrentUserId, architecture.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -133,7 +133,7 @@ public class ArchitecturesGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await ArchitecturesGalleryService.Create().UpdateArchitectureGalleryPowerAsync(User.CurrentUserId, architecture.Id);
+                    await ArchitecturesGalleryService.Create().UpdateArchitectureGalleryPowerAsync(UserSession.CurrentUserId, architecture.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

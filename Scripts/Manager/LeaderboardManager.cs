@@ -44,7 +44,7 @@ public class LeaderboardManager : MonoBehaviour
         Transform contentTransform = transform.Find("Scroll View/Viewport/Content");
         Transform personalTransform = transform.Find("Personal");
         Button closeButton = transform.Find("CloseButton").GetComponent<Button>();
-        closeButton.onClick.AddListener(async () =>
+        closeButton.onClick.AddListener(() =>
         {
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
             Destroy(currentObject);
@@ -57,7 +57,7 @@ public class LeaderboardManager : MonoBehaviour
         });
 
         var top100User = await UserService.Create().GetTop100LeaderboardAsync();
-        var userRank = await UserService.Create().GetUserRankAsync(User.CurrentUserId);
+        var userRank = await UserService.Create().GetUserRankAsync(UserSession.CurrentUserId);
 
         foreach (var user in top100User)
         {

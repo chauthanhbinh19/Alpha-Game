@@ -31,7 +31,7 @@ public class TradingManager : MonoBehaviour
     private string MainType;
     private TextMeshProUGUI TitleText;
     private string Search = "";
-    private string Type = AppConstants.Type.ALL;
+    // private string Type = AppConstants.Type.ALL;
     private string Rare = AppConstants.Rare.ALL;
     private string ObjectType = "";
 
@@ -164,7 +164,7 @@ public class TradingManager : MonoBehaviour
         Transform leftPanel = panelTransform.Find("Left Scroll View/Viewport/Content");
         Transform rightPanel = panelTransform.Find("Right Scroll View/Viewport/Content");
 
-        _currentTrading = await TradingsService.Create().GetTradingAsync(codeName, tradingType, User.CurrentUserId);
+        _currentTrading = await TradingsService.Create().GetTradingAsync(codeName, tradingType, UserSession.CurrentUserId);
         if (_currentTrading == null)
         {
             Debug.LogError($"Không tìm thấy Trading: {codeName} ({tradingType})");
@@ -557,11 +557,11 @@ public class TradingManager : MonoBehaviour
         else
         {
             var userGameItemCatalog = await service
-                .GetUserGameItemCatalogAsync(User.CurrentUserId, Search, ObjectType, Rare, PAGE_SIZE, Offset);
+                .GetUserGameItemCatalogAsync(UserSession.CurrentUserId, Search, ObjectType, Rare, PAGE_SIZE, Offset);
 
             if (userGameItemCatalog == null) return;
 
-            int total = await service.GetUserGameItemCatalogCountAsync(User.CurrentUserId, Search, ObjectType, Rare);
+            int total = await service.GetUserGameItemCatalogCountAsync(UserSession.CurrentUserId, Search, ObjectType, Rare);
 
             itemsToRender = userGameItemCatalog;
             TotalItems = total;
@@ -1280,7 +1280,7 @@ public class TradingManager : MonoBehaviour
             List<TradingInventoryItemDTO> producedItems = BuildProducedInventoryItems(_currentTrading, effectiveMultiplier);
 
             var result = await TradingsService.Create()
-                .ExecuteTradingAsync(User.CurrentUserId, tradingDto, requiredItems, producedItems);
+                .ExecuteTradingAsync(UserSession.CurrentUserId, tradingDto, requiredItems, producedItems);
 
             if (result != null && result.IsSuccess)
             {

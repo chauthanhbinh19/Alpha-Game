@@ -82,8 +82,8 @@ public class SignUpHandler
             signUpButton.onClick.AddListener(async () =>
             {
                 PlayClickSound();
-                await OnSignUpClick();
-                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.SIGN_UP_SUCCESSFULLY);
+                if (await OnSignUpClick())
+                    NotificationManager.Instance.ShowSuccessNotification(MessageConstants.SIGN_UP_SUCCESSFULLY);
             });
         }
 
@@ -112,7 +112,7 @@ public class SignUpHandler
         }
     }
 
-    private async Task OnSignUpClick()
+    private async Task<bool> OnSignUpClick()
     {
         ClearErrors();
 
@@ -184,45 +184,57 @@ public class SignUpHandler
         }
 
         // Nếu có bất kỳ lỗi Client-side nào thì dừng lại, không gọi Backend
-        if (hasError) return;
+        if (hasError) return false;
 
         // ==========================================
         // 2. GỌI SERVICE KHI DỮ LIỆU ĐÃ HỢP LỆ
         // ==========================================
         SetInteractable(false); // Khóa thao tác nút bấm tránh người dùng spam click
+        AuthResult result;
+        try
+        {
+            result = await UserService.Create().RegisterUserAsync(username, email, password);
+        }
+        catch (System.Exception exception)
+        {
+            Debug.LogError("[SignUpHandler.OnSignUpClick] " + exception);
+            if (errorUsernameText != null)
+                errorUsernameText.text = LocalizationManager.Get(MessageConstants.SERVER_ERROR);
+            return false;
+        }
+        finally
+        {
+            SetInteractable(true);
+        }
 
-        AuthResult result = await UserService.Create().RegisterUserAsync(username, email, password);
-
-        SetInteractable(true); // Mở lại tương tác UI
-
-        if (result.Success)
+        if (result != null && result.Success)
         {
             Debug.Log("Đăng ký thành công!");
-            // Chuyển sang màn hình SignIn
             AuthenticationManager.Instance.OpenSignInPanel();
-            Close();
+            return true;
         }
-        else
+
+        string errorMessage = result != null
+            ? result.ErrorMessage
+            : LocalizationManager.Get(MessageConstants.SERVER_ERROR);
+        if (result != null && result.ErrorField == AppConstants.MainType.USERNAME)
         {
-            // Hiển thị lỗi phản hồi từ Server lên đúng trường lỗi
-            if (result.ErrorField == AppConstants.MainType.USERNAME)
-            {
-                if (errorUsernameText != null) errorUsernameText.text = result.ErrorMessage;
-            }
-            else if (result.ErrorField == AppConstants.MainType.EMAIL)
-            {
-                if (errorEmailText != null) errorEmailText.text = result.ErrorMessage;
-            }
-            else if (result.ErrorField == AppConstants.MainType.PASSWORD)
-            {
-                if (errorPasswordText != null) errorPasswordText.text = result.ErrorMessage;
-            }
-            else
-            {
-                // Hiển thị thông báo lỗi chung vào vị trí Username
-                if (errorUsernameText != null) errorUsernameText.text = result.ErrorMessage;
-            }
+            if (errorUsernameText != null) errorUsernameText.text = errorMessage;
         }
+        else if (result != null && result.ErrorField == AppConstants.MainType.EMAIL)
+        {
+            if (errorEmailText != null) errorEmailText.text = errorMessage;
+        }
+        else if (result != null && result.ErrorField == AppConstants.MainType.PASSWORD)
+        {
+            if (errorPasswordText != null) errorPasswordText.text = errorMessage;
+        }
+        else if (errorUsernameText != null)
+        {
+            errorUsernameText.text = errorMessage;
+        }
+
+        return false;
     }
 
     private bool IsValidEmail(string email)

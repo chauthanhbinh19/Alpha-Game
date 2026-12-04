@@ -54,7 +54,7 @@ public class TrainsController : MonoBehaviour
             ButtonEvent.Instance.Close(MainPanel);
         });
 
-        var Trains = await TrainsService.Create().GetTrainsAsync(User.CurrentUserId, 1000, 0);
+        var Trains = await TrainsService.Create().GetTrainsAsync(UserSession.CurrentUserId, 1000, 0);
         CreateTrains(Trains, contentPanel);
     }
     public void CreateTrains(List<Trains> trains, Transform contentPanel)

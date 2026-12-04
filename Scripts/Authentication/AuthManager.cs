@@ -10,6 +10,11 @@ public static class AuthManager
         return AuthService.GetUserId();
     }
 
+    public static User GetAuthenticatedUser()
+    {
+        return AuthService.AuthenticatedUser;
+    }
+
     public static bool IsLoggedIn()
     {
         return AuthService.IsLoggedIn();

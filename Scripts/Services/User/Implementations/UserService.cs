@@ -163,6 +163,18 @@ public class UserService : IUserService
                 };
             }
 
+            string accountUnavailableReason;
+            if (!userCheck.IsAccountUsable(DateTime.UtcNow, out accountUnavailableReason))
+            {
+                return new AuthResult
+                {
+                    Success = false,
+                    ErrorField = "",
+                    ErrorMessage = accountUnavailableReason,
+                    User = null
+                };
+            }
+
             // 3. Thực hiện Lấy thông tin User từ DB
             User user = await _userRepository.SignInWithUsernameAndPasswordAsync(username, userCheck.Password);
             if (user == null)
@@ -176,10 +188,23 @@ public class UserService : IUserService
                 };
             }
 
+            if (!user.IsAccountUsable(DateTime.UtcNow, out accountUnavailableReason))
+            {
+                return new AuthResult
+                {
+                    Success = false,
+                    ErrorField = "",
+                    ErrorMessage = accountUnavailableReason,
+                    User = null
+                };
+            }
+
             // 4. Load thông tin phụ (Avatar, Border, Daily Checkin, Settings)
+            await _userRepository.RecordSuccessfulLoginAsync(user.Id);
+            user.LastLoginAt = DateTime.UtcNow;
             await LoadUserAdditionalDataAsync(user);
 
-            AuthService.SaveUserId(user.Id);
+            AuthService.SetAuthenticatedUser(user);
 
             return new AuthResult
             {
@@ -233,8 +258,23 @@ public class UserService : IUserService
                 };
             }
 
+            string accountUnavailableReason;
+            if (!user.IsAccountUsable(DateTime.UtcNow, out accountUnavailableReason))
+            {
+                return new AuthResult
+                {
+                    Success = false,
+                    ErrorField = "",
+                    ErrorMessage = accountUnavailableReason,
+                    User = null
+                };
+            }
+
             // 2. Load thông tin phụ, bao gồm settings của người chơi
+            await _userRepository.RecordSuccessfulLoginAsync(user.Id);
+            user.LastLoginAt = DateTime.UtcNow;
             await LoadUserAdditionalDataAsync(user);
+            AuthService.SetAuthenticatedUser(user);
 
             return new AuthResult
             {
@@ -273,8 +313,6 @@ public class UserService : IUserService
             Avatars avatar = await _userAvatarsService.GetUserAvatarByUsedAsync(user.Id);
             string avatarImagePath = avatar != null ? avatar.Image : "";
 
-            User.CurrentUserAvatar = avatarImagePath;
-            User.CurrentUserBorder = borderImagePath;
             user.Image = avatarImagePath;
             user.Border = borderImagePath;
         }
@@ -355,9 +393,6 @@ public class UserService : IUserService
         Avatars avatar = await _userAvatarsService.GetUserAvatarByUsedAsync(user.Id);
         string avatarImagePath = avatar.Image;
 
-        User.CurrentUserAvatar = avatarImagePath;
-        User.CurrentUserBorder = borderImagePath;
-
         user.Image = avatarImagePath;
         user.Border = borderImagePath;
 
@@ -367,12 +402,13 @@ public class UserService : IUserService
     public async Task UpdateUserNameAsync(string userId, string new_name)
     {
         await _userRepository.UpdateUserNameAsync(userId, new_name);
-        User.CurrentUserName = new_name;
+        UserSession.UpdateCurrentUserName(userId, new_name);
     }
 
     public async Task UpdateUserPowerAsync(string userId, double power)
     {
         await _userRepository.UpdateUserPowerAsync(userId, power);
+        UserSession.UpdateCurrentUserPower(userId, power);
     }
 
     public async Task CreateUserCurrencyAsync(string userId)

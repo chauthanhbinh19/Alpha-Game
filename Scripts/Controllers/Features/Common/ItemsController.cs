@@ -343,7 +343,7 @@ public class ItemsController : MonoBehaviour
             };
 
             // 2. Lấy dữ liệu Shop
-            ShopDTO shopDTO = await shopService.GetUserShopsAsync(User.CurrentUserId, shopRequestDTO);
+            ShopDTO shopDTO = await shopService.GetUserShopsAsync(UserSession.CurrentUserId, shopRequestDTO);
 
             // Kiểm tra null cả DTO lẫn ShopId
             if (shopDTO == null || string.IsNullOrEmpty(shopDTO.ShopId))
@@ -396,7 +396,7 @@ public class ItemsController : MonoBehaviour
         };
 
         // Lấy danh sách tiền tệ của Shop
-        List<Currencies> currencies = await ShopsService.Create().GetCurrenciesByShopAsync(User.CurrentUserId, shopRequestDTO);
+        List<Currencies> currencies = await ShopsService.Create().GetCurrenciesByShopAsync(UserSession.CurrentUserId, shopRequestDTO);
 
         if (currencies == null)
         {
@@ -632,7 +632,7 @@ public class ItemsController : MonoBehaviour
             // Khóa nút mua tránh spam bấm nhiều lần
             confirmButton.interactable = false;
 
-            string currentUserId = User.CurrentUserId; // Lấy ID người dùng hiện tại
+            string currentUserId = UserSession.CurrentUserId; // Lấy ID người dùng hiện tại
 
             // Gọi API mua thẻ Hero
             var resultData = await UserShopPurchaseService.Create().PurchaseObjectFromShop(currentUserId, shopDTO, currentQuantity);
@@ -674,7 +674,7 @@ public class ItemsController : MonoBehaviour
     public async Task CreateItemsTradeAsync(List<Items> items, Currencies currency, Transform currentContent, Transform currencyPanel, Transform popupPanel)
     {
         List<Currencies> currencies = new List<Currencies>();
-        var tempCurrency = await UserCurrenciesService.Create().GetUserCurrencyByIdAsync(User.CurrentUserId, currency.Id);
+        var tempCurrency = await UserCurrenciesService.Create().GetUserCurrencyByIdAsync(UserSession.CurrentUserId, currency.Id);
         currencies.Add(tempCurrency);
         FindObjectOfType<CurrenciesManager>().CreateCurrency(currencies, currencyPanel);
 
@@ -815,7 +815,7 @@ public class ItemsController : MonoBehaviour
         });
         maxButton.onClick.AddListener(async () =>
         {
-            Currencies userCurrency = userCurrency = await UserCurrenciesService.Create().GetUserCurrencyByIdAsync(User.CurrentUserId, currency.Id);
+            Currencies userCurrency = userCurrency = await UserCurrenciesService.Create().GetUserCurrencyByIdAsync(UserSession.CurrentUserId, currency.Id);
             int max = (int)(userCurrency.Quantity / price);
             price = originPrice * max;
             quantityText.text = max.ToString();
@@ -842,8 +842,8 @@ public class ItemsController : MonoBehaviour
 
             if (obj is Items item)
             {
-                await UserCurrenciesService.Create().UpdateUserCurrencyAsync(User.CurrentUserId, currency.Id, price);
-                bool success = await UserItemsService.Create().InsertUserItemAsync(User.CurrentUserId, item, quantity);
+                await UserCurrenciesService.Create().UpdateUserCurrencyAsync(UserSession.CurrentUserId, currency.Id, price);
+                bool success = await UserItemsService.Create().InsertUserItemAsync(UserSession.CurrentUserId, item, quantity);
                 if (!success)
                 {
                     allSuccess = false;
@@ -855,7 +855,7 @@ public class ItemsController : MonoBehaviour
                     string fileNameWithoutExtension = "";
                     // Transform CurrencyPanel = currentObject.transform.Find("DictionaryCards/Currency");
                     List<Currencies> currencies = new List<Currencies>();
-                    var tempCurrency = await UserCurrenciesService.Create().GetUserCurrencyByIdAsync(User.CurrentUserId, currency.Id);
+                    var tempCurrency = await UserCurrenciesService.Create().GetUserCurrencyByIdAsync(UserSession.CurrentUserId, currency.Id);
                     currencies.Add(tempCurrency);
                     fileNameWithoutExtension = ImageHelper.RemoveImageExtension(item.Image);
 

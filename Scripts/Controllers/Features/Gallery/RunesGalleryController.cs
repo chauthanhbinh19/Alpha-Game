@@ -98,7 +98,7 @@ public class RunesGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var runeGalleryService = RunesGalleryService.Create();
-                    await runeGalleryService.UpdateStatusRuneGalleryAsync(User.CurrentUserId, rune.Id);
+                    await runeGalleryService.UpdateStatusRuneGalleryAsync(UserSession.CurrentUserId, rune.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -134,7 +134,7 @@ public class RunesGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await RunesGalleryService.Create().UpdateRuneGalleryPowerAsync(User.CurrentUserId, rune.Id);
+                    await RunesGalleryService.Create().UpdateRuneGalleryPowerAsync(UserSession.CurrentUserId, rune.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

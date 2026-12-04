@@ -97,7 +97,7 @@ public class VehiclesGalleryController : MonoBehaviour
                 unlockButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await VehiclesGalleryService.Create().UpdateStatusVehicleGalleryAsync(User.CurrentUserId, vehicle.Id);
+                    await VehiclesGalleryService.Create().UpdateStatusVehicleGalleryAsync(UserSession.CurrentUserId, vehicle.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -133,7 +133,7 @@ public class VehiclesGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await VehiclesGalleryService.Create().UpdateVehicleGalleryPowerAsync(User.CurrentUserId, vehicle.Id);
+                    await VehiclesGalleryService.Create().UpdateVehicleGalleryPowerAsync(UserSession.CurrentUserId, vehicle.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

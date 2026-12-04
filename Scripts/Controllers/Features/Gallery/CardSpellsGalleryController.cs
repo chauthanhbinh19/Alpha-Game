@@ -100,7 +100,7 @@ public class CardSpellsGalleryController : MonoBehaviour
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 var spellGalleryService = CardSpellsGalleryService.Create();
-                await spellGalleryService.UpdateStatusCardSpellGalleryAsync(User.CurrentUserId, cardSpell.Id);
+                await spellGalleryService.UpdateStatusCardSpellGalleryAsync(UserSession.CurrentUserId, cardSpell.Id);
                 blockImage.gameObject.SetActive(false);
                 unlockButton.gameObject.SetActive(false);
                 image.color = Color.white;
@@ -136,7 +136,7 @@ public class CardSpellsGalleryController : MonoBehaviour
             upgradeButton.onClick.AddListener(async () =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                await CardSpellsGalleryService.Create().UpdateCardSpellGalleryPowerAsync(User.CurrentUserId, cardSpell.Id);
+                await CardSpellsGalleryService.Create().UpdateCardSpellGalleryPowerAsync(UserSession.CurrentUserId, cardSpell.Id);
                 NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
             });
         }

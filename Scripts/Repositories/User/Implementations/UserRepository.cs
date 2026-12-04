@@ -1,69 +1,33 @@
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using System.Globalization;
 using System.Threading.Tasks;
-using System.Data;
 using MySqlConnector;
-using UnityEditor.MemoryProfiler;
 
 public class UserRepository : IUserRepository
 {
     public async Task<User> GetUserByUsernameAsync(string username)
     {
-        string connectionString = DatabaseConfig.ConnectionString;
-        try
-        {
-            using (var connection = new MySqlConnection(connectionString))
-            {
-                await connection.OpenAsync();
-                string sql = "SELECT * FROM users WHERE username = @username LIMIT 1";
-                using (var cmd = new MySqlCommand(sql, connection))
-                {
-                    cmd.Parameters.AddWithValue("@username", username);
-                    using (var reader = await cmd.ExecuteReaderAsync())
-                    {
-                        if (!await reader.ReadAsync()) return null;
-
-                        return new User
-                        {
-                            Id = reader["id"] != DBNull.Value ? reader["id"].ToString() : "",
-                            Name = reader["name"] != DBNull.Value ? reader["name"].ToString() : "",
-                            Username = reader["username"] != DBNull.Value ? reader["username"].ToString() : "",
-                            Password = reader["password"] != DBNull.Value ? reader["password"].ToString() : "",
-                            Level = reader["level"] != DBNull.Value ? Convert.ToInt32(reader["level"]) : 1,
-                            Vip = reader["vip"] != DBNull.Value ? Convert.ToInt32(reader["vip"]) : 0,
-                            Power = reader["power"] != DBNull.Value ? Convert.ToDouble(reader["power"]) : 0,
-                            Experiment = reader["experience"] != DBNull.Value ? Convert.ToDouble(reader["experience"]) : 0,
-                            Image = "",
-                            Border = ""
-                        };
-                    }
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            Debug.LogError($"[GetUserByUsername Exception]: {ex.Message}");
-            return null;
-        }
+        return await GetUserByQueryAsync(
+            "SELECT * FROM users WHERE username = @value LIMIT 1",
+            username,
+            "GetUserByUsername");
     }
+
     public async Task<AuthResult> RegisterUserAsync(string username, string email, string password)
     {
-        string connectionString = DatabaseConfig.ConnectionString;
-
         try
         {
-            using (var connection = new MySqlConnection(connectionString))
+            using (var connection = new MySqlConnection(DatabaseConfig.ConnectionString))
             {
                 await connection.OpenAsync();
 
-                // 1. Kiểm tra Username hoặc Email đã tồn tại chưa
-                string checkSQL = "SELECT username, email FROM Users WHERE username = @username OR email = @email LIMIT 1";
-                using (var checkCommand = new MySqlCommand(checkSQL, connection))
+                const string checkSql = "SELECT username, email FROM users WHERE username = @username OR email = @email LIMIT 1";
+                using (var checkCommand = new MySqlCommand(checkSql, connection))
                 {
                     checkCommand.Parameters.AddWithValue("@username", username);
-                    checkCommand.Parameters.AddWithValue("@email", email ?? "");
+                    checkCommand.Parameters.AddWithValue("@email", email);
 
                     using (var reader = await checkCommand.ExecuteReaderAsync())
                     {
@@ -72,20 +36,18 @@ public class UserRepository : IUserRepository
                             string existingUsername = reader.GetStringSafe("username");
                             string existingEmail = reader.GetStringSafe("email");
 
-                            // Trùng Username
                             if (existingUsername.Equals(username, StringComparison.OrdinalIgnoreCase))
                             {
                                 return new AuthResult
                                 {
                                     Success = false,
                                     ErrorField = AppConstants.MainType.USERNAME,
-                                    ErrorMessage = MessageConstants.USERNAME_ALREADY_EXIST, // Hoặc "Tên đăng nhập đã tồn tại!"
+                                    ErrorMessage = MessageConstants.USERNAME_ALREADY_EXIST,
                                     User = null
                                 };
                             }
 
-                            // Trùng Email
-                            if (!string.IsNullOrEmpty(email) && existingEmail.Equals(email, StringComparison.OrdinalIgnoreCase))
+                            if (existingEmail.Equals(email, StringComparison.OrdinalIgnoreCase))
                             {
                                 return new AuthResult
                                 {
@@ -99,52 +61,67 @@ public class UserRepository : IUserRepository
                     }
                 }
 
-                // 2. Insert User mới vào Database
-                string userId = DateTime.Now.Ticks.ToString();
-                string insertSQL = @"
-                    INSERT INTO Users (id, username, email, password, name, level, experience, vip, power) 
-                    VALUES (@id, @username, @email, @password, @name, @level, @experience, @vip, @power)";
+                string userId = Guid.NewGuid().ToString("N");
+                const string insertSql = @"
+                    INSERT INTO users (id, username, email, password, name, role_id)
+                    SELECT @id, @username, @email, @password, @name, r.id
+                    FROM roles r
+                    WHERE r.name = @roleName AND r.scope = 'player'
+                    LIMIT 1";
 
-                using (var insertCommand = new MySqlCommand(insertSQL, connection))
+                using (var insertCommand = new MySqlCommand(insertSql, connection))
                 {
                     insertCommand.Parameters.AddWithValue("@id", userId);
                     insertCommand.Parameters.AddWithValue("@username", username);
-                    insertCommand.Parameters.AddWithValue("@email", email ?? "");
+                    insertCommand.Parameters.AddWithValue("@email", email);
                     insertCommand.Parameters.AddWithValue("@password", password);
                     insertCommand.Parameters.AddWithValue("@name", "");
-                    insertCommand.Parameters.AddWithValue("@level", 1);
-                    insertCommand.Parameters.AddWithValue("@experience", 0);
-                    insertCommand.Parameters.AddWithValue("@vip", 0);
-                    insertCommand.Parameters.AddWithValue("@power", 0);
+                    insertCommand.Parameters.AddWithValue("@roleName", Game.Core.Permissions.Roles.PLAYER);
 
-                    await insertCommand.ExecuteNonQueryAsync();
-                    Debug.Log($"User [{username}] registered successfully with ID: {userId}");
-
-                    User newUser = new User
+                    int insertedRows = await insertCommand.ExecuteNonQueryAsync();
+                    if (insertedRows != 1)
                     {
-                        Id = userId,
-                        Username = username,
-                        Name = "",
-                        Level = 1,
-                        Power = 0
-                    };
+                        return new AuthResult
+                        {
+                            Success = false,
+                            ErrorField = "",
+                            ErrorMessage = "Không tìm thấy role người chơi mặc định trong cơ sở dữ liệu.",
+                            User = null
+                        };
+                    }
+                }
 
+                User newUser = await GetUserByQueryAsync(
+                    "SELECT * FROM users WHERE id = @value LIMIT 1",
+                    userId,
+                    "RegisterUser");
+
+                if (newUser == null)
+                {
                     return new AuthResult
                     {
-                        Success = true,
+                        Success = false,
                         ErrorField = "",
-                        ErrorMessage = "",
-                        User = newUser
+                        ErrorMessage = "Tạo tài khoản thành công nhưng không thể tải hồ sơ người dùng.",
+                        User = null
                     };
                 }
+
+                Debug.Log($"User [{username}] registered successfully with ID: {userId}");
+                return new AuthResult
+                {
+                    Success = true,
+                    ErrorField = "",
+                    ErrorMessage = "",
+                    User = newUser
+                };
             }
         }
         catch (MySqlException ex)
         {
-            // Bắt lỗi Unique Index trong MySQL (Mã lỗi 1062)
             if (ex.Number == 1062)
             {
-                if (ex.Message.Contains("username"))
+                if (ex.Message.IndexOf("username", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
                     return new AuthResult
                     {
@@ -155,13 +132,16 @@ public class UserRepository : IUserRepository
                     };
                 }
 
-                return new AuthResult
+                if (ex.Message.IndexOf("email", StringComparison.OrdinalIgnoreCase) >= 0)
                 {
-                    Success = false,
-                    ErrorField = AppConstants.MainType.EMAIL,
-                    ErrorMessage = "Email đã được sử dụng!",
-                    User = null
-                };
+                    return new AuthResult
+                    {
+                        Success = false,
+                        ErrorField = AppConstants.MainType.EMAIL,
+                        ErrorMessage = MessageConstants.EMAIL_ALREADY_EXIST,
+                        User = null
+                    };
+                }
             }
 
             Debug.LogError($"[Register MySqlException]: {ex.Message}");
@@ -185,192 +165,256 @@ public class UserRepository : IUserRepository
             };
         }
     }
+
     public async Task<User> SignInWithUsernameAndPasswordAsync(string username, string password)
     {
-        if (string.IsNullOrEmpty(username)) username = User.SavedUsername;
-
-        string connectionString = DatabaseConfig.ConnectionString;
-
-        try
-        {
-            using (var connection = new MySqlConnection(connectionString))
-            {
-                await connection.OpenAsync();
-
-                string selectSQL = "SELECT * FROM users WHERE username = @username LIMIT 1";
-                using (var selectCommand = new MySqlCommand(selectSQL, connection))
-                {
-                    selectCommand.Parameters.AddWithValue("@username", username);
-
-                    using (var reader = await selectCommand.ExecuteReaderAsync())
-                    {
-                        if (!await reader.ReadAsync()) return null;
-
-                        User user = new User
-                        {
-                            Id = reader["id"] != DBNull.Value ? reader["id"].ToString() : "",
-                            Name = reader["name"] != DBNull.Value ? reader["name"].ToString() : "",
-                            Username = reader["username"] != DBNull.Value ? reader["username"].ToString() : "",
-                            Password = reader["password"] != DBNull.Value ? reader["password"].ToString() : "",
-                            Level = reader["level"] != DBNull.Value ? Convert.ToInt32(reader["level"]) : 1,
-                            Vip = reader["vip"] != DBNull.Value ? Convert.ToInt32(reader["vip"]) : 0,
-                            Power = reader["power"] != DBNull.Value ? Convert.ToDouble(reader["power"]) : 0,
-                            Experiment = reader["experience"] != DBNull.Value ? Convert.ToDouble(reader["experience"]) : 0,
-                            Image = "",
-                            Border = ""
-                        };
-
-                        // Cập nhật Cache Static
-                        User.CurrentUserId = user.Id;
-                        User.CurrentUserName = user.Name;
-                        User.SavedUsername = user.Username;
-                        User.SavedPassword = user.Password;
-                        User.CurrentUserLevel = user.Level;
-                        User.CurrentUserPower = user.Power;
-
-                        return user;
-                    }
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            Debug.LogError($"[SignInWithUsernameAndPassword Exception]: {ex.Message}");
-            return null;
-        }
+        return await GetUserByQueryAsync(
+            "SELECT * FROM users WHERE username = @value LIMIT 1",
+            username,
+            "SignInWithUsernameAndPassword");
     }
+
     public async Task<User> SignInWithoutUsernameAndPasswordAsync(string userId)
     {
         if (string.IsNullOrEmpty(userId)) return null;
+        return await GetUserByQueryAsync(
+            "SELECT * FROM users WHERE id = @value LIMIT 1",
+            userId,
+            "SignInWithoutUsernameAndPassword");
+    }
 
-        string connectionString = DatabaseConfig.ConnectionString;
-
-        try
+    public async Task<User> GetUserByIdAsync(string Id)
+    {
+        using (var connection = new MySqlConnection(DatabaseConfig.ConnectionString))
         {
-            using (var connection = new MySqlConnection(connectionString))
+            await connection.OpenAsync();
+            User user;
+            using (var command = new MySqlCommand("SELECT * FROM users WHERE id = @id LIMIT 1", connection))
             {
-                await connection.OpenAsync();
-
-                string selectSQL = "SELECT * FROM users WHERE id = @id LIMIT 1";
-                using (var selectCommand = new MySqlCommand(selectSQL, connection))
+                command.Parameters.AddWithValue("@id", Id);
+                using (var reader = await command.ExecuteReaderAsync())
                 {
-                    selectCommand.Parameters.AddWithValue("@id", userId);
+                    if (!await reader.ReadAsync())
+                        return null;
+                    user = MapUser(reader);
+                }
+            }
 
-                    using (var reader = await selectCommand.ExecuteReaderAsync())
+            await LoadRoleAndPermissionsAsync(connection, user);
+            user.Power = await TeamsService.Create().GetTeamsPowerAsync(Id);
+
+            const string currencySql = @"
+                SELECT c.image, c.name, uc.currency_id, uc.quantity
+                FROM user_currencies uc
+                JOIN currencies c ON uc.currency_id = c.id
+                WHERE uc.user_id = @userId";
+            using (var currencyCommand = new MySqlCommand(currencySql, connection))
+            {
+                currencyCommand.Parameters.AddWithValue("@userId", user.Id);
+                using (var reader = await currencyCommand.ExecuteReaderAsync())
+                {
+                    while (await reader.ReadAsync())
                     {
-                        if (!await reader.ReadAsync()) return null;
-
-                        User user = new User
+                        user.Currencies.Add(new Currencies
                         {
-                            Id = reader["id"] != DBNull.Value ? reader["id"].ToString() : "",
-                            Name = reader["name"] != DBNull.Value ? reader["name"].ToString() : "",
-                            Username = reader["username"] != DBNull.Value ? reader["username"].ToString() : "",
-                            Password = reader["password"] != DBNull.Value ? reader["password"].ToString() : "",
-                            Level = reader["level"] != DBNull.Value ? Convert.ToInt32(reader["level"]) : 1,
-                            Vip = reader["vip"] != DBNull.Value ? Convert.ToInt32(reader["vip"]) : 0,
-                            Power = reader["power"] != DBNull.Value ? Convert.ToDouble(reader["power"]) : 0,
-                            Experiment = reader["experience"] != DBNull.Value ? Convert.ToDouble(reader["experience"]) : 0,
-                            Image = "",
-                            Border = ""
-                        };
-
-                        // Cập nhật Cache Static
-                        User.CurrentUserId = user.Id;
-                        User.CurrentUserName = user.Name;
-                        User.SavedUsername = user.Username;
-                        User.SavedPassword = user.Password;
-                        User.CurrentUserLevel = user.Level;
-                        User.CurrentUserPower = user.Power;
-
-                        return user;
+                            Id = reader.GetStringSafe("currency_id"),
+                            Name = reader.GetStringSafe("name"),
+                            Image = reader.GetStringSafe("image"),
+                            Quantity = reader.GetIntSafe("quantity")
+                        });
                     }
                 }
+            }
+
+            return user;
+        }
+    }
+
+    private async Task<User> GetUserByQueryAsync(string sql, string value, string operation)
+    {
+        try
+        {
+            using (var connection = new MySqlConnection(DatabaseConfig.ConnectionString))
+            {
+                await connection.OpenAsync();
+                User user;
+                using (var command = new MySqlCommand(sql, connection))
+                {
+                    command.Parameters.AddWithValue("@value", value);
+                    using (var reader = await command.ExecuteReaderAsync())
+                    {
+                        if (!await reader.ReadAsync())
+                            return null;
+                        user = MapUser(reader);
+                    }
+                }
+
+                await LoadRoleAndPermissionsAsync(connection, user);
+                return user;
             }
         }
         catch (Exception ex)
         {
-            Debug.LogError($"[SignInWithoutUsernameAndPassword Exception]: {ex.Message}");
+            Debug.LogError($"[{operation} Exception]: {ex.Message}");
             return null;
         }
     }
-    public async Task<User> GetUserByIdAsync(string Id)
+
+    private static User MapUser(MySqlDataReader reader)
     {
-        string connectionString = DatabaseConfig.ConnectionString;
+        string status = reader.GetStringSafe("status");
+        UserStatus parsedStatus;
+        if (!Enum.TryParse(status, true, out parsedStatus))
+            parsedStatus = UserStatus.Pending;
 
-        using (var connection = new MySqlConnection(connectionString))
+        return new User
         {
-            await connection.OpenAsync(); // mở kết nối async
+            Id = reader.GetStringSafe("id"),
+            Email = reader.GetStringSafe("email"),
+            Username = reader.GetStringSafe("username"),
+            Password = reader.GetStringSafe("password"),
+            Name = reader.GetStringSafe("name"),
+            Level = reader.GetIntSafe("level"),
+            Experience = reader.GetDoubleSafe("experience"),
+            Vip = reader.GetIntSafe("vip"),
+            Power = reader.GetDoubleSafe("power"),
+            Birthdate = GetNullableDateTime(reader, "birthdate"),
+            RoleId = reader.GetIntSafe("role_id"),
+            Status = parsedStatus,
+            LockedReason = GetNullableString(reader, "locked_reason"),
+            LockedUntil = GetNullableDateTime(reader, "locked_until"),
+            EmailVerifiedAt = GetNullableDateTime(reader, "email_verified_at"),
+            PhoneVerifiedAt = GetNullableDateTime(reader, "phone_verified_at"),
+            GoogleId = GetNullableString(reader, "google_id"),
+            LastLoginAt = GetNullableDateTime(reader, "last_login_at"),
+            LastLoginIp = GetNullableString(reader, "last_login_ip"),
+            LikeCount = Convert.ToUInt64(reader["like_count"], CultureInfo.InvariantCulture),
+            CreatedAt = GetDateTime(reader, "created_at"),
+            UpdatedAt = GetDateTime(reader, "updated_at"),
+            IsDeleted = reader.GetBoolSafe("is_deleted"),
+            IsActive = reader.GetBoolSafe("is_active"),
+            Image = "",
+            Border = ""
+        };
+    }
 
-            // --- Lấy thông tin user ---
-            string selectSQL = "SELECT * FROM Users WHERE id=@id";
-            using (var selectCommand = new MySqlCommand(selectSQL, connection))
+    private static async Task LoadRoleAndPermissionsAsync(MySqlConnection connection, User user)
+    {
+        const string roleSql = @"
+            SELECT id, name, display_name, description, scope, level, is_system, created_at, updated_at
+            FROM roles
+            WHERE id = @roleId
+            LIMIT 1";
+        using (var command = new MySqlCommand(roleSql, connection))
+        {
+            command.Parameters.AddWithValue("@roleId", user.RoleId);
+            using (var reader = await command.ExecuteReaderAsync())
             {
-                selectCommand.Parameters.AddWithValue("@id", Id);
+                if (!await reader.ReadAsync())
+                    return;
 
-                using (var reader = await selectCommand.ExecuteReaderAsync())
+                string scope = reader.GetStringSafe("scope");
+                user.Role = new Roles
                 {
-                    if (!await reader.ReadAsync())
-                        return null; // không tìm thấy user
+                    Id = reader.GetIntSafe("id"),
+                    Name = reader.GetStringSafe("name"),
+                    DisplayName = GetNullableString(reader, "display_name"),
+                    Description = GetNullableString(reader, "description"),
+                    Scope = string.Equals(scope, "admin", StringComparison.OrdinalIgnoreCase)
+                        ? RoleScope.Admin
+                        : RoleScope.Player,
+                    Level = reader.GetIntSafe("level"),
+                    IsSystem = reader.GetBoolSafe("is_system"),
+                    CreatedAt = GetDateTime(reader, "created_at"),
+                    UpdatedAt = GetDateTime(reader, "updated_at")
+                };
+            }
+        }
 
-                    string userId = reader.GetStringSafe("id");
-                    string Name = reader.GetStringSafe("name");
-                    string username = reader.GetStringSafe("username");
-                    string password = reader.GetStringSafe("password");
-                    int Level = reader.GetIntSafe("level");
-                    int Vip = reader.GetIntSafe("vip");
-                    double Experiment = reader.GetDoubleSafe("experience");
-
-                    double Power = await TeamsService.Create().GetTeamsPowerAsync(Id);
-
-                    reader.Close(); // đóng reader trước khi truy vấn khác
-
-                    // --- Lấy thông tin user_currencies ---
-                    string currencyQuery = @"SELECT c.image, c.name, uc.currency_id, uc.quantity 
-                                         FROM user_currencies uc
-                                         JOIN currencies c ON uc.currency_id = c.id
-                                         WHERE uc.user_id = @userId";
-
-                    using (var currencyCommand = new MySqlCommand(currencyQuery, connection))
+        const string permissionsSql = @"
+            SELECT
+                rp.id AS role_permission_id,
+                rp.role_id,
+                rp.permission_id,
+                rp.created_at AS role_permission_created_at,
+                p.id AS permission_id_value,
+                p.code,
+                p.module,
+                p.description AS permission_description,
+                p.created_at AS permission_created_at,
+                p.updated_at AS permission_updated_at
+            FROM role_permissions rp
+            INNER JOIN permissions p ON p.id = rp.permission_id
+            WHERE rp.role_id = @roleId";
+        using (var command = new MySqlCommand(permissionsSql, connection))
+        {
+            command.Parameters.AddWithValue("@roleId", user.RoleId);
+            using (var reader = await command.ExecuteReaderAsync())
+            {
+                while (await reader.ReadAsync())
+                {
+                    var permission = new Permission
                     {
-                        currencyCommand.Parameters.AddWithValue("@userId", userId);
+                        Id = reader.GetIntSafe("permission_id_value"),
+                        Code = reader.GetStringSafe("code"),
+                        Module = reader.GetStringSafe("module"),
+                        Description = GetNullableString(reader, "permission_description"),
+                        CreatedAt = GetDateTime(reader, "permission_created_at"),
+                        UpdatedAt = GetDateTime(reader, "permission_updated_at")
+                    };
+                    var rolePermission = new RolePermissions
+                    {
+                        Id = reader.GetIntSafe("role_permission_id"),
+                        RoleId = reader.GetIntSafe("role_id"),
+                        PermissionId = reader.GetIntSafe("permission_id"),
+                        CreatedAt = GetDateTime(reader, "role_permission_created_at")
+                    };
 
-                        using (var currencyReader = await currencyCommand.ExecuteReaderAsync())
-                        {
-                            var currencies = new List<Currencies>();
-                            while (await currencyReader.ReadAsync())
-                            {
-                                currencies.Add(new Currencies
-                                {
-                                    Id = currencyReader.GetStringSafe("currency_id"),
-                                    Name = currencyReader.GetStringSafe("name"),
-                                    Image = currencyReader.GetStringSafe("image"),
-                                    Quantity = currencyReader.GetIntSafe("quantity")
-                                });
-                            }
-
-                            // --- Tạo object user ---
-                            var user = new User
-                            {
-                                Id = userId,
-                                Name = Name,
-                                Username = username,
-                                Password = password,
-                                Level = Level,
-                                Vip = Vip,
-                                Experiment = Experiment,
-                                Power = Power,
-                                Image = "",
-                                Border = "",
-                                Currencies = currencies
-                            };
-
-                            return user;
-                        }
-                    }
+                    permission.RolePermissions.Add(rolePermission);
+                    user.Role.Permissions.Add(permission);
+                    user.Role.RolePermissions.Add(rolePermission);
+                    user.EffectivePermissions.Add(permission.QualifiedCode);
                 }
             }
         }
+
+        user.PermissionsLoaded = true;
     }
+
+    public async Task RecordSuccessfulLoginAsync(string userId)
+    {
+        using (var connection = new MySqlConnection(DatabaseConfig.ConnectionString))
+        {
+            await connection.OpenAsync();
+            const string sql = "UPDATE users SET last_login_at = UTC_TIMESTAMP() WHERE id = @userId";
+            using (var command = new MySqlCommand(sql, connection))
+            {
+                command.Parameters.AddWithValue("@userId", userId);
+                await command.ExecuteNonQueryAsync();
+            }
+        }
+    }
+
+    private static string GetNullableString(MySqlDataReader reader, string column)
+    {
+        int ordinal = reader.GetOrdinal(column);
+        return reader.IsDBNull(ordinal) ? null : Convert.ToString(reader.GetValue(ordinal), CultureInfo.InvariantCulture);
+    }
+
+    private static DateTime? GetNullableDateTime(MySqlDataReader reader, string column)
+    {
+        int ordinal = reader.GetOrdinal(column);
+        return reader.IsDBNull(ordinal)
+            ? (DateTime?)null
+            : Convert.ToDateTime(reader.GetValue(ordinal), CultureInfo.InvariantCulture);
+    }
+
+    private static DateTime GetDateTime(MySqlDataReader reader, string column)
+    {
+        DateTime? value = GetNullableDateTime(reader, column);
+        return value ?? DateTime.MinValue;
+    }
+
     public async Task UpdateUserNameAsync(string userId, string new_name)
     {
         string connectionString = DatabaseConfig.ConnectionString;

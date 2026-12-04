@@ -96,8 +96,8 @@ public class ArenaManager : MonoBehaviour
         Transform arenaSlotGroup = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
         TextMeshProUGUI rankText = transform.Find("DictionaryCards/RankText").GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI rankPointText = transform.Find("DictionaryCards/RankPointText").GetComponent<TextMeshProUGUI>();
-        Texture avatarTexture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(User.CurrentUserAvatar)}");
-        Texture borderTexture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(User.CurrentUserBorder)}");
+        Texture avatarTexture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(UserSession.CurrentUserAvatar)}");
+        Texture borderTexture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(UserSession.CurrentUserBorder)}");
         avatarImage.texture = avatarTexture;
         borderImage.texture = borderTexture;
         Button closeButton = transform.Find("DictionaryCards/CloseButton").GetComponent<Button>();
@@ -117,14 +117,14 @@ public class ArenaManager : MonoBehaviour
         IArenaRepository arenaRepository = new ArenaRepository();
         ArenaService arenaService = new ArenaService(arenaRepository);
         string arena_id = await arenaService.GetArenaModeIdAsync(type);
-        int rank_point = await arenaService.GetArenaParticipantPointAsync(User.CurrentUserId, arena_id);
+        int rank_point = await arenaService.GetArenaParticipantPointAsync(UserSession.CurrentUserId, arena_id);
         rankPointText.text = rank_point.ToString();
 
         //Lấy xếp hạng của người chơi
         var rankings = await arenaService.GetArenaParticipantByRankingAsync(arena_id);
         foreach (var pair in rankings)
         {
-            if (pair.Key.Equals(User.CurrentUserId))
+            if (pair.Key.Equals(UserSession.CurrentUserId))
             {
                 // Nếu là người chơi hiện tại, hiển thị thông tin cá nhân
                 avatarImage.texture = avatarTexture;
@@ -144,8 +144,8 @@ public class ArenaManager : MonoBehaviour
                 
                 RawImage arenaAvatarImage = arenaSlotTransform.Find("AvatarImage").GetComponent<RawImage>();
                 RawImage arenaBorderImage = arenaSlotTransform.Find("BorderImage").GetComponent<RawImage>();
-                Texture arenaAvatarTexture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(User.CurrentUserAvatar)}");
-                Texture arenaBorderTexture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(User.CurrentUserBorder)}");
+                Texture arenaAvatarTexture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(UserSession.CurrentUserAvatar)}");
+                Texture arenaBorderTexture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(UserSession.CurrentUserBorder)}");
                 arenaAvatarImage.texture = arenaAvatarTexture;
                 arenaBorderImage.texture = arenaBorderTexture;
                 TextMeshProUGUI arenaRankText = arenaSlotTransform.Find("RankText").GetComponent<TextMeshProUGUI>();

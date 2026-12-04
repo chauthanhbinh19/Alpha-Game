@@ -98,7 +98,7 @@ public class EquipmentsGalleryController : MonoBehaviour
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 var equipmentGalleryService = EquipmentsGalleryService.Create();
-                await equipmentGalleryService.UpdateStatusEquipmentGalleryAsync(User.CurrentUserId, equipment.Id);
+                await equipmentGalleryService.UpdateStatusEquipmentGalleryAsync(UserSession.CurrentUserId, equipment.Id);
                 blockImage.gameObject.SetActive(false);
                 unlockButton.gameObject.SetActive(false);
                 image.color = Color.white;
@@ -134,7 +134,7 @@ public class EquipmentsGalleryController : MonoBehaviour
             upgradeButton.onClick.AddListener(async () =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                await EquipmentsGalleryService.Create().UpdateEquipmentGalleryPowerAsync(User.CurrentUserId, equipment.Id);
+                await EquipmentsGalleryService.Create().UpdateEquipmentGalleryPowerAsync(UserSession.CurrentUserId, equipment.Id);
                 NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
             });
         }

@@ -205,7 +205,7 @@ public class PaymentController : MonoBehaviour
         mainImage.texture = currencyTexture;
 
         // 1. Sinh Idempotency Key CỐ ĐỊNH cho duy nhất phiên mở Popup này
-        string popupIdempotencyKey = $"REQ_{User.CurrentUserId}_{shopPackageModel.PackageId}_{Guid.NewGuid()}";
+        string popupIdempotencyKey = $"REQ_{UserSession.CurrentUserId}_{shopPackageModel.PackageId}_{Guid.NewGuid()}";
 
         closeButton.onClick.AddListener(() =>
         {
@@ -225,7 +225,7 @@ public class PaymentController : MonoBehaviour
             {
                 // 3. Gọi Service xử lý nạp tiền với popupIdempotencyKey cố định
                 TopupResponseDTO response = await PaymentService.Create().ProcessPackagePaymentAsync(
-                    userId: User.CurrentUserId,
+                    userId: UserSession.CurrentUserId,
                     package: shopPackageModel,
                     idempotencyKey: popupIdempotencyKey
                 );

@@ -101,7 +101,7 @@ public class ArtworksGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var artworkGalleryService = ArtworksGalleryService.Create();
-                    await artworkGalleryService.UpdateStatusArtworkGalleryAsync(User.CurrentUserId, artwork.Id);
+                    await artworkGalleryService.UpdateStatusArtworkGalleryAsync(UserSession.CurrentUserId, artwork.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -137,7 +137,7 @@ public class ArtworksGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await ArtworksGalleryService.Create().UpdateArtworkGalleryPowerAsync(User.CurrentUserId, artwork.Id);
+                    await ArtworksGalleryService.Create().UpdateArtworkGalleryPowerAsync(UserSession.CurrentUserId, artwork.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

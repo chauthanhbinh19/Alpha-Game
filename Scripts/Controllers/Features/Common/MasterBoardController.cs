@@ -73,7 +73,7 @@ public class MasterBoardController : MonoBehaviour
                     mainType = name;
                     UIManager.Instance.ChangeButtonBackground(button, ImageConstants.Button.TAB_BUTTON_AFTER_CLICK_URL);
                     // mainId = cardHeroes.id;
-                    List<MasterBoard> masterBoards = await UserMasterBoardService.Create().GetUserMasterBoardAsync(User.CurrentUserId, name);
+                    List<MasterBoard> masterBoards = await UserMasterBoardService.Create().GetUserMasterBoardAsync(UserSession.CurrentUserId, name);
                     CreateMasterBoardUI(masterBoards);
                 }
                 else
@@ -102,7 +102,7 @@ public class MasterBoardController : MonoBehaviour
         Content.GetComponent<RectTransform>().anchoredPosition = Vector2.zero;
 
         // mainId = cardHeroes.id;
-        List<MasterBoard> masterBoards = await UserMasterBoardService.Create().GetUserMasterBoardAsync(User.CurrentUserId, type);
+        List<MasterBoard> masterBoards = await UserMasterBoardService.Create().GetUserMasterBoardAsync(UserSession.CurrentUserId, type);
         CreateMasterBoardUI(masterBoards);
     }
     public void CreateMasterBoardUI(List<MasterBoard> masterBoards)
@@ -161,7 +161,7 @@ public class MasterBoardController : MonoBehaviour
         mainImage.color = Color.white;
 
         RawImage materialImage = popup.transform.Find("Material/MaterialImage").GetComponent<RawImage>();
-        Items items = await UserItemsService.Create().GetUserItemByNameAsync(User.CurrentUserId, "Attack Amulet");
+        Items items = await UserItemsService.Create().GetUserItemByNameAsync(UserSession.CurrentUserId, "Attack Amulet");
         string fileNameWithoutExtension = items.Image.Split('.')[0];
         Texture materialTexture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
         materialImage.texture = materialTexture;
@@ -179,11 +179,11 @@ public class MasterBoardController : MonoBehaviour
                 if (items.Quantity >= materialQuantity)
                 {
                     items.Quantity = items.Quantity - materialQuantity;
-                    await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, items);
+                    await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, items);
                     // newanimeStats = EnhanceAnimeStats(animeStats, 1);
-                    // double currentPower = teamsService.GetTeamsPower(User.CurrentUserId);
-                    await UserMasterBoardService.Create().InsertUserMasterBoardAsync(User.CurrentUserId, masterBoard);
-                    // double newPower = teamsService.GetTeamsPower(User.CurrentUserId);
+                    // double currentPower = teamsService.GetTeamsPower(UserSession.CurrentUserId);
+                    await UserMasterBoardService.Create().InsertUserMasterBoardAsync(UserSession.CurrentUserId, masterBoard);
+                    // double newPower = teamsService.GetTeamsPower(UserSession.CurrentUserId);
                     // FindObjectOfType<Power>().ShowPower(currentPower, newPower - currentPower, 1);
                     Destroy(popup);
                     await CreateMasterBoardAsync(currentObject);
@@ -198,12 +198,12 @@ public class MasterBoardController : MonoBehaviour
                 if (items.Quantity >= materialQuantity)
                 {
                     items.Quantity = items.Quantity - materialQuantity;
-                    await UserItemsService.Create().UpdateUserItemQuantityAsync(User.CurrentUserId, items);
+                    await UserItemsService.Create().UpdateUserItemQuantityAsync(UserSession.CurrentUserId, items);
                     masterBoard.RankLevel = QualityEvaluatorHelper.GetNextQuality(masterBoard.RankLevel);
                     // newanimeStats = EnhanceAnimeStats(animeStats, 1);
-                    // double currentPower = teamsService.GetTeamsPower(User.CurrentUserId);
-                    await UserMasterBoardService.Create().UpdateUserMasterBoardAsync(User.CurrentUserId, masterBoard);
-                    // double newPower = teamsService.GetTeamsPower(User.CurrentUserId);
+                    // double currentPower = teamsService.GetTeamsPower(UserSession.CurrentUserId);
+                    await UserMasterBoardService.Create().UpdateUserMasterBoardAsync(UserSession.CurrentUserId, masterBoard);
+                    // double newPower = teamsService.GetTeamsPower(UserSession.CurrentUserId);
                     // FindObjectOfType<Power>().ShowPower(currentPower, newPower - currentPower, 1);
                     Destroy(popup);
                     await CreateMasterBoardAsync(currentObject);

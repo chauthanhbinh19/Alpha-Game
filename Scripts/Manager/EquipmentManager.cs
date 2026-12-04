@@ -420,11 +420,11 @@ public class EquipmentManager : MonoBehaviour
         CurrentObject = Instantiate(MainMenuPanelPrefab, MainPanel);
         int totalRecord = 0;
         var userEquipmentsService = UserEquipmentsService.Create();
-        List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(User.CurrentUserId, Search, type, PAGE_SIZE, Offset, Rare);
+        List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(UserSession.CurrentUserId, Search, type, PAGE_SIZE, Offset, Rare);
         TempContent = CurrentObject.transform.Find("DictionaryCards/Scroll View/Viewport/MainMenuContentPanel");
         CreateEquipmentsBag(equipments, type);
 
-        totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(User.CurrentUserId, Search, type, Rare);
+        totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(UserSession.CurrentUserId, Search, type, Rare);
         TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
 
         Transform DictionaryPanel = CurrentObject.transform.Find("DictionaryCards");
@@ -520,11 +520,11 @@ public class EquipmentManager : MonoBehaviour
         CurrentObject = Instantiate(MainMenuEnhancementPanelPrefab, MainPanel);
         int totalRecord = 0;
         var userEquipmentsService = UserEquipmentsService.Create();
-        List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(User.CurrentUserId, Search, type, PAGE_SIZE, Offset, Rare);
+        List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(UserSession.CurrentUserId, Search, type, PAGE_SIZE, Offset, Rare);
         TempContent = CurrentObject.transform.Find("DictionaryCards/Scroll View/Viewport/MainMenuEnhancementContentPanel");
         CreateEquipmentsEnhancement(equipments);
 
-        totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(User.CurrentUserId, Search, type, Rare);
+        totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(UserSession.CurrentUserId, Search, type, Rare);
         TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
 
         Transform DictionaryPanel = CurrentObject.transform.Find("DictionaryCards");
@@ -591,7 +591,7 @@ public class EquipmentManager : MonoBehaviour
     //     Transform CurrencyPanel = currentObject.transform.Find("DictionaryCards/Currency");
     //     var currencyService = UserCurrencyService.Create();
     //     List<Currencies> currencies = new List<Currencies>();
-    //     currencies = await currencyService.GetUserCurrencyAsync(User.CurrentUserId);
+    //     currencies = await currencyService.GetUserCurrencyAsync(UserSession.CurrentUserId);
     //     FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
     // }
     public async Task LoadCurrentPageAsync()
@@ -600,8 +600,8 @@ public class EquipmentManager : MonoBehaviour
         if (Status.Equals("BAG"))
         {
             var userEquipmentsService = UserEquipmentsService.Create();
-            totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(User.CurrentUserId, Search, Type, Rare);
-            List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
+            totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
+            List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare);
             CreateEquipmentsBag(equipments, Type);
         }
         else if (Status.Equals("SHOP"))
@@ -637,11 +637,11 @@ public class EquipmentManager : MonoBehaviour
             if (status == 1)
             {
                 var userEquipmentsService = UserEquipmentsService.Create();
-                totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(User.CurrentUserId, Search, subType, Rare);
+                totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(UserSession.CurrentUserId, Search, subType, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 CurrentPage = CurrentPage + 1;
                 Offset = Offset + PAGE_SIZE;
-                List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(User.CurrentUserId, Search, subType, PAGE_SIZE, Offset, Rare);
+                List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(UserSession.CurrentUserId, Search, subType, PAGE_SIZE, Offset, Rare);
                 CreateEquipmentsBag(equipments, subType);
             }
             else if (status == 2)
@@ -657,11 +657,11 @@ public class EquipmentManager : MonoBehaviour
             else if (status == 3)
             {
                 var userEquipmentsService = UserEquipmentsService.Create();
-                totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(User.CurrentUserId, Search, subType, Rare);
+                totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(UserSession.CurrentUserId, Search, subType, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 CurrentPage = CurrentPage + 1;
                 Offset = Offset + PAGE_SIZE;
-                List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(User.CurrentUserId, Search, subType, PAGE_SIZE, Offset, Rare);
+                List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(UserSession.CurrentUserId, Search, subType, PAGE_SIZE, Offset, Rare);
                 CreateEquipmentsEnhancement(equipments);
             }
 
@@ -679,11 +679,11 @@ public class EquipmentManager : MonoBehaviour
             if (status == 1)
             {
                 var userEquipmentsService = UserEquipmentsService.Create();
-                totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(User.CurrentUserId, Search, subType, Rare);
+                totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(UserSession.CurrentUserId, Search, subType, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 CurrentPage = CurrentPage - 1;
                 Offset = Offset - PAGE_SIZE;
-                List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(User.CurrentUserId, Search, subType, PAGE_SIZE, Offset, Rare);
+                List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(UserSession.CurrentUserId, Search, subType, PAGE_SIZE, Offset, Rare);
                 CreateEquipmentsBag(equipments, subType);
             }
             else if (status == 2)
@@ -699,11 +699,11 @@ public class EquipmentManager : MonoBehaviour
             else if (status == 3)
             {
                 var userEquipmentsService = UserEquipmentsService.Create();
-                totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(User.CurrentUserId, Search, subType, Rare);
+                totalRecord = await userEquipmentsService.GetUserEquipmentsCountAsync(UserSession.CurrentUserId, Search, subType, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 CurrentPage = CurrentPage - 1;
                 Offset = Offset - PAGE_SIZE;
-                List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(User.CurrentUserId, Search, subType, PAGE_SIZE, Offset, Rare);
+                List<Equipments> equipments = await userEquipmentsService.GetUserEquipmentsAsync(UserSession.CurrentUserId, Search, subType, PAGE_SIZE, Offset, Rare);
                 CreateEquipmentsShop(equipments, subType);
             }
 
@@ -835,10 +835,10 @@ public class EquipmentManager : MonoBehaviour
 
             equipments.Quantity = equipments.Quantity + quantity;
 
-            var result = await userEquipmentsService.InsertOrUpdateUserEquipmentAsync(User.CurrentUserId, equipments);
+            var result = await userEquipmentsService.InsertOrUpdateUserEquipmentAsync(UserSession.CurrentUserId, equipments);
             if (result.Data || result.OperationType != DatabaseOperationType.None || result.OperationType != DatabaseOperationType.Failed)
             {
-                await UserEquipmentsService.Create().UpdateUserCurrencyAsync(User.CurrentUserId, currency.Id, totalCost);
+                await UserEquipmentsService.Create().UpdateUserCurrencyAsync(UserSession.CurrentUserId, currency.Id, totalCost);
                 Transform CurrencyPanel = CurrentObject.transform.Find("DictionaryCards/Currency");
                 Close(CurrencyPanel);
                 await FindObjectOfType<CurrenciesManager>().GetEquipmentsCurrencyAsync(type, CurrencyPanel);

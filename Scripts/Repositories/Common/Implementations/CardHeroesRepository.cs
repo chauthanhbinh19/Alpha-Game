@@ -876,7 +876,7 @@ public class CardHeroesRepository : ICardHeroesRepository
     }
     public async Task<int> GetMaxQuantityAsync(string Id)
     {
-        string user_id = User.CurrentUserId;
+        string user_id = UserSession.CurrentUserId;
         string connectionString = DatabaseConfig.ConnectionString;
 
         await using var connection = new MySqlConnection(connectionString);

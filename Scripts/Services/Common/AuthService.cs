@@ -12,6 +12,10 @@ public static class AuthService
     private const string AccessTokenExpirationKey = "auth_access_token_expiration";
     private const string UserIdKey = "auth_user_id";
     private static readonly SemaphoreSlim RefreshLock = new SemaphoreSlim(1, 1);
+    public static User AuthenticatedUser
+    {
+        get { return UserSession.AuthenticatedUser; }
+    }
 
     public static string GetAccessToken()
     {
@@ -32,9 +36,7 @@ public static class AuthService
         }
 
         if (!string.IsNullOrWhiteSpace(userId))
-        {
-            User.CurrentUserId = userId;
-        }
+            UserSession.SetUserId(userId);
 
         return userId;
     }
@@ -48,7 +50,20 @@ public static class AuthService
 
         PlayerPrefs.SetString(UserIdKey, userId);
         PlayerPrefs.Save();
-        User.CurrentUserId = userId;
+        UserSession.SetUserId(userId);
+    }
+
+    public static void SetAuthenticatedUser(User user)
+    {
+        if (user == null)
+            throw new ArgumentNullException(nameof(user));
+
+        if (string.IsNullOrWhiteSpace(user.Id))
+            throw new ArgumentException("The authenticated user must have an ID.", nameof(user));
+
+        ClearTokens();
+        UserSession.SetAuthenticatedUser(user);
+        SaveUserId(user.Id);
     }
 
     public static bool IsLoggedIn()
@@ -74,7 +89,7 @@ public static class AuthService
         ClearTokens();
         PlayerPrefs.DeleteKey(UserIdKey);
         PlayerPrefs.Save();
-        User.CurrentUserId = string.Empty;
+        UserSession.Clear();
     }
 
     public static string GetAuthorizationHeader()
@@ -93,7 +108,7 @@ public static class AuthService
         }
 
         PlayerPrefs.DeleteKey(UserIdKey);
-        User.CurrentUserId = string.Empty;
+        UserSession.Clear();
         PlayerPrefs.SetString(AccessTokenKey, normalizedToken);
         PlayerPrefs.DeleteKey(RefreshTokenKey);
         SaveExpiration(normalizedToken, 0);
@@ -110,7 +125,7 @@ public static class AuthService
         }
 
         PlayerPrefs.DeleteKey(UserIdKey);
-        User.CurrentUserId = string.Empty;
+        UserSession.Clear();
         PlayerPrefs.SetString(AccessTokenKey, normalizedAccessToken);
         StoreRefreshToken(refreshToken);
         SaveExpiration(normalizedAccessToken, expiresInSeconds);
@@ -270,7 +285,7 @@ public static class AuthService
         string userId = GetUserIdFromToken(token);
         if (!string.IsNullOrWhiteSpace(userId))
         {
-            User.CurrentUserId = userId;
+            UserSession.SetUserId(userId);
         }
     }
 

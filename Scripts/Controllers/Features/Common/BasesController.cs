@@ -54,7 +54,7 @@ public class BasesController : MonoBehaviour
             ButtonEvent.Instance.Close(MainPanel);
         });
 
-        var Bases = await BasesService.Create().GetBasesAsync(User.CurrentUserId, 1000, 0);
+        var Bases = await BasesService.Create().GetBasesAsync(UserSession.CurrentUserId, 1000, 0);
         CreateBases(Bases, contentPanel);
     }
     public void CreateBases(List<Bases> Bases, Transform contentPanel)

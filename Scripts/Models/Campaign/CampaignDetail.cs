@@ -4,8 +4,8 @@ using UnityEngine;
 
 public class CampaignDetail
 {
-    public int CampaignId { get; set; }
-    public int Id { get; set; }
+    public string CampaignId { get; set; }
+    public string Id { get; set; }
     public string Chapter { get; set; }
     public string Name { get; set; }
     public string Difficulty { get; set; }
@@ -21,7 +21,7 @@ public class CampaignDetail
     public List<CampaignDetailCard> CampaignDetailCards { get; set; }
 
     // Constructor
-    public CampaignDetail(int campaignId, int id, string chapter, string name, string difficulty, int levelRequired, double strengthMultiplier, bool isActive, string description)
+    public CampaignDetail(string campaignId, string id, string chapter, string name, string difficulty, int levelRequired, double strengthMultiplier, bool isActive, string description)
     {
         this.CampaignId = campaignId;
         this.Id = id;

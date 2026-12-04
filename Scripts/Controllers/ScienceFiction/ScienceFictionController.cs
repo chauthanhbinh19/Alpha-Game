@@ -232,7 +232,7 @@ public class ScienceFictionController : MonoBehaviour
         int start = CurrentPage * ITEMS_PER_PAGE;
         int end = Mathf.Min(start + ITEMS_PER_PAGE, FeatureList.Count);
 
-        int userLevel = User.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
+        int userLevel = UserSession.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
 
         for (int i = start; i < end; i++)
         {
@@ -378,10 +378,10 @@ public class ScienceFictionController : MonoBehaviour
         AnimationController.Instance.CreateScienceFictionAnimation(currentObject);
 
         ScienceFictions scienceFiction = await ScienceFictionsService.Create().GetScienceFictionByIdAsync(featureId);
-        UserScienceFictions userScienceFiction = await UserScienceFictionsService.Create().GetUserScienceFictionsAsync(User.CurrentUserId, featureId);
+        UserScienceFictions userScienceFiction = await UserScienceFictionsService.Create().GetUserScienceFictionsAsync(UserSession.CurrentUserId, featureId);
 
         int currentLevel = userScienceFiction?.Level ?? 0;
-        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
 
         if (recipeData == null || recipeData.Recipes == null || recipeData.Recipes.Count == 0)
             return;
@@ -408,11 +408,11 @@ public class ScienceFictionController : MonoBehaviour
 
         async Task RefreshPanelAsync()
         {
-            userScienceFiction = await UserScienceFictionsService.Create().GetUserScienceFictionsAsync(User.CurrentUserId, featureId);
+            userScienceFiction = await UserScienceFictionsService.Create().GetUserScienceFictionsAsync(UserSession.CurrentUserId, featureId);
             currentLevel = userScienceFiction?.Level ?? 0;
             levelText.text = currentLevel.ToString();
 
-            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
             if (recipeData != null && recipeData.Recipes != null)
             {
                 RenderMainRecipes(recipeData.Recipes);
@@ -461,7 +461,7 @@ public class ScienceFictionController : MonoBehaviour
             int popupCurrentLevel = currentLevel;
 
             // Fetch DTO Recipe duy nhất 1 lần
-            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, User.CurrentUserId);
+            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, UserSession.CurrentUserId);
 
             // Max level của Recipe dùng làm maxValue cho Slider
             double recipeMaxLevel = popupRecipeData?.Recipes != null && popupRecipeData.Recipes.Count > 0
@@ -797,7 +797,7 @@ public class ScienceFictionController : MonoBehaviour
                 EnhanceHelper.EnhanceScienceFictions(updatedScienceFiction, calcResult.GainedLevels, scienceFiction.BaseMultiplier);
 
                 var insertOrUpdateResult = await UserScienceFictionsService.Create().InsertOrUpdateUserScienceFictionsAsync(
-                    User.CurrentUserId,
+                    UserSession.CurrentUserId,
                     updatedScienceFiction,
                     featureId,
                     calcResult.TotalDeductions

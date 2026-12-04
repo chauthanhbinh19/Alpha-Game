@@ -101,7 +101,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -225,7 +225,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -303,7 +303,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -343,7 +343,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -383,7 +383,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -417,7 +417,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -451,7 +451,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -485,7 +485,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -519,7 +519,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -553,7 +553,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -587,7 +587,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -621,7 +621,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -655,7 +655,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -689,7 +689,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -723,7 +723,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -757,7 +757,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -791,7 +791,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -825,7 +825,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -859,7 +859,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -893,7 +893,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -927,7 +927,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -961,7 +961,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -995,7 +995,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -1029,7 +1029,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -1063,7 +1063,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -1097,7 +1097,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -1131,7 +1131,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");
@@ -1165,7 +1165,7 @@ public class ShopManager : MonoBehaviour
         Transform CurrencyPanel = transform.Find("DictionaryCards/Currency");
 
         List<Currencies> currencies = new List<Currencies>();
-        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         FindObjectOfType<CurrenciesManager>().GetMainCurrency(currencies, CurrencyPanel);
 
         Transform tempContent = transform.Find("DictionaryCards/Scroll View/Viewport/Content");

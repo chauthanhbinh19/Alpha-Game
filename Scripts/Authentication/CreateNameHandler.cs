@@ -11,7 +11,7 @@ public class CreateNameHandler
     private Button startButton;
     private TextMeshProUGUI errorText;
 
-    public void Show(Transform parentTransform, string username, string password)
+    public void Show(Transform parentTransform)
     {
         // 1. Lấy Prefab từ UIManager
         GameObject prefab = UIManager.Instance.Get("CreateNamePanelPrefab");
@@ -38,8 +38,8 @@ public class CreateNameHandler
             startButton.onClick.AddListener(async () =>
             {
                 PlayClickSound();
-                await OnStartClick(username, password);
-                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.CREATE_NAME_SUCCESSFULLY);
+                if (await OnStartClick())
+                    NotificationManager.Instance.ShowSuccessNotification(MessageConstants.CREATE_NAME_SUCCESSFULLY);
             });
         }
     }
@@ -52,7 +52,7 @@ public class CreateNameHandler
         }
     }
 
-    private async Task OnStartClick(string username, string password)
+    private async Task<bool> OnStartClick()
     {
         if (errorText != null) errorText.text = "";
 
@@ -61,33 +61,59 @@ public class CreateNameHandler
         if (string.IsNullOrWhiteSpace(inputName))
         {
             if (errorText != null) errorText.text = "Please enter your name.";
-            return;
+            return false;
         }
 
         if (startButton != null) startButton.interactable = false;
 
-        bool isNameExisted = await UserService.Create().CheckNameExistsAsync(inputName);
-        if (isNameExisted)
+        try
         {
-            if (errorText != null) errorText.text = "Name already exists!";
-            if (startButton != null) startButton.interactable = true;
-            return;
+            bool isNameExisted = await UserService.Create().CheckNameExistsAsync(inputName);
+            if (isNameExisted)
+            {
+                if (errorText != null) errorText.text = "Name already exists!";
+                return false;
+            }
+
+            string userId = AuthManager.GetUserId();
+            await UserService.Create().UpdateUserNameAsync(userId, inputName);
+
+            AuthResult authResult = await UserService.Create()
+                .SignInWithoutUsernameAndPasswordAsync(userId);
+            if (authResult == null || !authResult.Success || authResult.User == null)
+            {
+                if (errorText != null)
+                    errorText.text = authResult != null
+                        ? authResult.ErrorMessage
+                        : LocalizationManager.Get(MessageConstants.SERVER_ERROR);
+                return false;
+            }
+
+            await GameDataCacheConfig.Instance.LoadDataAsync();
+
+            AudioManager.Instance?.PlayMusic(AudioConstants.Music.FANTASY_AMBIENT);
+            MainMenuManager.Instance.CreateMainPanel();
+            MainMenuManager.Instance.CreateMainPanelUserInformation(authResult);
+
+            Transform waitingPanel = UIManager.Instance.GetTransform("WaitingPanel");
+            Transform rootPanel = UIManager.Instance.GetTransform("RootPanel");
+            Object.FindFirstObjectByType<LoadingSystem>()?.Loading(waitingPanel, rootPanel);
+
+            Close();
+            return true;
         }
-
-        await UserService.Create().UpdateUserNameAsync(User.CurrentUserId, inputName);
-        AuthResult authResult = await UserService.Create().SignInWithUsernameAndPasswordAsync(username, password);
-
-        await GameDataCacheConfig.Instance.LoadDataAsync();
-
-        AudioManager.Instance?.PlayMusic(AudioConstants.Music.FANTASY_AMBIENT);
-        MainMenuManager.Instance.CreateMainPanel();
-        MainMenuManager.Instance.CreateMainPanelUserInformation(authResult);
-
-        Transform waitingPanel = UIManager.Instance.GetTransform("WaitingPanel");
-        Transform rootPanel = UIManager.Instance.GetTransform("RootPanel");
-        Object.FindFirstObjectByType<LoadingSystem>()?.Loading(waitingPanel, rootPanel);
-
-        Close();
+        catch (System.Exception exception)
+        {
+            Debug.LogError("[CreateNameHandler.OnStartClick] " + exception);
+            if (errorText != null)
+                errorText.text = LocalizationManager.Get(MessageConstants.SERVER_ERROR);
+            return false;
+        }
+        finally
+        {
+            if (currentInstance != null && startButton != null)
+                startButton.interactable = true;
+        }
     }
 
     private void PlayClickSound()

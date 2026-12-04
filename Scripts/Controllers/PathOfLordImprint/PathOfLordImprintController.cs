@@ -254,7 +254,7 @@ public class PathOfLordImprintController : MonoBehaviour
         int start = CurrentPage * ITEMS_PER_PAGE;
         int end = Mathf.Min(start + ITEMS_PER_PAGE, FeatureList.Count);
 
-        int userLevel = User.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
+        int userLevel = UserSession.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
 
         for (int i = start; i < end; i++)
         {
@@ -400,10 +400,10 @@ public class PathOfLordImprintController : MonoBehaviour
         AnimationController.Instance.CreatePathOfLordImprintAnimation(currentObject);
 
         PathOfLordImprints pathOfLordImprint = await PathOfLordImprintsService.Create().GetPathOfLordImprintByIdAsync(featureId);
-        UserPathOfLordImprints userPathOfLordImprint = await UserPathOfLordImprintsService.Create().GetUserPathOfLordImprintsAsync(User.CurrentUserId, featureId);
+        UserPathOfLordImprints userPathOfLordImprint = await UserPathOfLordImprintsService.Create().GetUserPathOfLordImprintsAsync(UserSession.CurrentUserId, featureId);
 
         int currentLevel = userPathOfLordImprint?.Level ?? 0;
-        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
 
         if (recipeData == null || recipeData.Recipes == null || recipeData.Recipes.Count == 0)
             return;
@@ -430,11 +430,11 @@ public class PathOfLordImprintController : MonoBehaviour
 
         async Task RefreshPanelAsync()
         {
-            userPathOfLordImprint = await UserPathOfLordImprintsService.Create().GetUserPathOfLordImprintsAsync(User.CurrentUserId, featureId);
+            userPathOfLordImprint = await UserPathOfLordImprintsService.Create().GetUserPathOfLordImprintsAsync(UserSession.CurrentUserId, featureId);
             currentLevel = userPathOfLordImprint?.Level ?? 0;
             levelText.text = currentLevel.ToString();
 
-            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
             if (recipeData != null && recipeData.Recipes != null)
             {
                 RenderMainRecipes(recipeData.Recipes);
@@ -483,7 +483,7 @@ public class PathOfLordImprintController : MonoBehaviour
             int popupCurrentLevel = currentLevel;
 
             // Fetch DTO Recipe duy nhất 1 lần
-            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, User.CurrentUserId);
+            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, UserSession.CurrentUserId);
 
             // Max level của Recipe dùng làm maxValue cho Slider
             double recipeMaxLevel = popupRecipeData?.Recipes != null && popupRecipeData.Recipes.Count > 0
@@ -819,7 +819,7 @@ public class PathOfLordImprintController : MonoBehaviour
                 EnhanceHelper.EnhancePathOfLordImprints(updatedPathOfLordImprint, calcResult.GainedLevels, pathOfLordImprint.BaseMultiplier);
 
                 var insertOrUpdateResult = await UserPathOfLordImprintsService.Create().InsertOrUpdateUserPathOfLordImprintsAsync(
-                    User.CurrentUserId,
+                    UserSession.CurrentUserId,
                     updatedPathOfLordImprint,
                     featureId,
                     calcResult.TotalDeductions

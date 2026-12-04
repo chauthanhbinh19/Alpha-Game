@@ -98,7 +98,7 @@ public class BordersGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var borderGalleryService = BordersGalleryService.Create();
-                    await borderGalleryService.UpdateStatusBorderGalleryAsync(User.CurrentUserId, border.Id);
+                    await borderGalleryService.UpdateStatusBorderGalleryAsync(UserSession.CurrentUserId, border.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -134,7 +134,7 @@ public class BordersGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await BordersGalleryService.Create().UpdateBorderGalleryPowerAsync(User.CurrentUserId, border.Id);
+                    await BordersGalleryService.Create().UpdateBorderGalleryPowerAsync(UserSession.CurrentUserId, border.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

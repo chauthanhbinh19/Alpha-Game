@@ -114,7 +114,7 @@ public class BooksGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var booksGalleryService = BooksGalleryService.Create();
-                    await booksGalleryService.UpdateStatusBookGalleryAsync(User.CurrentUserId, book.Id);
+                    await booksGalleryService.UpdateStatusBookGalleryAsync(UserSession.CurrentUserId, book.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -150,7 +150,7 @@ public class BooksGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await BooksGalleryService.Create().UpdateBookGalleryPowerAsync(User.CurrentUserId, book.Id);
+                    await BooksGalleryService.Create().UpdateBookGalleryPowerAsync(UserSession.CurrentUserId, book.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

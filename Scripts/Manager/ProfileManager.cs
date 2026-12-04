@@ -83,14 +83,14 @@ public class ProfileManager : MonoBehaviour
         Button editNameButton = transform.Find("Group2/EditNameButton").GetComponent<Button>();
         Button moreCurrencyButton = transform.Find("Group4/MoreButton").GetComponent<Button>();
 
-        avatarImage.texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(User.CurrentUserAvatar));
-        borderImage.texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(User.CurrentUserBorder));
-        nameText.text = User.CurrentUserName;
-        levelText.text = User.CurrentUserLevel.ToString();
-        powerText.text = User.CurrentUserPower.ToString();
-        idText.text = User.CurrentUserId.ToString();
+        avatarImage.texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(UserSession.CurrentUserAvatar));
+        borderImage.texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(UserSession.CurrentUserBorder));
+        nameText.text = UserSession.CurrentUserName;
+        levelText.text = UserSession.CurrentUserLevel.ToString();
+        powerText.text = UserSession.CurrentUserPower.ToString();
+        idText.text = UserSession.CurrentUserId.ToString();
 
-        var currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        var currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         var silver = currencies.FirstOrDefault(c => c.Name == AppConstants.Currency.SILVER);
         var gold = currencies.FirstOrDefault(c => c.Name == AppConstants.Currency.GOLD);
         var diamond = currencies.FirstOrDefault(c => c.Name == AppConstants.Currency.DIAMOND);
@@ -167,7 +167,7 @@ public class ProfileManager : MonoBehaviour
             if (!isNameExisted)
             {
                 warningTransform.gameObject.SetActive(false);
-                await UserService.Create().UpdateUserNameAsync(User.CurrentUserId, name);
+                await UserService.Create().UpdateUserNameAsync(UserSession.CurrentUserId, name);
                 Destroy(EditNamePanelObject);
                 Destroy(ProfileObject);
                 await CreateProfileAsync();
@@ -190,7 +190,7 @@ public class ProfileManager : MonoBehaviour
             Destroy(currencyObject);
         });
 
-        var currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(User.CurrentUserId);
+        var currencies = await UserCurrenciesService.Create().GetUserCurrencyAsync(UserSession.CurrentUserId);
         CurrenciesManager.Instance.CreateCurrency(currencies, currencyPanel);
     }
     public void CreateLogoutPanel()
@@ -419,19 +419,19 @@ public class ProfileManager : MonoBehaviour
             AudioManager.Instance.SetSfxVolume(1f);
             AudioManager.Instance.SetVoiceVolume(1f);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.MUSIC,
                 SettingValue = maxValue.ToString(),
             });
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.SFX,
                 SettingValue = maxValue.ToString(),
             });
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.VOICE,
                 SettingValue = maxValue.ToString(),
@@ -446,7 +446,7 @@ public class ProfileManager : MonoBehaviour
             int v = Mathf.RoundToInt(rounded * 100);
             musicQuantityText.text = v.ToString();
             UserSettingsManager.Instance.SetInt(AppConstants.Setting.MUSIC, v);
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.MUSIC,
                 SettingValue = v.ToString(),
@@ -461,7 +461,7 @@ public class ProfileManager : MonoBehaviour
             int v = Mathf.RoundToInt(rounded * 100);
             sfxQuantityText.text = v.ToString();
             UserSettingsManager.Instance.SetInt(AppConstants.Setting.SFX, v);
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.SFX,
                 SettingValue = v.ToString(),
@@ -476,7 +476,7 @@ public class ProfileManager : MonoBehaviour
             int v = Mathf.RoundToInt(rounded * 100);
             voiceQuantityText.text = v.ToString();
             UserSettingsManager.Instance.SetInt(AppConstants.Setting.VOICE, v);
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.VOICE,
                 SettingValue = v.ToString(),
@@ -523,7 +523,7 @@ public class ProfileManager : MonoBehaviour
         defaultButton.onClick.AddListener(async () =>
         {
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.LANGUAGE,
                 SettingValue = "en",
@@ -537,7 +537,7 @@ public class ProfileManager : MonoBehaviour
         englishButton.onClick.AddListener(async () =>
         {
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.LANGUAGE,
                 SettingValue = "en",
@@ -551,7 +551,7 @@ public class ProfileManager : MonoBehaviour
         vietnameseButton.onClick.AddListener(async () =>
         {
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.LANGUAGE,
                 SettingValue = "vi",
@@ -638,7 +638,7 @@ public class ProfileManager : MonoBehaviour
             ChangeResolutionButtonColor(highButton, false);
             ChangeResolutionButtonColor(veryHighButton, false);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.RESOLUTION,
                 SettingValue = "Very Low",
@@ -656,7 +656,7 @@ public class ProfileManager : MonoBehaviour
             ChangeResolutionButtonColor(highButton, false);
             ChangeResolutionButtonColor(veryHighButton, false);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.RESOLUTION,
                 SettingValue = "Low",
@@ -674,7 +674,7 @@ public class ProfileManager : MonoBehaviour
             ChangeResolutionButtonColor(highButton, false);
             ChangeResolutionButtonColor(veryHighButton, false);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.RESOLUTION,
                 SettingValue = "Medium",
@@ -692,7 +692,7 @@ public class ProfileManager : MonoBehaviour
             ChangeResolutionButtonColor(highButton, true);
             ChangeResolutionButtonColor(veryHighButton, false);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.RESOLUTION,
                 SettingValue = "High",
@@ -710,7 +710,7 @@ public class ProfileManager : MonoBehaviour
             ChangeResolutionButtonColor(highButton, false);
             ChangeResolutionButtonColor(veryHighButton, true);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.RESOLUTION,
                 SettingValue = "Very High",
@@ -791,7 +791,7 @@ public class ProfileManager : MonoBehaviour
             ChangeTextureButtonColor(highButton, false);
             ChangeTextureButtonColor(veryHighButton, false);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.TEXTURE,
                 SettingValue = "Low",
@@ -808,7 +808,7 @@ public class ProfileManager : MonoBehaviour
             ChangeTextureButtonColor(highButton, false);
             ChangeTextureButtonColor(veryHighButton, false);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.TEXTURE,
                 SettingValue = "Medium",
@@ -825,7 +825,7 @@ public class ProfileManager : MonoBehaviour
             ChangeTextureButtonColor(highButton, true);
             ChangeTextureButtonColor(veryHighButton, false);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.TEXTURE,
                 SettingValue = "High",
@@ -842,7 +842,7 @@ public class ProfileManager : MonoBehaviour
             ChangeTextureButtonColor(highButton, false);
             ChangeTextureButtonColor(veryHighButton, true);
 
-            await UserSettingsService.Create().UpdateUserSettingAsync(User.CurrentUserId, new UserSettings
+            await UserSettingsService.Create().UpdateUserSettingAsync(UserSession.CurrentUserId, new UserSettings
             {
                 SettingKey = AppConstants.Setting.TEXTURE,
                 SettingValue = "Very High",

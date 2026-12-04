@@ -100,7 +100,7 @@ public class RelicsGalleryController : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     var relicGalleryService = RelicsGalleryService.Create();
-                    await relicGalleryService.UpdateStatusRelicGalleryAsync(User.CurrentUserId, relic.Id);
+                    await relicGalleryService.UpdateStatusRelicGalleryAsync(UserSession.CurrentUserId, relic.Id);
                     blockImage.gameObject.SetActive(false);
                     unlockButton.gameObject.SetActive(false);
                     image.color = Color.white;
@@ -136,7 +136,7 @@ public class RelicsGalleryController : MonoBehaviour
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    await RelicsGalleryService.Create().UpdateRelicGalleryPowerAsync(User.CurrentUserId, relic.Id);
+                    await RelicsGalleryService.Create().UpdateRelicGalleryPowerAsync(UserSession.CurrentUserId, relic.Id);
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
                 });
             }

@@ -131,7 +131,7 @@ public class TeamsManager : MonoBehaviour
         ButtonEvent.Instance.Close(positionTeamsPanel);
 
         // 1. Lấy danh sách teams
-        var userTeams = await TeamsService.Create().GetUserTeamsAsync(User.CurrentUserId);
+        var userTeams = await TeamsService.Create().GetUserTeamsAsync(UserSession.CurrentUserId);
         if (userTeams == null || userTeams.Count == 0) return;
 
         // 2. Khởi tạo UI danh sách Teams
@@ -251,17 +251,17 @@ public class TeamsManager : MonoBehaviour
     public async Task LoadPositionSlotAsync(int positionIndex, Transform contentTransform)
     {
         ButtonEvent.Instance.Close(contentTransform);
-        // UserStatsContextDTO sharedContext = await UserStatsService.Create().GetUserStatsContextAsync(User.CurrentUserId);
+        // UserStatsContextDTO sharedContext = await UserStatsService.Create().GetUserStatsContextAsync(UserSession.CurrentUserId);
         TeamPositionIndex = positionIndex;
-        List<CardHeroes> cardHeroList = await UserCardHeroesService.Create().GetUserCardHeroesInTeamSimpleAsync(User.CurrentUserId, TeamId);
-        List<CardCaptains> cardCaptainList = await UserCardCaptainsService.Create().GetUserCardCaptainsTeamWithoutPositionAsync(User.CurrentUserId, TeamId);
-        List<CardColonels> cardColonelList = await UserCardColonelsService.Create().GetUserCardColonelsTeamWithoutPositionAsync(User.CurrentUserId, TeamId);
-        List<CardGenerals> cardGeneralList = await UserCardGeneralsService.Create().GetUserCardGeneralsTeamWithoutPositionAsync(User.CurrentUserId, TeamId);
-        List<CardAdmirals> cardAdmiralList = await UserCardAdmiralsService.Create().GetUserCardAdmiralsTeamWithoutPositionAsync(User.CurrentUserId, TeamId);
-        List<CardMonsters> cardMonsterList = await UserCardMonstersService.Create().GetUserCardMonstersTeamWithoutPositionAsync(User.CurrentUserId, TeamId);
-        List<CardMilitaries> cardMilitaryList = await UserCardMilitariesService.Create().GetUserCardMilitariesTeamWithoutPositionAsync(User.CurrentUserId, TeamId);
-        List<CardSpells> cardSpellList = await UserCardSpellsService.Create().GetUserCardSpellsTeamWithoutPositionAsync(User.CurrentUserId, TeamId);
-        List<CardSoldiers> cardSoldierList = await UserCardSoldiersService.Create().GetUserCardSoldiersInTeamSimpleAsync(User.CurrentUserId, TeamId);
+        List<CardHeroes> cardHeroList = await UserCardHeroesService.Create().GetUserCardHeroesInTeamSimpleAsync(UserSession.CurrentUserId, TeamId);
+        List<CardCaptains> cardCaptainList = await UserCardCaptainsService.Create().GetUserCardCaptainsTeamWithoutPositionAsync(UserSession.CurrentUserId, TeamId);
+        List<CardColonels> cardColonelList = await UserCardColonelsService.Create().GetUserCardColonelsTeamWithoutPositionAsync(UserSession.CurrentUserId, TeamId);
+        List<CardGenerals> cardGeneralList = await UserCardGeneralsService.Create().GetUserCardGeneralsTeamWithoutPositionAsync(UserSession.CurrentUserId, TeamId);
+        List<CardAdmirals> cardAdmiralList = await UserCardAdmiralsService.Create().GetUserCardAdmiralsTeamWithoutPositionAsync(UserSession.CurrentUserId, TeamId);
+        List<CardMonsters> cardMonsterList = await UserCardMonstersService.Create().GetUserCardMonstersTeamWithoutPositionAsync(UserSession.CurrentUserId, TeamId);
+        List<CardMilitaries> cardMilitaryList = await UserCardMilitariesService.Create().GetUserCardMilitariesTeamWithoutPositionAsync(UserSession.CurrentUserId, TeamId);
+        List<CardSpells> cardSpellList = await UserCardSpellsService.Create().GetUserCardSpellsTeamWithoutPositionAsync(UserSession.CurrentUserId, TeamId);
+        List<CardSoldiers> cardSoldierList = await UserCardSoldiersService.Create().GetUserCardSoldiersInTeamSimpleAsync(UserSession.CurrentUserId, TeamId);
 
         var cardHeroes = cardHeroList
             .Where(c => !string.IsNullOrEmpty(c.Position) && GetX(c.Position) == positionIndex)
@@ -532,7 +532,7 @@ public class TeamsManager : MonoBehaviour
             if (quantityText != null) quantityText.text = "";
         }
 
-        var emblems = await TeamsService.Create().GetUserTeamEmblemsAsync(User.CurrentUserId, TeamId, TeamPositionIndex, cardType);
+        var emblems = await TeamsService.Create().GetUserTeamEmblemsAsync(UserSession.CurrentUserId, TeamId, TeamPositionIndex, cardType);
         List<EmblemDTO> dtoList = emblems.Select(te => new EmblemDTO
         {
             TeamId = te.TeamId,
@@ -617,7 +617,7 @@ public class TeamsManager : MonoBehaviour
             selectButton.onClick.AddListener(async () =>
             {
                 // 1. Gọi API Insert (Giả sử bạn đã có biến user_id ở đâu đó trong class)
-                bool isSuccess = await TeamsService.Create().InsertUserTeamEmblemsAsync(User.CurrentUserId, TeamId, TeamPositionIndex, emblem);
+                bool isSuccess = await TeamsService.Create().InsertUserTeamEmblemsAsync(UserSession.CurrentUserId, TeamId, TeamPositionIndex, emblem);
 
                 if (isSuccess)
                 {
@@ -693,49 +693,49 @@ public class TeamsManager : MonoBehaviour
                 case AppConstants.MainType.CARD_HERO:
                     cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_HERO);
                     return (await UserCardHeroesService.Create()
-                        .GetUserCardHeroesTeamAsync(User.CurrentUserId, TeamId, position))
+                        .GetUserCardHeroesTeamAsync(UserSession.CurrentUserId, TeamId, position))
                         .Cast<ICard>().ToList();
 
                 case AppConstants.MainType.CARD_CAPTAIN:
                     cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_CAPTAIN);
                     return (await UserCardCaptainsService.Create()
-                        .GetUserCardCaptainsTeamAsync(User.CurrentUserId, TeamId, position))
+                        .GetUserCardCaptainsTeamAsync(UserSession.CurrentUserId, TeamId, position))
                         .Cast<ICard>().ToList();
 
                 case AppConstants.MainType.CARD_COLONEL:
                     cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_COLONEL);
                     return (await UserCardColonelsService.Create()
-                        .GetUserCardColonelsTeamAsync(User.CurrentUserId, TeamId, position))
+                        .GetUserCardColonelsTeamAsync(UserSession.CurrentUserId, TeamId, position))
                         .Cast<ICard>().ToList();
 
                 case AppConstants.MainType.CARD_GENERAL:
                     cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_GENERAL);
                     return (await UserCardGeneralsService.Create()
-                        .GetUserCardGeneralsTeamAsync(User.CurrentUserId, TeamId, position))
+                        .GetUserCardGeneralsTeamAsync(UserSession.CurrentUserId, TeamId, position))
                         .Cast<ICard>().ToList();
 
                 case AppConstants.MainType.CARD_ADMIRAL:
                     cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
                     return (await UserCardAdmiralsService.Create()
-                        .GetUserCardAdmiralsTeamAsync(User.CurrentUserId, TeamId, position))
+                        .GetUserCardAdmiralsTeamAsync(UserSession.CurrentUserId, TeamId, position))
                         .Cast<ICard>().ToList();
 
                 case AppConstants.MainType.CARD_MONSTER:
                     cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_MONSTER);
                     return (await UserCardMonstersService.Create()
-                        .GetUserCardMonstersTeamAsync(User.CurrentUserId, TeamId, position))
+                        .GetUserCardMonstersTeamAsync(UserSession.CurrentUserId, TeamId, position))
                         .Cast<ICard>().ToList();
 
                 case AppConstants.MainType.CARD_MILITARY:
                     cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_MILITARY);
                     return (await UserCardMilitariesService.Create()
-                        .GetUserCardMilitariesTeamAsync(User.CurrentUserId, TeamId, position))
+                        .GetUserCardMilitariesTeamAsync(UserSession.CurrentUserId, TeamId, position))
                         .Cast<ICard>().ToList();
 
                 case AppConstants.MainType.CARD_SPELL:
                     cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_SPELL);
                     return (await UserCardSpellsService.Create()
-                        .GetUserCardSpellsTeamAsync(User.CurrentUserId, TeamId, position))
+                        .GetUserCardSpellsTeamAsync(UserSession.CurrentUserId, TeamId, position))
                         .Cast<ICard>().ToList();
 
                 default:
@@ -755,81 +755,81 @@ public class TeamsManager : MonoBehaviour
         {
             case AppConstants.MainType.CARD_HERO:
                 cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_HERO);
-                totalRecord = await UserCardHeroesService.Create().GetUserCardHeroesCountAsync(User.CurrentUserId, Search, Type, Rare);
+                totalRecord = await UserCardHeroesService.Create().GetUserCardHeroesCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 PageText.text = CurrentPage.ToString() + "/" + TotalPage.ToString();
                 return (await UserCardHeroesService.Create()
-                    .GetUserCardHeroesAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
+                    .GetUserCardHeroesAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
                     .Where(card => GetX(card.Position) != TeamPositionIndex)
                     .Cast<ICard>().ToList();
 
             case AppConstants.MainType.CARD_CAPTAIN:
                 cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_CAPTAIN);
-                totalRecord = await UserCardCaptainsService.Create().GetUserCardCaptainsCountAsync(User.CurrentUserId, Search, Type, Rare);
+                totalRecord = await UserCardCaptainsService.Create().GetUserCardCaptainsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 PageText.text = CurrentPage.ToString() + "/" + TotalPage.ToString();
                 return (await UserCardCaptainsService.Create()
-                    .GetUserCardCaptainsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
+                    .GetUserCardCaptainsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
                     .Where(card => GetX(card.Position) != TeamPositionIndex)
                     .Cast<ICard>().ToList();
 
             case AppConstants.MainType.CARD_COLONEL:
                 cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_COLONEL);
-                totalRecord = await UserCardColonelsService.Create().GetUserCardColonelsCountAsync(User.CurrentUserId, Search, Type, Rare);
+                totalRecord = await UserCardColonelsService.Create().GetUserCardColonelsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 PageText.text = CurrentPage.ToString() + "/" + TotalPage.ToString();
                 return (await UserCardColonelsService.Create()
-                    .GetUserCardColonelsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
+                    .GetUserCardColonelsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
                     .Where(card => GetX(card.Position) != TeamPositionIndex)
                     .Cast<ICard>().ToList();
 
             case AppConstants.MainType.CARD_GENERAL:
                 cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_GENERAL);
-                totalRecord = await UserCardGeneralsService.Create().GetUserCardGeneralsCountAsync(User.CurrentUserId, Search, Type, Rare);
+                totalRecord = await UserCardGeneralsService.Create().GetUserCardGeneralsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 PageText.text = CurrentPage.ToString() + "/" + TotalPage.ToString();
                 return (await UserCardGeneralsService.Create()
-                    .GetUserCardGeneralsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
+                    .GetUserCardGeneralsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
                     .Where(card => GetX(card.Position) != TeamPositionIndex)
                     .Cast<ICard>().ToList();
 
             case AppConstants.MainType.CARD_ADMIRAL:
                 cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
-                totalRecord = await UserCardAdmiralsService.Create().GetUserCardAdmiralsCountAsync(User.CurrentUserId, Search, Type, Rare);
+                totalRecord = await UserCardAdmiralsService.Create().GetUserCardAdmiralsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 PageText.text = CurrentPage.ToString() + "/" + TotalPage.ToString();
                 return (await UserCardAdmiralsService.Create()
-                    .GetUserCardAdmiralsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
+                    .GetUserCardAdmiralsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
                     .Where(card => GetX(card.Position) != TeamPositionIndex)
                     .Cast<ICard>().ToList();
 
             case AppConstants.MainType.CARD_MONSTER:
                 cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_MONSTER);
-                totalRecord = await UserCardMonstersService.Create().GetUserCardMonstersCountAsync(User.CurrentUserId, Search, Type, Rare);
+                totalRecord = await UserCardMonstersService.Create().GetUserCardMonstersCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 PageText.text = CurrentPage.ToString() + "/" + TotalPage.ToString();
                 return (await UserCardMonstersService.Create()
-                    .GetUserCardMonstersAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
+                    .GetUserCardMonstersAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
                     .Where(card => GetX(card.Position) != TeamPositionIndex)
                     .Cast<ICard>().ToList();
 
             case AppConstants.MainType.CARD_MILITARY:
                 cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_MILITARY);
-                totalRecord = await UserCardMilitariesService.Create().GetUserCardMilitariesCountAsync(User.CurrentUserId, Search, Type, Rare);
+                totalRecord = await UserCardMilitariesService.Create().GetUserCardMilitariesCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 PageText.text = CurrentPage.ToString() + "/" + TotalPage.ToString();
                 return (await UserCardMilitariesService.Create()
-                    .GetUserCardMilitariesAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
+                    .GetUserCardMilitariesAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
                     .Where(card => GetX(card.Position) != TeamPositionIndex)
                     .Cast<ICard>().ToList();
 
             case AppConstants.MainType.CARD_SPELL:
                 cardTypeText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_SPELL);
-                totalRecord = await UserCardSpellsService.Create().GetUserCardSpellsCountAsync(User.CurrentUserId, Search, Type, Rare);
+                totalRecord = await UserCardSpellsService.Create().GetUserCardSpellsCountAsync(UserSession.CurrentUserId, Search, Type, Rare);
                 TotalPage = PageHelper.CalculateTotalPages(totalRecord, PAGE_SIZE);
                 PageText.text = CurrentPage.ToString() + "/" + TotalPage.ToString();
                 return (await UserCardSpellsService.Create()
-                    .GetUserCardSpellsAsync(User.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
+                    .GetUserCardSpellsAsync(UserSession.CurrentUserId, Search, Type, PAGE_SIZE, Offset, Rare))
                     .Where(card => GetX(card.Position) != TeamPositionIndex)
                     .Cast<ICard>().ToList();
 
@@ -1029,88 +1029,88 @@ public class TeamsManager : MonoBehaviour
     }
     public async Task OnRemoveCardClickAsync(string cardId, ICard oldCard)
     {
-        double currentPower = User.CurrentUserPower;
+        double currentPower = UserSession.CurrentUserPower;
         if (MainType.Equals(AppConstants.MainType.CARD_HERO))
         {
-            await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(User.CurrentUserId, null, null, cardId);
+            await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(UserSession.CurrentUserId, null, null, cardId);
             double updatedPower = currentPower - oldCard.Power;
 
-            await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-            User.CurrentUserPower = updatedPower;
+            await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+            UserSession.CurrentUserPower = updatedPower;
 
             FindObjectOfType<PowerController>().ShowPower(currentPower, oldCard.Power, 0);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_CAPTAIN))
         {
-            await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(User.CurrentUserId, null, null, cardId);
+            await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(UserSession.CurrentUserId, null, null, cardId);
             double updatedPower = currentPower - oldCard.Power;
 
-            await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-            User.CurrentUserPower = updatedPower;
+            await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+            UserSession.CurrentUserPower = updatedPower;
 
             FindObjectOfType<PowerController>().ShowPower(currentPower, oldCard.Power, 0);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_COLONEL))
         {
-            await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(User.CurrentUserId, null, null, cardId);
+            await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(UserSession.CurrentUserId, null, null, cardId);
             double updatedPower = currentPower - oldCard.Power;
 
-            await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-            User.CurrentUserPower = updatedPower;
+            await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+            UserSession.CurrentUserPower = updatedPower;
 
             FindObjectOfType<PowerController>().ShowPower(currentPower, oldCard.Power, 0);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_GENERAL))
         {
-            await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(User.CurrentUserId, null, null, cardId);
+            await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(UserSession.CurrentUserId, null, null, cardId);
             double updatedPower = currentPower - oldCard.Power;
 
-            await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-            User.CurrentUserPower = updatedPower;
+            await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+            UserSession.CurrentUserPower = updatedPower;
 
             FindObjectOfType<PowerController>().ShowPower(currentPower, oldCard.Power, 0);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_ADMIRAL))
         {
-            await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(User.CurrentUserId, null, null, cardId);
+            await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(UserSession.CurrentUserId, null, null, cardId);
             double updatedPower = currentPower - oldCard.Power;
 
-            await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-            User.CurrentUserPower = updatedPower;
+            await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+            UserSession.CurrentUserPower = updatedPower;
 
             FindObjectOfType<PowerController>().ShowPower(currentPower, oldCard.Power, 0);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_MONSTER))
         {
-            await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(User.CurrentUserId, null, null, cardId);
+            await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(UserSession.CurrentUserId, null, null, cardId);
             double updatedPower = currentPower - oldCard.Power;
 
-            await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-            User.CurrentUserPower = updatedPower;
+            await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+            UserSession.CurrentUserPower = updatedPower;
 
             FindObjectOfType<PowerController>().ShowPower(currentPower, oldCard.Power, 0);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_MILITARY))
         {
-            await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(User.CurrentUserId, null, null, cardId);
+            await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(UserSession.CurrentUserId, null, null, cardId);
             double updatedPower = currentPower - oldCard.Power;
 
-            await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-            User.CurrentUserPower = updatedPower;
+            await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+            UserSession.CurrentUserPower = updatedPower;
 
             FindObjectOfType<PowerController>().ShowPower(currentPower, oldCard.Power, 0);
         }
         else if (MainType.Equals(AppConstants.MainType.CARD_SPELL))
         {
-            await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(User.CurrentUserId, null, null, cardId);
+            await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(UserSession.CurrentUserId, null, null, cardId);
             double updatedPower = currentPower - oldCard.Power;
 
-            await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-            User.CurrentUserPower = updatedPower;
+            await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+            UserSession.CurrentUserPower = updatedPower;
 
             FindObjectOfType<PowerController>().ShowPower(currentPower, oldCard.Power, 0);
         }
-        await TeamsService.Create().DeleteUserTeamEmblemsAsync(User.CurrentUserId, TeamId, TeamPositionIndex, MainType);
+        await TeamsService.Create().DeleteUserTeamEmblemsAsync(UserSession.CurrentUserId, TeamId, TeamPositionIndex, MainType);
     }
     public void CreateUserCards(List<ICard> cards, Transform contentPanel, ICard oldCard = null)
     {
@@ -1186,7 +1186,7 @@ public class TeamsManager : MonoBehaviour
                     Destroy(PopupCardPanelObject);
                     Destroy(PopupTeamSecondObject);
                     await CreatePopupTeamSecondPanelAsync();
-                    await TeamsService.Create().DeleteUserTeamEmblemsAsync(User.CurrentUserId, TeamId, TeamPositionIndex, MainType);
+                    await TeamsService.Create().DeleteUserTeamEmblemsAsync(UserSession.CurrentUserId, TeamId, TeamPositionIndex, MainType);
                 }
             });
         }
@@ -1210,7 +1210,7 @@ public class TeamsManager : MonoBehaviour
             Destroy(PopupCardPanelObject);
             Destroy(PopupTeamSecondObject);
             await CreatePopupTeamSecondPanelAsync();
-            await TeamsService.Create().DeleteUserTeamEmblemsAsync(User.CurrentUserId, TeamId, TeamPositionIndex, MainType);
+            await TeamsService.Create().DeleteUserTeamEmblemsAsync(UserSession.CurrentUserId, TeamId, TeamPositionIndex, MainType);
         });
         closeButton.onClick.AddListener(() =>
         {
@@ -1219,30 +1219,30 @@ public class TeamsManager : MonoBehaviour
     }
     public async Task OnSelectCardIntoTeamClickAsync(ICard newCard, ICard oldCard = null)
     {
-        double currentPower = User.CurrentUserPower;
+        double currentPower = UserSession.CurrentUserPower;
         string newPosition = TeamPositionIndex.ToString() + "-" + TeamSlotIndex.ToString();
         if (newCard is Equipments cardHero)
         {
             if (oldCard == null)
             {
-                await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(User.CurrentUserId, TeamId, newPosition, cardHero.Id);
+                await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(UserSession.CurrentUserId, TeamId, newPosition, cardHero.Id);
                 double updatedPower = currentPower + cardHero.Power;
-                await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                User.CurrentUserPower = updatedPower;
+                await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                UserSession.CurrentUserPower = updatedPower;
 
                 FindObjectOfType<PowerController>().ShowPower(currentPower, cardHero.Power, 1);
             }
             else
             {
-                await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(User.CurrentUserId, null, null, oldCard.Id);
-                await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(User.CurrentUserId, TeamId, newPosition, cardHero.Id);
+                await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(UserSession.CurrentUserId, null, null, oldCard.Id);
+                await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(UserSession.CurrentUserId, TeamId, newPosition, cardHero.Id);
                 if (cardHero.Power >= oldCard.Power)
                 {
                     double diffPower = cardHero.Power - oldCard.Power;
                     double updatedPower = currentPower + diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                 }
@@ -1251,8 +1251,8 @@ public class TeamsManager : MonoBehaviour
                     double diffPower = oldCard.Power - cardHero.Power;
                     double updatedPower = currentPower - diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                 }
@@ -1262,24 +1262,24 @@ public class TeamsManager : MonoBehaviour
         {
             if (oldCard == null)
             {
-                await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(User.CurrentUserId, TeamId, newPosition, cardCaptain.Id);
+                await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(UserSession.CurrentUserId, TeamId, newPosition, cardCaptain.Id);
                 double updatedPower = currentPower + cardCaptain.Power;
-                await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                User.CurrentUserPower = updatedPower;
+                await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                UserSession.CurrentUserPower = updatedPower;
 
                 FindObjectOfType<PowerController>().ShowPower(currentPower, cardCaptain.Power, 1);
             }
             else
             {
-                await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(User.CurrentUserId, null, null, oldCard.Id);
-                await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(User.CurrentUserId, TeamId, newPosition, cardCaptain.Id);
+                await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(UserSession.CurrentUserId, null, null, oldCard.Id);
+                await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(UserSession.CurrentUserId, TeamId, newPosition, cardCaptain.Id);
                 if (cardCaptain.Power >= oldCard.Power)
                 {
                     double diffPower = cardCaptain.Power - oldCard.Power;
                     double updatedPower = currentPower + diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                 }
@@ -1288,8 +1288,8 @@ public class TeamsManager : MonoBehaviour
                     double diffPower = oldCard.Power - cardCaptain.Power;
                     double updatedPower = currentPower - diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                 }
@@ -1299,24 +1299,24 @@ public class TeamsManager : MonoBehaviour
         {
             if (oldCard == null)
             {
-                await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(User.CurrentUserId, TeamId, newPosition, cardColonel.Id);
+                await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(UserSession.CurrentUserId, TeamId, newPosition, cardColonel.Id);
                 double updatedPower = currentPower + cardColonel.Power;
-                await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                User.CurrentUserPower = updatedPower;
+                await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                UserSession.CurrentUserPower = updatedPower;
 
                 FindObjectOfType<PowerController>().ShowPower(currentPower, cardColonel.Power, 1);
             }
             else
             {
-                await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(User.CurrentUserId, null, null, oldCard.Id);
-                await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(User.CurrentUserId, TeamId, newPosition, cardColonel.Id);
+                await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(UserSession.CurrentUserId, null, null, oldCard.Id);
+                await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(UserSession.CurrentUserId, TeamId, newPosition, cardColonel.Id);
                 if (cardColonel.Power >= oldCard.Power)
                 {
                     double diffPower = cardColonel.Power - oldCard.Power;
                     double updatedPower = currentPower + diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                 }
@@ -1325,8 +1325,8 @@ public class TeamsManager : MonoBehaviour
                     double diffPower = oldCard.Power - cardColonel.Power;
                     double updatedPower = currentPower - diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                 }
@@ -1336,24 +1336,24 @@ public class TeamsManager : MonoBehaviour
         {
             if (oldCard == null)
             {
-                await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(User.CurrentUserId, TeamId, newPosition, cardGeneral.Id);
+                await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(UserSession.CurrentUserId, TeamId, newPosition, cardGeneral.Id);
                 double updatedPower = currentPower + cardGeneral.Power;
-                await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                User.CurrentUserPower = updatedPower;
+                await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                UserSession.CurrentUserPower = updatedPower;
 
                 FindObjectOfType<PowerController>().ShowPower(currentPower, cardGeneral.Power, 1);
             }
             else
             {
-                await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(User.CurrentUserId, null, null, oldCard.Id);
-                await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(User.CurrentUserId, TeamId, newPosition, cardGeneral.Id);
+                await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(UserSession.CurrentUserId, null, null, oldCard.Id);
+                await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(UserSession.CurrentUserId, TeamId, newPosition, cardGeneral.Id);
                 if (cardGeneral.Power >= oldCard.Power)
                 {
                     double diffPower = cardGeneral.Power - oldCard.Power;
                     double updatedPower = currentPower + diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                 }
@@ -1362,8 +1362,8 @@ public class TeamsManager : MonoBehaviour
                     double diffPower = oldCard.Power - cardGeneral.Power;
                     double updatedPower = currentPower - diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                 }
@@ -1373,24 +1373,24 @@ public class TeamsManager : MonoBehaviour
         {
             if (oldCard == null)
             {
-                await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(User.CurrentUserId, TeamId, newPosition, cardAdmiral.Id);
+                await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(UserSession.CurrentUserId, TeamId, newPosition, cardAdmiral.Id);
                 double updatedPower = currentPower + cardAdmiral.Power;
-                await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                User.CurrentUserPower = updatedPower;
+                await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                UserSession.CurrentUserPower = updatedPower;
 
                 FindObjectOfType<PowerController>().ShowPower(currentPower, cardAdmiral.Power, 1);
             }
             else
             {
-                await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(User.CurrentUserId, null, null, oldCard.Id);
-                await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(User.CurrentUserId, TeamId, newPosition, cardAdmiral.Id);
+                await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(UserSession.CurrentUserId, null, null, oldCard.Id);
+                await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(UserSession.CurrentUserId, TeamId, newPosition, cardAdmiral.Id);
                 if (cardAdmiral.Power >= oldCard.Power)
                 {
                     double diffPower = cardAdmiral.Power - oldCard.Power;
                     double updatedPower = currentPower + diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                 }
@@ -1399,8 +1399,8 @@ public class TeamsManager : MonoBehaviour
                     double diffPower = oldCard.Power - cardAdmiral.Power;
                     double updatedPower = currentPower - diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                 }
@@ -1410,24 +1410,24 @@ public class TeamsManager : MonoBehaviour
         {
             if (oldCard == null)
             {
-                await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(User.CurrentUserId, TeamId, newPosition, cardMonster.Id);
+                await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(UserSession.CurrentUserId, TeamId, newPosition, cardMonster.Id);
                 double updatedPower = currentPower + cardMonster.Power;
-                await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                User.CurrentUserPower = updatedPower;
+                await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                UserSession.CurrentUserPower = updatedPower;
 
                 FindObjectOfType<PowerController>().ShowPower(currentPower, cardMonster.Power, 1);
             }
             else
             {
-                await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(User.CurrentUserId, null, null, oldCard.Id);
-                await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(User.CurrentUserId, TeamId, newPosition, cardMonster.Id);
+                await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(UserSession.CurrentUserId, null, null, oldCard.Id);
+                await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(UserSession.CurrentUserId, TeamId, newPosition, cardMonster.Id);
                 if (cardMonster.Power >= oldCard.Power)
                 {
                     double diffPower = cardMonster.Power - oldCard.Power;
                     double updatedPower = currentPower + diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                 }
@@ -1436,8 +1436,8 @@ public class TeamsManager : MonoBehaviour
                     double diffPower = oldCard.Power - cardMonster.Power;
                     double updatedPower = currentPower - diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                 }
@@ -1447,24 +1447,24 @@ public class TeamsManager : MonoBehaviour
         {
             if (oldCard == null)
             {
-                await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(User.CurrentUserId, TeamId, newPosition, cardMilitary.Id);
+                await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(UserSession.CurrentUserId, TeamId, newPosition, cardMilitary.Id);
                 double updatedPower = currentPower + cardMilitary.Power;
-                await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                User.CurrentUserPower = updatedPower;
+                await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                UserSession.CurrentUserPower = updatedPower;
 
                 FindObjectOfType<PowerController>().ShowPower(currentPower, cardMilitary.Power, 1);
             }
             else
             {
-                await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(User.CurrentUserId, null, null, oldCard.Id);
-                await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(User.CurrentUserId, TeamId, newPosition, cardMilitary.Id);
+                await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(UserSession.CurrentUserId, null, null, oldCard.Id);
+                await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(UserSession.CurrentUserId, TeamId, newPosition, cardMilitary.Id);
                 if (cardMilitary.Power >= oldCard.Power)
                 {
                     double diffPower = cardMilitary.Power - oldCard.Power;
                     double updatedPower = currentPower + diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                 }
@@ -1473,8 +1473,8 @@ public class TeamsManager : MonoBehaviour
                     double diffPower = oldCard.Power - cardMilitary.Power;
                     double updatedPower = currentPower - diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                 }
@@ -1484,24 +1484,24 @@ public class TeamsManager : MonoBehaviour
         {
             if (oldCard == null)
             {
-                await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(User.CurrentUserId, TeamId, newPosition, cardSpell.Id);
+                await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(UserSession.CurrentUserId, TeamId, newPosition, cardSpell.Id);
                 double updatedPower = currentPower + cardSpell.Power;
-                await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                User.CurrentUserPower = updatedPower;
+                await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                UserSession.CurrentUserPower = updatedPower;
 
                 FindObjectOfType<PowerController>().ShowPower(currentPower, cardSpell.Power, 1);
             }
             else
             {
-                await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(User.CurrentUserId, null, null, oldCard.Id);
-                await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(User.CurrentUserId, TeamId, newPosition, cardSpell.Id);
+                await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(UserSession.CurrentUserId, null, null, oldCard.Id);
+                await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(UserSession.CurrentUserId, TeamId, newPosition, cardSpell.Id);
                 if (cardSpell.Power >= oldCard.Power)
                 {
                     double diffPower = cardSpell.Power - oldCard.Power;
                     double updatedPower = currentPower + diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 1);
                 }
@@ -1510,8 +1510,8 @@ public class TeamsManager : MonoBehaviour
                     double diffPower = oldCard.Power - cardSpell.Power;
                     double updatedPower = currentPower - diffPower;
 
-                    await UserService.Create().UpdateUserPowerAsync(User.CurrentUserId, updatedPower);
-                    User.CurrentUserPower = updatedPower;
+                    await UserService.Create().UpdateUserPowerAsync(UserSession.CurrentUserId, updatedPower);
+                    UserSession.CurrentUserPower = updatedPower;
 
                     FindObjectOfType<PowerController>().ShowPower(currentPower, diffPower, 0);
                 }
@@ -1525,42 +1525,42 @@ public class TeamsManager : MonoBehaviour
         switch (type)
         {
             case AppConstants.MainType.CARD_HERO:
-                List<CardHeroes> cardHeroList = await UserCardHeroesService.Create().GetUserCardHeroesAsync(User.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
+                List<CardHeroes> cardHeroList = await UserCardHeroesService.Create().GetUserCardHeroesAsync(UserSession.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
                 cardObjects = cardHeroList.Cast<object>().ToList();
                 break;
 
             case AppConstants.MainType.CARD_CAPTAIN:
-                List<CardCaptains> cardCaptainList = await UserCardCaptainsService.Create().GetUserCardCaptainsAsync(User.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
+                List<CardCaptains> cardCaptainList = await UserCardCaptainsService.Create().GetUserCardCaptainsAsync(UserSession.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
                 cardObjects = cardCaptainList.Cast<object>().ToList();
                 break;
 
             case AppConstants.MainType.CARD_COLONEL:
-                List<CardColonels> cardColonelList = await UserCardColonelsService.Create().GetUserCardColonelsAsync(User.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
+                List<CardColonels> cardColonelList = await UserCardColonelsService.Create().GetUserCardColonelsAsync(UserSession.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
                 cardObjects = cardColonelList.Cast<object>().ToList();
                 break;
 
             case AppConstants.MainType.CARD_GENERAL:
-                List<CardGenerals> cardGeneralList = await UserCardGeneralsService.Create().GetUserCardGeneralsAsync(User.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
+                List<CardGenerals> cardGeneralList = await UserCardGeneralsService.Create().GetUserCardGeneralsAsync(UserSession.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
                 cardObjects = cardGeneralList.Cast<object>().ToList();
                 break;
 
             case AppConstants.MainType.CARD_ADMIRAL:
-                List<CardAdmirals> cardAdmiralList = await UserCardAdmiralsService.Create().GetUserCardAdmiralsAsync(User.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
+                List<CardAdmirals> cardAdmiralList = await UserCardAdmiralsService.Create().GetUserCardAdmiralsAsync(UserSession.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
                 cardObjects = cardAdmiralList.Cast<object>().ToList();
                 break;
 
             case AppConstants.MainType.CARD_MONSTER:
-                List<CardMonsters> cardMonsterList = await UserCardMonstersService.Create().GetUserCardMonstersAsync(User.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
+                List<CardMonsters> cardMonsterList = await UserCardMonstersService.Create().GetUserCardMonstersAsync(UserSession.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
                 cardObjects = cardMonsterList.Cast<object>().ToList();
                 break;
 
             case AppConstants.MainType.CARD_MILITARY:
-                List<CardMilitaries> cardMilitaryList = await UserCardMilitariesService.Create().GetUserCardMilitariesAsync(User.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
+                List<CardMilitaries> cardMilitaryList = await UserCardMilitariesService.Create().GetUserCardMilitariesAsync(UserSession.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
                 cardObjects = cardMilitaryList.Cast<object>().ToList();
                 break;
 
             case AppConstants.MainType.CARD_SPELL:
-                List<CardSpells> cardSpellList = await UserCardSpellsService.Create().GetUserCardSpellsAsync(User.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
+                List<CardSpells> cardSpellList = await UserCardSpellsService.Create().GetUserCardSpellsAsync(UserSession.CurrentUserId, Search, selectedOptionName, team_limit, team_offset, Rare);
                 cardObjects = cardSpellList.Cast<object>().ToList();
                 break;
 
@@ -1585,7 +1585,7 @@ public class TeamsManager : MonoBehaviour
         if (MainType.Equals(AppConstants.MainType.CARD_HERO))
         {
             double totalPower = 0;
-            List<CardHeroes> cardHeroList = await UserCardHeroesService.Create().GetUserCardHeroesTeamAsync(User.CurrentUserId, TeamId, Position);
+            List<CardHeroes> cardHeroList = await UserCardHeroesService.Create().GetUserCardHeroesTeamAsync(UserSession.CurrentUserId, TeamId, Position);
             cardHeroList = cardHeroList
                 .Where(cardHero => cardHero.TeamId.Equals(TeamId)) // Lọc theo team_id
                 .ToList();
@@ -1636,10 +1636,10 @@ public class TeamsManager : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     image.texture = null;
-                    await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(User.CurrentUserId, null, null, matchingCardHero.Id);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    await UserCardHeroesService.Create().UpdateTeamUserCardHeroAsync(UserSession.CurrentUserId, null, null, matchingCardHero.Id);
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     FindObjectOfType<PowerController>().ShowPower(currentPower, matchingCardHero.Power, 0);
                     await CreatePositionAsync(positionPanel, teamsObject);
                     await LoadCardDataByTypeAsync(MainType, SelectedOptionName, TeamLimit, TeamOffset, ChoseTeam);
@@ -1668,7 +1668,7 @@ public class TeamsManager : MonoBehaviour
         else if (MainType.Equals(AppConstants.MainType.CARD_CAPTAIN))
         {
             double totalPower = 0;
-            List<CardCaptains> cardCaptainList = await UserCardCaptainsService.Create().GetUserCardCaptainsTeamAsync(User.CurrentUserId, TeamId, Position);
+            List<CardCaptains> cardCaptainList = await UserCardCaptainsService.Create().GetUserCardCaptainsTeamAsync(UserSession.CurrentUserId, TeamId, Position);
             cardCaptainList = cardCaptainList
                 .Where(cardHero => cardHero.TeamId.Equals(TeamId)) // Lọc theo team_id
                 .ToList();
@@ -1719,10 +1719,10 @@ public class TeamsManager : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     image.texture = null;
-                    await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(User.CurrentUserId, null, null, matchingCardCaptain.Id);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    await UserCardCaptainsService.Create().UpdateTeamUserCardCaptainAsync(UserSession.CurrentUserId, null, null, matchingCardCaptain.Id);
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     FindObjectOfType<PowerController>().ShowPower(currentPower, matchingCardCaptain.Power, 0);
                     await CreatePositionAsync(positionPanel, teamsObject);
                     await LoadCardDataByTypeAsync(MainType, SelectedOptionName, TeamLimit, TeamOffset, ChoseTeam);
@@ -1751,7 +1751,7 @@ public class TeamsManager : MonoBehaviour
         else if (MainType.Equals(AppConstants.MainType.CARD_COLONEL))
         {
             double totalPower = 0;
-            List<CardColonels> cardColonelList = await UserCardColonelsService.Create().GetUserCardColonelsTeamAsync(User.CurrentUserId, TeamId, Position);
+            List<CardColonels> cardColonelList = await UserCardColonelsService.Create().GetUserCardColonelsTeamAsync(UserSession.CurrentUserId, TeamId, Position);
             cardColonelList = cardColonelList
                 .Where(cardHero => cardHero.TeamId.Equals(TeamId)) // Lọc theo team_id
                 .ToList();
@@ -1802,10 +1802,10 @@ public class TeamsManager : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     image.texture = null;
-                    await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(User.CurrentUserId, null, null, matchingCardColonel.Id);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    await UserCardColonelsService.Create().UpdateTeamUserCardColonelAsync(UserSession.CurrentUserId, null, null, matchingCardColonel.Id);
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     FindObjectOfType<PowerController>().ShowPower(currentPower, matchingCardColonel.Power, 0);
                     await CreatePositionAsync(positionPanel, teamsObject);
                     await LoadCardDataByTypeAsync(MainType, SelectedOptionName, TeamLimit, TeamOffset, ChoseTeam);
@@ -1834,7 +1834,7 @@ public class TeamsManager : MonoBehaviour
         else if (MainType.Equals(AppConstants.MainType.CARD_GENERAL))
         {
             double totalPower = 0;
-            List<CardGenerals> cardGeneralList = await UserCardGeneralsService.Create().GetUserCardGeneralsTeamAsync(User.CurrentUserId, TeamId, Position);
+            List<CardGenerals> cardGeneralList = await UserCardGeneralsService.Create().GetUserCardGeneralsTeamAsync(UserSession.CurrentUserId, TeamId, Position);
             cardGeneralList = cardGeneralList
                 .Where(cardHero => cardHero.TeamId.Equals(TeamId)) // Lọc theo team_id
                 .ToList();
@@ -1885,10 +1885,10 @@ public class TeamsManager : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     image.texture = null;
-                    await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(User.CurrentUserId, null, null, matchingCardGeneral.Id);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    await UserCardGeneralsService.Create().UpdateTeamUserCardGeneralAsync(UserSession.CurrentUserId, null, null, matchingCardGeneral.Id);
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     FindObjectOfType<PowerController>().ShowPower(currentPower, matchingCardGeneral.Power, 0);
                     await CreatePositionAsync(positionPanel, teamsObject);
                     await LoadCardDataByTypeAsync(MainType, SelectedOptionName, TeamLimit, TeamOffset, ChoseTeam);
@@ -1917,7 +1917,7 @@ public class TeamsManager : MonoBehaviour
         else if (MainType.Equals(AppConstants.MainType.CARD_ADMIRAL))
         {
             double totalPower = 0;
-            List<CardAdmirals> cardAdmiralList = await UserCardAdmiralsService.Create().GetUserCardAdmiralsTeamAsync(User.CurrentUserId, TeamId, Position);
+            List<CardAdmirals> cardAdmiralList = await UserCardAdmiralsService.Create().GetUserCardAdmiralsTeamAsync(UserSession.CurrentUserId, TeamId, Position);
             cardAdmiralList = cardAdmiralList
                 .Where(cardHero => cardHero.TeamId.Equals(TeamId)) // Lọc theo team_id
                 .ToList();
@@ -1968,10 +1968,10 @@ public class TeamsManager : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     image.texture = null;
-                    await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(User.CurrentUserId, null, null, matchingCardAdmiral.Id);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    await UserCardAdmiralsService.Create().UpdateTeamUserCardAdmiralAsync(UserSession.CurrentUserId, null, null, matchingCardAdmiral.Id);
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     FindObjectOfType<PowerController>().ShowPower(currentPower, matchingCardAdmiral.Power, 0);
                     await CreatePositionAsync(positionPanel, teamsObject);
                     await LoadCardDataByTypeAsync(MainType, SelectedOptionName, TeamLimit, TeamOffset, ChoseTeam);
@@ -2000,7 +2000,7 @@ public class TeamsManager : MonoBehaviour
         else if (MainType.Equals(AppConstants.MainType.CARD_MONSTER))
         {
             double totalPower = 0;
-            List<CardMonsters> cardMonsterList = await UserCardMonstersService.Create().GetUserCardMonstersTeamAsync(User.CurrentUserId, TeamId, Position);
+            List<CardMonsters> cardMonsterList = await UserCardMonstersService.Create().GetUserCardMonstersTeamAsync(UserSession.CurrentUserId, TeamId, Position);
             cardMonsterList = cardMonsterList
                 .Where(cardHero => cardHero.TeamId.Equals(TeamId)) // Lọc theo team_id
                 .ToList();
@@ -2051,10 +2051,10 @@ public class TeamsManager : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     image.texture = null;
-                    await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(User.CurrentUserId, null, null, matchingCardMonster.Id);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    await UserCardMonstersService.Create().UpdateTeamUserCardMonsterAsync(UserSession.CurrentUserId, null, null, matchingCardMonster.Id);
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     FindObjectOfType<PowerController>().ShowPower(currentPower, matchingCardMonster.Power, 0);
                     await CreatePositionAsync(positionPanel, teamsObject);
                     await LoadCardDataByTypeAsync(MainType, SelectedOptionName, TeamLimit, TeamOffset, ChoseTeam);
@@ -2083,7 +2083,7 @@ public class TeamsManager : MonoBehaviour
         else if (MainType.Equals(AppConstants.MainType.CARD_MILITARY))
         {
             double totalPower = 0;
-            List<CardMilitaries> cardMilitaryList = await UserCardMilitariesService.Create().GetUserCardMilitariesTeamAsync(User.CurrentUserId, TeamId, Position);
+            List<CardMilitaries> cardMilitaryList = await UserCardMilitariesService.Create().GetUserCardMilitariesTeamAsync(UserSession.CurrentUserId, TeamId, Position);
             cardMilitaryList = cardMilitaryList
                 .Where(cardHero => cardHero.TeamId.Equals(TeamId)) // Lọc theo team_id
                 .ToList();
@@ -2134,10 +2134,10 @@ public class TeamsManager : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     image.texture = null;
-                    await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(User.CurrentUserId, null, null, matchingCardMilitary.Id);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    await UserCardMilitariesService.Create().UpdateTeamUserCardMilitaryAsync(UserSession.CurrentUserId, null, null, matchingCardMilitary.Id);
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     FindObjectOfType<PowerController>().ShowPower(currentPower, matchingCardMilitary.Power, 0);
                     await CreatePositionAsync(positionPanel, teamsObject);
                     await LoadCardDataByTypeAsync(MainType, SelectedOptionName, TeamLimit, TeamOffset, ChoseTeam);
@@ -2166,7 +2166,7 @@ public class TeamsManager : MonoBehaviour
         else if (MainType.Equals(AppConstants.MainType.CARD_SPELL))
         {
             double totalPower = 0;
-            List<CardSpells> cardSpellList = await UserCardSpellsService.Create().GetUserCardSpellsTeamAsync(User.CurrentUserId, TeamId, Position);
+            List<CardSpells> cardSpellList = await UserCardSpellsService.Create().GetUserCardSpellsTeamAsync(UserSession.CurrentUserId, TeamId, Position);
             cardSpellList = cardSpellList
                 .Where(cardHero => cardHero.TeamId.Equals(TeamId)) // Lọc theo team_id
                 .ToList();
@@ -2217,10 +2217,10 @@ public class TeamsManager : MonoBehaviour
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     image.texture = null;
-                    await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(User.CurrentUserId, null, null, matchingCardSpell.Id);
-                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(User.CurrentUserId);
-                    double currentPower = User.CurrentUserPower;
-                    User.CurrentUserPower = newPower;
+                    await UserCardSpellsService.Create().UpdateTeamUserCardSpellAsync(UserSession.CurrentUserId, null, null, matchingCardSpell.Id);
+                    double newPower = await TeamsService.Create().GetTeamsPowerAsync(UserSession.CurrentUserId);
+                    double currentPower = UserSession.CurrentUserPower;
+                    UserSession.CurrentUserPower = newPower;
                     FindObjectOfType<PowerController>().ShowPower(currentPower, matchingCardSpell.Power, 0);
                     await CreatePositionAsync(positionPanel, teamsObject);
                     await LoadCardDataByTypeAsync(MainType, SelectedOptionName, TeamLimit, TeamOffset, ChoseTeam);

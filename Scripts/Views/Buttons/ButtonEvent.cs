@@ -270,7 +270,7 @@ public class ButtonEvent : MonoBehaviour
         }
         else if (data.Equals("AnimeStats"))
         {
-            if (User.CurrentUserLevel >= value)
+            if (UserSession.CurrentUserLevel >= value)
             {
                 buttonImage.color = ColorHelper.HexToColor(ColorConstants.WHITE_COLOR);
                 buttonLockedImage.gameObject.SetActive(false);

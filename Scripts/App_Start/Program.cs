@@ -522,5 +522,8 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterSingleton<IUserPathOfLordImprintsService, UserPathOfLordImprintsService>();
         ServiceContainer.RegisterSingleton<IUserGearEquipmentService, UserGearEquipmentService>();
         ServiceContainer.RegisterSingleton<IUserGameItemCatalogService, UserGameItemCatalogService>();
+
+        // Bọc quyền cho các service cần bảo vệ (phải đặt SAU các đăng ký ở trên)
+        GuardRegistration.Register();
     }
 }

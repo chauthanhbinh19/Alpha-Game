@@ -175,7 +175,7 @@ public class UniverseController : MonoBehaviour
         int start = CurrentPage * ITEMS_PER_PAGE;
         int end = Mathf.Min(start + ITEMS_PER_PAGE, FeatureList.Count);
 
-        int userLevel = User.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
+        int userLevel = UserSession.CurrentUserLevel; // Cache level để tránh gọi Property nhiều lần trong vòng lặp
 
         for (int i = start; i < end; i++)
         {
@@ -321,10 +321,10 @@ public class UniverseController : MonoBehaviour
         AnimationController.Instance.CreateUniverseAnimation(currentObject);
 
         Universes universe = await UniversesService.Create().GetUniverseByIdAsync(featureId);
-        UserUniverses userUniverse = await UserUniversesService.Create().GetUserUniversesAsync(User.CurrentUserId, featureId);
+        UserUniverses userUniverse = await UserUniversesService.Create().GetUserUniversesAsync(UserSession.CurrentUserId, featureId);
 
         int currentLevel = userUniverse?.Level ?? 0;
-        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+        RecipeResponseDTO recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
 
         if (recipeData == null || recipeData.Recipes == null || recipeData.Recipes.Count == 0)
             return;
@@ -351,11 +351,11 @@ public class UniverseController : MonoBehaviour
 
         async Task RefreshPanelAsync()
         {
-            userUniverse = await UserUniversesService.Create().GetUserUniversesAsync(User.CurrentUserId, featureId);
+            userUniverse = await UserUniversesService.Create().GetUserUniversesAsync(UserSession.CurrentUserId, featureId);
             currentLevel = userUniverse?.Level ?? 0;
             levelText.text = currentLevel.ToString();
 
-            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, User.CurrentUserId);
+            recipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, currentLevel + 1, UserSession.CurrentUserId);
             if (recipeData != null && recipeData.Recipes != null)
             {
                 RenderMainRecipes(recipeData.Recipes);
@@ -404,7 +404,7 @@ public class UniverseController : MonoBehaviour
             int popupCurrentLevel = currentLevel;
 
             // Fetch DTO Recipe duy nhất 1 lần
-            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, User.CurrentUserId);
+            RecipeResponseDTO popupRecipeData = await RecipeService.Create().GetRecipeItemsAsync(featureName, popupCurrentLevel + 1, UserSession.CurrentUserId);
 
             // Max level của Recipe dùng làm maxValue cho Slider
             double recipeMaxLevel = popupRecipeData?.Recipes != null && popupRecipeData.Recipes.Count > 0
@@ -740,7 +740,7 @@ public class UniverseController : MonoBehaviour
                 EnhanceHelper.EnhanceUniverses(updatedUniverse, calcResult.GainedLevels, universe.BaseMultiplier);
 
                 var insertOrUpdateResult = await UserUniversesService.Create().InsertOrUpdateUserUniversesAsync(
-                    User.CurrentUserId,
+                    UserSession.CurrentUserId,
                     updatedUniverse,
                     featureId,
                     calcResult.TotalDeductions
