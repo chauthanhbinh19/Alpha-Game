@@ -348,7 +348,7 @@ public class AvatarsRepository : IAvatarsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Avatars>> InsertAvatarAsync(Avatars entity)
+    public async Task<DatabaseResponseResultDTO<Avatars>> InsertAvatarAsync(Avatars entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -411,18 +411,18 @@ public class AvatarsRepository : IAvatarsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Avatars>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Avatars>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Avatars>.Failure();
+                return DatabaseResponseResultDTO<Avatars>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Avatars>.Failure($"Failed When Insert Avatar: {ex.Message}");
+            return DatabaseResponseResultDTO<Avatars>.Failure($"Failed When Insert Avatar: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Avatars>> UpdateAvatarAsync(Avatars entity)
+    public async Task<DatabaseResponseResultDTO<Avatars>> UpdateAvatarAsync(Avatars entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -509,15 +509,15 @@ public class AvatarsRepository : IAvatarsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Avatars>.Updated(entity);
+                    return DatabaseResponseResultDTO<Avatars>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Avatars>.Failure();
+                return DatabaseResponseResultDTO<Avatars>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Avatars>.Failure($"Failed When Update Avatar: {ex.Message}");
+            return DatabaseResponseResultDTO<Avatars>.Failure($"Failed When Update Avatar: {ex.Message}");
         }
     }
     public async Task<bool> IsAvatarDeletedOrInactiveAsync(string id)

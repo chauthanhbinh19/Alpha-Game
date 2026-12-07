@@ -33,7 +33,7 @@ public sealed class RunesGalleryServiceGuard : IRunesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertRuneGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertRuneGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "runes_gallery.create.insertRuneGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class RunesGalleryServiceGuard : IRunesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusRuneGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusRuneGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "runes_gallery.update.updateStatusRuneGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class RunesGalleryServiceGuard : IRunesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusRunesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusRunesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "runes_gallery.update.updateBatchStatusRunesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class RunesGalleryServiceGuard : IRunesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarRuneGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarRuneGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "runes_gallery.update.updateTempStarRuneGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class RunesGalleryServiceGuard : IRunesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarRuneGalleryAsync(string userId, string runeId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarRuneGalleryAsync(string userId, string runeId)
     {
         return _guard.RunForUserAsync(
             "runes_gallery.update.updateCurrentStarRuneGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class RunesGalleryServiceGuard : IRunesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarRunesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarRunesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "runes_gallery.update.updateBatchCurrentStarRunesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class RunesGalleryServiceGuard : IRunesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchRunesGalleryAsync(string userId, List<Runes> runes)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchRunesGalleryAsync(string userId, List<Runes> runes)
     {
         return _guard.RunForUserAsync(
             "runes_gallery.create.insertBatchRunesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class RunesGalleryServiceGuard : IRunesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateRuneGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateRuneGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "runes_gallery.update.updateRuneGalleryPowerAsync",

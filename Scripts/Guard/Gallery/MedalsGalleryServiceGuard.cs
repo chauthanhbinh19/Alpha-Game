@@ -33,7 +33,7 @@ public sealed class MedalsGalleryServiceGuard : IMedalsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertMedalGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertMedalGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "medals_gallery.create.insertMedalGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class MedalsGalleryServiceGuard : IMedalsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusMedalGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusMedalGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "medals_gallery.update.updateStatusMedalGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class MedalsGalleryServiceGuard : IMedalsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusMedalsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusMedalsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "medals_gallery.update.updateBatchStatusMedalsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class MedalsGalleryServiceGuard : IMedalsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarMedalGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarMedalGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "medals_gallery.update.updateTempStarMedalGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class MedalsGalleryServiceGuard : IMedalsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarMedalGalleryAsync(string userId, string medalId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarMedalGalleryAsync(string userId, string medalId)
     {
         return _guard.RunForUserAsync(
             "medals_gallery.update.updateCurrentStarMedalGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class MedalsGalleryServiceGuard : IMedalsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarMedalsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarMedalsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "medals_gallery.update.updateBatchCurrentStarMedalsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class MedalsGalleryServiceGuard : IMedalsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchMedalsGalleryAsync(string userId, List<Medals> medals)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchMedalsGalleryAsync(string userId, List<Medals> medals)
     {
         return _guard.RunForUserAsync(
             "medals_gallery.create.insertBatchMedalsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class MedalsGalleryServiceGuard : IMedalsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateMedalGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateMedalGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "medals_gallery.update.updateMedalGalleryPowerAsync",

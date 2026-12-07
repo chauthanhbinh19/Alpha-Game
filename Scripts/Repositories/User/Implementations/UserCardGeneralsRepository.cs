@@ -1241,7 +1241,7 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<CardGenerals>> InsertOrUpdateUserCardGeneralAsync(string userId, CardGenerals cardGeneral)
+    public async Task<DatabaseResponseResultDTO<CardGenerals>> InsertOrUpdateUserCardGeneralAsync(string userId, CardGenerals cardGeneral)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -1354,26 +1354,26 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
             // MySQL quy ước: Insert mới = 1, Update = 2, Không thay đổi = 0
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<CardGenerals>.Inserted(cardGeneral);
+                return DatabaseResponseResultDTO<CardGenerals>.Inserted(cardGeneral);
             }
             else if (rowsAffected == 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<CardGenerals>.Updated(cardGeneral);
+                return DatabaseResponseResultDTO<CardGenerals>.Updated(cardGeneral);
             }
 
-            return InsertOrUpdateResult<CardGenerals>.Failure();
+            return DatabaseResponseResultDTO<CardGenerals>.Failure();
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Database Error: " + ex.Message);
-            return InsertOrUpdateResult<CardGenerals>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardGenerals>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<BatchOperationResultDTO<CardGenerals>>> InsertOrUpdateUserCardGeneralsBatchAsync(string userId, List<CardGenerals> cardGenerals)
+    public async Task<DatabaseResponseResultDTO<BatchOperationResultDTO<CardGenerals>>> InsertOrUpdateUserCardGeneralsBatchAsync(string userId, List<CardGenerals> cardGenerals)
     {
         if (cardGenerals == null || cardGenerals.Count == 0)
         {
-            return new InsertOrUpdateResult<BatchOperationResultDTO<CardGenerals>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<CardGenerals>>
             {
                 Data = new BatchOperationResultDTO<CardGenerals>(),
                 OperationType = DatabaseOperationType.None,
@@ -1549,7 +1549,7 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
             else if (batchResult.UpdatedItems.Count > 0)
                 operationType = DatabaseOperationType.Updated;
 
-            return new InsertOrUpdateResult<BatchOperationResultDTO<CardGenerals>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<CardGenerals>>
             {
                 Data = batchResult,
                 OperationType = operationType
@@ -1558,15 +1558,15 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
         catch (Exception ex)
         {
             Debug.LogError("Batch Error: " + ex.Message);
-            return InsertOrUpdateResult<BatchOperationResultDTO<CardGenerals>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<BatchOperationResultDTO<CardGenerals>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardGeneralLevelAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardGeneralLevelAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (cardGeneral == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(cardGeneral.Id) || cardGeneral.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ cardGeneral không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ cardGeneral không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -1632,7 +1632,7 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -1671,7 +1671,7 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -1704,32 +1704,32 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: CardGeneral không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: CardGeneral không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCardGeneralLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCardGeneralLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardGeneralStarAsync(string userId, CardGenerals cardGeneral)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardGeneralStarAsync(string userId, CardGenerals cardGeneral)
     {
         if (cardGeneral == null)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1768,11 +1768,11 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
 
             if (rowsAffected > 0)
             {
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -1783,15 +1783,15 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateUserCardGeneralStar: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardGeneralQuantityAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardGeneralQuantityAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (cardGeneral == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(cardGeneral.Id) || cardGeneral.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ cardGeneral không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ cardGeneral không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -1857,7 +1857,7 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -1896,7 +1896,7 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -1927,33 +1927,33 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: CardGeneral không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: CardGeneral không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCardGeneralLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCardGeneralLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardGeneralAffinityAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardGeneralAffinityAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (cardGeneral == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(cardGeneral.Id) || cardGeneral.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ cardGeneral không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ cardGeneral không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -2019,7 +2019,7 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -2058,7 +2058,7 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -2091,25 +2091,25 @@ public class UserCardGeneralsRepository : IUserCardGeneralsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: CardGeneral không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: CardGeneral không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCardGeneralLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCardGeneralLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<CardGenerals> GetUserCardGeneralByIdAsync(string userId, string Id)

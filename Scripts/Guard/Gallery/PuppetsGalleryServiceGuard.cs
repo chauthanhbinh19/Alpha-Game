@@ -33,7 +33,7 @@ public sealed class PuppetsGalleryServiceGuard : IPuppetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertPuppetGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertPuppetGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "puppets_gallery.create.insertPuppetGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class PuppetsGalleryServiceGuard : IPuppetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusPuppetGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusPuppetGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "puppets_gallery.update.updateStatusPuppetGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class PuppetsGalleryServiceGuard : IPuppetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusPuppetsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusPuppetsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "puppets_gallery.update.updateBatchStatusPuppetsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class PuppetsGalleryServiceGuard : IPuppetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarPuppetGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarPuppetGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "puppets_gallery.update.updateTempStarPuppetGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class PuppetsGalleryServiceGuard : IPuppetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarPuppetGalleryAsync(string userId, string puppetId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarPuppetGalleryAsync(string userId, string puppetId)
     {
         return _guard.RunForUserAsync(
             "puppets_gallery.update.updateCurrentStarPuppetGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class PuppetsGalleryServiceGuard : IPuppetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarPuppetsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarPuppetsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "puppets_gallery.update.updateBatchCurrentStarPuppetsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class PuppetsGalleryServiceGuard : IPuppetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchPuppetsGalleryAsync(string userId, List<Puppets> puppets)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchPuppetsGalleryAsync(string userId, List<Puppets> puppets)
     {
         return _guard.RunForUserAsync(
             "puppets_gallery.create.insertBatchPuppetsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class PuppetsGalleryServiceGuard : IPuppetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdatePuppetGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdatePuppetGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "puppets_gallery.update.updatePuppetGalleryPowerAsync",

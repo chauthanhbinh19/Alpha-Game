@@ -358,7 +358,7 @@ public class FoodsRepository : IFoodsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Foods>> InsertFoodAsync(Foods entity)
+    public async Task<DatabaseResponseResultDTO<Foods>> InsertFoodAsync(Foods entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -419,18 +419,18 @@ public class FoodsRepository : IFoodsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Foods>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Foods>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Foods>.Failure();
+                return DatabaseResponseResultDTO<Foods>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Foods>.Failure($"Failed When Insert Food: {ex.Message}");
+            return DatabaseResponseResultDTO<Foods>.Failure($"Failed When Insert Food: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Foods>> UpdateFoodAsync(Foods entity)
+    public async Task<DatabaseResponseResultDTO<Foods>> UpdateFoodAsync(Foods entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -518,15 +518,15 @@ public class FoodsRepository : IFoodsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Foods>.Updated(entity);
+                    return DatabaseResponseResultDTO<Foods>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Foods>.Failure();
+                return DatabaseResponseResultDTO<Foods>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Foods>.Failure($"Failed When Update Food: {ex.Message}");
+            return DatabaseResponseResultDTO<Foods>.Failure($"Failed When Update Food: {ex.Message}");
         }
     }
     public async Task<bool> IsFoodDeletedOrInactiveAsync(string id)

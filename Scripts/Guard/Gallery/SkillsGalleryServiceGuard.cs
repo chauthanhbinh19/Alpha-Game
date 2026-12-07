@@ -33,7 +33,7 @@ public sealed class SkillsGalleryServiceGuard : ISkillsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertSkillGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertSkillGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "skills_gallery.create.insertSkillGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class SkillsGalleryServiceGuard : ISkillsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusSkillGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusSkillGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "skills_gallery.update.updateStatusSkillGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class SkillsGalleryServiceGuard : ISkillsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusSkillsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusSkillsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "skills_gallery.update.updateBatchStatusSkillsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class SkillsGalleryServiceGuard : ISkillsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarSkillGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarSkillGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "skills_gallery.update.updateTempStarSkillGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class SkillsGalleryServiceGuard : ISkillsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarSkillGalleryAsync(string userId, string skillId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarSkillGalleryAsync(string userId, string skillId)
     {
         return _guard.RunForUserAsync(
             "skills_gallery.update.updateCurrentStarSkillGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class SkillsGalleryServiceGuard : ISkillsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarSkillsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarSkillsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "skills_gallery.update.updateBatchCurrentStarSkillsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class SkillsGalleryServiceGuard : ISkillsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchSkillsGalleryAsync(string userId, List<Skills> skills)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchSkillsGalleryAsync(string userId, List<Skills> skills)
     {
         return _guard.RunForUserAsync(
             "skills_gallery.create.insertBatchSkillsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class SkillsGalleryServiceGuard : ISkillsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateSkillGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateSkillGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "skills_gallery.update.updateSkillGalleryPowerAsync",

@@ -33,7 +33,7 @@ public sealed class ForgesGalleryServiceGuard : IForgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertForgeGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertForgeGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "forges_gallery.create.insertForgeGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class ForgesGalleryServiceGuard : IForgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusForgeGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusForgeGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "forges_gallery.update.updateStatusForgeGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class ForgesGalleryServiceGuard : IForgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusForgesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusForgesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "forges_gallery.update.updateBatchStatusForgesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class ForgesGalleryServiceGuard : IForgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarForgeGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarForgeGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "forges_gallery.update.updateTempStarForgeGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class ForgesGalleryServiceGuard : IForgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarForgeGalleryAsync(string userId, string forgeId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarForgeGalleryAsync(string userId, string forgeId)
     {
         return _guard.RunForUserAsync(
             "forges_gallery.update.updateCurrentStarForgeGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class ForgesGalleryServiceGuard : IForgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarForgesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarForgesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "forges_gallery.update.updateBatchCurrentStarForgesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class ForgesGalleryServiceGuard : IForgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchForgesGalleryAsync(string userId, List<Forges> forges)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchForgesGalleryAsync(string userId, List<Forges> forges)
     {
         return _guard.RunForUserAsync(
             "forges_gallery.create.insertBatchForgesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class ForgesGalleryServiceGuard : IForgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateForgeGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateForgeGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "forges_gallery.update.updateForgeGalleryPowerAsync",

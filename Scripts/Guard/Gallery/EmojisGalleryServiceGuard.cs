@@ -33,7 +33,7 @@ public sealed class EmojisGalleryServiceGuard : IEmojisGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertEmojiGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertEmojiGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "emojis_gallery.create.insertEmojiGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class EmojisGalleryServiceGuard : IEmojisGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusEmojiGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusEmojiGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "emojis_gallery.update.updateStatusEmojiGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class EmojisGalleryServiceGuard : IEmojisGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusEmojisGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusEmojisGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "emojis_gallery.update.updateBatchStatusEmojisGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class EmojisGalleryServiceGuard : IEmojisGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarEmojiGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarEmojiGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "emojis_gallery.update.updateTempStarEmojiGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class EmojisGalleryServiceGuard : IEmojisGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarEmojiGalleryAsync(string userId, string emojiId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarEmojiGalleryAsync(string userId, string emojiId)
     {
         return _guard.RunForUserAsync(
             "emojis_gallery.update.updateCurrentStarEmojiGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class EmojisGalleryServiceGuard : IEmojisGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarEmojisGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarEmojisGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "emojis_gallery.update.updateBatchCurrentStarEmojisGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class EmojisGalleryServiceGuard : IEmojisGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchEmojisGalleryAsync(string userId, List<Emojis> emojis)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchEmojisGalleryAsync(string userId, List<Emojis> emojis)
     {
         return _guard.RunForUserAsync(
             "emojis_gallery.create.insertBatchEmojisGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class EmojisGalleryServiceGuard : IEmojisGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateEmojiGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateEmojiGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "emojis_gallery.update.updateEmojiGalleryPowerAsync",

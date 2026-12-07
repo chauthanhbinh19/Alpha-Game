@@ -34,7 +34,7 @@ public sealed class UserTalismansServiceGuard : IUserTalismansService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTalismanAsync(string userId, Talismans talisman)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTalismanAsync(string userId, Talismans talisman)
     {
         return _guard.RunForUserAsync(
             "user_talismans.create.insertOrUpdateUserTalismanAsync",
@@ -44,7 +44,7 @@ public sealed class UserTalismansServiceGuard : IUserTalismansService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTalismansBatchAsync(string userId, List<Talismans> talismans)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTalismansBatchAsync(string userId, List<Talismans> talismans)
     {
         return _guard.RunForUserAsync(
             "user_talismans.create.insertOrUpdateUserTalismansBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserTalismansServiceGuard : IUserTalismansService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTalismanLevelAsync(string userId, Talismans talisman, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTalismanLevelAsync(string userId, Talismans talisman, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_talismans.update.updateUserTalismanLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserTalismansServiceGuard : IUserTalismansService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTalismanStarAsync(string userId, Talismans talisman)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTalismanStarAsync(string userId, Talismans talisman)
     {
         return _guard.RunForUserAsync(
             "user_talismans.update.updateUserTalismanStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserTalismansServiceGuard : IUserTalismansService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTalismanQuantityAsync(string userId, Talismans talisman, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTalismanQuantityAsync(string userId, Talismans talisman, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_talismans.update.updateUserTalismanQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserTalismansServiceGuard : IUserTalismansService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTalismanAffinityAsync(string userId, Talismans talisman, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTalismanAffinityAsync(string userId, Talismans talisman, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_talismans.update.updateUserTalismanAffinityAsync",

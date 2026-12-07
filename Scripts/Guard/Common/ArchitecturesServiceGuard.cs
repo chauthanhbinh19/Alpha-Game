@@ -59,7 +59,7 @@ public sealed class ArchitecturesServiceGuard : IArchitecturesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertArchitectureAsync(ArchitectureCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertArchitectureAsync(ArchitectureCreateDTO dto)
     {
         return _guard.RunAsync(
             "architectures.create.insertArchitectureAsync",
@@ -68,7 +68,7 @@ public sealed class ArchitecturesServiceGuard : IArchitecturesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateArchitectureAsync(ArchitectureUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateArchitectureAsync(ArchitectureUpdateDTO dto)
     {
         return _guard.RunAsync(
             "architectures.update.updateArchitectureAsync",

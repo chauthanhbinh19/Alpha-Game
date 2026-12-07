@@ -57,12 +57,12 @@ public class UserUpgradesRepository : IUserUpgradesRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserUpgrades>> InsertOrUpdateUserUpgradesAsync(string userId, UserUpgrades upgrade, string objectId, string userTable, string objectColumn, List<RecipeItemDetailDTO> totalDeductions = null)
+    public async Task<DatabaseResponseResultDTO<UserUpgrades>> InsertOrUpdateUserUpgradesAsync(string userId, UserUpgrades upgrade, string objectId, string userTable, string objectColumn, List<RecipeItemDetailDTO> totalDeductions = null)
     {
         // 1. Guard Clause: Kiểm tra tham số đầu vào
         if (upgrade == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(objectId))
         {
-            return InsertOrUpdateResult<UserUpgrades>.Failure("Dữ liệu upgrade hoặc tham số ID không hợp lệ.");
+            return DatabaseResponseResultDTO<UserUpgrades>.Failure("Dữ liệu upgrade hoặc tham số ID không hợp lệ.");
         }
 
         // Sanitize/Validate tên bảng và tên cột để tránh SQL Injection
@@ -71,7 +71,7 @@ public class UserUpgradesRepository : IUserUpgradesRepository
 
         if (string.IsNullOrWhiteSpace(safeUserTable) || string.IsNullOrWhiteSpace(safeObjectColumn))
         {
-            return InsertOrUpdateResult<UserUpgrades>.Failure("Tên bảng hoặc tên cột truyền vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserUpgrades>.Failure("Tên bảng hoặc tên cột truyền vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -149,7 +149,7 @@ public class UserUpgradesRepository : IUserUpgradesRepository
                         if (ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserUpgrades>.Failure(
+                            return DatabaseResponseResultDTO<UserUpgrades>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({rawObjectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {ownedQty}.");
                         }
@@ -189,7 +189,7 @@ public class UserUpgradesRepository : IUserUpgradesRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserUpgrades>.Failure($"Thất bại khi cập nhật số lượng cho loại {rawObjectType}.");
+                            return DatabaseResponseResultDTO<UserUpgrades>.Failure($"Thất bại khi cập nhật số lượng cho loại {rawObjectType}.");
                         }
                     }
                 }
@@ -231,28 +231,28 @@ public class UserUpgradesRepository : IUserUpgradesRepository
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserUpgrades>.Inserted(upgrade);
+                return DatabaseResponseResultDTO<UserUpgrades>.Inserted(upgrade);
             }
             else if (rowsAffected >= 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<UserUpgrades>.Updated(upgrade);
+                return DatabaseResponseResultDTO<UserUpgrades>.Updated(upgrade);
             }
             else
             {
-                return InsertOrUpdateResult<UserUpgrades>.Failure("Không thể thực hiện lưu hoặc cập nhật upgrade.");
+                return DatabaseResponseResultDTO<UserUpgrades>.Failure("Không thể thực hiện lưu hoặc cập nhật upgrade.");
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserUpgradesAsync MySqlError]: {ex.Message}");
-            return InsertOrUpdateResult<UserUpgrades>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserUpgrades>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserUpgradesAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserUpgrades>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserUpgrades>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserUpgrades> GetSumUserUpgradesAsync(string userId, string objectId, string userTable, string objectColumn)

@@ -243,7 +243,7 @@ public class UserPuppetsRepository : IUserPuppetsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Puppets>> InsertOrUpdateUserPuppetAsync(string userId, Puppets puppet)
+    public async Task<DatabaseResponseResultDTO<Puppets>> InsertOrUpdateUserPuppetAsync(string userId, Puppets puppet)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -356,26 +356,26 @@ public class UserPuppetsRepository : IUserPuppetsRepository
             // MySQL quy ước: Insert mới = 1, Update = 2, Không thay đổi = 0
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<Puppets>.Inserted(puppet);
+                return DatabaseResponseResultDTO<Puppets>.Inserted(puppet);
             }
             else if (rowsAffected == 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<Puppets>.Updated(puppet);
+                return DatabaseResponseResultDTO<Puppets>.Updated(puppet);
             }
 
-            return InsertOrUpdateResult<Puppets>.Failure();
+            return DatabaseResponseResultDTO<Puppets>.Failure();
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Database Error: " + ex.Message);
-            return InsertOrUpdateResult<Puppets>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Puppets>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<BatchOperationResultDTO<Puppets>>> InsertOrUpdateUserPuppetsBatchAsync(string userId, List<Puppets> puppets)
+    public async Task<DatabaseResponseResultDTO<BatchOperationResultDTO<Puppets>>> InsertOrUpdateUserPuppetsBatchAsync(string userId, List<Puppets> puppets)
     {
         if (puppets == null || puppets.Count == 0)
         {
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Puppets>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Puppets>>
             {
                 Data = new BatchOperationResultDTO<Puppets>(),
                 OperationType = DatabaseOperationType.None,
@@ -566,7 +566,7 @@ public class UserPuppetsRepository : IUserPuppetsRepository
                 operationType = DatabaseOperationType.Updated;
             }
 
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Puppets>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Puppets>>
             {
                 Data = batchResult,
                 OperationType = operationType
@@ -575,15 +575,15 @@ public class UserPuppetsRepository : IUserPuppetsRepository
         catch (Exception ex)
         {
             Debug.LogError("Batch Error: " + ex.Message);
-            return InsertOrUpdateResult<BatchOperationResultDTO<Puppets>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<BatchOperationResultDTO<Puppets>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPuppetLevelAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetLevelAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (puppet == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(puppet.Id) || puppet.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ puppet không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ puppet không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -649,7 +649,7 @@ public class UserPuppetsRepository : IUserPuppetsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -688,7 +688,7 @@ public class UserPuppetsRepository : IUserPuppetsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -721,32 +721,32 @@ public class UserPuppetsRepository : IUserPuppetsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Puppet không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Puppet không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserPuppetLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserPuppetLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPuppetStarAsync(string userId, Puppets puppet)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetStarAsync(string userId, Puppets puppet)
     {
         if (puppet == null)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -785,11 +785,11 @@ public class UserPuppetsRepository : IUserPuppetsRepository
 
             if (rowsAffected > 0)
             {
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -800,15 +800,15 @@ public class UserPuppetsRepository : IUserPuppetsRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateUserPuppetStar: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPuppetQuantityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetQuantityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (puppet == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(puppet.Id) || puppet.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ puppet không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ puppet không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -874,7 +874,7 @@ public class UserPuppetsRepository : IUserPuppetsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -913,7 +913,7 @@ public class UserPuppetsRepository : IUserPuppetsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -944,33 +944,33 @@ public class UserPuppetsRepository : IUserPuppetsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Puppet không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Puppet không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserPuppetLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserPuppetLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPuppetAffinityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetAffinityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (puppet == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(puppet.Id) || puppet.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ puppet không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ puppet không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -1036,7 +1036,7 @@ public class UserPuppetsRepository : IUserPuppetsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -1075,7 +1075,7 @@ public class UserPuppetsRepository : IUserPuppetsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -1108,25 +1108,25 @@ public class UserPuppetsRepository : IUserPuppetsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Puppet không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Puppet không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserPuppetLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserPuppetLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<Puppets> GetUserPuppetByIdAsync(string userId, string Id)

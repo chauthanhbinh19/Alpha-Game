@@ -68,7 +68,7 @@ public sealed class FurnituresServiceGuard : IFurnituresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertFurnitureAsync(FurnitureCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertFurnitureAsync(FurnitureCreateDTO dto)
     {
         return _guard.RunAsync(
             "furnitures.create.insertFurnitureAsync",
@@ -77,7 +77,7 @@ public sealed class FurnituresServiceGuard : IFurnituresService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateFurnitureAsync(FurnitureUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateFurnitureAsync(FurnitureUpdateDTO dto)
     {
         return _guard.RunAsync(
             "furnitures.update.updateFurnitureAsync",

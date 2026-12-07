@@ -21,13 +21,13 @@ public class UserPathOfLordImprintsService : IUserPathOfLordImprintsService
         return await _userPathOfLordImprintsRepository.GetSumUserPathOfLordImprintsAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPathOfLordImprintsAsync(string userId, UserPathOfLordImprints PathOfLordImprints, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPathOfLordImprintsAsync(string userId, UserPathOfLordImprints PathOfLordImprints, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         var insertOrUpdateResult = await _userPathOfLordImprintsRepository.InsertOrUpdateUserPathOfLordImprintsAsync(userId, PathOfLordImprints, type, totalDeductions);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -38,7 +38,7 @@ public class UserPathOfLordImprintsService : IUserPathOfLordImprintsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -47,7 +47,7 @@ public class UserPathOfLordImprintsService : IUserPathOfLordImprintsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,

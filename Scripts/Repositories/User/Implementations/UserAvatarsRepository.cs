@@ -218,7 +218,7 @@ public class UserAvatarsRepository : IUserAvatarsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Avatars>> InsertOrUpdateUserAvatarAsync(string userId, Avatars avatar)
+    public async Task<DatabaseResponseResultDTO<Avatars>> InsertOrUpdateUserAvatarAsync(string userId, Avatars avatar)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -331,26 +331,26 @@ public class UserAvatarsRepository : IUserAvatarsRepository
             // MySQL quy ước: Insert mới = 1, Update = 2, Không thay đổi = 0
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<Avatars>.Inserted(avatar);
+                return DatabaseResponseResultDTO<Avatars>.Inserted(avatar);
             }
             else if (rowsAffected == 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<Avatars>.Updated(avatar);
+                return DatabaseResponseResultDTO<Avatars>.Updated(avatar);
             }
 
-            return InsertOrUpdateResult<Avatars>.Failure();
+            return DatabaseResponseResultDTO<Avatars>.Failure();
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Database Error: " + ex.Message);
-            return InsertOrUpdateResult<Avatars>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Avatars>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<BatchOperationResultDTO<Avatars>>> InsertOrUpdateUserAvatarsBatchAsync(string userId, List<Avatars> avatars)
+    public async Task<DatabaseResponseResultDTO<BatchOperationResultDTO<Avatars>>> InsertOrUpdateUserAvatarsBatchAsync(string userId, List<Avatars> avatars)
     {
         if (avatars == null || avatars.Count == 0)
         {
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Avatars>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Avatars>>
             {
                 Data = new BatchOperationResultDTO<Avatars>(),
                 OperationType = DatabaseOperationType.None,
@@ -541,7 +541,7 @@ public class UserAvatarsRepository : IUserAvatarsRepository
                 operationType = DatabaseOperationType.Updated;
             }
 
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Avatars>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Avatars>>
             {
                 Data = batchResult,
                 OperationType = operationType
@@ -550,15 +550,15 @@ public class UserAvatarsRepository : IUserAvatarsRepository
         catch (Exception ex)
         {
             Debug.LogError("Batch Error: " + ex.Message);
-            return InsertOrUpdateResult<BatchOperationResultDTO<Avatars>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<BatchOperationResultDTO<Avatars>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserAvatarLevelAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserAvatarLevelAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (avatar == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(avatar.Id) || avatar.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ avatar không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ avatar không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -624,7 +624,7 @@ public class UserAvatarsRepository : IUserAvatarsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -663,7 +663,7 @@ public class UserAvatarsRepository : IUserAvatarsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -696,32 +696,32 @@ public class UserAvatarsRepository : IUserAvatarsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Avatar không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Avatar không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserAvatarLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserAvatarLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserAvatarStarAsync(string userId, Avatars avatar)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserAvatarStarAsync(string userId, Avatars avatar)
     {
         if (avatar == null)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -761,11 +761,11 @@ public class UserAvatarsRepository : IUserAvatarsRepository
 
             if (rowsAffected > 0)
             {
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -776,15 +776,15 @@ public class UserAvatarsRepository : IUserAvatarsRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateUserAvatarStar: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserAvatarQuantityAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserAvatarQuantityAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (avatar == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(avatar.Id) || avatar.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ avatar không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ avatar không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -850,7 +850,7 @@ public class UserAvatarsRepository : IUserAvatarsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -889,7 +889,7 @@ public class UserAvatarsRepository : IUserAvatarsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -920,33 +920,33 @@ public class UserAvatarsRepository : IUserAvatarsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Avatar không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Avatar không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserAvatarLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserAvatarLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserAvatarAffinityAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserAvatarAffinityAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (avatar == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(avatar.Id) || avatar.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ avatar không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ avatar không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -1012,7 +1012,7 @@ public class UserAvatarsRepository : IUserAvatarsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -1051,7 +1051,7 @@ public class UserAvatarsRepository : IUserAvatarsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -1084,25 +1084,25 @@ public class UserAvatarsRepository : IUserAvatarsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Avatar không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Avatar không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserAvatarLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserAvatarLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<Avatars> GetUserAvatarByUsedAsync(string userId)

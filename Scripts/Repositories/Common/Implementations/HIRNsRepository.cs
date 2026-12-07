@@ -46,11 +46,11 @@ public class HIRNsRepository : IHIRNsRepository
 
         return hirn;
     }
-    public async Task<InsertOrUpdateResult<HIRNs>> InsertHIRNAsync(HIRNs hirn)
+    public async Task<DatabaseResponseResultDTO<HIRNs>> InsertHIRNAsync(HIRNs hirn)
     {
         if (hirn == null || string.IsNullOrEmpty(hirn.Id))
         {
-            return InsertOrUpdateResult<HIRNs>.Failure("Dữ liệu HIRN hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HIRNs>.Failure("Dữ liệu HIRN hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class HIRNsRepository : IHIRNsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HIRNs>.Inserted(hirn)
-                : InsertOrUpdateResult<HIRNs>.Failure("Thêm mới HIRN thất bại.");
+                ? DatabaseResponseResultDTO<HIRNs>.Inserted(hirn)
+                : DatabaseResponseResultDTO<HIRNs>.Failure("Thêm mới HIRN thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertHIRN: " + ex.Message);
-            return InsertOrUpdateResult<HIRNs>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<HIRNs>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<HIRNs>> UpdateHIRNAsync(HIRNs hirn)
+    public async Task<DatabaseResponseResultDTO<HIRNs>> UpdateHIRNAsync(HIRNs hirn)
     {
         if (hirn == null || string.IsNullOrEmpty(hirn.Id))
         {
-            return InsertOrUpdateResult<HIRNs>.Failure("Dữ liệu HIRN hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HIRNs>.Failure("Dữ liệu HIRN hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class HIRNsRepository : IHIRNsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HIRNs>.Updated(hirn)
-                : InsertOrUpdateResult<HIRNs>.Failure("Không tìm thấy HIRN để cập nhật.");
+                ? DatabaseResponseResultDTO<HIRNs>.Updated(hirn)
+                : DatabaseResponseResultDTO<HIRNs>.Failure("Không tìm thấy HIRN để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateHIRN: " + ex.Message);
-            return InsertOrUpdateResult<HIRNs>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<HIRNs>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

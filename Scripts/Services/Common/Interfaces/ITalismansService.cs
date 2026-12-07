@@ -9,8 +9,8 @@ public interface ITalismansService
     Task<List<Talismans>> GetTalismansSimpleAsync();
     Task<List<Talismans>> GetTalismansWithoutLimitAsync();
     Task<int> GetTalismansCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertTalismanAsync(TalismanCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateTalismanAsync(TalismanUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertTalismanAsync(TalismanCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateTalismanAsync(TalismanUpdateDTO dto);
     Task<bool> IsTalismanDeletedOrInactiveAsync(string id);
     Task<List<Talismans>> GetTalismansWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetTalismansWithPriceCountAsync(string type);

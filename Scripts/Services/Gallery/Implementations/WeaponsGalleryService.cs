@@ -29,12 +29,12 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         return await _weaponsGalleryRepository.GetWeaponsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertWeaponGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertWeaponGalleryAsync(string userId, string Id)
     {
         var checkResult = await _weaponsService.IsWeaponDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusWeaponGalleryAsync(string userId, string weaponId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusWeaponGalleryAsync(string userId, string weaponId)
     {
         var checkResult = await _weaponsService.IsWeaponDeletedOrInactiveAsync(weaponId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusWeaponsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusWeaponsGalleryAsync(string userId)
     {
         var updateResult = await _weaponsGalleryRepository.UpdateBatchStatusWeaponsGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         return await _weaponsGalleryRepository.SumPowerWeaponsGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarWeaponGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarWeaponGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _weaponsService.IsWeaponDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarWeaponGalleryAsync(string userId, string weaponId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarWeaponGalleryAsync(string userId, string weaponId)
     {
         var checkResult = await _weaponsService.IsWeaponDeletedOrInactiveAsync(weaponId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarWeaponsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarWeaponsGalleryAsync(string userId)
     {
         var updateResult = await _weaponsGalleryRepository.UpdateBatchCurrentStarWeaponsGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchWeaponsGalleryAsync(string userId, List<Weapons> weapons)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchWeaponsGalleryAsync(string userId, List<Weapons> weapons)
     {
         var insertResult = await _weaponsGalleryRepository.InsertBatchWeaponsGalleryAsync(userId, weapons);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateWeaponGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateWeaponGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _weaponsService.IsWeaponDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class WeaponsGalleryService : IWeaponsGalleryService
         IWeaponsRepository _repository = new WeaponsRepository();
         WeaponsService _service = new WeaponsService(_repository);
         await _weaponsGalleryRepository.UpdateWeaponGalleryPowerAsync(userId, Id, await _service.GetWeaponByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

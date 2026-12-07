@@ -34,7 +34,7 @@ public sealed class UserTechnologiesServiceGuard : IUserTechnologiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTechnologyAsync(string userId, Technologies technology)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTechnologyAsync(string userId, Technologies technology)
     {
         return _guard.RunForUserAsync(
             "user_technologies.create.insertOrUpdateUserTechnologyAsync",
@@ -44,7 +44,7 @@ public sealed class UserTechnologiesServiceGuard : IUserTechnologiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTechnologiesBatchAsync(string userId, List<Technologies> technologies)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTechnologiesBatchAsync(string userId, List<Technologies> technologies)
     {
         return _guard.RunForUserAsync(
             "user_technologies.create.insertOrUpdateUserTechnologiesBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserTechnologiesServiceGuard : IUserTechnologiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTechnologyLevelAsync(string userId, Technologies technology, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTechnologyLevelAsync(string userId, Technologies technology, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_technologies.update.updateUserTechnologyLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserTechnologiesServiceGuard : IUserTechnologiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTechnologyStarAsync(string userId, Technologies technology)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTechnologyStarAsync(string userId, Technologies technology)
     {
         return _guard.RunForUserAsync(
             "user_technologies.update.updateUserTechnologyStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserTechnologiesServiceGuard : IUserTechnologiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTechnologyQuantityAsync(string userId, Technologies technology, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTechnologyQuantityAsync(string userId, Technologies technology, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_technologies.update.updateUserTechnologyQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserTechnologiesServiceGuard : IUserTechnologiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTechnologyAffinityAsync(string userId, Technologies technology, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTechnologyAffinityAsync(string userId, Technologies technology, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_technologies.update.updateUserTechnologyAffinityAsync",

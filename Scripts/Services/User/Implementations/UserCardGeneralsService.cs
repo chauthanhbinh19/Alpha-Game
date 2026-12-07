@@ -419,10 +419,10 @@ public class UserCardGeneralsService : IUserCardGeneralsService
         return await _userCardGeneralsRepository.GetUniqueUserCardGeneralsTypesTeamAsync(userId, teamId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTeamUserCardGeneralAsync(string userId, string teamId, string position, string cardId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTeamUserCardGeneralAsync(string userId, string teamId, string position, string cardId)
     {
         await _userCardGeneralsRepository.UpdateTeamUserCardGeneralAsync(userId, teamId, position, cardId);
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
@@ -441,12 +441,12 @@ public class UserCardGeneralsService : IUserCardGeneralsService
         return await _userCardGeneralsRepository.GetUserCardGeneralsTeamsCountAsync(userId, teamId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardGeneralAsync(string userId, CardGenerals cardGeneral)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardGeneralAsync(string userId, CardGenerals cardGeneral)
     {
         var checkCardGeneralResult = await _cardGeneralsService.IsCardGeneralDeletedOrInactiveAsync(cardGeneral.Id);
         if (checkCardGeneralResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -459,7 +459,7 @@ public class UserCardGeneralsService : IUserCardGeneralsService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -470,7 +470,7 @@ public class UserCardGeneralsService : IUserCardGeneralsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -481,7 +481,7 @@ public class UserCardGeneralsService : IUserCardGeneralsService
 
         await _cardGeneralsGalleryService.InsertCardGeneralGalleryAsync(userId, cardGeneral.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -490,14 +490,14 @@ public class UserCardGeneralsService : IUserCardGeneralsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardGeneralsBatchAsync(string userId, List<CardGenerals> cardGenerales)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardGeneralsBatchAsync(string userId, List<CardGenerals> cardGenerales)
     {
         var repositoryResult = await _userCardGeneralsRepository.InsertOrUpdateUserCardGeneralsBatchAsync(userId, cardGenerales);
 
         // 1. Kiểm tra Null hoặc nếu Repository trả về không thành công
         if (repositoryResult?.Data == null || !repositoryResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -514,27 +514,15 @@ public class UserCardGeneralsService : IUserCardGeneralsService
         }
 
         // 3. Mapping kết quả OperationType trả về gọn gàng
-        return repositoryResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = repositoryResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return repositoryResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardGeneralLevelAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardGeneralLevelAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
     {
         var checkCardGeneralResult = await _cardGeneralsService.IsCardGeneralDeletedOrInactiveAsync(cardGeneral.Id);
         if (checkCardGeneralResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -547,7 +535,7 @@ public class UserCardGeneralsService : IUserCardGeneralsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -556,7 +544,7 @@ public class UserCardGeneralsService : IUserCardGeneralsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
@@ -565,12 +553,12 @@ public class UserCardGeneralsService : IUserCardGeneralsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardGeneralStarAsync(string userId, CardGenerals cardGeneral)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardGeneralStarAsync(string userId, CardGenerals cardGeneral)
     {
         var checkCardGeneralResult = await _cardGeneralsService.IsCardGeneralDeletedOrInactiveAsync(cardGeneral.Id);
         if (checkCardGeneralResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -583,7 +571,7 @@ public class UserCardGeneralsService : IUserCardGeneralsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -594,7 +582,7 @@ public class UserCardGeneralsService : IUserCardGeneralsService
 
         await _cardGeneralsGalleryService.UpdateTempStarCardGeneralGalleryAsync(userId, cardGeneral.Id, cardGeneral.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
@@ -603,19 +591,19 @@ public class UserCardGeneralsService : IUserCardGeneralsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardGeneralQuantityAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardGeneralQuantityAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userCardGeneralsRepository.UpdateUserCardGeneralQuantityAsync(userId, cardGeneral, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardGeneralAffinityAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardGeneralAffinityAsync(string userId, CardGenerals cardGeneral, List<RecipeItemDetailDTO> totalDeductions)
     {
         var checkCardGeneralResult = await _cardGeneralsService.IsCardGeneralDeletedOrInactiveAsync(cardGeneral.Id);
         if (checkCardGeneralResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -628,7 +616,7 @@ public class UserCardGeneralsService : IUserCardGeneralsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -637,7 +625,7 @@ public class UserCardGeneralsService : IUserCardGeneralsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,

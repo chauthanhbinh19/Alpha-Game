@@ -34,7 +34,7 @@ public sealed class UserBeveragesServiceGuard : IUserBeveragesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBeverageAsync(string userId, Beverages beverage)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBeverageAsync(string userId, Beverages beverage)
     {
         return _guard.RunForUserAsync(
             "user_beverages.create.insertOrUpdateUserBeverageAsync",
@@ -44,7 +44,7 @@ public sealed class UserBeveragesServiceGuard : IUserBeveragesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBeveragesBatchAsync(string userId, List<Beverages> beverages)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBeveragesBatchAsync(string userId, List<Beverages> beverages)
     {
         return _guard.RunForUserAsync(
             "user_beverages.create.insertOrUpdateUserBeveragesBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserBeveragesServiceGuard : IUserBeveragesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBeverageLevelAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBeverageLevelAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_beverages.update.updateUserBeverageLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserBeveragesServiceGuard : IUserBeveragesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBeverageStarAsync(string userId, Beverages beverage)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBeverageStarAsync(string userId, Beverages beverage)
     {
         return _guard.RunForUserAsync(
             "user_beverages.update.updateUserBeverageStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserBeveragesServiceGuard : IUserBeveragesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBeverageQuantityAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBeverageQuantityAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_beverages.update.updateUserBeverageQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserBeveragesServiceGuard : IUserBeveragesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBeverageAffinityAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBeverageAffinityAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_beverages.update.updateUserBeverageAffinityAsync",

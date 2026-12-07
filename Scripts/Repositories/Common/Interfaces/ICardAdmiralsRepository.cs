@@ -9,8 +9,8 @@ public interface ICardAdmiralsRepository
     Task<List<CardAdmirals>> GetCardAdmiralsSimpleAsync();
     Task<List<CardAdmirals>> GetCardAdmiralsWithoutLimitAsync();
     Task<int> GetCardAdmiralsCountAsync(string search, string type, string rare);    
-    Task<InsertOrUpdateResult<CardAdmirals>> InsertCardAdmiralAsync(CardAdmirals entity);
-    Task<InsertOrUpdateResult<CardAdmirals>> UpdateCardAdmiralAsync(CardAdmirals entity);
+    Task<DatabaseResponseResultDTO<CardAdmirals>> InsertCardAdmiralAsync(CardAdmirals entity);
+    Task<DatabaseResponseResultDTO<CardAdmirals>> UpdateCardAdmiralAsync(CardAdmirals entity);
     Task<bool> IsCardAdmiralDeletedOrInactiveAsync(string id);
     Task<List<CardAdmirals>> GetCardAdmiralsRandomAsync(string type, int pageSize);
     Task<List<CardAdmirals>> GetAllCardAdmiralsAsync(string type);

@@ -68,7 +68,7 @@ public sealed class CardSpellsServiceGuard : ICardSpellsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCardSpellAsync(CardSpellCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCardSpellAsync(CardSpellCreateDTO dto)
     {
         return _guard.RunAsync(
             "card_spells.create.insertCardSpellAsync",
@@ -77,7 +77,7 @@ public sealed class CardSpellsServiceGuard : ICardSpellsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCardSpellAsync(CardSpellUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCardSpellAsync(CardSpellUpdateDTO dto)
     {
         return _guard.RunAsync(
             "card_spells.update.updateCardSpellAsync",

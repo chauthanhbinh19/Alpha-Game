@@ -29,12 +29,12 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         return await _outfitsGalleryRepository.GetOutfitsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOutfitGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOutfitGalleryAsync(string userId, string Id)
     {
         var checkResult = await _outfitsService.IsOutfitDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusOutfitGalleryAsync(string userId, string outfitId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusOutfitGalleryAsync(string userId, string outfitId)
     {
         var checkResult = await _outfitsService.IsOutfitDeletedOrInactiveAsync(outfitId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusOutfitsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusOutfitsGalleryAsync(string userId)
     {
         var updateResult = await _outfitsGalleryRepository.UpdateBatchStatusOutfitsGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         return await _outfitsGalleryRepository.SumPowerOutfitsGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarOutfitGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarOutfitGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _outfitsService.IsOutfitDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarOutfitGalleryAsync(string userId, string outfitId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarOutfitGalleryAsync(string userId, string outfitId)
     {
         var checkResult = await _outfitsService.IsOutfitDeletedOrInactiveAsync(outfitId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarOutfitsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarOutfitsGalleryAsync(string userId)
     {
         var updateResult = await _outfitsGalleryRepository.UpdateBatchCurrentStarOutfitsGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchOutfitsGalleryAsync(string userId, List<Outfits> outfits)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchOutfitsGalleryAsync(string userId, List<Outfits> outfits)
     {
         var insertResult = await _outfitsGalleryRepository.InsertBatchOutfitsGalleryAsync(userId, outfits);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateOutfitGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateOutfitGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _outfitsService.IsOutfitDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class OutfitsGalleryService : IOutfitsGalleryService
         IOutfitsRepository _repository = new OutfitsRepository();
         OutfitsService _service = new OutfitsService(_repository);
         await _outfitsGalleryRepository.UpdateOutfitGalleryPowerAsync(userId, Id, await _service.GetOutfitByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

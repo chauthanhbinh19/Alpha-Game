@@ -38,12 +38,12 @@ public class UserPuppetsService : IUserPuppetsService
         return await _userPuppetsRepository.GetUserPuppetsCountAsync(userId, search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPuppetAsync(string userId, Puppets puppet)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPuppetAsync(string userId, Puppets puppet)
     {
         var checkPuppetResult = await _puppetsService.IsPuppetDeletedOrInactiveAsync(puppet.Id);
         if (checkPuppetResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class UserPuppetsService : IUserPuppetsService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -67,7 +67,7 @@ public class UserPuppetsService : IUserPuppetsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -78,22 +78,22 @@ public class UserPuppetsService : IUserPuppetsService
 
         await _puppetsGalleryService.InsertPuppetGalleryAsync(userId, puppet.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPuppetsBatchAsync(string userId, List<Puppets> puppets)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPuppetsBatchAsync(string userId, List<Puppets> puppets)
     {
         var insertOrUpdateResult = await _userPuppetsRepository.InsertOrUpdateUserPuppetsBatchAsync(userId, puppets);
 
         if (insertOrUpdateResult?.Data == null || !insertOrUpdateResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -110,32 +110,20 @@ public class UserPuppetsService : IUserPuppetsService
             await _puppetsGalleryService.InsertBatchPuppetsGalleryAsync(userId, newlyInsertedCards);
         }
 
-        return insertOrUpdateResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = insertOrUpdateResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return insertOrUpdateResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPuppetLevelAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetLevelAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (puppet == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Puppet is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Puppet is required.");
         }
 
         var checkResult = await _puppetsService.IsPuppetDeletedOrInactiveAsync(puppet.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -151,7 +139,7 @@ public class UserPuppetsService : IUserPuppetsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -160,21 +148,21 @@ public class UserPuppetsService : IUserPuppetsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPuppetStarAsync(string userId, Puppets puppet)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetStarAsync(string userId, Puppets puppet)
     {
         var checkPuppetResult = await _puppetsService.IsPuppetDeletedOrInactiveAsync(puppet.Id);
         if (checkPuppetResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -187,7 +175,7 @@ public class UserPuppetsService : IUserPuppetsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -198,33 +186,33 @@ public class UserPuppetsService : IUserPuppetsService
 
         await _puppetsGalleryService.UpdateTempStarPuppetGalleryAsync(userId, puppet.Id, puppet.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPuppetQuantityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetQuantityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userPuppetsRepository.UpdateUserPuppetQuantityAsync(userId, puppet, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPuppetAffinityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetAffinityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (puppet == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Puppet is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Puppet is required.");
         }
 
         var checkResult = await _puppetsService.IsPuppetDeletedOrInactiveAsync(puppet.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +228,7 @@ public class UserPuppetsService : IUserPuppetsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -249,11 +237,11 @@ public class UserPuppetsService : IUserPuppetsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }

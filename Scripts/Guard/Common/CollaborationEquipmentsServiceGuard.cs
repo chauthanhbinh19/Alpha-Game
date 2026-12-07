@@ -68,7 +68,7 @@ public sealed class CollaborationEquipmentsServiceGuard : ICollaborationEquipmen
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCollaborationEquipmentAsync(CollaborationEquipmentCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCollaborationEquipmentAsync(CollaborationEquipmentCreateDTO dto)
     {
         return _guard.RunAsync(
             "collaboration_equipments.create.insertCollaborationEquipmentAsync",
@@ -77,7 +77,7 @@ public sealed class CollaborationEquipmentsServiceGuard : ICollaborationEquipmen
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCollaborationEquipmentAsync(CollaborationEquipmentUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCollaborationEquipmentAsync(CollaborationEquipmentUpdateDTO dto)
     {
         return _guard.RunAsync(
             "collaboration_equipments.update.updateCollaborationEquipmentAsync",

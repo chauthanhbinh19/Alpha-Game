@@ -59,7 +59,7 @@ public sealed class AvatarsServiceGuard : IAvatarsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertAvatarAsync(AvatarCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertAvatarAsync(AvatarCreateDTO dto)
     {
         return _guard.RunAsync(
             "avatars.create.insertAvatarAsync",
@@ -68,7 +68,7 @@ public sealed class AvatarsServiceGuard : IAvatarsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateAvatarAsync(AvatarUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateAvatarAsync(AvatarUpdateDTO dto)
     {
         return _guard.RunAsync(
             "avatars.update.updateAvatarAsync",

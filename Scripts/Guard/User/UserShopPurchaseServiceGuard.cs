@@ -13,7 +13,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
         _guard = guard;
     }
 
-    public Task<InsertOrUpdateResult<bool>> PurchaseObjectFromShop(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> PurchaseObjectFromShop(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.update.purchaseObjectFromShop",
@@ -23,7 +23,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardHeroAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardHeroAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardHeroAsync",
@@ -33,7 +33,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAchievementAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAchievementAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserAchievementAsync",
@@ -43,7 +43,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBookAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBookAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserBookAsync",
@@ -53,7 +53,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserPetAsync",
@@ -63,7 +63,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardCaptainAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardCaptainAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardCaptainAsync",
@@ -73,7 +73,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCollaborationEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCollaborationEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCollaborationEquipmentAsync",
@@ -83,7 +83,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardMilitaryAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardMilitaryAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardMilitaryAsync",
@@ -93,7 +93,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardSpellAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardSpellAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardSpellAsync",
@@ -103,7 +103,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCollaborationAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCollaborationAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCollaborationAsync",
@@ -113,7 +113,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardMonsterAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardMonsterAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardMonsterAsync",
@@ -123,7 +123,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserEquipmentAsync",
@@ -133,7 +133,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMedalAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMedalAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserMedalAsync",
@@ -143,7 +143,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSkillAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSkillAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserSkillAsync",
@@ -153,7 +153,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSymbolAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSymbolAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserSymbolAsync",
@@ -163,7 +163,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTitleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTitleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserTitleAsync",
@@ -173,7 +173,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserMagicFormationCircleAsync",
@@ -183,7 +183,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRelicAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRelicAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserRelicAsync",
@@ -193,7 +193,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardColonelAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardColonelAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardColonelAsync",
@@ -203,7 +203,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardGeneralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardGeneralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardGeneralAsync",
@@ -213,7 +213,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardAdmiralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardAdmiralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardAdmiralAsync",
@@ -223,7 +223,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardSoldierAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardSoldierAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardSoldierAsync",
@@ -233,7 +233,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBorderAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBorderAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserBorderAsync",
@@ -243,7 +243,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTalismanAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTalismanAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserTalismanAsync",
@@ -253,7 +253,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPuppetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPuppetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserPuppetAsync",
@@ -263,7 +263,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAlchemyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAlchemyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserAlchemyAsync",
@@ -273,7 +273,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserForgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserForgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserForgeAsync",
@@ -283,7 +283,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardLifeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardLifeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCardLifeAsync",
@@ -293,7 +293,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArtworkAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArtworkAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserArtworkAsync",
@@ -303,7 +303,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSpiritBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSpiritBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserSpiritBeastAsync",
@@ -313,7 +313,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAvatarAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAvatarAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserAvatarAsync",
@@ -323,7 +323,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSpiritCardAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSpiritCardAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserSpiritCardAsync",
@@ -333,7 +333,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArtifactAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArtifactAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserArtifactAsync",
@@ -343,7 +343,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArchitectureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArchitectureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserArchitectureAsync",
@@ -353,7 +353,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTechnologyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTechnologyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserTechnologyAsync",
@@ -363,7 +363,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserVehicleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserVehicleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserVehicleAsync",
@@ -373,7 +373,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCoreAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCoreAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserCoreAsync",
@@ -383,7 +383,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserWeaponAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserWeaponAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserWeaponAsync",
@@ -393,7 +393,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRobotAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRobotAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserRobotAsync",
@@ -403,7 +403,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBadgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBadgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserBadgeAsync",
@@ -413,7 +413,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMechaBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMechaBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserMechaBeastAsync",
@@ -423,7 +423,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRuneAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRuneAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserRuneAsync",
@@ -433,7 +433,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserFurnitureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserFurnitureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserFurnitureAsync",
@@ -443,7 +443,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserFoodAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserFoodAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserFoodAsync",
@@ -453,7 +453,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBeverageAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBeverageAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserBeverageAsync",
@@ -463,7 +463,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBuildingAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBuildingAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserBuildingAsync",
@@ -473,7 +473,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPlantAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPlantAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserPlantAsync",
@@ -483,7 +483,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserFashionAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserFashionAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserFashionAsync",
@@ -493,7 +493,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEmojiAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEmojiAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserEmojiAsync",
@@ -503,7 +503,7 @@ public sealed class UserShopPurchaseServiceGuard : IUserShopPurchaseService
             shopDTO);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserOutfitAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserOutfitAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         return _guard.RunForUserAsync(
             "user_shop_purchase.create.insertOrUpdateUserOutfitAsync",

@@ -24,7 +24,7 @@ public sealed class UserArchivesServiceGuard : IUserArchivesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArchivesAsync(string userId, UserArchives Archives, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArchivesAsync(string userId, UserArchives Archives, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_archives.create.insertOrUpdateUserArchivesAsync",

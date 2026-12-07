@@ -34,7 +34,7 @@ public sealed class UserArchitecturesServiceGuard : IUserArchitecturesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArchitectureAsync(string userId, Architectures architecture)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArchitectureAsync(string userId, Architectures architecture)
     {
         return _guard.RunForUserAsync(
             "user_architectures.create.insertOrUpdateUserArchitectureAsync",
@@ -44,7 +44,7 @@ public sealed class UserArchitecturesServiceGuard : IUserArchitecturesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArchitecturesBatchAsync(string userId, List<Architectures> architectures)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArchitecturesBatchAsync(string userId, List<Architectures> architectures)
     {
         return _guard.RunForUserAsync(
             "user_architectures.create.insertOrUpdateUserArchitecturesBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserArchitecturesServiceGuard : IUserArchitecturesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArchitectureLevelAsync(string userId, Architectures architecture, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArchitectureLevelAsync(string userId, Architectures architecture, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_architectures.update.updateUserArchitectureLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserArchitecturesServiceGuard : IUserArchitecturesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArchitectureStarAsync(string userId, Architectures architecture)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArchitectureStarAsync(string userId, Architectures architecture)
     {
         return _guard.RunForUserAsync(
             "user_architectures.update.updateUserArchitectureStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserArchitecturesServiceGuard : IUserArchitecturesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArchitectureQuantityAsync(string userId, Architectures architecture, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArchitectureQuantityAsync(string userId, Architectures architecture, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_architectures.update.updateUserArchitectureQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserArchitecturesServiceGuard : IUserArchitecturesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArchitectureAffinityAsync(string userId, Architectures architecture, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArchitectureAffinityAsync(string userId, Architectures architecture, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_architectures.update.updateUserArchitectureAffinityAsync",

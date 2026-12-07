@@ -46,11 +46,11 @@ public class UpgradesRepository : IUpgradesRepository
 
         return upgrade;
     }
-    public async Task<InsertOrUpdateResult<Upgrades>> InsertUpgradeAsync(Upgrades upgrade)
+    public async Task<DatabaseResponseResultDTO<Upgrades>> InsertUpgradeAsync(Upgrades upgrade)
     {
         if (upgrade == null || string.IsNullOrEmpty(upgrade.Id))
         {
-            return InsertOrUpdateResult<Upgrades>.Failure("Dữ liệu Upgrade hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Upgrades>.Failure("Dữ liệu Upgrade hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class UpgradesRepository : IUpgradesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Upgrades>.Inserted(upgrade)
-                : InsertOrUpdateResult<Upgrades>.Failure("Thêm mới Upgrade thất bại.");
+                ? DatabaseResponseResultDTO<Upgrades>.Inserted(upgrade)
+                : DatabaseResponseResultDTO<Upgrades>.Failure("Thêm mới Upgrade thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertUpgrade: " + ex.Message);
-            return InsertOrUpdateResult<Upgrades>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<Upgrades>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Upgrades>> UpdateUpgradeAsync(Upgrades upgrade)
+    public async Task<DatabaseResponseResultDTO<Upgrades>> UpdateUpgradeAsync(Upgrades upgrade)
     {
         if (upgrade == null || string.IsNullOrEmpty(upgrade.Id))
         {
-            return InsertOrUpdateResult<Upgrades>.Failure("Dữ liệu Upgrade hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Upgrades>.Failure("Dữ liệu Upgrade hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class UpgradesRepository : IUpgradesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Upgrades>.Updated(upgrade)
-                : InsertOrUpdateResult<Upgrades>.Failure("Không tìm thấy Upgrade để cập nhật.");
+                ? DatabaseResponseResultDTO<Upgrades>.Updated(upgrade)
+                : DatabaseResponseResultDTO<Upgrades>.Failure("Không tìm thấy Upgrade để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateUpgrade: " + ex.Message);
-            return InsertOrUpdateResult<Upgrades>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<Upgrades>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

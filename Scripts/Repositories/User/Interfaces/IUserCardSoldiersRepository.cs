@@ -14,12 +14,12 @@ public interface IUserCardSoldiersRepository
     Task<int> GetUserCardSoldiersCountAsync(string userId, string search, string type, string rare);
     Task<int> GetUserCardSoldiersTeamsPositionCountAsync(string userId, string team_id, string position);
     Task<int> GetUserCardSoldiersTeamsCountAsync(string userId, string team_id);
-    Task<InsertOrUpdateResult<CardSoldiers>> InsertOrUpdateUserCardSoldierAsync(string userId, CardSoldiers cardSoldier);
-    Task<InsertOrUpdateResult<BatchOperationResultDTO<CardSoldiers>>> InsertOrUpdateUserCardSoldiersBatchAsync(string userId, List<CardSoldiers> cardSoldiers);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardSoldierLevelAsync(string userId, CardSoldiers cardSoldier, List<RecipeItemDetailDTO> totalDeductions);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardSoldierStarAsync(string userId, CardSoldiers cardSoldier);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardSoldierQuantityAsync(string userId, CardSoldiers cardSoldier, List<RecipeItemDetailDTO> totalDeductions);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardSoldierAffinityAsync(string userId, CardSoldiers cardSoldier, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<CardSoldiers>> InsertOrUpdateUserCardSoldierAsync(string userId, CardSoldiers cardSoldier);
+    Task<DatabaseResponseResultDTO<BatchOperationResultDTO<CardSoldiers>>> InsertOrUpdateUserCardSoldiersBatchAsync(string userId, List<CardSoldiers> cardSoldiers);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSoldierLevelAsync(string userId, CardSoldiers cardSoldier, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSoldierStarAsync(string userId, CardSoldiers cardSoldier);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSoldierQuantityAsync(string userId, CardSoldiers cardSoldier, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSoldierAffinityAsync(string userId, CardSoldiers cardSoldier, List<RecipeItemDetailDTO> totalDeductions);
     Task<CardSoldiers> GetUserCardSoldierByIdAsync(string userId, string Id);
     Task<List<string>> GetTeamIdsAsync(string userId);
     Task<BaseStats> GetTeamTotalStatsAsync(string userId);

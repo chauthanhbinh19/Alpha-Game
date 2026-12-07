@@ -34,7 +34,7 @@ public sealed class TradingsServiceGuard : ITradingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<Tradings>> InsertTradingAsync(Tradings model)
+    public Task<DatabaseResponseResultDTO<Tradings>> InsertTradingAsync(Tradings model)
     {
         return _guard.RunAsync(
             "tradings.create.insertTradingAsync",
@@ -43,7 +43,7 @@ public sealed class TradingsServiceGuard : ITradingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<Tradings>> UpdateTradingAsync(Tradings model)
+    public Task<DatabaseResponseResultDTO<Tradings>> UpdateTradingAsync(Tradings model)
     {
         return _guard.RunAsync(
             "tradings.update.updateTradingAsync",
@@ -61,7 +61,7 @@ public sealed class TradingsServiceGuard : ITradingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<TradingDTO>> ExecuteTradingAsync(string userId,
+    public Task<DatabaseResponseResultDTO<TradingDTO>> ExecuteTradingAsync(string userId,
         TradingDTO tradingDto,
         IEnumerable<TradingInventoryItemDTO> requiredItems,
         IEnumerable<TradingInventoryItemDTO> producedItems)

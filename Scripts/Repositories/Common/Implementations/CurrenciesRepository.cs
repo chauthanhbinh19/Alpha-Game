@@ -43,7 +43,7 @@ public class CurrenciesRepository : ICurrenciesRepository
 
         return currencies;
     }
-    public async Task<InsertOrUpdateResult<bool>> InsertCurrencyAsync(Currencies currency)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertCurrencyAsync(Currencies currency)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -80,18 +80,18 @@ public class CurrenciesRepository : ICurrenciesRepository
                     int rowsAffected = await command.ExecuteNonQueryAsync();
 
                     if (rowsAffected > 0)
-                        return InsertOrUpdateResult<bool>.Inserted(true);
+                        return DatabaseResponseResultDTO<bool>.Inserted(true);
 
-                    return InsertOrUpdateResult<bool>.Failure();
+                    return DatabaseResponseResultDTO<bool>.Failure();
                 }
             }
             catch (MySqlException ex)
             {
-                return InsertOrUpdateResult<bool>.Failure("Error inserting currency: " + ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure("Error inserting currency: " + ex.Message);
             }
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrencyAsync(Currencies currency)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrencyAsync(Currencies currency)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -121,14 +121,14 @@ public class CurrenciesRepository : ICurrenciesRepository
                     int rowsAffected = await command.ExecuteNonQueryAsync();
 
                     if (rowsAffected > 0)
-                        return InsertOrUpdateResult<bool>.Updated(true);
+                        return DatabaseResponseResultDTO<bool>.Updated(true);
 
-                    return InsertOrUpdateResult<bool>.Failure("Currency not found or no changes detected.");
+                    return DatabaseResponseResultDTO<bool>.Failure("Currency not found or no changes detected.");
                 }
             }
             catch (MySqlException ex)
             {
-                return InsertOrUpdateResult<bool>.Failure("Error updating currency: " + ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure("Error updating currency: " + ex.Message);
             }
         }
     }

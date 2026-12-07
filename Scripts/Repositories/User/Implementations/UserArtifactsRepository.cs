@@ -227,7 +227,7 @@ public class UserArtifactsRepository : IUserArtifactsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Artifacts>> InsertOrUpdateUserArtifactAsync(string userId, Artifacts artifact)
+    public async Task<DatabaseResponseResultDTO<Artifacts>> InsertOrUpdateUserArtifactAsync(string userId, Artifacts artifact)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -340,26 +340,26 @@ public class UserArtifactsRepository : IUserArtifactsRepository
             // MySQL quy ước: Insert mới = 1, Update = 2, Không thay đổi = 0
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<Artifacts>.Inserted(artifact);
+                return DatabaseResponseResultDTO<Artifacts>.Inserted(artifact);
             }
             else if (rowsAffected == 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<Artifacts>.Updated(artifact);
+                return DatabaseResponseResultDTO<Artifacts>.Updated(artifact);
             }
 
-            return InsertOrUpdateResult<Artifacts>.Failure();
+            return DatabaseResponseResultDTO<Artifacts>.Failure();
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Database Error: " + ex.Message);
-            return InsertOrUpdateResult<Artifacts>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Artifacts>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<BatchOperationResultDTO<Artifacts>>> InsertOrUpdateUserArtifactsBatchAsync(string userId, List<Artifacts> artifacts)
+    public async Task<DatabaseResponseResultDTO<BatchOperationResultDTO<Artifacts>>> InsertOrUpdateUserArtifactsBatchAsync(string userId, List<Artifacts> artifacts)
     {
         if (artifacts == null || artifacts.Count == 0)
         {
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Artifacts>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Artifacts>>
             {
                 Data = new BatchOperationResultDTO<Artifacts>(),
                 OperationType = DatabaseOperationType.None,
@@ -550,7 +550,7 @@ public class UserArtifactsRepository : IUserArtifactsRepository
                 operationType = DatabaseOperationType.Updated;
             }
 
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Artifacts>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Artifacts>>
             {
                 Data = batchResult,
                 OperationType = operationType
@@ -559,15 +559,15 @@ public class UserArtifactsRepository : IUserArtifactsRepository
         catch (Exception ex)
         {
             Debug.LogError("Batch Error: " + ex.Message);
-            return InsertOrUpdateResult<BatchOperationResultDTO<Artifacts>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<BatchOperationResultDTO<Artifacts>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserArtifactLevelAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserArtifactLevelAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (artifact == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(artifact.Id) || artifact.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ artifact không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ artifact không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -633,7 +633,7 @@ public class UserArtifactsRepository : IUserArtifactsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -672,7 +672,7 @@ public class UserArtifactsRepository : IUserArtifactsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -705,32 +705,32 @@ public class UserArtifactsRepository : IUserArtifactsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Artifact không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Artifact không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserArtifactLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserArtifactLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserArtifactStarAsync(string userId, Artifacts artifact)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserArtifactStarAsync(string userId, Artifacts artifact)
     {
         if (artifact == null)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -770,11 +770,11 @@ public class UserArtifactsRepository : IUserArtifactsRepository
 
             if (rowsAffected > 0)
             {
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -785,15 +785,15 @@ public class UserArtifactsRepository : IUserArtifactsRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateUserArtifactStar: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserArtifactQuantityAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserArtifactQuantityAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (artifact == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(artifact.Id) || artifact.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ artifact không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ artifact không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -859,7 +859,7 @@ public class UserArtifactsRepository : IUserArtifactsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -898,7 +898,7 @@ public class UserArtifactsRepository : IUserArtifactsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -929,33 +929,33 @@ public class UserArtifactsRepository : IUserArtifactsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Artifact không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Artifact không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserArtifactLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserArtifactLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserArtifactAffinityAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserArtifactAffinityAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (artifact == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(artifact.Id) || artifact.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ artifact không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ artifact không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -1021,7 +1021,7 @@ public class UserArtifactsRepository : IUserArtifactsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -1060,7 +1060,7 @@ public class UserArtifactsRepository : IUserArtifactsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -1093,25 +1093,25 @@ public class UserArtifactsRepository : IUserArtifactsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Artifact không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Artifact không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserArtifactLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserArtifactLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<Artifacts> GetUserArtifactByIdAsync(string userId, string Id)

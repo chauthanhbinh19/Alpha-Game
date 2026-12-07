@@ -9,8 +9,8 @@ public interface ICardGeneralsRepository
     Task<List<CardGenerals>> GetCardGeneralsSimpleAsync();
     Task<List<CardGenerals>> GetCardGeneralsWithoutLimitAsync();
     Task<int> GetCardGeneralsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<CardGenerals>> InsertCardGeneralAsync(CardGenerals entity);
-    Task<InsertOrUpdateResult<CardGenerals>> UpdateCardGeneralAsync(CardGenerals entity);
+    Task<DatabaseResponseResultDTO<CardGenerals>> InsertCardGeneralAsync(CardGenerals entity);
+    Task<DatabaseResponseResultDTO<CardGenerals>> UpdateCardGeneralAsync(CardGenerals entity);
     Task<bool> IsCardGeneralDeletedOrInactiveAsync(string id);
     Task<List<CardGenerals>> GetCardGeneralsRandomAsync(string type, int pageSize);
     Task<List<CardGenerals>> GetAllCardGeneralsAsync(string type);

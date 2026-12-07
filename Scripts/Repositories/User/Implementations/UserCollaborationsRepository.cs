@@ -217,7 +217,7 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Collaborations>> InsertOrUpdateUserCollaborationAsync(string userId, Collaborations collaboration)
+    public async Task<DatabaseResponseResultDTO<Collaborations>> InsertOrUpdateUserCollaborationAsync(string userId, Collaborations collaboration)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -330,26 +330,26 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
             // MySQL quy ước: Insert mới = 1, Update = 2, Không thay đổi = 0
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<Collaborations>.Inserted(collaboration);
+                return DatabaseResponseResultDTO<Collaborations>.Inserted(collaboration);
             }
             else if (rowsAffected == 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<Collaborations>.Updated(collaboration);
+                return DatabaseResponseResultDTO<Collaborations>.Updated(collaboration);
             }
 
-            return InsertOrUpdateResult<Collaborations>.Failure();
+            return DatabaseResponseResultDTO<Collaborations>.Failure();
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Database Error: " + ex.Message);
-            return InsertOrUpdateResult<Collaborations>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Collaborations>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<BatchOperationResultDTO<Collaborations>>> InsertOrUpdateUserCollaborationsBatchAsync(string userId, List<Collaborations> collaborations)
+    public async Task<DatabaseResponseResultDTO<BatchOperationResultDTO<Collaborations>>> InsertOrUpdateUserCollaborationsBatchAsync(string userId, List<Collaborations> collaborations)
     {
         if (collaborations == null || collaborations.Count == 0)
         {
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Collaborations>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Collaborations>>
             {
                 Data = new BatchOperationResultDTO<Collaborations>(),
                 OperationType = DatabaseOperationType.None,
@@ -540,7 +540,7 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
                 operationType = DatabaseOperationType.Updated;
             }
 
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Collaborations>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Collaborations>>
             {
                 Data = batchResult,
                 OperationType = operationType
@@ -549,15 +549,15 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
         catch (Exception ex)
         {
             Debug.LogError("Batch Error: " + ex.Message);
-            return InsertOrUpdateResult<BatchOperationResultDTO<Collaborations>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<BatchOperationResultDTO<Collaborations>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationLevelAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationLevelAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (collaboration == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(collaboration.Id) || collaboration.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ collaboration không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ collaboration không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -623,7 +623,7 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -662,7 +662,7 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -695,32 +695,32 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Collaboration không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Collaboration không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCollaborationLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCollaborationLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationStarAsync(string userId, Collaborations collaboration)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationStarAsync(string userId, Collaborations collaboration)
     {
         if (collaboration == null)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -759,11 +759,11 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
 
             if (rowsAffected > 0)
             {
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -774,15 +774,15 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateUserCollaborationStar: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationQuantityAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationQuantityAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (collaboration == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(collaboration.Id) || collaboration.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ collaboration không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ collaboration không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -848,7 +848,7 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -887,7 +887,7 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -918,33 +918,33 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Collaboration không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Collaboration không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCollaborationLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCollaborationLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationAffinityAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationAffinityAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (collaboration == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(collaboration.Id) || collaboration.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ collaboration không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ collaboration không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -1010,7 +1010,7 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -1049,7 +1049,7 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -1082,25 +1082,25 @@ public class UserCollaborationsRepository : IUserCollaborationsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Collaboration không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Collaboration không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCollaborationLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserCollaborationLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<Collaborations> GetUserCollaborationByIdAsync(string userId, string Id)

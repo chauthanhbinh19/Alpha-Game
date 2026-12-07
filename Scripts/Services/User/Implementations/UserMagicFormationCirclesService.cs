@@ -38,12 +38,12 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
         return await _userMagicFormationCirclesRepository.GetUserMagicFormationCirclesCountAsync(userId, search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, MagicFormationCircles magicFormationCircle)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, MagicFormationCircles magicFormationCircle)
     {
         var checkMagicFormationCircleResult = await _magicFormationCirclesService.IsMagicFormationCircleDeletedOrInactiveAsync(magicFormationCircle.Id);
         if (checkMagicFormationCircleResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -67,7 +67,7 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -78,22 +78,22 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
 
         await _magicFormationCirclesGalleryService.InsertMagicFormationCircleGalleryAsync(userId, magicFormationCircle.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMagicFormationCirclesBatchAsync(string userId, List<MagicFormationCircles> magicFormationCircles)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMagicFormationCirclesBatchAsync(string userId, List<MagicFormationCircles> magicFormationCircles)
     {
         var insertOrUpdateResult = await _userMagicFormationCirclesRepository.InsertOrUpdateUserMagicFormationCirclesBatchAsync(userId, magicFormationCircles);
 
         if (insertOrUpdateResult?.Data == null || !insertOrUpdateResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -110,32 +110,20 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
             await _magicFormationCirclesGalleryService.InsertBatchMagicFormationCirclesGalleryAsync(userId, newlyInsertedCards);
         }
 
-        return insertOrUpdateResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = insertOrUpdateResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return insertOrUpdateResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserMagicFormationCircleLevelAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserMagicFormationCircleLevelAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (magicFormationCircle == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("MagicFormationCircle is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("MagicFormationCircle is required.");
         }
 
         var checkResult = await _magicFormationCirclesService.IsMagicFormationCircleDeletedOrInactiveAsync(magicFormationCircle.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -151,7 +139,7 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -160,21 +148,21 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserMagicFormationCircleStarAsync(string userId, MagicFormationCircles magicFormationCircle)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserMagicFormationCircleStarAsync(string userId, MagicFormationCircles magicFormationCircle)
     {
         var checkMagicFormationCircleResult = await _magicFormationCirclesService.IsMagicFormationCircleDeletedOrInactiveAsync(magicFormationCircle.Id);
         if (checkMagicFormationCircleResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -187,7 +175,7 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -198,33 +186,33 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
 
         await _magicFormationCirclesGalleryService.UpdateTempStarMagicFormationCircleGalleryAsync(userId, magicFormationCircle.Id, magicFormationCircle.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserMagicFormationCircleQuantityAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserMagicFormationCircleQuantityAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userMagicFormationCirclesRepository.UpdateUserMagicFormationCircleQuantityAsync(userId, magicFormationCircle, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserMagicFormationCircleAffinityAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserMagicFormationCircleAffinityAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (magicFormationCircle == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("MagicFormationCircle is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("MagicFormationCircle is required.");
         }
 
         var checkResult = await _magicFormationCirclesService.IsMagicFormationCircleDeletedOrInactiveAsync(magicFormationCircle.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +228,7 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -249,11 +237,11 @@ public class UserMagicFormationCirclesService : IUserMagicFormationCirclesServic
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }

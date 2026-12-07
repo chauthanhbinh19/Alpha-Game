@@ -35,12 +35,12 @@ public class CardMilitariesService : ICardMilitariesService
         return await _cardMilitariesRepository.GetCardMilitariesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardMilitaryAsync(CardMilitaryCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertCardMilitaryAsync(CardMilitaryCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -52,17 +52,17 @@ public class CardMilitariesService : ICardMilitariesService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardMilitaryAsync(CardMilitaryUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCardMilitaryAsync(CardMilitaryUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -75,10 +75,10 @@ public class CardMilitariesService : ICardMilitariesService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
     public Task<bool> IsCardMilitaryDeletedOrInactiveAsync(string id)

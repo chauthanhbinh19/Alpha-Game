@@ -33,7 +33,7 @@ public sealed class TechnologiesGalleryServiceGuard : ITechnologiesGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertTechnologyGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertTechnologyGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "technologies_gallery.create.insertTechnologyGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class TechnologiesGalleryServiceGuard : ITechnologiesGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusTechnologyGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusTechnologyGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "technologies_gallery.update.updateStatusTechnologyGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class TechnologiesGalleryServiceGuard : ITechnologiesGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusTechnologiesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusTechnologiesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "technologies_gallery.update.updateBatchStatusTechnologiesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class TechnologiesGalleryServiceGuard : ITechnologiesGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarTechnologyGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarTechnologyGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "technologies_gallery.update.updateTempStarTechnologyGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class TechnologiesGalleryServiceGuard : ITechnologiesGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarTechnologyGalleryAsync(string userId, string technologyId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarTechnologyGalleryAsync(string userId, string technologyId)
     {
         return _guard.RunForUserAsync(
             "technologies_gallery.update.updateCurrentStarTechnologyGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class TechnologiesGalleryServiceGuard : ITechnologiesGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarTechnologiesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarTechnologiesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "technologies_gallery.update.updateBatchCurrentStarTechnologiesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class TechnologiesGalleryServiceGuard : ITechnologiesGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchTechnologiesGalleryAsync(string userId, List<Technologies> technologies)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchTechnologiesGalleryAsync(string userId, List<Technologies> technologies)
     {
         return _guard.RunForUserAsync(
             "technologies_gallery.create.insertBatchTechnologiesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class TechnologiesGalleryServiceGuard : ITechnologiesGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTechnologyGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTechnologyGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "technologies_gallery.update.updateTechnologyGalleryPowerAsync",

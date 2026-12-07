@@ -46,11 +46,11 @@ public class RanksRepository : IRanksRepository
 
         return rank;
     }
-    public async Task<InsertOrUpdateResult<Ranks>> InsertRankAsync(Ranks rank)
+    public async Task<DatabaseResponseResultDTO<Ranks>> InsertRankAsync(Ranks rank)
     {
         if (rank == null || string.IsNullOrEmpty(rank.Id))
         {
-            return InsertOrUpdateResult<Ranks>.Failure("Dữ liệu Rank hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Ranks>.Failure("Dữ liệu Rank hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class RanksRepository : IRanksRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Ranks>.Inserted(rank)
-                : InsertOrUpdateResult<Ranks>.Failure("Thêm mới Rank thất bại.");
+                ? DatabaseResponseResultDTO<Ranks>.Inserted(rank)
+                : DatabaseResponseResultDTO<Ranks>.Failure("Thêm mới Rank thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertRank: " + ex.Message);
-            return InsertOrUpdateResult<Ranks>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<Ranks>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Ranks>> UpdateRankAsync(Ranks rank)
+    public async Task<DatabaseResponseResultDTO<Ranks>> UpdateRankAsync(Ranks rank)
     {
         if (rank == null || string.IsNullOrEmpty(rank.Id))
         {
-            return InsertOrUpdateResult<Ranks>.Failure("Dữ liệu Rank hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Ranks>.Failure("Dữ liệu Rank hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class RanksRepository : IRanksRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Ranks>.Updated(rank)
-                : InsertOrUpdateResult<Ranks>.Failure("Không tìm thấy Rank để cập nhật.");
+                ? DatabaseResponseResultDTO<Ranks>.Updated(rank)
+                : DatabaseResponseResultDTO<Ranks>.Failure("Không tìm thấy Rank để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateRank: " + ex.Message);
-            return InsertOrUpdateResult<Ranks>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<Ranks>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

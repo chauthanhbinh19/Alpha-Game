@@ -29,12 +29,12 @@ public class TalismansGalleryService : ITalismansGalleryService
         return await _talismansGalleryRepository.GetTalismansCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertTalismanGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertTalismanGalleryAsync(string userId, string Id)
     {
         var checkResult = await _talismansService.IsTalismanDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class TalismansGalleryService : ITalismansGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class TalismansGalleryService : ITalismansGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class TalismansGalleryService : ITalismansGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusTalismanGalleryAsync(string userId, string talismanId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusTalismanGalleryAsync(string userId, string talismanId)
     {
         var checkResult = await _talismansService.IsTalismanDeletedOrInactiveAsync(talismanId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class TalismansGalleryService : ITalismansGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class TalismansGalleryService : ITalismansGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class TalismansGalleryService : ITalismansGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusTalismansGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusTalismansGalleryAsync(string userId)
     {
         var updateResult = await _talismansGalleryRepository.UpdateBatchStatusTalismansGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class TalismansGalleryService : ITalismansGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class TalismansGalleryService : ITalismansGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class TalismansGalleryService : ITalismansGalleryService
         return await _talismansGalleryRepository.SumPowerTalismansGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarTalismanGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarTalismanGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _talismansService.IsTalismanDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class TalismansGalleryService : ITalismansGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class TalismansGalleryService : ITalismansGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class TalismansGalleryService : ITalismansGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarTalismanGalleryAsync(string userId, string talismanId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarTalismanGalleryAsync(string userId, string talismanId)
     {
         var checkResult = await _talismansService.IsTalismanDeletedOrInactiveAsync(talismanId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class TalismansGalleryService : ITalismansGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class TalismansGalleryService : ITalismansGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class TalismansGalleryService : ITalismansGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarTalismansGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarTalismansGalleryAsync(string userId)
     {
         Talismans oldTalisman = await SumPowerTalismansGalleryAsync(userId);
 
@@ -210,7 +210,7 @@ public class TalismansGalleryService : ITalismansGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -224,7 +224,7 @@ public class TalismansGalleryService : ITalismansGalleryService
 
         if (deltaPower.Power == 0)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -233,7 +233,7 @@ public class TalismansGalleryService : ITalismansGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -241,13 +241,13 @@ public class TalismansGalleryService : ITalismansGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchTalismansGalleryAsync(string userId, List<Talismans> talismans)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchTalismansGalleryAsync(string userId, List<Talismans> talismans)
     {
         var insertResult = await _talismansGalleryRepository.InsertBatchTalismansGalleryAsync(userId, talismans);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -256,7 +256,7 @@ public class TalismansGalleryService : ITalismansGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -271,12 +271,12 @@ public class TalismansGalleryService : ITalismansGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTalismanGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTalismanGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _talismansService.IsTalismanDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -288,7 +288,7 @@ public class TalismansGalleryService : ITalismansGalleryService
         ITalismansRepository _repository = new TalismansRepository();
         TalismansService _service = new TalismansService(_repository);
         await _talismansGalleryRepository.UpdateTalismanGalleryPowerAsync(userId, Id, await _service.GetTalismanByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

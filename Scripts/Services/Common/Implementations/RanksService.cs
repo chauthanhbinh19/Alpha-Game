@@ -20,12 +20,12 @@ public class RanksService : IRanksService
     {
         return await _ranksRepository.GetRankByIdAsync(id);
     }
-    public async Task<InsertOrUpdateResult<bool>> InsertRankAsync(RankCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertRankAsync(RankCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -37,17 +37,17 @@ public class RanksService : IRanksService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateRankAsync(RankUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateRankAsync(RankUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -60,9 +60,9 @@ public class RanksService : IRanksService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 }

@@ -59,7 +59,7 @@ public sealed class TitlesServiceGuard : ITitlesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertTitleAsync(TitleCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertTitleAsync(TitleCreateDTO dto)
     {
         return _guard.RunAsync(
             "titles.create.insertTitleAsync",
@@ -68,7 +68,7 @@ public sealed class TitlesServiceGuard : ITitlesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTitleAsync(TitleUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTitleAsync(TitleUpdateDTO dto)
     {
         return _guard.RunAsync(
             "titles.update.updateTitleAsync",

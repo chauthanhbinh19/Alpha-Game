@@ -386,7 +386,7 @@ public class BooksRepository : IBooksRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Books>> InsertBookAsync(Books entity)
+    public async Task<DatabaseResponseResultDTO<Books>> InsertBookAsync(Books entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -439,18 +439,18 @@ public class BooksRepository : IBooksRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Books>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Books>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Books>.Failure();
+                return DatabaseResponseResultDTO<Books>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Books>.Failure($"Failed When Insert Book: {ex.Message}");
+            return DatabaseResponseResultDTO<Books>.Failure($"Failed When Insert Book: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Books>> UpdateBookAsync(Books entity)
+    public async Task<DatabaseResponseResultDTO<Books>> UpdateBookAsync(Books entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -528,15 +528,15 @@ public class BooksRepository : IBooksRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Books>.Updated(entity);
+                    return DatabaseResponseResultDTO<Books>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Books>.Failure();
+                return DatabaseResponseResultDTO<Books>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Books>.Failure($"Failed When Update Book: {ex.Message}");
+            return DatabaseResponseResultDTO<Books>.Failure($"Failed When Update Book: {ex.Message}");
         }
     }
     public async Task<bool> IsBookDeletedOrInactiveAsync(string id)

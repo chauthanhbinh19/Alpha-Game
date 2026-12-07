@@ -9,8 +9,8 @@ public interface ICardMilitariesRepository
     Task<List<CardMilitaries>> GetCardMilitariesSimpleAsync();
     Task<List<CardMilitaries>> GetCardMilitariesWithoutLimitAsync();
     Task<int> GetCardMilitariesCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<CardMilitaries>> InsertCardMilitaryAsync(CardMilitaries entity);
-    Task<InsertOrUpdateResult<CardMilitaries>> UpdateCardMilitaryAsync(CardMilitaries entity);
+    Task<DatabaseResponseResultDTO<CardMilitaries>> InsertCardMilitaryAsync(CardMilitaries entity);
+    Task<DatabaseResponseResultDTO<CardMilitaries>> UpdateCardMilitaryAsync(CardMilitaries entity);
     Task<bool> IsCardMilitaryDeletedOrInactiveAsync(string id);
     Task<List<CardMilitaries>> GetCardMilitariesRandomAsync(string type, int pageSize);
     Task<List<CardMilitaries>> GetAllCardMilitariesAsync(string type);

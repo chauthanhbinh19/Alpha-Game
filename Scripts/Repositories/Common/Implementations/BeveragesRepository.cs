@@ -361,7 +361,7 @@ public class BeveragesRepository : IBeveragesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Beverages>> InsertBeverageAsync(Beverages entity)
+    public async Task<DatabaseResponseResultDTO<Beverages>> InsertBeverageAsync(Beverages entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -424,18 +424,18 @@ public class BeveragesRepository : IBeveragesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Beverages>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Beverages>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Beverages>.Failure();
+                return DatabaseResponseResultDTO<Beverages>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Beverages>.Failure($"Failed When Insert Beverage: {ex.Message}");
+            return DatabaseResponseResultDTO<Beverages>.Failure($"Failed When Insert Beverage: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Beverages>> UpdateBeverageAsync(Beverages entity)
+    public async Task<DatabaseResponseResultDTO<Beverages>> UpdateBeverageAsync(Beverages entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -523,15 +523,15 @@ public class BeveragesRepository : IBeveragesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Beverages>.Updated(entity);
+                    return DatabaseResponseResultDTO<Beverages>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Beverages>.Failure();
+                return DatabaseResponseResultDTO<Beverages>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Beverages>.Failure($"Failed When Update Beverage: {ex.Message}");
+            return DatabaseResponseResultDTO<Beverages>.Failure($"Failed When Update Beverage: {ex.Message}");
         }
     }
     public async Task<bool> IsBeverageDeletedOrInactiveAsync(string id)

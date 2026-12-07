@@ -68,7 +68,7 @@ public sealed class RelicsServiceGuard : IRelicsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertRelicAsync(RelicCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertRelicAsync(RelicCreateDTO dto)
     {
         return _guard.RunAsync(
             "relics.create.insertRelicAsync",
@@ -77,7 +77,7 @@ public sealed class RelicsServiceGuard : IRelicsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateRelicAsync(RelicUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateRelicAsync(RelicUpdateDTO dto)
     {
         return _guard.RunAsync(
             "relics.update.updateRelicAsync",

@@ -21,13 +21,13 @@ public class UserScienceFictionsService : IUserScienceFictionsService
         return await _userScienceFictionsRepository.GetSumUserScienceFictionsAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserScienceFictionsAsync(string userId, UserScienceFictions ScienceFictions, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserScienceFictionsAsync(string userId, UserScienceFictions ScienceFictions, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         var insertOrUpdateResult = await _userScienceFictionsRepository.InsertOrUpdateUserScienceFictionsAsync(userId, ScienceFictions, type, totalDeductions);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -38,7 +38,7 @@ public class UserScienceFictionsService : IUserScienceFictionsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -47,7 +47,7 @@ public class UserScienceFictionsService : IUserScienceFictionsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,

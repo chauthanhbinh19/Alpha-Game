@@ -38,12 +38,12 @@ public class UserBeveragesService : IUserBeveragesService
         return await _userBeveragesRepository.GetUserBeveragesCountAsync(userId, search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBeverageAsync(string userId, Beverages beverage)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBeverageAsync(string userId, Beverages beverage)
     {
         var checkBeverageResult = await _beveragesService.IsBeverageDeletedOrInactiveAsync(beverage.Id);
         if (checkBeverageResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class UserBeveragesService : IUserBeveragesService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -67,7 +67,7 @@ public class UserBeveragesService : IUserBeveragesService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -78,22 +78,22 @@ public class UserBeveragesService : IUserBeveragesService
 
         await _beveragesGalleryService.InsertBeverageGalleryAsync(userId, beverage.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBeveragesBatchAsync(string userId, List<Beverages> beverages)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBeveragesBatchAsync(string userId, List<Beverages> beverages)
     {
         var insertOrUpdateResult = await _userBeveragesRepository.InsertOrUpdateUserBeveragesBatchAsync(userId, beverages);
 
         if (insertOrUpdateResult?.Data == null || !insertOrUpdateResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -110,32 +110,20 @@ public class UserBeveragesService : IUserBeveragesService
             await _beveragesGalleryService.InsertBatchBeveragesGalleryAsync(userId, newlyInsertedCards);
         }
 
-        return insertOrUpdateResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = insertOrUpdateResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return insertOrUpdateResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBeverageLevelAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBeverageLevelAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (beverage == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Beverage is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Beverage is required.");
         }
 
         var checkResult = await _beveragesService.IsBeverageDeletedOrInactiveAsync(beverage.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -151,7 +139,7 @@ public class UserBeveragesService : IUserBeveragesService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -160,21 +148,21 @@ public class UserBeveragesService : IUserBeveragesService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBeverageStarAsync(string userId, Beverages beverage)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBeverageStarAsync(string userId, Beverages beverage)
     {
         var checkBeverageResult = await _beveragesService.IsBeverageDeletedOrInactiveAsync(beverage.Id);
         if (checkBeverageResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -187,7 +175,7 @@ public class UserBeveragesService : IUserBeveragesService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -198,33 +186,33 @@ public class UserBeveragesService : IUserBeveragesService
 
         await _beveragesGalleryService.UpdateTempStarBeverageGalleryAsync(userId, beverage.Id, beverage.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBeverageQuantityAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBeverageQuantityAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userBeveragesRepository.UpdateUserBeverageQuantityAsync(userId, beverage, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBeverageAffinityAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBeverageAffinityAsync(string userId, Beverages beverage, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (beverage == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Beverage is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Beverage is required.");
         }
 
         var checkResult = await _beveragesService.IsBeverageDeletedOrInactiveAsync(beverage.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +228,7 @@ public class UserBeveragesService : IUserBeveragesService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -249,11 +237,11 @@ public class UserBeveragesService : IUserBeveragesService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }

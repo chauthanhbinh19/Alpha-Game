@@ -41,12 +41,12 @@ public class UserAchievementsService : IUserAchievementsService
         return await _userAchievementsRepository.GetUserArchievementsCountAsync(userId, search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAchievementAsync(string userId, Achievements achievement)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAchievementAsync(string userId, Achievements achievement)
     {
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(achievement.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -59,7 +59,7 @@ public class UserAchievementsService : IUserAchievementsService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -70,7 +70,7 @@ public class UserAchievementsService : IUserAchievementsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -81,22 +81,22 @@ public class UserAchievementsService : IUserAchievementsService
 
         await _achievementsGalleryService.InsertAchievementGalleryAsync(userId, achievement.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAchievementsBatchAsync(string userId, List<Achievements> achievements)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAchievementsBatchAsync(string userId, List<Achievements> achievements)
     {
         var insertOrUpdateResult = await _userAchievementsRepository.InsertOrUpdateUserAchievementsBatchAsync(userId, achievements);
 
         if (insertOrUpdateResult?.Data == null || !insertOrUpdateResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -113,32 +113,20 @@ public class UserAchievementsService : IUserAchievementsService
             await _achievementsGalleryService.InsertBatchAchievementsGalleryAsync(userId, newlyInsertedCards);
         }
 
-        return insertOrUpdateResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = insertOrUpdateResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return insertOrUpdateResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserAchievementLevelAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserAchievementLevelAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (achievement == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Achievement is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Achievement is required.");
         }
 
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(achievement.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -154,7 +142,7 @@ public class UserAchievementsService : IUserAchievementsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -163,21 +151,21 @@ public class UserAchievementsService : IUserAchievementsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserAchievementStarAsync(string userId, Achievements achievement)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserAchievementStarAsync(string userId, Achievements achievement)
     {
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(achievement.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -190,7 +178,7 @@ public class UserAchievementsService : IUserAchievementsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -201,33 +189,33 @@ public class UserAchievementsService : IUserAchievementsService
 
         await _achievementsGalleryService.UpdateTempStarAchievementGalleryAsync(userId, achievement.Id, achievement.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserAchievementQuantityAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserAchievementQuantityAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userAchievementsRepository.UpdateUserAchievementQuantityAsync(userId, achievement, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserAchievementAffinityAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserAchievementAffinityAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (achievement == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Achievement is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Achievement is required.");
         }
 
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(achievement.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -243,7 +231,7 @@ public class UserAchievementsService : IUserAchievementsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -252,11 +240,11 @@ public class UserAchievementsService : IUserAchievementsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }

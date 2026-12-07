@@ -22,7 +22,7 @@ public sealed class ResearchsServiceGuard : IResearchsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertResearchAsync(ResearchCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertResearchAsync(ResearchCreateDTO dto)
     {
         return _guard.RunAsync(
             "researchs.create.insertResearchAsync",
@@ -31,7 +31,7 @@ public sealed class ResearchsServiceGuard : IResearchsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateResearchAsync(ResearchUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateResearchAsync(ResearchUpdateDTO dto)
     {
         return _guard.RunAsync(
             "researchs.update.updateResearchAsync",

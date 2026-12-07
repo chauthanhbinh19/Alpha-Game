@@ -22,7 +22,7 @@ public sealed class ArchivesServiceGuard : IArchivesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertArchiveAsync(ArchiveCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertArchiveAsync(ArchiveCreateDTO dto)
     {
         return _guard.RunAsync(
             "archives.create.insertArchiveAsync",
@@ -31,7 +31,7 @@ public sealed class ArchivesServiceGuard : IArchivesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateArchiveAsync(ArchiveUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateArchiveAsync(ArchiveUpdateDTO dto)
     {
         return _guard.RunAsync(
             "archives.update.updateArchiveAsync",

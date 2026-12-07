@@ -393,7 +393,7 @@ public class SymbolsRepository : ISymbolsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Symbols>> InsertSymbolAsync(Symbols entity)
+    public async Task<DatabaseResponseResultDTO<Symbols>> InsertSymbolAsync(Symbols entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -454,18 +454,18 @@ public class SymbolsRepository : ISymbolsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Symbols>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Symbols>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Symbols>.Failure();
+                return DatabaseResponseResultDTO<Symbols>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Symbols>.Failure($"Failed When Insert Symbol: {ex.Message}");
+            return DatabaseResponseResultDTO<Symbols>.Failure($"Failed When Insert Symbol: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Symbols>> UpdateSymbolAsync(Symbols entity)
+    public async Task<DatabaseResponseResultDTO<Symbols>> UpdateSymbolAsync(Symbols entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -553,15 +553,15 @@ public class SymbolsRepository : ISymbolsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Symbols>.Updated(entity);
+                    return DatabaseResponseResultDTO<Symbols>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Symbols>.Failure();
+                return DatabaseResponseResultDTO<Symbols>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Symbols>.Failure($"Failed When Update Symbol: {ex.Message}");
+            return DatabaseResponseResultDTO<Symbols>.Failure($"Failed When Update Symbol: {ex.Message}");
         }
     }
     public async Task<bool> IsSymbolDeletedOrInactiveAsync(string id)

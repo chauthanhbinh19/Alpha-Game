@@ -47,11 +47,11 @@ public class HICAsRepository : IHICAsRepository
 
         return hica;
     }
-    public async Task<InsertOrUpdateResult<HICAs>> InsertHICAAsync(HICAs hica)
+    public async Task<DatabaseResponseResultDTO<HICAs>> InsertHICAAsync(HICAs hica)
     {
         if (hica == null || string.IsNullOrEmpty(hica.Id))
         {
-            return InsertOrUpdateResult<HICAs>.Failure("Dữ liệu HICA hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HICAs>.Failure("Dữ liệu HICA hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -72,20 +72,20 @@ public class HICAsRepository : IHICAsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HICAs>.Inserted(hica)
-                : InsertOrUpdateResult<HICAs>.Failure("Thêm mới HICA thất bại.");
+                ? DatabaseResponseResultDTO<HICAs>.Inserted(hica)
+                : DatabaseResponseResultDTO<HICAs>.Failure("Thêm mới HICA thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertHICA: " + ex.Message);
-            return InsertOrUpdateResult<HICAs>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<HICAs>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<HICAs>> UpdateHICAAsync(HICAs hica)
+    public async Task<DatabaseResponseResultDTO<HICAs>> UpdateHICAAsync(HICAs hica)
     {
         if (hica == null || string.IsNullOrEmpty(hica.Id))
         {
-            return InsertOrUpdateResult<HICAs>.Failure("Dữ liệu HICA hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HICAs>.Failure("Dữ liệu HICA hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -109,13 +109,13 @@ public class HICAsRepository : IHICAsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HICAs>.Updated(hica)
-                : InsertOrUpdateResult<HICAs>.Failure("Không tìm thấy HICA để cập nhật.");
+                ? DatabaseResponseResultDTO<HICAs>.Updated(hica)
+                : DatabaseResponseResultDTO<HICAs>.Failure("Không tìm thấy HICA để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateHICA: " + ex.Message);
-            return InsertOrUpdateResult<HICAs>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<HICAs>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

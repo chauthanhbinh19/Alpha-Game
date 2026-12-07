@@ -393,7 +393,7 @@ public class VehiclesRepository : IVehiclesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Vehicles>> InsertVehicleAsync(Vehicles entity)
+    public async Task<DatabaseResponseResultDTO<Vehicles>> InsertVehicleAsync(Vehicles entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -454,18 +454,18 @@ public class VehiclesRepository : IVehiclesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Vehicles>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Vehicles>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Vehicles>.Failure();
+                return DatabaseResponseResultDTO<Vehicles>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Vehicles>.Failure($"Failed When Insert Vehicle: {ex.Message}");
+            return DatabaseResponseResultDTO<Vehicles>.Failure($"Failed When Insert Vehicle: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Vehicles>> UpdateVehicleAsync(Vehicles entity)
+    public async Task<DatabaseResponseResultDTO<Vehicles>> UpdateVehicleAsync(Vehicles entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -554,15 +554,15 @@ public class VehiclesRepository : IVehiclesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Vehicles>.Updated(entity);
+                    return DatabaseResponseResultDTO<Vehicles>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Vehicles>.Failure();
+                return DatabaseResponseResultDTO<Vehicles>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Vehicles>.Failure($"Failed When Update Vehicle: {ex.Message}");
+            return DatabaseResponseResultDTO<Vehicles>.Failure($"Failed When Update Vehicle: {ex.Message}");
         }
     }
     public async Task<bool> IsVehicleDeletedOrInactiveAsync(string id)

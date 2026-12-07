@@ -401,7 +401,7 @@ public class WeaponsRepository : IWeaponsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Weapons>> InsertWeaponAsync(Weapons entity)
+    public async Task<DatabaseResponseResultDTO<Weapons>> InsertWeaponAsync(Weapons entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -462,18 +462,18 @@ public class WeaponsRepository : IWeaponsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Weapons>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Weapons>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Weapons>.Failure();
+                return DatabaseResponseResultDTO<Weapons>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Weapons>.Failure($"Failed When Insert Weapon: {ex.Message}");
+            return DatabaseResponseResultDTO<Weapons>.Failure($"Failed When Insert Weapon: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Weapons>> UpdateWeaponAsync(Weapons entity)
+    public async Task<DatabaseResponseResultDTO<Weapons>> UpdateWeaponAsync(Weapons entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -562,15 +562,15 @@ public class WeaponsRepository : IWeaponsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Weapons>.Updated(entity);
+                    return DatabaseResponseResultDTO<Weapons>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Weapons>.Failure();
+                return DatabaseResponseResultDTO<Weapons>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Weapons>.Failure($"Failed When Update Weapon: {ex.Message}");
+            return DatabaseResponseResultDTO<Weapons>.Failure($"Failed When Update Weapon: {ex.Message}");
         }
     }
     public async Task<bool> IsWeaponDeletedOrInactiveAsync(string id)

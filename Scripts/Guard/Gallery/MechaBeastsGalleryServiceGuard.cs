@@ -33,7 +33,7 @@ public sealed class MechaBeastsGalleryServiceGuard : IMechaBeastsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertMechaBeastGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertMechaBeastGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "mecha_beasts_gallery.create.insertMechaBeastGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class MechaBeastsGalleryServiceGuard : IMechaBeastsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusMechaBeastGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusMechaBeastGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "mecha_beasts_gallery.update.updateStatusMechaBeastGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class MechaBeastsGalleryServiceGuard : IMechaBeastsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusMechaBeastsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusMechaBeastsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "mecha_beasts_gallery.update.updateBatchStatusMechaBeastsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class MechaBeastsGalleryServiceGuard : IMechaBeastsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarMechaBeastGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarMechaBeastGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "mecha_beasts_gallery.update.updateTempStarMechaBeastGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class MechaBeastsGalleryServiceGuard : IMechaBeastsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarMechaBeastGalleryAsync(string userId, string mechaBeastId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarMechaBeastGalleryAsync(string userId, string mechaBeastId)
     {
         return _guard.RunForUserAsync(
             "mecha_beasts_gallery.update.updateCurrentStarMechaBeastGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class MechaBeastsGalleryServiceGuard : IMechaBeastsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarMechaBeastsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarMechaBeastsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "mecha_beasts_gallery.update.updateBatchCurrentStarMechaBeastsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class MechaBeastsGalleryServiceGuard : IMechaBeastsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchMechaBeastsGalleryAsync(string userId, List<MechaBeasts> mechaBeasts)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchMechaBeastsGalleryAsync(string userId, List<MechaBeasts> mechaBeasts)
     {
         return _guard.RunForUserAsync(
             "mecha_beasts_gallery.create.insertBatchMechaBeastsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class MechaBeastsGalleryServiceGuard : IMechaBeastsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateMechaBeastGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateMechaBeastGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "mecha_beasts_gallery.update.updateMechaBeastGalleryPowerAsync",

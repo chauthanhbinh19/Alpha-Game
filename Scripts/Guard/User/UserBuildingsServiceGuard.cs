@@ -34,7 +34,7 @@ public sealed class UserBuildingsServiceGuard : IUserBuildingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBuildingAsync(string userId, Buildings building)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBuildingAsync(string userId, Buildings building)
     {
         return _guard.RunForUserAsync(
             "user_buildings.create.insertOrUpdateUserBuildingAsync",
@@ -44,7 +44,7 @@ public sealed class UserBuildingsServiceGuard : IUserBuildingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBuildingsBatchAsync(string userId, List<Buildings> buildings)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBuildingsBatchAsync(string userId, List<Buildings> buildings)
     {
         return _guard.RunForUserAsync(
             "user_buildings.create.insertOrUpdateUserBuildingsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserBuildingsServiceGuard : IUserBuildingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBuildingLevelAsync(string userId, Buildings building, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBuildingLevelAsync(string userId, Buildings building, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_buildings.update.updateUserBuildingLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserBuildingsServiceGuard : IUserBuildingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBuildingStarAsync(string userId, Buildings building)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBuildingStarAsync(string userId, Buildings building)
     {
         return _guard.RunForUserAsync(
             "user_buildings.update.updateUserBuildingStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserBuildingsServiceGuard : IUserBuildingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBuildingQuantityAsync(string userId, Buildings building, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBuildingQuantityAsync(string userId, Buildings building, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_buildings.update.updateUserBuildingQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserBuildingsServiceGuard : IUserBuildingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBuildingAffinityAsync(string userId, Buildings building, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBuildingAffinityAsync(string userId, Buildings building, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_buildings.update.updateUserBuildingAffinityAsync",

@@ -34,7 +34,7 @@ public sealed class UserFurnituresServiceGuard : IUserFurnituresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserFurnitureAsync(string userId, Furnitures furniture)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserFurnitureAsync(string userId, Furnitures furniture)
     {
         return _guard.RunForUserAsync(
             "user_furnitures.create.insertOrUpdateUserFurnitureAsync",
@@ -44,7 +44,7 @@ public sealed class UserFurnituresServiceGuard : IUserFurnituresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserFurnituresBatchAsync(string userId, List<Furnitures> furnitures)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserFurnituresBatchAsync(string userId, List<Furnitures> furnitures)
     {
         return _guard.RunForUserAsync(
             "user_furnitures.create.insertOrUpdateUserFurnituresBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserFurnituresServiceGuard : IUserFurnituresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserFurnitureLevelAsync(string userId, Furnitures furniture, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserFurnitureLevelAsync(string userId, Furnitures furniture, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_furnitures.update.updateUserFurnitureLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserFurnituresServiceGuard : IUserFurnituresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserFurnitureStarAsync(string userId, Furnitures furniture)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserFurnitureStarAsync(string userId, Furnitures furniture)
     {
         return _guard.RunForUserAsync(
             "user_furnitures.update.updateUserFurnitureStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserFurnituresServiceGuard : IUserFurnituresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserFurnitureQuantityAsync(string userId, Furnitures furniture, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserFurnitureQuantityAsync(string userId, Furnitures furniture, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_furnitures.update.updateUserFurnitureQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserFurnituresServiceGuard : IUserFurnituresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserFurnitureAffinityAsync(string userId, Furnitures furniture, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserFurnitureAffinityAsync(string userId, Furnitures furniture, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_furnitures.update.updateUserFurnitureAffinityAsync",

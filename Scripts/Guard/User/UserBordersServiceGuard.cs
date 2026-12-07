@@ -34,7 +34,7 @@ public sealed class UserBordersServiceGuard : IUserBordersService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBorderAsync(string userId, Borders border)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBorderAsync(string userId, Borders border)
     {
         return _guard.RunForUserAsync(
             "user_borders.create.insertOrUpdateUserBorderAsync",
@@ -44,7 +44,7 @@ public sealed class UserBordersServiceGuard : IUserBordersService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserBorderByIdAsync(string borderId, string userId)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserBorderByIdAsync(string borderId, string userId)
     {
         return _guard.RunForUserAsync(
             "user_borders.create.insertUserBorderByIdAsync",
@@ -54,7 +54,7 @@ public sealed class UserBordersServiceGuard : IUserBordersService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBordersBatchAsync(string userId, List<Borders> borders)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBordersBatchAsync(string userId, List<Borders> borders)
     {
         return _guard.RunForUserAsync(
             "user_borders.create.insertOrUpdateUserBordersBatchAsync",
@@ -64,7 +64,7 @@ public sealed class UserBordersServiceGuard : IUserBordersService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBorderLevelAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBorderLevelAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_borders.update.updateUserBorderLevelAsync",
@@ -74,7 +74,7 @@ public sealed class UserBordersServiceGuard : IUserBordersService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBorderStarAsync(string userId, Borders border)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBorderStarAsync(string userId, Borders border)
     {
         return _guard.RunForUserAsync(
             "user_borders.update.updateUserBorderStarAsync",
@@ -84,7 +84,7 @@ public sealed class UserBordersServiceGuard : IUserBordersService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBorderQuantityAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBorderQuantityAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_borders.update.updateUserBorderQuantityAsync",
@@ -94,7 +94,7 @@ public sealed class UserBordersServiceGuard : IUserBordersService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBorderAffinityAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBorderAffinityAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_borders.update.updateUserBorderAffinityAsync",

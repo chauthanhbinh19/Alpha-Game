@@ -224,7 +224,7 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Puppets>> InsertPuppetGalleryAsync(string userId, string id, Puppets puppet)
+    public async Task<DatabaseResponseResultDTO<Puppets>> InsertPuppetGalleryAsync(string userId, string id, Puppets puppet)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(puppet.Type);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Puppets>
+                return new DatabaseResponseResultDTO<Puppets>
                 {
                     Data = puppet,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Puppets>.Inserted(puppet);
+            return DatabaseResponseResultDTO<Puppets>.Inserted(puppet);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Puppets>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Puppets>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Puppets>>> InsertBatchPuppetsGalleryAsync(string userId, List<Puppets> puppets)
+    public async Task<DatabaseResponseResultDTO<List<Puppets>>> InsertBatchPuppetsGalleryAsync(string userId, List<Puppets> puppets)
     {
         if (puppets == null || puppets.Count == 0)
         {
-            return InsertOrUpdateResult<List<Puppets>>.Inserted(new List<Puppets>());
+            return DatabaseResponseResultDTO<List<Puppets>>.Inserted(new List<Puppets>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Puppets>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Puppets>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Puppets>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Puppets>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusPuppetGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusPuppetGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusPuppetGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusPuppetsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusPuppetsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusPuppetsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarPuppetGalleryAsync(string userId, string puppetId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarPuppetGalleryAsync(string userId, string puppetId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarPuppetGalleryAsync(string userId, string puppetId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarPuppetGalleryAsync(string userId, string puppetId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string PuppetId, double CurrentStar)>>> UpdateBatchCurrentStarPuppetsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string PuppetId, double CurrentStar)>>> UpdateBatchCurrentStarPuppetsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string PuppetId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string PuppetId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string PuppetId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string PuppetId, double CurrentStar)>>
             {
                 Data = new List<(string PuppetId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string PuppetId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string PuppetId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Puppets> GetPuppetCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdatePuppetGalleryPowerAsync(string userId, string Id, Puppets puppet)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdatePuppetGalleryPowerAsync(string userId, string Id, Puppets puppet)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class PuppetsGalleryRepository : IPuppetsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

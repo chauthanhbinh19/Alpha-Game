@@ -351,7 +351,7 @@ public class StarController : MonoBehaviour
             stat.Star = calc.TargetStar;
             stat.Quantity -= (int)calc.TotalRequiredQuantity;
 
-            InsertOrUpdateResult<bool> result = await ExecuteUpgradeStarAsync(UserSession.CurrentUserId, stat);
+            DatabaseResponseResultDTO<bool> result = await ExecuteUpgradeStarAsync(UserSession.CurrentUserId, stat);
 
             if (result != null && result.IsSuccess)
             {
@@ -519,7 +519,7 @@ public class StarController : MonoBehaviour
     // ==========================================
     // EXECUTE: lưu Star + Quantity mới theo từng loại
     // ==========================================
-    private static async Task<InsertOrUpdateResult<bool>> ExecuteUpgradeStarAsync(string userId, IStats stat)
+    private static async Task<DatabaseResponseResultDTO<bool>> ExecuteUpgradeStarAsync(string userId, IStats stat)
     {
         try
         {

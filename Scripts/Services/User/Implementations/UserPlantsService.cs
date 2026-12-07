@@ -38,12 +38,12 @@ public class UserPlantsService : IUserPlantsService
         return await _userPlantsRepository.GetUserPlantsCountAsync(userId, search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPlantAsync(string userId, Plants plant)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPlantAsync(string userId, Plants plant)
     {
         var checkPlantResult = await _plantsService.IsPlantDeletedOrInactiveAsync(plant.Id);
         if (checkPlantResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class UserPlantsService : IUserPlantsService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -67,7 +67,7 @@ public class UserPlantsService : IUserPlantsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -78,22 +78,22 @@ public class UserPlantsService : IUserPlantsService
 
         await _plantsGalleryService.InsertPlantGalleryAsync(userId, plant.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPlantsBatchAsync(string userId, List<Plants> plants)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPlantsBatchAsync(string userId, List<Plants> plants)
     {
         var insertOrUpdateResult = await _userPlantsRepository.InsertOrUpdateUserPlantsBatchAsync(userId, plants);
 
         if (insertOrUpdateResult?.Data == null || !insertOrUpdateResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -110,32 +110,20 @@ public class UserPlantsService : IUserPlantsService
             await _plantsGalleryService.InsertBatchPlantsGalleryAsync(userId, newlyInsertedCards);
         }
 
-        return insertOrUpdateResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = insertOrUpdateResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return insertOrUpdateResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPlantLevelAsync(string userId, Plants plant, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPlantLevelAsync(string userId, Plants plant, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (plant == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Plant is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Plant is required.");
         }
 
         var checkResult = await _plantsService.IsPlantDeletedOrInactiveAsync(plant.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -151,7 +139,7 @@ public class UserPlantsService : IUserPlantsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -160,21 +148,21 @@ public class UserPlantsService : IUserPlantsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPlantStarAsync(string userId, Plants plant)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPlantStarAsync(string userId, Plants plant)
     {
         var checkPlantResult = await _plantsService.IsPlantDeletedOrInactiveAsync(plant.Id);
         if (checkPlantResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -187,7 +175,7 @@ public class UserPlantsService : IUserPlantsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -198,33 +186,33 @@ public class UserPlantsService : IUserPlantsService
 
         await _plantsGalleryService.UpdateTempStarPlantGalleryAsync(userId, plant.Id, plant.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPlantQuantityAsync(string userId, Plants plant, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPlantQuantityAsync(string userId, Plants plant, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userPlantsRepository.UpdateUserPlantQuantityAsync(userId, plant, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPlantAffinityAsync(string userId, Plants plant, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPlantAffinityAsync(string userId, Plants plant, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (plant == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Plant is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Plant is required.");
         }
 
         var checkResult = await _plantsService.IsPlantDeletedOrInactiveAsync(plant.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +228,7 @@ public class UserPlantsService : IUserPlantsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -249,11 +237,11 @@ public class UserPlantsService : IUserPlantsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }

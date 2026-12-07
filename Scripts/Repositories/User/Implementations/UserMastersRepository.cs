@@ -114,12 +114,12 @@ public class UserMastersRepository : IUserMastersRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserMasters>> InsertOrUpdateUserMastersAsync(string userId, UserMasters userMaster, string objectId, string userTable, string objectColumn, List<RecipeItemDetailDTO> totalDeductions = null)
+    public async Task<DatabaseResponseResultDTO<UserMasters>> InsertOrUpdateUserMastersAsync(string userId, UserMasters userMaster, string objectId, string userTable, string objectColumn, List<RecipeItemDetailDTO> totalDeductions = null)
     {
         // 1. Guard Clause: Kiểm tra tham số đầu vào an toàn
         if (userMaster == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(userMaster.Id) || string.IsNullOrWhiteSpace(objectId))
         {
-            return InsertOrUpdateResult<UserMasters>.Failure("Dữ liệu master hoặc tham số ID truyền vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserMasters>.Failure("Dữ liệu master hoặc tham số ID truyền vào không hợp lệ.");
         }
 
         // Sanitize tên bảng và tên cột động để phòng chống SQL Injection
@@ -128,7 +128,7 @@ public class UserMastersRepository : IUserMastersRepository
 
         if (string.IsNullOrWhiteSpace(safeUserTable) || string.IsNullOrWhiteSpace(safeObjectColumn))
         {
-            return InsertOrUpdateResult<UserMasters>.Failure("Tên bảng hoặc tên cột truyền vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserMasters>.Failure("Tên bảng hoặc tên cột truyền vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -205,7 +205,7 @@ public class UserMastersRepository : IUserMastersRepository
                         if (ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserMasters>.Failure(
+                            return DatabaseResponseResultDTO<UserMasters>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({rawObjectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {ownedQty}.");
                         }
@@ -245,7 +245,7 @@ public class UserMastersRepository : IUserMastersRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserMasters>.Failure($"Thất bại khi cập nhật số lượng cho loại {rawObjectType}.");
+                            return DatabaseResponseResultDTO<UserMasters>.Failure($"Thất bại khi cập nhật số lượng cho loại {rawObjectType}.");
                         }
                     }
                 }
@@ -344,28 +344,28 @@ public class UserMastersRepository : IUserMastersRepository
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserMasters>.Inserted(userMaster);
+                return DatabaseResponseResultDTO<UserMasters>.Inserted(userMaster);
             }
             else if (rowsAffected >= 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<UserMasters>.Updated(userMaster);
+                return DatabaseResponseResultDTO<UserMasters>.Updated(userMaster);
             }
             else
             {
-                return InsertOrUpdateResult<UserMasters>.Failure("Thất bại: Không thể thêm hoặc cập nhật master.");
+                return DatabaseResponseResultDTO<UserMasters>.Failure("Thất bại: Không thể thêm hoặc cập nhật master.");
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserMastersAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserMasters>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserMasters>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserMastersAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserMasters>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserMasters>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserMasters> GetSumUserMastersAsync(string userId, string objectId, string userTable, string objectColumn)

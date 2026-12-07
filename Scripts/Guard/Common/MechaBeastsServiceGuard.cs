@@ -59,7 +59,7 @@ public sealed class MechaBeastsServiceGuard : IMechaBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertMechaBeastAsync(MechaBeastCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertMechaBeastAsync(MechaBeastCreateDTO dto)
     {
         return _guard.RunAsync(
             "mecha_beasts.create.insertMechaBeastAsync",
@@ -68,7 +68,7 @@ public sealed class MechaBeastsServiceGuard : IMechaBeastsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateMechaBeastAsync(MechaBeastUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateMechaBeastAsync(MechaBeastUpdateDTO dto)
     {
         return _guard.RunAsync(
             "mecha_beasts.update.updateMechaBeastAsync",

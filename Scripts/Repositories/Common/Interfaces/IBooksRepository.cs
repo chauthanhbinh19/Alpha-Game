@@ -9,8 +9,8 @@ public interface IBooksRepository
     Task<List<Books>> GetBooksSimpleAsync();
     Task<List<Books>> GetBooksWithoutLimitAsync();
     Task<int> GetBooksCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<Books>> InsertBookAsync(Books entity);
-    Task<InsertOrUpdateResult<Books>> UpdateBookAsync(Books entity);
+    Task<DatabaseResponseResultDTO<Books>> InsertBookAsync(Books entity);
+    Task<DatabaseResponseResultDTO<Books>> UpdateBookAsync(Books entity);
     Task<bool> IsBookDeletedOrInactiveAsync(string id);
     Task<List<Books>> GetBooksRandomAsync(string type, int pageSize);
     Task<List<Books>> GetAllBooksAsync(string type);

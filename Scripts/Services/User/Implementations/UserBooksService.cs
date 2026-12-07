@@ -415,12 +415,12 @@ public class UserBooksService : IUserBooksService
         return await _userBooksRepository.GetUserBooksCountAsync(userId, search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBookAsync(string userId, Books book)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBookAsync(string userId, Books book)
     {
         var checkBookResult = await _booksService.IsBookDeletedOrInactiveAsync(book.Id);
         if (checkBookResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -433,7 +433,7 @@ public class UserBooksService : IUserBooksService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -444,7 +444,7 @@ public class UserBooksService : IUserBooksService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -455,23 +455,23 @@ public class UserBooksService : IUserBooksService
 
         await _booksGalleryService.InsertBookGalleryAsync(userId, book.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBooksBatchAsync(string userId, List<Books> bookes)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBooksBatchAsync(string userId, List<Books> bookes)
     {
         var repositoryResult = await _userBooksRepository.InsertOrUpdateUserBooksBatchAsync(userId, bookes);
 
         // 1. Kiểm tra Null hoặc nếu Repository trả về không thành công
         if (repositoryResult?.Data == null || !repositoryResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -488,32 +488,20 @@ public class UserBooksService : IUserBooksService
         }
 
         // 3. Mapping kết quả OperationType trả về gọn gàng
-        return repositoryResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = repositoryResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return repositoryResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBookLevelAsync(string userId, Books book, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBookLevelAsync(string userId, Books book, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (book == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Book is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Book is required.");
         }
 
         var checkResult = await _booksService.IsBookDeletedOrInactiveAsync(book.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -529,7 +517,7 @@ public class UserBooksService : IUserBooksService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -538,21 +526,21 @@ public class UserBooksService : IUserBooksService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBookStarAsync(string userId, Books book)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBookStarAsync(string userId, Books book)
     {
         var checkBookResult = await _booksService.IsBookDeletedOrInactiveAsync(book.Id);
         if (checkBookResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -565,7 +553,7 @@ public class UserBooksService : IUserBooksService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -576,33 +564,33 @@ public class UserBooksService : IUserBooksService
 
         await _booksGalleryService.UpdateTempStarBookGalleryAsync(userId, book.Id, book.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBookQuantityAsync(string userId, Books book, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBookQuantityAsync(string userId, Books book, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userBooksRepository.UpdateUserBookQuantityAsync(userId, book, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBookAffinityAsync(string userId, Books book, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBookAffinityAsync(string userId, Books book, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (book == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Book is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Book is required.");
         }
 
         var checkResult = await _booksService.IsBookDeletedOrInactiveAsync(book.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -618,7 +606,7 @@ public class UserBooksService : IUserBooksService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -627,23 +615,23 @@ public class UserBooksService : IUserBooksService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
     
-    public async Task<InsertOrUpdateResult<bool>> UpdateTeamUserBookAsync(string userId, string teamId, string position, string book_id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTeamUserBookAsync(string userId, string teamId, string position, string book_id)
     {
         await _userBooksRepository.UpdateTeamUserBookAsync(userId, teamId, position, book_id);
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }

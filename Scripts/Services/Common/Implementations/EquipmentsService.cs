@@ -35,12 +35,12 @@ public class EquipmentsService : IEquipmentsService
         return await _equipmentsRepository.GetEquipmentsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertEquipmentAsync(EquipmentCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertEquipmentAsync(EquipmentCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -52,17 +52,17 @@ public class EquipmentsService : IEquipmentsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateEquipmentAsync(EquipmentUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateEquipmentAsync(EquipmentUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -75,10 +75,10 @@ public class EquipmentsService : IEquipmentsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
     public Task<bool> IsEquipmentDeletedOrInactiveAsync(string id)

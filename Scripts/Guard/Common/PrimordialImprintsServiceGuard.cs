@@ -22,7 +22,7 @@ public sealed class PrimordialImprintsServiceGuard : IPrimordialImprintsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertPrimordialImprintAsync(PrimordialImprintCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertPrimordialImprintAsync(PrimordialImprintCreateDTO dto)
     {
         return _guard.RunAsync(
             "primordial_imprints.create.insertPrimordialImprintAsync",
@@ -31,7 +31,7 @@ public sealed class PrimordialImprintsServiceGuard : IPrimordialImprintsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdatePrimordialImprintAsync(PrimordialImprintUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdatePrimordialImprintAsync(PrimordialImprintUpdateDTO dto)
     {
         return _guard.RunAsync(
             "primordial_imprints.update.updatePrimordialImprintAsync",

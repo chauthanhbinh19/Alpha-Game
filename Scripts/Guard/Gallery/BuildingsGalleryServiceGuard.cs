@@ -33,7 +33,7 @@ public sealed class BuildingsGalleryServiceGuard : IBuildingsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBuildingGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBuildingGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "buildings_gallery.create.insertBuildingGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class BuildingsGalleryServiceGuard : IBuildingsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusBuildingGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusBuildingGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "buildings_gallery.update.updateStatusBuildingGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class BuildingsGalleryServiceGuard : IBuildingsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBuildingsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBuildingsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "buildings_gallery.update.updateBatchStatusBuildingsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class BuildingsGalleryServiceGuard : IBuildingsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarBuildingGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarBuildingGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "buildings_gallery.update.updateTempStarBuildingGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class BuildingsGalleryServiceGuard : IBuildingsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarBuildingGalleryAsync(string userId, string buildingId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarBuildingGalleryAsync(string userId, string buildingId)
     {
         return _guard.RunForUserAsync(
             "buildings_gallery.update.updateCurrentStarBuildingGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class BuildingsGalleryServiceGuard : IBuildingsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarBuildingsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarBuildingsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "buildings_gallery.update.updateBatchCurrentStarBuildingsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class BuildingsGalleryServiceGuard : IBuildingsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchBuildingsGalleryAsync(string userId, List<Buildings> buildings)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchBuildingsGalleryAsync(string userId, List<Buildings> buildings)
     {
         return _guard.RunForUserAsync(
             "buildings_gallery.create.insertBatchBuildingsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class BuildingsGalleryServiceGuard : IBuildingsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBuildingGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBuildingGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "buildings_gallery.update.updateBuildingGalleryPowerAsync",

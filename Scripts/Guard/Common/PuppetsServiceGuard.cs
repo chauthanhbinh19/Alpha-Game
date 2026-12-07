@@ -68,7 +68,7 @@ public sealed class PuppetsServiceGuard : IPuppetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertPuppetAsync(PuppetCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertPuppetAsync(PuppetCreateDTO dto)
     {
         return _guard.RunAsync(
             "puppets.create.insertPuppetAsync",
@@ -77,7 +77,7 @@ public sealed class PuppetsServiceGuard : IPuppetsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdatePuppetAsync(PuppetUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdatePuppetAsync(PuppetUpdateDTO dto)
     {
         return _guard.RunAsync(
             "puppets.update.updatePuppetAsync",

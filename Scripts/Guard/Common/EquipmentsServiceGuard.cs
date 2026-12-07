@@ -68,7 +68,7 @@ public sealed class EquipmentsServiceGuard : IEquipmentsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertEquipmentAsync(EquipmentCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertEquipmentAsync(EquipmentCreateDTO dto)
     {
         return _guard.RunAsync(
             "equipments.create.insertEquipmentAsync",
@@ -77,7 +77,7 @@ public sealed class EquipmentsServiceGuard : IEquipmentsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateEquipmentAsync(EquipmentUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateEquipmentAsync(EquipmentUpdateDTO dto)
     {
         return _guard.RunAsync(
             "equipments.update.updateEquipmentAsync",

@@ -36,7 +36,7 @@ public sealed class UserAlchemiesServiceGuard : IUserAlchemiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAlchemyAsync(string userId, Alchemies alchemy)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAlchemyAsync(string userId, Alchemies alchemy)
     {
         return _guard.RunForUserAsync(
             "user_alchemies.create.insertOrUpdateUserAlchemyAsync",
@@ -46,7 +46,7 @@ public sealed class UserAlchemiesServiceGuard : IUserAlchemiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAlchemiesBatchAsync(string userId, List<Alchemies> alchemies)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAlchemiesBatchAsync(string userId, List<Alchemies> alchemies)
     {
         return _guard.RunForUserAsync(
             "user_alchemies.create.insertOrUpdateUserAlchemiesBatchAsync",
@@ -56,7 +56,7 @@ public sealed class UserAlchemiesServiceGuard : IUserAlchemiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAlchemyLevelAsync(string userId, Alchemies alchemy, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAlchemyLevelAsync(string userId, Alchemies alchemy, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_alchemies.update.updateUserAlchemyLevelAsync",
@@ -66,7 +66,7 @@ public sealed class UserAlchemiesServiceGuard : IUserAlchemiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAlchemyStarAsync(string userId, Alchemies alchemy)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAlchemyStarAsync(string userId, Alchemies alchemy)
     {
         return _guard.RunForUserAsync(
             "user_alchemies.update.updateUserAlchemyStarAsync",
@@ -76,7 +76,7 @@ public sealed class UserAlchemiesServiceGuard : IUserAlchemiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAlchemyQuantityAsync(string userId, Alchemies alchemy, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAlchemyQuantityAsync(string userId, Alchemies alchemy, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_alchemies.update.updateUserAlchemyQuantityAsync",
@@ -86,7 +86,7 @@ public sealed class UserAlchemiesServiceGuard : IUserAlchemiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAlchemyAffinityAsync(string userId, Alchemies alchemy, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAlchemyAffinityAsync(string userId, Alchemies alchemy, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_alchemies.update.updateUserAlchemyAffinityAsync",

@@ -9,8 +9,8 @@ public interface IOutfitsService
     Task<List<Outfits>> GetOutfitsSimpleAsync();
     Task<List<Outfits>> GetOutfitsWithoutLimitAsync();
     Task<int> GetOutfitsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertOutfitAsync(OutfitCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateOutfitAsync(OutfitUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertOutfitAsync(OutfitCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateOutfitAsync(OutfitUpdateDTO dto);
     Task<bool> IsOutfitDeletedOrInactiveAsync(string id);
     Task<List<Outfits>> GetOutfitsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetOutfitsWithPriceCountAsync(string type);

@@ -393,7 +393,7 @@ public class TalismansRepository : ITalismansRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Talismans>> InsertTalismanAsync(Talismans entity)
+    public async Task<DatabaseResponseResultDTO<Talismans>> InsertTalismanAsync(Talismans entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -454,18 +454,18 @@ public class TalismansRepository : ITalismansRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Talismans>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Talismans>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Talismans>.Failure();
+                return DatabaseResponseResultDTO<Talismans>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Talismans>.Failure($"Failed When Insert Talisman: {ex.Message}");
+            return DatabaseResponseResultDTO<Talismans>.Failure($"Failed When Insert Talisman: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Talismans>> UpdateTalismanAsync(Talismans entity)
+    public async Task<DatabaseResponseResultDTO<Talismans>> UpdateTalismanAsync(Talismans entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -554,15 +554,15 @@ public class TalismansRepository : ITalismansRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Talismans>.Updated(entity);
+                    return DatabaseResponseResultDTO<Talismans>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Talismans>.Failure();
+                return DatabaseResponseResultDTO<Talismans>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Talismans>.Failure($"Failed When Update Talisman: {ex.Message}");
+            return DatabaseResponseResultDTO<Talismans>.Failure($"Failed When Update Talisman: {ex.Message}");
         }
     }
     public async Task<bool> IsTalismanDeletedOrInactiveAsync(string id)

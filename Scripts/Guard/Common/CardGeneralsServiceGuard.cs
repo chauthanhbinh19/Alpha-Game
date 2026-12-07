@@ -68,7 +68,7 @@ public sealed class CardGeneralsServiceGuard : ICardGeneralsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCardGeneralAsync(CardGeneralCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCardGeneralAsync(CardGeneralCreateDTO dto)
     {
         return _guard.RunAsync(
             "card_generals.create.insertCardGeneralAsync",
@@ -77,7 +77,7 @@ public sealed class CardGeneralsServiceGuard : ICardGeneralsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCardGeneralAsync(CardGeneralUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCardGeneralAsync(CardGeneralUpdateDTO dto)
     {
         return _guard.RunAsync(
             "card_generals.update.updateCardGeneralAsync",

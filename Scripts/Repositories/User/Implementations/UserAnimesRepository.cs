@@ -109,12 +109,12 @@ public class UserAnimesRepository : IUserAnimesRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserAnimes>> InsertOrUpdateUserAnimesAsync(string userId, UserAnimes userAnime, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserAnimes>> InsertOrUpdateUserAnimesAsync(string userId, UserAnimes userAnime, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userAnime == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserAnimes>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserAnimes>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserAnimesRepository : IUserAnimesRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserAnimes>.Failure(
+                            return DatabaseResponseResultDTO<UserAnimes>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserAnimesRepository : IUserAnimesRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserAnimes>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserAnimes>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserAnimesRepository : IUserAnimesRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserAnimes>.Failure("Thất bại: Anime không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserAnimes>.Failure("Thất bại: Anime không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserAnimes>.Inserted(userAnime);
+                return DatabaseResponseResultDTO<UserAnimes>.Inserted(userAnime);
             }
             else
             {
-                return InsertOrUpdateResult<UserAnimes>.Updated(userAnime);
+                return DatabaseResponseResultDTO<UserAnimes>.Updated(userAnime);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserAnimesAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserAnimes>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserAnimes>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserAnimesAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserAnimes>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserAnimes>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserAnimes> GetSumUserAnimesAsync(string userId)

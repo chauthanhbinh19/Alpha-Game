@@ -24,7 +24,7 @@ public sealed class UserHISNsServiceGuard : IUserHISNsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserHISNsAsync(string userId, UserHISNs HISNs, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserHISNsAsync(string userId, UserHISNs HISNs, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_hisns.create.insertOrUpdateUserHISNsAsync",

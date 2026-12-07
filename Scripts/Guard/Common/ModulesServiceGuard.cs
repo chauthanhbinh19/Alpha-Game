@@ -22,7 +22,7 @@ public sealed class ModulesServiceGuard : IModulesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertModuleAsync(ModuleCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertModuleAsync(ModuleCreateDTO dto)
     {
         return _guard.RunAsync(
             "modules.create.insertModuleAsync",
@@ -31,7 +31,7 @@ public sealed class ModulesServiceGuard : IModulesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateModuleAsync(ModuleUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateModuleAsync(ModuleUpdateDTO dto)
     {
         return _guard.RunAsync(
             "modules.update.updateModuleAsync",

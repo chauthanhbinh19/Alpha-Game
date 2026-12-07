@@ -27,12 +27,12 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         return await _avatarsGalleryRepository.GetAvatarsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertAvatarGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertAvatarGalleryAsync(string userId, string Id)
     {
         var checkResult = await _avatarsService.IsAvatarDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -45,7 +45,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -54,7 +54,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -62,12 +62,12 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusAvatarGalleryAsync(string userId, string avatarId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusAvatarGalleryAsync(string userId, string avatarId)
     {
         var checkResult = await _avatarsService.IsAvatarDeletedOrInactiveAsync(avatarId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -80,7 +80,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -89,7 +89,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -97,7 +97,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusAvatarsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusAvatarsGalleryAsync(string userId)
     {
         Avatars oldAvatar = await SumPowerAvatarsGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         return await _avatarsGalleryRepository.SumPowerAvatarsGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarAvatarGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarAvatarGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _avatarsService.IsAvatarDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarAvatarGalleryAsync(string userId, string avatarId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarAvatarGalleryAsync(string userId, string avatarId)
     {
         var checkResult = await _avatarsService.IsAvatarDeletedOrInactiveAsync(avatarId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarAvatarsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarAvatarsGalleryAsync(string userId)
     {
         var updateResult = await _avatarsGalleryRepository.UpdateBatchCurrentStarAvatarsGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchAvatarsGalleryAsync(string userId, List<Avatars> avatars)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchAvatarsGalleryAsync(string userId, List<Avatars> avatars)
     {
         var insertResult = await _avatarsGalleryRepository.InsertBatchAvatarsGalleryAsync(userId, avatars);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateAvatarGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateAvatarGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _avatarsService.IsAvatarDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class AvatarsGalleryService : IAvatarsGalleryService
         IAvatarsRepository _repository = new AvatarsRepository();
         AvatarsService _service = new AvatarsService(_repository);
         await _avatarsGalleryRepository.UpdateAvatarGalleryPowerAsync(userId, Id, await _service.GetAvatarByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

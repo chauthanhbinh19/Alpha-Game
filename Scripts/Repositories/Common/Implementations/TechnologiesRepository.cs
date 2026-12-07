@@ -358,7 +358,7 @@ public class TechnologiesRepository : ITechnologiesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Technologies>> InsertTechnologyAsync(Technologies entity)
+    public async Task<DatabaseResponseResultDTO<Technologies>> InsertTechnologyAsync(Technologies entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -419,18 +419,18 @@ public class TechnologiesRepository : ITechnologiesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Technologies>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Technologies>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Technologies>.Failure();
+                return DatabaseResponseResultDTO<Technologies>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Technologies>.Failure($"Failed When Insert Technology: {ex.Message}");
+            return DatabaseResponseResultDTO<Technologies>.Failure($"Failed When Insert Technology: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Technologies>> UpdateTechnologyAsync(Technologies entity)
+    public async Task<DatabaseResponseResultDTO<Technologies>> UpdateTechnologyAsync(Technologies entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -518,15 +518,15 @@ public class TechnologiesRepository : ITechnologiesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Technologies>.Updated(entity);
+                    return DatabaseResponseResultDTO<Technologies>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Technologies>.Failure();
+                return DatabaseResponseResultDTO<Technologies>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Technologies>.Failure($"Failed When Update Technology: {ex.Message}");
+            return DatabaseResponseResultDTO<Technologies>.Failure($"Failed When Update Technology: {ex.Message}");
         }
     }
     public async Task<bool> IsTechnologyDeletedOrInactiveAsync(string id)

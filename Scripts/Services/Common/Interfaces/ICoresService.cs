@@ -8,8 +8,8 @@ public interface ICoresService
     Task<List<Cores>> GetCoresSimpleAsync();
     Task<List<Cores>> GetCoresWithoutLimitAsync();
     Task<int> GetCoresCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertCoreAsync(CoreCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateCoreAsync(CoreUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertCoreAsync(CoreCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateCoreAsync(CoreUpdateDTO dto);
     Task<bool> IsCoreDeletedOrInactiveAsync(string id);
     Task<List<Cores>> GetCoresWithPriceAsync(int pageSize, int offset);
     Task<int> GetCoresWithPriceCountAsync();

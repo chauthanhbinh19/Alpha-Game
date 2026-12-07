@@ -24,7 +24,7 @@ public sealed class UserPathOfLordImprintsServiceGuard : IUserPathOfLordImprints
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPathOfLordImprintsAsync(string userId, UserPathOfLordImprints PathOfLordImprints, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPathOfLordImprintsAsync(string userId, UserPathOfLordImprints PathOfLordImprints, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_path_of_lord_imprints.create.insertOrUpdateUserPathOfLordImprintsAsync",

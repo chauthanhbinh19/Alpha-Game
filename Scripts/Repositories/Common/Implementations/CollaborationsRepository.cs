@@ -350,7 +350,7 @@ public class CollaborationsRepository : ICollaborationsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Collaborations>> InsertCollaborationAsync(Collaborations entity)
+    public async Task<DatabaseResponseResultDTO<Collaborations>> InsertCollaborationAsync(Collaborations entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -411,18 +411,18 @@ public class CollaborationsRepository : ICollaborationsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Collaborations>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Collaborations>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Collaborations>.Failure();
+                return DatabaseResponseResultDTO<Collaborations>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Collaborations>.Failure($"Failed When Insert Collaboration: {ex.Message}");
+            return DatabaseResponseResultDTO<Collaborations>.Failure($"Failed When Insert Collaboration: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Collaborations>> UpdateCollaborationAsync(Collaborations entity)
+    public async Task<DatabaseResponseResultDTO<Collaborations>> UpdateCollaborationAsync(Collaborations entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -509,15 +509,15 @@ public class CollaborationsRepository : ICollaborationsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Collaborations>.Updated(entity);
+                    return DatabaseResponseResultDTO<Collaborations>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Collaborations>.Failure();
+                return DatabaseResponseResultDTO<Collaborations>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Collaborations>.Failure($"Failed When Update Collaboration: {ex.Message}");
+            return DatabaseResponseResultDTO<Collaborations>.Failure($"Failed When Update Collaboration: {ex.Message}");
         }
     }
     public async Task<bool> IsCollaborationDeletedOrInactiveAsync(string id)

@@ -46,11 +46,11 @@ public class PrimordialImprintsRepository : IPrimordialImprintsRepository
 
         return hisn;
     }
-    public async Task<InsertOrUpdateResult<PrimordialImprints>> InsertPrimordialImprintAsync(PrimordialImprints hisn)
+    public async Task<DatabaseResponseResultDTO<PrimordialImprints>> InsertPrimordialImprintAsync(PrimordialImprints hisn)
     {
         if (hisn == null || string.IsNullOrEmpty(hisn.Id))
         {
-            return InsertOrUpdateResult<PrimordialImprints>.Failure("Dữ liệu PrimordialImprint hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<PrimordialImprints>.Failure("Dữ liệu PrimordialImprint hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class PrimordialImprintsRepository : IPrimordialImprintsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<PrimordialImprints>.Inserted(hisn)
-                : InsertOrUpdateResult<PrimordialImprints>.Failure("Thêm mới PrimordialImprint thất bại.");
+                ? DatabaseResponseResultDTO<PrimordialImprints>.Inserted(hisn)
+                : DatabaseResponseResultDTO<PrimordialImprints>.Failure("Thêm mới PrimordialImprint thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertPrimordialImprint: " + ex.Message);
-            return InsertOrUpdateResult<PrimordialImprints>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<PrimordialImprints>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<PrimordialImprints>> UpdatePrimordialImprintAsync(PrimordialImprints hisn)
+    public async Task<DatabaseResponseResultDTO<PrimordialImprints>> UpdatePrimordialImprintAsync(PrimordialImprints hisn)
     {
         if (hisn == null || string.IsNullOrEmpty(hisn.Id))
         {
-            return InsertOrUpdateResult<PrimordialImprints>.Failure("Dữ liệu PrimordialImprint hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<PrimordialImprints>.Failure("Dữ liệu PrimordialImprint hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class PrimordialImprintsRepository : IPrimordialImprintsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<PrimordialImprints>.Updated(hisn)
-                : InsertOrUpdateResult<PrimordialImprints>.Failure("Không tìm thấy PrimordialImprint để cập nhật.");
+                ? DatabaseResponseResultDTO<PrimordialImprints>.Updated(hisn)
+                : DatabaseResponseResultDTO<PrimordialImprints>.Failure("Không tìm thấy PrimordialImprint để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdatePrimordialImprint: " + ex.Message);
-            return InsertOrUpdateResult<PrimordialImprints>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<PrimordialImprints>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

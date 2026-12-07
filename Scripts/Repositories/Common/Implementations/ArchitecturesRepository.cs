@@ -350,7 +350,7 @@ public class ArchitecturesRepository : IArchitecturesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Architectures>> InsertArchitectureAsync(Architectures entity)
+    public async Task<DatabaseResponseResultDTO<Architectures>> InsertArchitectureAsync(Architectures entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -413,18 +413,18 @@ public class ArchitecturesRepository : IArchitecturesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Architectures>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Architectures>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Architectures>.Failure();
+                return DatabaseResponseResultDTO<Architectures>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Architectures>.Failure($"Failed When Insert Architecture: {ex.Message}");
+            return DatabaseResponseResultDTO<Architectures>.Failure($"Failed When Insert Architecture: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Architectures>> UpdateArchitectureAsync(Architectures entity)
+    public async Task<DatabaseResponseResultDTO<Architectures>> UpdateArchitectureAsync(Architectures entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -512,15 +512,15 @@ public class ArchitecturesRepository : IArchitecturesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Architectures>.Updated(entity);
+                    return DatabaseResponseResultDTO<Architectures>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Architectures>.Failure();
+                return DatabaseResponseResultDTO<Architectures>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Architectures>.Failure($"Failed When Update Architecture: {ex.Message}");
+            return DatabaseResponseResultDTO<Architectures>.Failure($"Failed When Update Architecture: {ex.Message}");
         }
     }
     public async Task<bool> IsArchitectureDeletedOrInactiveAsync(string id)

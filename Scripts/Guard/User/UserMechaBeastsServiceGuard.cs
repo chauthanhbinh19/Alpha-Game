@@ -34,7 +34,7 @@ public sealed class UserMechaBeastsServiceGuard : IUserMechaBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMechaBeastAsync(string userId, MechaBeasts mechaBeast)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMechaBeastAsync(string userId, MechaBeasts mechaBeast)
     {
         return _guard.RunForUserAsync(
             "user_mecha_beasts.create.insertOrUpdateUserMechaBeastAsync",
@@ -44,7 +44,7 @@ public sealed class UserMechaBeastsServiceGuard : IUserMechaBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMechaBeastsBatchAsync(string userId, List<MechaBeasts> mechaBeasts)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMechaBeastsBatchAsync(string userId, List<MechaBeasts> mechaBeasts)
     {
         return _guard.RunForUserAsync(
             "user_mecha_beasts.create.insertOrUpdateUserMechaBeastsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserMechaBeastsServiceGuard : IUserMechaBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMechaBeastLevelAsync(string userId, MechaBeasts mechaBeast, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMechaBeastLevelAsync(string userId, MechaBeasts mechaBeast, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_mecha_beasts.update.updateUserMechaBeastLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserMechaBeastsServiceGuard : IUserMechaBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMechaBeastStarAsync(string userId, MechaBeasts mechaBeast)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMechaBeastStarAsync(string userId, MechaBeasts mechaBeast)
     {
         return _guard.RunForUserAsync(
             "user_mecha_beasts.update.updateUserMechaBeastStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserMechaBeastsServiceGuard : IUserMechaBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMechaBeastQuantityAsync(string userId, MechaBeasts mechaBeast, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMechaBeastQuantityAsync(string userId, MechaBeasts mechaBeast, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_mecha_beasts.update.updateUserMechaBeastQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserMechaBeastsServiceGuard : IUserMechaBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMechaBeastAffinityAsync(string userId, MechaBeasts mechaBeast, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMechaBeastAffinityAsync(string userId, MechaBeasts mechaBeast, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_mecha_beasts.update.updateUserMechaBeastAffinityAsync",

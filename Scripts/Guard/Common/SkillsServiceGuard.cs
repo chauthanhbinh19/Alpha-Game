@@ -68,7 +68,7 @@ public sealed class SkillsServiceGuard : ISkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertSkillAsync(SkillCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertSkillAsync(SkillCreateDTO dto)
     {
         return _guard.RunAsync(
             "skills.create.insertSkillAsync",
@@ -77,7 +77,7 @@ public sealed class SkillsServiceGuard : ISkillsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateSkillAsync(SkillUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateSkillAsync(SkillUpdateDTO dto)
     {
         return _guard.RunAsync(
             "skills.update.updateSkillAsync",

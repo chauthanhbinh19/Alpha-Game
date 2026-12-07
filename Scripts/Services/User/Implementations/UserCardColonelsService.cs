@@ -428,12 +428,12 @@ public class UserCardColonelsService : IUserCardColonelsService
         return await _userCardColonelsRepository.GetUserCardColonelsTeamsCountAsync(userId, teamId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardColonelAsync(string userId, CardColonels cardColonel)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardColonelAsync(string userId, CardColonels cardColonel)
     {
         var checkCardColonelResult = await _cardColonelsService.IsCardColonelDeletedOrInactiveAsync(cardColonel.Id);
         if (checkCardColonelResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -446,7 +446,7 @@ public class UserCardColonelsService : IUserCardColonelsService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -457,7 +457,7 @@ public class UserCardColonelsService : IUserCardColonelsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -468,7 +468,7 @@ public class UserCardColonelsService : IUserCardColonelsService
 
         await _cardColonelsGalleryService.InsertCardColonelGalleryAsync(userId, cardColonel.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -477,14 +477,14 @@ public class UserCardColonelsService : IUserCardColonelsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardColonelsBatchAsync(string userId, List<CardColonels> cardColoneles)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardColonelsBatchAsync(string userId, List<CardColonels> cardColoneles)
     {
         var repositoryResult = await _userCardColonelsRepository.InsertOrUpdateUserCardColonelsBatchAsync(userId, cardColoneles);
 
         // 1. Kiểm tra Null hoặc nếu Repository trả về không thành công
         if (repositoryResult?.Data == null || !repositoryResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -501,27 +501,15 @@ public class UserCardColonelsService : IUserCardColonelsService
         }
 
         // 3. Mapping kết quả OperationType trả về gọn gàng
-        return repositoryResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = repositoryResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return repositoryResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardColonelLevelAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardColonelLevelAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
     {
         var checkCardColonelResult = await _cardColonelsService.IsCardColonelDeletedOrInactiveAsync(cardColonel.Id);
         if (checkCardColonelResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -534,7 +522,7 @@ public class UserCardColonelsService : IUserCardColonelsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -543,7 +531,7 @@ public class UserCardColonelsService : IUserCardColonelsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
@@ -552,12 +540,12 @@ public class UserCardColonelsService : IUserCardColonelsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardColonelStarAsync(string userId, CardColonels cardColonel)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardColonelStarAsync(string userId, CardColonels cardColonel)
     {
         var checkCardColonelResult = await _cardColonelsService.IsCardColonelDeletedOrInactiveAsync(cardColonel.Id);
         if (checkCardColonelResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -570,7 +558,7 @@ public class UserCardColonelsService : IUserCardColonelsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -581,7 +569,7 @@ public class UserCardColonelsService : IUserCardColonelsService
 
         await _cardColonelsGalleryService.UpdateTempStarCardColonelGalleryAsync(userId, cardColonel.Id, cardColonel.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
@@ -590,19 +578,19 @@ public class UserCardColonelsService : IUserCardColonelsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardColonelQuantityAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardColonelQuantityAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userCardColonelsRepository.UpdateUserCardColonelQuantityAsync(userId, cardColonel, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserCardColonelAffinityAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserCardColonelAffinityAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
     {
         var checkCardColonelResult = await _cardColonelsService.IsCardColonelDeletedOrInactiveAsync(cardColonel.Id);
         if (checkCardColonelResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -615,7 +603,7 @@ public class UserCardColonelsService : IUserCardColonelsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -624,7 +612,7 @@ public class UserCardColonelsService : IUserCardColonelsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
@@ -633,10 +621,10 @@ public class UserCardColonelsService : IUserCardColonelsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTeamUserCardColonelAsync(string userId, string teamId, string position, string cardId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTeamUserCardColonelAsync(string userId, string teamId, string position, string cardId)
     {
         await _userCardColonelsRepository.UpdateTeamUserCardColonelAsync(userId, teamId, position, cardId);
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,

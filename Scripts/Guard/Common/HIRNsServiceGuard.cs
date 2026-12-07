@@ -22,7 +22,7 @@ public sealed class HIRNsServiceGuard : IHIRNsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertHIRNAsync(HIRNCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertHIRNAsync(HIRNCreateDTO dto)
     {
         return _guard.RunAsync(
             "hirns.create.insertHIRNAsync",
@@ -31,7 +31,7 @@ public sealed class HIRNsServiceGuard : IHIRNsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateHIRNAsync(HIRNUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateHIRNAsync(HIRNUpdateDTO dto)
     {
         return _guard.RunAsync(
             "hirns.update.updateHIRNAsync",

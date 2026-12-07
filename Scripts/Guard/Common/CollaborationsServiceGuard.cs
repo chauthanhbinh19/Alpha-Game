@@ -59,7 +59,7 @@ public sealed class CollaborationsServiceGuard : ICollaborationsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCollaborationAsync(CollaborationCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCollaborationAsync(CollaborationCreateDTO dto)
     {
         return _guard.RunAsync(
             "collaborations.create.insertCollaborationAsync",
@@ -68,7 +68,7 @@ public sealed class CollaborationsServiceGuard : ICollaborationsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCollaborationAsync(CollaborationUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCollaborationAsync(CollaborationUpdateDTO dto)
     {
         return _guard.RunAsync(
             "collaborations.update.updateCollaborationAsync",

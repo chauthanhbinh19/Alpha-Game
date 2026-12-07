@@ -22,7 +22,7 @@ public sealed class RanksServiceGuard : IRanksService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertRankAsync(RankCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertRankAsync(RankCreateDTO dto)
     {
         return _guard.RunAsync(
             "ranks.create.insertRankAsync",
@@ -31,7 +31,7 @@ public sealed class RanksServiceGuard : IRanksService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateRankAsync(RankUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateRankAsync(RankUpdateDTO dto)
     {
         return _guard.RunAsync(
             "ranks.update.updateRankAsync",

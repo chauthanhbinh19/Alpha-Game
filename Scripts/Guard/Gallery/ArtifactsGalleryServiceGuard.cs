@@ -33,7 +33,7 @@ public sealed class ArtifactsGalleryServiceGuard : IArtifactsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertArtifactGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertArtifactGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "artifacts_gallery.create.insertArtifactGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class ArtifactsGalleryServiceGuard : IArtifactsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusArtifactGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusArtifactGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "artifacts_gallery.update.updateStatusArtifactGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class ArtifactsGalleryServiceGuard : IArtifactsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusArtifactsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusArtifactsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "artifacts_gallery.update.updateBatchStatusArtifactsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class ArtifactsGalleryServiceGuard : IArtifactsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarArtifactGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarArtifactGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "artifacts_gallery.update.updateTempStarArtifactGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class ArtifactsGalleryServiceGuard : IArtifactsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarArtifactGalleryAsync(string userId, string artifactId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarArtifactGalleryAsync(string userId, string artifactId)
     {
         return _guard.RunForUserAsync(
             "artifacts_gallery.update.updateCurrentStarArtifactGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class ArtifactsGalleryServiceGuard : IArtifactsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarArtifactsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarArtifactsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "artifacts_gallery.update.updateBatchCurrentStarArtifactsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class ArtifactsGalleryServiceGuard : IArtifactsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchArtifactsGalleryAsync(string userId, List<Artifacts> artifacts)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchArtifactsGalleryAsync(string userId, List<Artifacts> artifacts)
     {
         return _guard.RunForUserAsync(
             "artifacts_gallery.create.insertBatchArtifactsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class ArtifactsGalleryServiceGuard : IArtifactsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateArtifactGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateArtifactGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "artifacts_gallery.update.updateArtifactGalleryPowerAsync",

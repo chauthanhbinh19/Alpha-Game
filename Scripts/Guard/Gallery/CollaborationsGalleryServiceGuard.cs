@@ -33,7 +33,7 @@ public sealed class CollaborationsGalleryServiceGuard : ICollaborationsGallerySe
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCollaborationGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCollaborationGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "collaborations_gallery.create.insertCollaborationGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class CollaborationsGalleryServiceGuard : ICollaborationsGallerySe
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusCollaborationGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusCollaborationGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "collaborations_gallery.update.updateStatusCollaborationGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class CollaborationsGalleryServiceGuard : ICollaborationsGallerySe
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusCollaborationsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusCollaborationsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "collaborations_gallery.update.updateBatchStatusCollaborationsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class CollaborationsGalleryServiceGuard : ICollaborationsGallerySe
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarCollaborationGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarCollaborationGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "collaborations_gallery.update.updateTempStarCollaborationGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class CollaborationsGalleryServiceGuard : ICollaborationsGallerySe
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarCollaborationGalleryAsync(string userId, string collaborationId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarCollaborationGalleryAsync(string userId, string collaborationId)
     {
         return _guard.RunForUserAsync(
             "collaborations_gallery.update.updateCurrentStarCollaborationGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class CollaborationsGalleryServiceGuard : ICollaborationsGallerySe
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarCollaborationsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarCollaborationsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "collaborations_gallery.update.updateBatchCurrentStarCollaborationsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class CollaborationsGalleryServiceGuard : ICollaborationsGallerySe
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchCollaborationsGalleryAsync(string userId, List<Collaborations> collaborations)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchCollaborationsGalleryAsync(string userId, List<Collaborations> collaborations)
     {
         return _guard.RunForUserAsync(
             "collaborations_gallery.create.insertBatchCollaborationsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class CollaborationsGalleryServiceGuard : ICollaborationsGallerySe
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCollaborationGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCollaborationGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "collaborations_gallery.update.updateCollaborationGalleryPowerAsync",

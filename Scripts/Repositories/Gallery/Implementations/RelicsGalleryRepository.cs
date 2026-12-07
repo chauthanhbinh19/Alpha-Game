@@ -224,7 +224,7 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Relics>> InsertRelicGalleryAsync(string userId, string id, Relics relic)
+    public async Task<DatabaseResponseResultDTO<Relics>> InsertRelicGalleryAsync(string userId, string id, Relics relic)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(relic.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Relics>
+                return new DatabaseResponseResultDTO<Relics>
                 {
                     Data = relic,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Relics>.Inserted(relic);
+            return DatabaseResponseResultDTO<Relics>.Inserted(relic);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Relics>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Relics>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Relics>>> InsertBatchRelicsGalleryAsync(string userId, List<Relics> relics)
+    public async Task<DatabaseResponseResultDTO<List<Relics>>> InsertBatchRelicsGalleryAsync(string userId, List<Relics> relics)
     {
         if (relics == null || relics.Count == 0)
         {
-            return InsertOrUpdateResult<List<Relics>>.Inserted(new List<Relics>());
+            return DatabaseResponseResultDTO<List<Relics>>.Inserted(new List<Relics>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Relics>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Relics>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Relics>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Relics>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusRelicGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusRelicGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusRelicGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusRelicsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusRelicsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusRelicsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarRelicGalleryAsync(string userId, string relicId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarRelicGalleryAsync(string userId, string relicId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarRelicGalleryAsync(string userId, string relicId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarRelicGalleryAsync(string userId, string relicId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string RelicId, double CurrentStar)>>> UpdateBatchCurrentStarRelicsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string RelicId, double CurrentStar)>>> UpdateBatchCurrentStarRelicsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string RelicId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string RelicId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string RelicId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string RelicId, double CurrentStar)>>
             {
                 Data = new List<(string RelicId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string RelicId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string RelicId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Relics> GetRelicCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateRelicGalleryPowerAsync(string userId, string Id, Relics relic)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateRelicGalleryPowerAsync(string userId, string Id, Relics relic)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class RelicsGalleryRepository : IRelicsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

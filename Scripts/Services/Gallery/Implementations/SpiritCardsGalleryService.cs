@@ -29,12 +29,12 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         return await _spiritCardsGalleryRepository.GetSpiritCardsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertSpiritCardGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertSpiritCardGalleryAsync(string userId, string Id)
     {
         var checkResult = await _spiritCardsService.IsSpiritCardDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusSpiritCardGalleryAsync(string userId, string spiritCardId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusSpiritCardGalleryAsync(string userId, string spiritCardId)
     {
         var checkResult = await _spiritCardsService.IsSpiritCardDeletedOrInactiveAsync(spiritCardId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusSpiritCardsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusSpiritCardsGalleryAsync(string userId)
     {
         var updateResult = await _spiritCardsGalleryRepository.UpdateBatchStatusSpiritCardsGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         return await _spiritCardsGalleryRepository.SumPowerSpiritCardsGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarSpiritCardGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarSpiritCardGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _spiritCardsService.IsSpiritCardDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarSpiritCardGalleryAsync(string userId, string spiritCardId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarSpiritCardGalleryAsync(string userId, string spiritCardId)
     {
         var checkResult = await _spiritCardsService.IsSpiritCardDeletedOrInactiveAsync(spiritCardId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarSpiritCardsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarSpiritCardsGalleryAsync(string userId)
     {
         var updateResult = await _spiritCardsGalleryRepository.UpdateBatchCurrentStarSpiritCardsGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchSpiritCardsGalleryAsync(string userId, List<SpiritCards> spiritCards)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchSpiritCardsGalleryAsync(string userId, List<SpiritCards> spiritCards)
     {
         var insertResult = await _spiritCardsGalleryRepository.InsertBatchSpiritCardsGalleryAsync(userId, spiritCards);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateSpiritCardGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateSpiritCardGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _spiritCardsService.IsSpiritCardDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class SpiritCardsGalleryService : ISpiritCardsGalleryService
         ISpiritCardsRepository _repository = new SpiritCardsRepository();
         SpiritCardsService _service = new SpiritCardsService(_repository);
         await _spiritCardsGalleryRepository.UpdateSpiritCardGalleryPowerAsync(userId, Id, await _service.GetSpiritCardByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

@@ -398,7 +398,7 @@ public class ArtworksRepository : IArtworksRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Artworks>> InsertArtworkAsync(Artworks entity)
+    public async Task<DatabaseResponseResultDTO<Artworks>> InsertArtworkAsync(Artworks entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -461,18 +461,18 @@ public class ArtworksRepository : IArtworksRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Artworks>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Artworks>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Artworks>.Failure();
+                return DatabaseResponseResultDTO<Artworks>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Artworks>.Failure($"Failed When Insert Artwork: {ex.Message}");
+            return DatabaseResponseResultDTO<Artworks>.Failure($"Failed When Insert Artwork: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Artworks>> UpdateArtworkAsync(Artworks entity)
+    public async Task<DatabaseResponseResultDTO<Artworks>> UpdateArtworkAsync(Artworks entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -561,15 +561,15 @@ public class ArtworksRepository : IArtworksRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Artworks>.Updated(entity);
+                    return DatabaseResponseResultDTO<Artworks>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Artworks>.Failure();
+                return DatabaseResponseResultDTO<Artworks>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Artworks>.Failure($"Failed When Update Artwork: {ex.Message}");
+            return DatabaseResponseResultDTO<Artworks>.Failure($"Failed When Update Artwork: {ex.Message}");
         }
     }
     public async Task<bool> IsArtworkDeletedOrInactiveAsync(string id)

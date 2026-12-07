@@ -29,12 +29,12 @@ public class BadgesGalleryService : IBadgesGalleryService
         return await _badgesGalleryRepository.GetBadgesCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBadgeGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBadgeGalleryAsync(string userId, string Id)
     {
         var checkResult = await _badgesService.IsBadgeDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class BadgesGalleryService : IBadgesGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class BadgesGalleryService : IBadgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class BadgesGalleryService : IBadgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusBadgeGalleryAsync(string userId, string badgeId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusBadgeGalleryAsync(string userId, string badgeId)
     {
         var checkResult = await _badgesService.IsBadgeDeletedOrInactiveAsync(badgeId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class BadgesGalleryService : IBadgesGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class BadgesGalleryService : IBadgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class BadgesGalleryService : IBadgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBadgesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBadgesGalleryAsync(string userId)
     {
         var updateResult = await _badgesGalleryRepository.UpdateBatchStatusBadgesGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class BadgesGalleryService : IBadgesGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class BadgesGalleryService : IBadgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class BadgesGalleryService : IBadgesGalleryService
         return await _badgesGalleryRepository.SumPowerBadgesGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarBadgeGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarBadgeGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _badgesService.IsBadgeDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class BadgesGalleryService : IBadgesGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class BadgesGalleryService : IBadgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class BadgesGalleryService : IBadgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarBadgeGalleryAsync(string userId, string badgeId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarBadgeGalleryAsync(string userId, string badgeId)
     {
         var checkResult = await _badgesService.IsBadgeDeletedOrInactiveAsync(badgeId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class BadgesGalleryService : IBadgesGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class BadgesGalleryService : IBadgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class BadgesGalleryService : IBadgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarBadgesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarBadgesGalleryAsync(string userId)
     {
         var updateResult = await _badgesGalleryRepository.UpdateBatchCurrentStarBadgesGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class BadgesGalleryService : IBadgesGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class BadgesGalleryService : IBadgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class BadgesGalleryService : IBadgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchBadgesGalleryAsync(string userId, List<Badges> badges)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchBadgesGalleryAsync(string userId, List<Badges> badges)
     {
         var insertResult = await _badgesGalleryRepository.InsertBatchBadgesGalleryAsync(userId, badges);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class BadgesGalleryService : IBadgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class BadgesGalleryService : IBadgesGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBadgeGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBadgeGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _badgesService.IsBadgeDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class BadgesGalleryService : IBadgesGalleryService
         IBadgesRepository _repository = new BadgesRepository();
         BadgesService _service = new BadgesService(_repository);
         await _badgesGalleryRepository.UpdateBadgeGalleryPowerAsync(userId, Id, await _service.GetBadgeByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

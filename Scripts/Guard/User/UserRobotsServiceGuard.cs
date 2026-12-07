@@ -34,7 +34,7 @@ public sealed class UserRobotsServiceGuard : IUserRobotsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRobotAsync(string userId, Robots robot)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRobotAsync(string userId, Robots robot)
     {
         return _guard.RunForUserAsync(
             "user_robots.create.insertOrUpdateUserRobotAsync",
@@ -44,7 +44,7 @@ public sealed class UserRobotsServiceGuard : IUserRobotsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRobotsBatchAsync(string userId, List<Robots> robots)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRobotsBatchAsync(string userId, List<Robots> robots)
     {
         return _guard.RunForUserAsync(
             "user_robots.create.insertOrUpdateUserRobotsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserRobotsServiceGuard : IUserRobotsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRobotLevelAsync(string userId, Robots robot, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRobotLevelAsync(string userId, Robots robot, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_robots.update.updateUserRobotLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserRobotsServiceGuard : IUserRobotsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRobotStarAsync(string userId, Robots robot)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRobotStarAsync(string userId, Robots robot)
     {
         return _guard.RunForUserAsync(
             "user_robots.update.updateUserRobotStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserRobotsServiceGuard : IUserRobotsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRobotQuantityAsync(string userId, Robots robot, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRobotQuantityAsync(string userId, Robots robot, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_robots.update.updateUserRobotQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserRobotsServiceGuard : IUserRobotsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRobotAffinityAsync(string userId, Robots robot, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRobotAffinityAsync(string userId, Robots robot, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_robots.update.updateUserRobotAffinityAsync",

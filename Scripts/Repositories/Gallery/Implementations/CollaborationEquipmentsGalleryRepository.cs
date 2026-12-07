@@ -224,7 +224,7 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<CollaborationEquipments>> InsertCollaborationEquipmentGalleryAsync(string userId, string id, CollaborationEquipments collaborationEquipment)
+    public async Task<DatabaseResponseResultDTO<CollaborationEquipments>> InsertCollaborationEquipmentGalleryAsync(string userId, string id, CollaborationEquipments collaborationEquipment)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(collaborationEquipment.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<CollaborationEquipments>
+                return new DatabaseResponseResultDTO<CollaborationEquipments>
                 {
                     Data = collaborationEquipment,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<CollaborationEquipments>.Inserted(collaborationEquipment);
+            return DatabaseResponseResultDTO<CollaborationEquipments>.Inserted(collaborationEquipment);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<CollaborationEquipments>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CollaborationEquipments>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<CollaborationEquipments>>> InsertBatchCollaborationEquipmentsGalleryAsync(string userId, List<CollaborationEquipments> collaborationEquipments)
+    public async Task<DatabaseResponseResultDTO<List<CollaborationEquipments>>> InsertBatchCollaborationEquipmentsGalleryAsync(string userId, List<CollaborationEquipments> collaborationEquipments)
     {
         if (collaborationEquipments == null || collaborationEquipments.Count == 0)
         {
-            return InsertOrUpdateResult<List<CollaborationEquipments>>.Inserted(new List<CollaborationEquipments>());
+            return DatabaseResponseResultDTO<List<CollaborationEquipments>>.Inserted(new List<CollaborationEquipments>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
                 }
             }
 
-            return InsertOrUpdateResult<List<CollaborationEquipments>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<CollaborationEquipments>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<CollaborationEquipments>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<CollaborationEquipments>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusCollaborationEquipmentGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusCollaborationEquipmentGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusCollaborationEquipmentGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusCollaborationEquipmentsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusCollaborationEquipmentsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusCollaborationEquipmentsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarCollaborationEquipmentGalleryAsync(string userId, string collaborationEquipmentId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarCollaborationEquipmentGalleryAsync(string userId, string collaborationEquipmentId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarCollaborationEquipmentGalleryAsync(string userId, string collaborationEquipmentId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarCollaborationEquipmentGalleryAsync(string userId, string collaborationEquipmentId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string CollaborationEquipmentId, double CurrentStar)>>> UpdateBatchCurrentStarCollaborationEquipmentsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string CollaborationEquipmentId, double CurrentStar)>>> UpdateBatchCurrentStarCollaborationEquipmentsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string CollaborationEquipmentId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string CollaborationEquipmentId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string CollaborationEquipmentId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string CollaborationEquipmentId, double CurrentStar)>>
             {
                 Data = new List<(string CollaborationEquipmentId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string CollaborationEquipmentId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string CollaborationEquipmentId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<CollaborationEquipments> GetCollaborationEquipmentCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateCollaborationEquipmentGalleryPowerAsync(string userId, string id, CollaborationEquipments collaborationEquipment)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCollaborationEquipmentGalleryPowerAsync(string userId, string id, CollaborationEquipments collaborationEquipment)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class CollaborationEquipmentsGalleryRepository : ICollaborationEquipments
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

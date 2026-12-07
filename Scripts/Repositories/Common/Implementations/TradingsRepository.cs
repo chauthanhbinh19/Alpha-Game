@@ -204,7 +204,7 @@ public class TradingsRepository : ITradingsRepository
         return list;
     }
 
-    public async Task<InsertOrUpdateResult<Tradings>> InsertTradingAsync(Tradings model)
+    public async Task<DatabaseResponseResultDTO<Tradings>> InsertTradingAsync(Tradings model)
     {
         await using var connection = new MySqlConnection(_connectionString);
         await connection.OpenAsync();
@@ -236,21 +236,21 @@ public class TradingsRepository : ITradingsRepository
             await InsertMaterialsAsync(connection, transaction, tradingId, model.RequiredMaterials, model.ProducedMaterials);
 
             await transaction.CommitAsync();
-            return InsertOrUpdateResult<Tradings>.Inserted(model, MessageConstants.INSERTED_SUCCESSFULLY);
+            return DatabaseResponseResultDTO<Tradings>.Inserted(model, MessageConstants.INSERTED_SUCCESSFULLY);
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Error InsertTradingAsync: " + ex.Message);
-            return InsertOrUpdateResult<Tradings>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Tradings>.Failure(ex.Message);
         }
     }
 
-    public async Task<InsertOrUpdateResult<Tradings>> UpdateTradingAsync(Tradings model)
+    public async Task<DatabaseResponseResultDTO<Tradings>> UpdateTradingAsync(Tradings model)
     {
         if (model == null || string.IsNullOrWhiteSpace(model.Id))
         {
-            return InsertOrUpdateResult<Tradings>.Failure("Trading ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Tradings>.Failure("Trading ID không hợp lệ.");
         }
 
         await using var connection = new MySqlConnection(_connectionString);
@@ -287,7 +287,7 @@ public class TradingsRepository : ITradingsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Tradings>.Failure("Trading record not found.");
+                return DatabaseResponseResultDTO<Tradings>.Failure("Trading record not found.");
             }
 
             string deleteReqSql = "DELETE FROM trading_materials_required WHERE trading_id = @Id;";
@@ -307,13 +307,13 @@ public class TradingsRepository : ITradingsRepository
             await InsertMaterialsAsync(connection, transaction, model.Id, model.RequiredMaterials, model.ProducedMaterials);
 
             await transaction.CommitAsync();
-            return InsertOrUpdateResult<Tradings>.Updated(model, MessageConstants.UPDATED_SUCCESSFULLY);
+            return DatabaseResponseResultDTO<Tradings>.Updated(model, MessageConstants.UPDATED_SUCCESSFULLY);
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Error UpdateTradingAsync: " + ex.Message);
-            return InsertOrUpdateResult<Tradings>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Tradings>.Failure(ex.Message);
         }
     }
 
@@ -344,7 +344,7 @@ public class TradingsRepository : ITradingsRepository
     /// 1. Gom nhóm nguyên liệu đầu vào (requiredItems) theo ObjectType để trừ trong bảng tương ứng.
     /// 2. Gom nhóm thành phẩm đầu ra (producedItems) theo ObjectType để cộng vào bảng tương ứng.
     /// </summary>
-    public async Task<InsertOrUpdateResult<TradingDTO>> ExecuteTradingAsync(
+    public async Task<DatabaseResponseResultDTO<TradingDTO>> ExecuteTradingAsync(
         string userId,
         TradingDTO tradingDto,
         IEnumerable<TradingInventoryItemDTO> requiredItems,
@@ -352,7 +352,7 @@ public class TradingsRepository : ITradingsRepository
     {
         if (string.IsNullOrWhiteSpace(userId) || tradingDto == null)
         {
-            return InsertOrUpdateResult<TradingDTO>.Failure("Dữ liệu giao dịch không hợp lệ.");
+            return DatabaseResponseResultDTO<TradingDTO>.Failure("Dữ liệu giao dịch không hợp lệ.");
         }
 
         // Gom nhóm nguyên liệu cần trừ theo ObjectType (chỉ lấy các item có SelectedQuantity > 0)
@@ -429,7 +429,7 @@ public class TradingsRepository : ITradingsRepository
                 if (string.IsNullOrEmpty(tableName) || string.IsNullOrEmpty(idColumnName))
                 {
                     await transaction.RollbackAsync();
-                    return InsertOrUpdateResult<TradingDTO>.Failure($"Không tìm thấy bảng cho loại vật phẩm đầu vào: {group.ObjectType}");
+                    return DatabaseResponseResultDTO<TradingDTO>.Failure($"Không tìm thấy bảng cho loại vật phẩm đầu vào: {group.ObjectType}");
                 }
 
                 var distinctIds = group.Items.Select(i => i.ObjectId).Distinct().ToList();
@@ -466,7 +466,7 @@ public class TradingsRepository : ITradingsRepository
                     if (owned < item.SelectedQuantity)
                     {
                         await transaction.RollbackAsync();
-                        return InsertOrUpdateResult<TradingDTO>.Failure(
+                        return DatabaseResponseResultDTO<TradingDTO>.Failure(
                             $"Không đủ nguyên liệu '{item.ObjectId}' ({group.ObjectType}). Cần: {item.SelectedQuantity}, hiện có: {owned}.");
                     }
                 }
@@ -502,7 +502,7 @@ public class TradingsRepository : ITradingsRepository
                     if (affected == 0)
                     {
                         await transaction.RollbackAsync();
-                        return InsertOrUpdateResult<TradingDTO>.Failure($"Khấu trừ nguyên liệu thất bại cho loại {group.ObjectType}.");
+                        return DatabaseResponseResultDTO<TradingDTO>.Failure($"Khấu trừ nguyên liệu thất bại cho loại {group.ObjectType}.");
                     }
                 }
             }
@@ -518,7 +518,7 @@ public class TradingsRepository : ITradingsRepository
                 if (string.IsNullOrEmpty(tableName) || string.IsNullOrEmpty(idColumnName))
                 {
                     await transaction.RollbackAsync();
-                    return InsertOrUpdateResult<TradingDTO>.Failure($"Không tìm thấy bảng cho loại vật phẩm đầu ra: {group.ObjectType}");
+                    return DatabaseResponseResultDTO<TradingDTO>.Failure($"Không tìm thấy bảng cho loại vật phẩm đầu ra: {group.ObjectType}");
                 }
 
                 var valueTuples = new List<string>();
@@ -546,25 +546,25 @@ public class TradingsRepository : ITradingsRepository
                     if (affected == 0)
                     {
                         await transaction.RollbackAsync();
-                        return InsertOrUpdateResult<TradingDTO>.Failure($"Cộng thành phẩm thất bại cho loại {group.ObjectType}.");
+                        return DatabaseResponseResultDTO<TradingDTO>.Failure($"Cộng thành phẩm thất bại cho loại {group.ObjectType}.");
                     }
                 }
             }
 
             await transaction.CommitAsync();
-            return InsertOrUpdateResult<TradingDTO>.Updated(tradingDto, "Thực hiện giao dịch thành công.");
+            return DatabaseResponseResultDTO<TradingDTO>.Updated(tradingDto, "Thực hiện giao dịch thành công.");
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[ExecuteTradingAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<TradingDTO>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<TradingDTO>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[ExecuteTradingAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<TradingDTO>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<TradingDTO>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
 

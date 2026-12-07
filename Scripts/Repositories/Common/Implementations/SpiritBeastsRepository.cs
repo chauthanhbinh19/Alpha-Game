@@ -352,7 +352,7 @@ public class SpiritBeastsRepository : ISpiritBeastsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<SpiritBeasts>> InsertSpiritBeastAsync(SpiritBeasts entity)
+    public async Task<DatabaseResponseResultDTO<SpiritBeasts>> InsertSpiritBeastAsync(SpiritBeasts entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -413,18 +413,18 @@ public class SpiritBeastsRepository : ISpiritBeastsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<SpiritBeasts>.Inserted(entity);
+                    return DatabaseResponseResultDTO<SpiritBeasts>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<SpiritBeasts>.Failure();
+                return DatabaseResponseResultDTO<SpiritBeasts>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<SpiritBeasts>.Failure($"Failed When Insert Spirit Beast: {ex.Message}");
+            return DatabaseResponseResultDTO<SpiritBeasts>.Failure($"Failed When Insert Spirit Beast: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<SpiritBeasts>> UpdateSpiritBeastAsync(SpiritBeasts entity)
+    public async Task<DatabaseResponseResultDTO<SpiritBeasts>> UpdateSpiritBeastAsync(SpiritBeasts entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -511,15 +511,15 @@ public class SpiritBeastsRepository : ISpiritBeastsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<SpiritBeasts>.Updated(entity);
+                    return DatabaseResponseResultDTO<SpiritBeasts>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<SpiritBeasts>.Failure();
+                return DatabaseResponseResultDTO<SpiritBeasts>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<SpiritBeasts>.Failure($"Failed When Update Spirit Beast: {ex.Message}");
+            return DatabaseResponseResultDTO<SpiritBeasts>.Failure($"Failed When Update Spirit Beast: {ex.Message}");
         }
     }
     public async Task<bool> IsSpiritBeastDeletedOrInactiveAsync(string id)

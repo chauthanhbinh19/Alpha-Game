@@ -34,7 +34,7 @@ public sealed class UserMedalsServiceGuard : IUserMedalsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMedalAsync(string userId, Medals medal)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMedalAsync(string userId, Medals medal)
     {
         return _guard.RunForUserAsync(
             "user_medals.create.insertOrUpdateUserMedalAsync",
@@ -44,7 +44,7 @@ public sealed class UserMedalsServiceGuard : IUserMedalsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMedalsBatchAsync(string userId, List<Medals> medals)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMedalsBatchAsync(string userId, List<Medals> medals)
     {
         return _guard.RunForUserAsync(
             "user_medals.create.insertOrUpdateUserMedalsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserMedalsServiceGuard : IUserMedalsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMedalLevelAsync(string userId, Medals medal, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMedalLevelAsync(string userId, Medals medal, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_medals.update.updateUserMedalLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserMedalsServiceGuard : IUserMedalsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMedalStarAsync(string userId, Medals medal)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMedalStarAsync(string userId, Medals medal)
     {
         return _guard.RunForUserAsync(
             "user_medals.update.updateUserMedalStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserMedalsServiceGuard : IUserMedalsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMedalQuantityAsync(string userId, Medals medal, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMedalQuantityAsync(string userId, Medals medal, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_medals.update.updateUserMedalQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserMedalsServiceGuard : IUserMedalsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMedalAffinityAsync(string userId, Medals medal, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMedalAffinityAsync(string userId, Medals medal, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_medals.update.updateUserMedalAffinityAsync",

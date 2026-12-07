@@ -29,12 +29,12 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         return await _vehiclesGalleryRepository.GetVehiclesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertVehicleGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertVehicleGalleryAsync(string userId, string Id)
     {
         var checkResult = await _vehiclesService.IsVehicleDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusVehicleGalleryAsync(string userId, string vehicleId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusVehicleGalleryAsync(string userId, string vehicleId)
     {
         var checkResult = await _vehiclesService.IsVehicleDeletedOrInactiveAsync(vehicleId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusVehiclesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusVehiclesGalleryAsync(string userId)
     {
         var updateResult = await _vehiclesGalleryRepository.UpdateBatchStatusVehiclesGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         return await _vehiclesGalleryRepository.SumPowerVehiclesGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarVehicleGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarVehicleGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _vehiclesService.IsVehicleDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarVehicleGalleryAsync(string userId, string vehicleId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarVehicleGalleryAsync(string userId, string vehicleId)
     {
         var checkResult = await _vehiclesService.IsVehicleDeletedOrInactiveAsync(vehicleId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarVehiclesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarVehiclesGalleryAsync(string userId)
     {
         var updateResult = await _vehiclesGalleryRepository.UpdateBatchCurrentStarVehiclesGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchVehiclesGalleryAsync(string userId, List<Vehicles> vehicles)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchVehiclesGalleryAsync(string userId, List<Vehicles> vehicles)
     {
         var insertResult = await _vehiclesGalleryRepository.InsertBatchVehiclesGalleryAsync(userId, vehicles);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateVehicleGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateVehicleGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _vehiclesService.IsVehicleDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class VehiclesGalleryService : IVehiclesGalleryService
         IVehiclesRepository _repository = new VehiclesRepository();
         VehiclesService _service = new VehiclesService(_repository);
         await _vehiclesGalleryRepository.UpdateVehicleGalleryPowerAsync(userId, Id, await _service.GetVehicleByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

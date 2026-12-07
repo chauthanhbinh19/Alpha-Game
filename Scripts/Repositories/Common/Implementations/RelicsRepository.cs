@@ -394,7 +394,7 @@ public class RelicsRepository : IRelicsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Relics>> InsertRelicAsync(Relics entity)
+    public async Task<DatabaseResponseResultDTO<Relics>> InsertRelicAsync(Relics entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -455,18 +455,18 @@ public class RelicsRepository : IRelicsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Relics>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Relics>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Relics>.Failure();
+                return DatabaseResponseResultDTO<Relics>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Relics>.Failure($"Failed When Insert Relic: {ex.Message}");
+            return DatabaseResponseResultDTO<Relics>.Failure($"Failed When Insert Relic: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Relics>> UpdateRelicAsync(Relics entity)
+    public async Task<DatabaseResponseResultDTO<Relics>> UpdateRelicAsync(Relics entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -555,15 +555,15 @@ public class RelicsRepository : IRelicsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Relics>.Updated(entity);
+                    return DatabaseResponseResultDTO<Relics>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Relics>.Failure();
+                return DatabaseResponseResultDTO<Relics>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Relics>.Failure($"Failed When Update Relic: {ex.Message}");
+            return DatabaseResponseResultDTO<Relics>.Failure($"Failed When Update Relic: {ex.Message}");
         }
     }
     public async Task<bool> IsRelicDeletedOrInactiveAsync(string id)

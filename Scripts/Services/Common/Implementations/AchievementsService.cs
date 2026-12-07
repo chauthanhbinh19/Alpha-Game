@@ -49,12 +49,12 @@ public class AchievementsService : IAchievementsService
         return await _achievementsRepository.GetAchievementsWithPriceCountAsync();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertAchievementAsync(AchievementCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertAchievementAsync(AchievementCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -66,17 +66,17 @@ public class AchievementsService : IAchievementsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateAchievementAsync(AchievementUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateAchievementAsync(AchievementUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -89,10 +89,10 @@ public class AchievementsService : IAchievementsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
     public Task<bool> IsAchievementDeletedOrInactiveAsync(string id)

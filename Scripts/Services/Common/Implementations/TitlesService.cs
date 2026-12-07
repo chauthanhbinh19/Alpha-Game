@@ -30,12 +30,12 @@ public class TitlesService : ITitlesService
         return await _titlesRepository.GetTitlesCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertTitleAsync(TitleCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertTitleAsync(TitleCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -47,17 +47,17 @@ public class TitlesService : ITitlesService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTitleAsync(TitleUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTitleAsync(TitleUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -70,10 +70,10 @@ public class TitlesService : ITitlesService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
     public Task<bool> IsTitleDeletedOrInactiveAsync(string id)

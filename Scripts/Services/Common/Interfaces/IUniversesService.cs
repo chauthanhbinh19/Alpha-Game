@@ -3,6 +3,6 @@ using System.Threading.Tasks;
 public interface IUniversesService
 {
     Task<Universes> GetUniverseByIdAsync(string id);
-    Task<InsertOrUpdateResult<bool>> InsertUniverseAsync(UniverseCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateUniverseAsync(UniverseUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertUniverseAsync(UniverseCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUniverseAsync(UniverseUpdateDTO dto);
 }

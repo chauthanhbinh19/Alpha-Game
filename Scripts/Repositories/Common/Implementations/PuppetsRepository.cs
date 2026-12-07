@@ -394,7 +394,7 @@ public class PuppetsRepository : IPuppetsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Puppets>> InsertPuppetAsync(Puppets entity)
+    public async Task<DatabaseResponseResultDTO<Puppets>> InsertPuppetAsync(Puppets entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -455,18 +455,18 @@ public class PuppetsRepository : IPuppetsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Puppets>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Puppets>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Puppets>.Failure();
+                return DatabaseResponseResultDTO<Puppets>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Puppets>.Failure($"Failed When Insert Puppet: {ex.Message}");
+            return DatabaseResponseResultDTO<Puppets>.Failure($"Failed When Insert Puppet: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Puppets>> UpdatePuppetAsync(Puppets entity)
+    public async Task<DatabaseResponseResultDTO<Puppets>> UpdatePuppetAsync(Puppets entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -555,15 +555,15 @@ public class PuppetsRepository : IPuppetsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Puppets>.Updated(entity);
+                    return DatabaseResponseResultDTO<Puppets>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Puppets>.Failure();
+                return DatabaseResponseResultDTO<Puppets>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Puppets>.Failure($"Failed When Update Puppet: {ex.Message}");
+            return DatabaseResponseResultDTO<Puppets>.Failure($"Failed When Update Puppet: {ex.Message}");
         }
     }
     public async Task<bool> IsPuppetDeletedOrInactiveAsync(string id)

@@ -30,12 +30,12 @@ public class CollaborationsService : ICollaborationsService
         return await _collaborationsRepository.GetCollaborationsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCollaborationAsync(CollaborationCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertCollaborationAsync(CollaborationCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -47,17 +47,17 @@ public class CollaborationsService : ICollaborationsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCollaborationAsync(CollaborationUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCollaborationAsync(CollaborationUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -70,10 +70,10 @@ public class CollaborationsService : ICollaborationsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
     public Task<bool> IsCollaborationDeletedOrInactiveAsync(string id)

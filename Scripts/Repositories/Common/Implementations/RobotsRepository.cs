@@ -350,7 +350,7 @@ public class RobotsRepository : IRobotsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Robots>> InsertRobotAsync(Robots entity)
+    public async Task<DatabaseResponseResultDTO<Robots>> InsertRobotAsync(Robots entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -411,18 +411,18 @@ public class RobotsRepository : IRobotsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Robots>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Robots>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Robots>.Failure();
+                return DatabaseResponseResultDTO<Robots>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Robots>.Failure($"Failed When Insert Robot: {ex.Message}");
+            return DatabaseResponseResultDTO<Robots>.Failure($"Failed When Insert Robot: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Robots>> UpdateRobotAsync(Robots entity)
+    public async Task<DatabaseResponseResultDTO<Robots>> UpdateRobotAsync(Robots entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -510,15 +510,15 @@ public class RobotsRepository : IRobotsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Robots>.Updated(entity);
+                    return DatabaseResponseResultDTO<Robots>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Robots>.Failure();
+                return DatabaseResponseResultDTO<Robots>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Robots>.Failure($"Failed When Update Robot: {ex.Message}");
+            return DatabaseResponseResultDTO<Robots>.Failure($"Failed When Update Robot: {ex.Message}");
         }
     }
     public async Task<bool> IsRobotDeletedOrInactiveAsync(string id)

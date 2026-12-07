@@ -33,7 +33,7 @@ public sealed class EquipmentsGalleryServiceGuard : IEquipmentsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertEquipmentGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertEquipmentGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "equipments_gallery.create.insertEquipmentGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class EquipmentsGalleryServiceGuard : IEquipmentsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusEquipmentGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusEquipmentGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "equipments_gallery.update.updateStatusEquipmentGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class EquipmentsGalleryServiceGuard : IEquipmentsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusEquipmentsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusEquipmentsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "equipments_gallery.update.updateBatchStatusEquipmentsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class EquipmentsGalleryServiceGuard : IEquipmentsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarEquipmentGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarEquipmentGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "equipments_gallery.update.updateTempStarEquipmentGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class EquipmentsGalleryServiceGuard : IEquipmentsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarEquipmentGalleryAsync(string userId, string equipmentId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarEquipmentGalleryAsync(string userId, string equipmentId)
     {
         return _guard.RunForUserAsync(
             "equipments_gallery.update.updateCurrentStarEquipmentGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class EquipmentsGalleryServiceGuard : IEquipmentsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarEquipmentsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarEquipmentsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "equipments_gallery.update.updateBatchCurrentStarEquipmentsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class EquipmentsGalleryServiceGuard : IEquipmentsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchEquipmentsGalleryAsync(string userId, List<Equipments> equipments)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchEquipmentsGalleryAsync(string userId, List<Equipments> equipments)
     {
         return _guard.RunForUserAsync(
             "equipments_gallery.create.insertBatchEquipmentsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class EquipmentsGalleryServiceGuard : IEquipmentsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateEquipmentGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateEquipmentGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "equipments_gallery.update.updateEquipmentGalleryPowerAsync",

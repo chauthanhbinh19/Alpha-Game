@@ -24,7 +24,7 @@ public sealed class UserGearEquipmentServiceGuard : IUserGearEquipmentService
             null);
     }
 
-    public Task<InsertOrUpdateResult<UserGearEquipment>> InsertOrUpdateUserGearEquipmentAsync(string userId, int numberOfGear)
+    public Task<DatabaseResponseResultDTO<UserGearEquipment>> InsertOrUpdateUserGearEquipmentAsync(string userId, int numberOfGear)
     {
         return _guard.RunForUserAsync(
             "user_gear_equipment.create.insertOrUpdateUserGearEquipmentAsync",
@@ -34,7 +34,7 @@ public sealed class UserGearEquipmentServiceGuard : IUserGearEquipmentService
             null);
     }
 
-    public Task<InsertOrUpdateResult<UserGearEquipmentDetail>> InsertOrUpdateUserGearEquipmentDetailAsync(string userId, int numberOfGear, string equipmentId, int position)
+    public Task<DatabaseResponseResultDTO<UserGearEquipmentDetail>> InsertOrUpdateUserGearEquipmentDetailAsync(string userId, int numberOfGear, string equipmentId, int position)
     {
         return _guard.RunForUserAsync(
             "user_gear_equipment.create.insertOrUpdateUserGearEquipmentDetailAsync",
@@ -44,7 +44,7 @@ public sealed class UserGearEquipmentServiceGuard : IUserGearEquipmentService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateCardGearEquipmentAsync(string cardType, string userId, string cardId, int numberOfGear)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateCardGearEquipmentAsync(string cardType, string userId, string cardId, int numberOfGear)
     {
         return _guard.RunForUserAsync(
             "user_gear_equipment.create.insertOrUpdateCardGearEquipmentAsync",

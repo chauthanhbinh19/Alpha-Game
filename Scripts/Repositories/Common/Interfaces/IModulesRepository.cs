@@ -3,6 +3,6 @@ using System.Threading.Tasks;
 public interface IModulesRepository
 {
     Task<Modules> GetModuleByIdAsync(string id);
-    Task<InsertOrUpdateResult<Modules>> InsertModuleAsync(Modules module);
-    Task<InsertOrUpdateResult<Modules>> UpdateModuleAsync(Modules module);
+    Task<DatabaseResponseResultDTO<Modules>> InsertModuleAsync(Modules module);
+    Task<DatabaseResponseResultDTO<Modules>> UpdateModuleAsync(Modules module);
 }

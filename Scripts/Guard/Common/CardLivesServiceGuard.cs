@@ -68,7 +68,7 @@ public sealed class CardLivesServiceGuard : ICardLivesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCardLifeAsync(CardLifeCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCardLifeAsync(CardLifeCreateDTO dto)
     {
         return _guard.RunAsync(
             "card_lives.create.insertCardLifeAsync",
@@ -77,7 +77,7 @@ public sealed class CardLivesServiceGuard : ICardLivesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCardLifeAsync(CardLifeUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCardLifeAsync(CardLifeUpdateDTO dto)
     {
         return _guard.RunAsync(
             "card_lives.update.updateCardLifeAsync",

@@ -350,7 +350,7 @@ public class MechaBeastsRepository : IMechaBeastsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<MechaBeasts>> InsertMechaBeastAsync(MechaBeasts entity)
+    public async Task<DatabaseResponseResultDTO<MechaBeasts>> InsertMechaBeastAsync(MechaBeasts entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -411,18 +411,18 @@ public class MechaBeastsRepository : IMechaBeastsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<MechaBeasts>.Inserted(entity);
+                    return DatabaseResponseResultDTO<MechaBeasts>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<MechaBeasts>.Failure();
+                return DatabaseResponseResultDTO<MechaBeasts>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<MechaBeasts>.Failure($"Failed When Insert Mecha Beast: {ex.Message}");
+            return DatabaseResponseResultDTO<MechaBeasts>.Failure($"Failed When Insert Mecha Beast: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<MechaBeasts>> UpdateMechaBeastAsync(MechaBeasts entity)
+    public async Task<DatabaseResponseResultDTO<MechaBeasts>> UpdateMechaBeastAsync(MechaBeasts entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -510,15 +510,15 @@ public class MechaBeastsRepository : IMechaBeastsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<MechaBeasts>.Updated(entity);
+                    return DatabaseResponseResultDTO<MechaBeasts>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<MechaBeasts>.Failure();
+                return DatabaseResponseResultDTO<MechaBeasts>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<MechaBeasts>.Failure($"Failed When Update Mecha Beast: {ex.Message}");
+            return DatabaseResponseResultDTO<MechaBeasts>.Failure($"Failed When Update Mecha Beast: {ex.Message}");
         }
     }
     public async Task<bool> IsMechaBeastDeletedOrInactiveAsync(string id)

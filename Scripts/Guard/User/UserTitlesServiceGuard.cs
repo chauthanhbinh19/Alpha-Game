@@ -34,7 +34,7 @@ public sealed class UserTitlesServiceGuard : IUserTitlesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTitleAsync(string userId, Titles title)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTitleAsync(string userId, Titles title)
     {
         return _guard.RunForUserAsync(
             "user_titles.create.insertOrUpdateUserTitleAsync",
@@ -44,7 +44,7 @@ public sealed class UserTitlesServiceGuard : IUserTitlesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTitlesBatchAsync(string userId, List<Titles> titles)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTitlesBatchAsync(string userId, List<Titles> titles)
     {
         return _guard.RunForUserAsync(
             "user_titles.create.insertOrUpdateUserTitlesBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserTitlesServiceGuard : IUserTitlesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTitleLevelAsync(string userId, Titles title, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTitleLevelAsync(string userId, Titles title, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_titles.update.updateUserTitleLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserTitlesServiceGuard : IUserTitlesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTitleStarAsync(string userId, Titles title)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTitleStarAsync(string userId, Titles title)
     {
         return _guard.RunForUserAsync(
             "user_titles.update.updateUserTitleStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserTitlesServiceGuard : IUserTitlesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTitleQuantityAsync(string userId, Titles title, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTitleQuantityAsync(string userId, Titles title, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_titles.update.updateUserTitleQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserTitlesServiceGuard : IUserTitlesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserTitleAffinityAsync(string userId, Titles title, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserTitleAffinityAsync(string userId, Titles title, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_titles.update.updateUserTitleAffinityAsync",

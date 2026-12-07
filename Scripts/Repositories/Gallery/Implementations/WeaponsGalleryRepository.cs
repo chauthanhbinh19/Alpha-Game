@@ -223,7 +223,7 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Weapons>> InsertWeaponGalleryAsync(string userId, string id, Weapons weapon)
+    public async Task<DatabaseResponseResultDTO<Weapons>> InsertWeaponGalleryAsync(string userId, string id, Weapons weapon)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(weapon.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -250,7 +250,7 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Weapons>
+                return new DatabaseResponseResultDTO<Weapons>
                 {
                     Data = weapon,
                     OperationType = DatabaseOperationType.None,
@@ -383,19 +383,19 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Weapons>.Inserted(weapon);
+            return DatabaseResponseResultDTO<Weapons>.Inserted(weapon);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Weapons>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Weapons>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Weapons>>> InsertBatchWeaponsGalleryAsync(string userId, List<Weapons> weapons)
+    public async Task<DatabaseResponseResultDTO<List<Weapons>>> InsertBatchWeaponsGalleryAsync(string userId, List<Weapons> weapons)
     {
         if (weapons == null || weapons.Count == 0)
         {
-            return InsertOrUpdateResult<List<Weapons>>.Inserted(new List<Weapons>());
+            return DatabaseResponseResultDTO<List<Weapons>>.Inserted(new List<Weapons>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -568,15 +568,15 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Weapons>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Weapons>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Weapons>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Weapons>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusWeaponGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusWeaponGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -603,12 +603,12 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -619,10 +619,10 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusWeaponGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusWeaponsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusWeaponsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -647,12 +647,12 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -663,10 +663,10 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusWeaponsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarWeaponGalleryAsync(string userId, string weaponId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarWeaponGalleryAsync(string userId, string weaponId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -693,12 +693,12 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -709,10 +709,10 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarWeaponGalleryAsync(string userId, string weaponId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarWeaponGalleryAsync(string userId, string weaponId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -750,10 +750,10 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -763,10 +763,10 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string WeaponId, double CurrentStar)>>> UpdateBatchCurrentStarWeaponsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string WeaponId, double CurrentStar)>>> UpdateBatchCurrentStarWeaponsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -810,10 +810,10 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string WeaponId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string WeaponId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string WeaponId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string WeaponId, double CurrentStar)>>
             {
                 Data = new List<(string WeaponId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -823,7 +823,7 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string WeaponId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string WeaponId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Weapons> GetWeaponCollectionByIdAsync(string userId, string objectId)
@@ -933,7 +933,7 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateWeaponGalleryPowerAsync(string userId, string id, Weapons weapon)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateWeaponGalleryPowerAsync(string userId, string id, Weapons weapon)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1092,12 +1092,12 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1108,7 +1108,7 @@ public class WeaponsGalleryRepository : IWeaponsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

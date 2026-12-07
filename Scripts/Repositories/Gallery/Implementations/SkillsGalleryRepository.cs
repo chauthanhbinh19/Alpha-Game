@@ -224,7 +224,7 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Skills>> InsertSkillGalleryAsync(string userId, string id, Skills skill)
+    public async Task<DatabaseResponseResultDTO<Skills>> InsertSkillGalleryAsync(string userId, string id, Skills skill)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(skill.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Skills>
+                return new DatabaseResponseResultDTO<Skills>
                 {
                     Data = skill,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Skills>.Inserted(skill);
+            return DatabaseResponseResultDTO<Skills>.Inserted(skill);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Skills>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Skills>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Skills>>> InsertBatchSkillsGalleryAsync(string userId, List<Skills> skills)
+    public async Task<DatabaseResponseResultDTO<List<Skills>>> InsertBatchSkillsGalleryAsync(string userId, List<Skills> skills)
     {
         if (skills == null || skills.Count == 0)
         {
-            return InsertOrUpdateResult<List<Skills>>.Inserted(new List<Skills>());
+            return DatabaseResponseResultDTO<List<Skills>>.Inserted(new List<Skills>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Skills>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Skills>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Skills>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Skills>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusSkillGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusSkillGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusSkillGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusSkillsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusSkillsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusSkillsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarSkillGalleryAsync(string userId, string skillId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarSkillGalleryAsync(string userId, string skillId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarSkillGalleryAsync(string userId, string skillId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarSkillGalleryAsync(string userId, string skillId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string SkillId, double CurrentStar)>>> UpdateBatchCurrentStarSkillsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string SkillId, double CurrentStar)>>> UpdateBatchCurrentStarSkillsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string SkillId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string SkillId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string SkillId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string SkillId, double CurrentStar)>>
             {
                 Data = new List<(string SkillId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string SkillId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string SkillId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Skills> GetSkillCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateSkillGalleryPowerAsync(string userId, string Id, Skills skill)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateSkillGalleryPowerAsync(string userId, string Id, Skills skill)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class SkillsGalleryRepository : ISkillsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

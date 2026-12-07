@@ -33,7 +33,7 @@ public sealed class AlchemiesGalleryServiceGuard : IAlchemiesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertAlchemyGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertAlchemyGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "alchemies_gallery.create.insertAlchemyGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class AlchemiesGalleryServiceGuard : IAlchemiesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusAlchemyGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusAlchemyGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "alchemies_gallery.update.updateStatusAlchemyGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class AlchemiesGalleryServiceGuard : IAlchemiesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusAlchemiesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusAlchemiesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "alchemies_gallery.update.updateBatchStatusAlchemiesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class AlchemiesGalleryServiceGuard : IAlchemiesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarAlchemyGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarAlchemyGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "alchemies_gallery.update.updateTempStarAlchemyGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class AlchemiesGalleryServiceGuard : IAlchemiesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarAlchemyGalleryAsync(string userId, string alchemyId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarAlchemyGalleryAsync(string userId, string alchemyId)
     {
         return _guard.RunForUserAsync(
             "alchemies_gallery.update.updateCurrentStarAlchemyGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class AlchemiesGalleryServiceGuard : IAlchemiesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarAlchemiesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarAlchemiesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "alchemies_gallery.update.updateBatchCurrentStarAlchemiesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class AlchemiesGalleryServiceGuard : IAlchemiesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchAlchemiesGalleryAsync(string userId, List<Alchemies> alchemies)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchAlchemiesGalleryAsync(string userId, List<Alchemies> alchemies)
     {
         return _guard.RunForUserAsync(
             "alchemies_gallery.create.insertBatchAlchemiesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class AlchemiesGalleryServiceGuard : IAlchemiesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateAlchemyGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateAlchemyGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "alchemies_gallery.update.updateAlchemyGalleryPowerAsync",

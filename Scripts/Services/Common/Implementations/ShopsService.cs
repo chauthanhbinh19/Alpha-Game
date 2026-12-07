@@ -77,13 +77,13 @@ public class ShopsService : IShopsService
         return await _shopsRepository.GetDistinctSequencesAsync(shopId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertShopAsync(Shops shop)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertShopAsync(Shops shop)
     {
         var insertOrUpdateResult = await _shopsRepository.InsertShopAsync(shop);
 
         if (insertOrUpdateResult?.Data == null || !insertOrUpdateResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -92,7 +92,7 @@ public class ShopsService : IShopsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -101,13 +101,13 @@ public class ShopsService : IShopsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateShopDetailsBatchAsync(Shops shop)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateShopDetailsBatchAsync(Shops shop)
     {
         var insertOrUpdateResult = await _shopsRepository.InsertOrUpdateShopDetailsBatchAsync(shop);
 
         if (insertOrUpdateResult?.Data == null || !insertOrUpdateResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class ShopsService : IShopsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,

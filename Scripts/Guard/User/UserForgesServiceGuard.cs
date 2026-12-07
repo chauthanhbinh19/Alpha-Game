@@ -34,7 +34,7 @@ public sealed class UserForgesServiceGuard : IUserForgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserForgeAsync(string userId, Forges forge)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserForgeAsync(string userId, Forges forge)
     {
         return _guard.RunForUserAsync(
             "user_forges.create.insertOrUpdateUserForgeAsync",
@@ -44,7 +44,7 @@ public sealed class UserForgesServiceGuard : IUserForgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserForgesBatchAsync(string userId, List<Forges> forges)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserForgesBatchAsync(string userId, List<Forges> forges)
     {
         return _guard.RunForUserAsync(
             "user_forges.create.insertOrUpdateUserForgesBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserForgesServiceGuard : IUserForgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserForgeLevelAsync(string userId, Forges forge, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserForgeLevelAsync(string userId, Forges forge, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_forges.update.updateUserForgeLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserForgesServiceGuard : IUserForgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserForgeStarAsync(string userId, Forges forge)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserForgeStarAsync(string userId, Forges forge)
     {
         return _guard.RunForUserAsync(
             "user_forges.update.updateUserForgeStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserForgesServiceGuard : IUserForgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserForgeQuantityAsync(string userId, Forges forge, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserForgeQuantityAsync(string userId, Forges forge, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_forges.update.updateUserForgeQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserForgesServiceGuard : IUserForgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserForgeAffinityAsync(string userId, Forges forge, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserForgeAffinityAsync(string userId, Forges forge, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_forges.update.updateUserForgeAffinityAsync",

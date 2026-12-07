@@ -104,7 +104,7 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTeamUserCardColonelAsync(string userId, string teamId, string position, string cardId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTeamUserCardColonelAsync(string userId, string teamId, string position, string cardId)
     {
         return _guard.RunForUserAsync(
             "user_card_colonels.update.updateTeamUserCardColonelAsync",
@@ -144,7 +144,7 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardColonelAsync(string userId, CardColonels cardColonel)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardColonelAsync(string userId, CardColonels cardColonel)
     {
         return _guard.RunForUserAsync(
             "user_card_colonels.create.insertOrUpdateUserCardColonelAsync",
@@ -154,7 +154,7 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardColonelsBatchAsync(string userId, List<CardColonels> cardColonels)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardColonelsBatchAsync(string userId, List<CardColonels> cardColonels)
     {
         return _guard.RunForUserAsync(
             "user_card_colonels.create.insertOrUpdateUserCardColonelsBatchAsync",
@@ -164,7 +164,7 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardColonelLevelAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardColonelLevelAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_card_colonels.update.updateUserCardColonelLevelAsync",
@@ -174,7 +174,7 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardColonelStarAsync(string userId, CardColonels cardColonel)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardColonelStarAsync(string userId, CardColonels cardColonel)
     {
         return _guard.RunForUserAsync(
             "user_card_colonels.update.updateUserCardColonelStarAsync",
@@ -184,7 +184,7 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardColonelQuantityAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardColonelQuantityAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_card_colonels.update.updateUserCardColonelQuantityAsync",
@@ -194,7 +194,7 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardColonelAffinityAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardColonelAffinityAsync(string userId, CardColonels cardColonel, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_card_colonels.update.updateUserCardColonelAffinityAsync",

@@ -8,8 +8,8 @@ public interface ICollaborationsService
     Task<List<Collaborations>> GetCollaborationsSimpleAsync();
     Task<List<Collaborations>> GetCollaborationsWithoutLimitAsync();
     Task<int> GetCollaborationsCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertCollaborationAsync(CollaborationCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateCollaborationAsync(CollaborationUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertCollaborationAsync(CollaborationCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateCollaborationAsync(CollaborationUpdateDTO dto);
     Task<bool> IsCollaborationDeletedOrInactiveAsync(string id);
     Task<List<Collaborations>> GetCollaborationsWithPriceAsync(int pageSize, int offset);
     Task<int> GetCollaborationsWithPriceCountAsync();

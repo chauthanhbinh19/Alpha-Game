@@ -34,7 +34,7 @@ public sealed class UserRunesServiceGuard : IUserRunesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRuneAsync(string userId, Runes rune)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRuneAsync(string userId, Runes rune)
     {
         return _guard.RunForUserAsync(
             "user_runes.create.insertOrUpdateUserRuneAsync",
@@ -44,7 +44,7 @@ public sealed class UserRunesServiceGuard : IUserRunesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRunesBatchAsync(string userId, List<Runes> runes)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRunesBatchAsync(string userId, List<Runes> runes)
     {
         return _guard.RunForUserAsync(
             "user_runes.create.insertOrUpdateUserRunesBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserRunesServiceGuard : IUserRunesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRuneLevelAsync(string userId, Runes rune, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRuneLevelAsync(string userId, Runes rune, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_runes.update.updateUserRuneLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserRunesServiceGuard : IUserRunesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRuneStarAsync(string userId, Runes rune)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRuneStarAsync(string userId, Runes rune)
     {
         return _guard.RunForUserAsync(
             "user_runes.update.updateUserRuneStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserRunesServiceGuard : IUserRunesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRuneQuantityAsync(string userId, Runes rune, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRuneQuantityAsync(string userId, Runes rune, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_runes.update.updateUserRuneQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserRunesServiceGuard : IUserRunesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRuneAffinityAsync(string userId, Runes rune, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRuneAffinityAsync(string userId, Runes rune, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_runes.update.updateUserRuneAffinityAsync",

@@ -30,12 +30,12 @@ public class ForgesGalleryService : IForgesGalleryService
         return await _forgesGalleryRepository.GetForgesCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertForgeGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertForgeGalleryAsync(string userId, string Id)
     {
         var checkResult = await _forgesService.IsForgeDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -48,7 +48,7 @@ public class ForgesGalleryService : IForgesGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -57,7 +57,7 @@ public class ForgesGalleryService : IForgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -65,12 +65,12 @@ public class ForgesGalleryService : IForgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusForgeGalleryAsync(string userId, string forgeId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusForgeGalleryAsync(string userId, string forgeId)
     {
         var checkResult = await _forgesService.IsForgeDeletedOrInactiveAsync(forgeId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -83,7 +83,7 @@ public class ForgesGalleryService : IForgesGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -92,7 +92,7 @@ public class ForgesGalleryService : IForgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -100,7 +100,7 @@ public class ForgesGalleryService : IForgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusForgesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusForgesGalleryAsync(string userId)
     {
         var updateResult = await _forgesGalleryRepository.UpdateBatchStatusForgesGalleryAsync(userId);
 
@@ -108,7 +108,7 @@ public class ForgesGalleryService : IForgesGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -117,7 +117,7 @@ public class ForgesGalleryService : IForgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -130,12 +130,12 @@ public class ForgesGalleryService : IForgesGalleryService
         return await _forgesGalleryRepository.SumPowerForgesGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarForgeGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarForgeGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _forgesService.IsForgeDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -148,7 +148,7 @@ public class ForgesGalleryService : IForgesGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -157,7 +157,7 @@ public class ForgesGalleryService : IForgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -165,12 +165,12 @@ public class ForgesGalleryService : IForgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarForgeGalleryAsync(string userId, string forgeId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarForgeGalleryAsync(string userId, string forgeId)
     {
         var checkResult = await _forgesService.IsForgeDeletedOrInactiveAsync(forgeId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -183,7 +183,7 @@ public class ForgesGalleryService : IForgesGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -192,7 +192,7 @@ public class ForgesGalleryService : IForgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -200,7 +200,7 @@ public class ForgesGalleryService : IForgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarForgesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarForgesGalleryAsync(string userId)
     {
         var updateResult = await _forgesGalleryRepository.UpdateBatchCurrentStarForgesGalleryAsync(userId);
 
@@ -209,7 +209,7 @@ public class ForgesGalleryService : IForgesGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -218,7 +218,7 @@ public class ForgesGalleryService : IForgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -226,13 +226,13 @@ public class ForgesGalleryService : IForgesGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchForgesGalleryAsync(string userId, List<Forges> forges)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchForgesGalleryAsync(string userId, List<Forges> forges)
     {
         var insertResult = await _forgesGalleryRepository.InsertBatchForgesGalleryAsync(userId, forges);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -241,7 +241,7 @@ public class ForgesGalleryService : IForgesGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -256,12 +256,12 @@ public class ForgesGalleryService : IForgesGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateForgeGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateForgeGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _forgesService.IsForgeDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -273,7 +273,7 @@ public class ForgesGalleryService : IForgesGalleryService
         IForgesRepository _repository = new ForgesRepository();
         ForgesService _service = new ForgesService(_repository);
         await _forgesGalleryRepository.UpdateForgeGalleryPowerAsync(userId, Id, await _service.GetForgeByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

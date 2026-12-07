@@ -223,7 +223,7 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Forges>> InsertForgeGalleryAsync(string userId, string id, Forges forge)
+    public async Task<DatabaseResponseResultDTO<Forges>> InsertForgeGalleryAsync(string userId, string id, Forges forge)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(forge.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -250,7 +250,7 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Forges>
+                return new DatabaseResponseResultDTO<Forges>
                 {
                     Data = forge,
                     OperationType = DatabaseOperationType.None,
@@ -383,19 +383,19 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Forges>.Inserted(forge);
+            return DatabaseResponseResultDTO<Forges>.Inserted(forge);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Forges>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Forges>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Forges>>> InsertBatchForgesGalleryAsync(string userId, List<Forges> forges)
+    public async Task<DatabaseResponseResultDTO<List<Forges>>> InsertBatchForgesGalleryAsync(string userId, List<Forges> forges)
     {
         if (forges == null || forges.Count == 0)
         {
-            return InsertOrUpdateResult<List<Forges>>.Inserted(new List<Forges>());
+            return DatabaseResponseResultDTO<List<Forges>>.Inserted(new List<Forges>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -568,15 +568,15 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Forges>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Forges>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Forges>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Forges>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusForgeGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusForgeGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -603,12 +603,12 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -619,10 +619,10 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusForgeGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusForgesGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusForgesGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -647,12 +647,12 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -663,10 +663,10 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusForgesGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarForgeGalleryAsync(string userId, string forgeId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarForgeGalleryAsync(string userId, string forgeId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -693,12 +693,12 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -709,10 +709,10 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarForgeGalleryAsync(string userId, string forgeId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarForgeGalleryAsync(string userId, string forgeId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -750,10 +750,10 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -763,10 +763,10 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string ForgeId, double CurrentStar)>>> UpdateBatchCurrentStarForgesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string ForgeId, double CurrentStar)>>> UpdateBatchCurrentStarForgesGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -810,10 +810,10 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string ForgeId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string ForgeId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string ForgeId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string ForgeId, double CurrentStar)>>
             {
                 Data = new List<(string ForgeId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -823,7 +823,7 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string ForgeId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string ForgeId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Forges> GetForgeCollectionByIdAsync(string userId, string objectId)
@@ -933,7 +933,7 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateForgeGalleryPowerAsync(string userId, string Id, Forges forge)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateForgeGalleryPowerAsync(string userId, string Id, Forges forge)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1084,12 +1084,12 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1100,7 +1100,7 @@ public class ForgesGalleryRepository : IForgesGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

@@ -33,7 +33,7 @@ public sealed class TalismansGalleryServiceGuard : ITalismansGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertTalismanGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertTalismanGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "talismans_gallery.create.insertTalismanGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class TalismansGalleryServiceGuard : ITalismansGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusTalismanGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusTalismanGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "talismans_gallery.update.updateStatusTalismanGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class TalismansGalleryServiceGuard : ITalismansGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusTalismansGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusTalismansGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "talismans_gallery.update.updateBatchStatusTalismansGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class TalismansGalleryServiceGuard : ITalismansGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarTalismanGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarTalismanGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "talismans_gallery.update.updateTempStarTalismanGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class TalismansGalleryServiceGuard : ITalismansGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarTalismanGalleryAsync(string userId, string talismanId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarTalismanGalleryAsync(string userId, string talismanId)
     {
         return _guard.RunForUserAsync(
             "talismans_gallery.update.updateCurrentStarTalismanGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class TalismansGalleryServiceGuard : ITalismansGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarTalismansGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarTalismansGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "talismans_gallery.update.updateBatchCurrentStarTalismansGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class TalismansGalleryServiceGuard : ITalismansGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchTalismansGalleryAsync(string userId, List<Talismans> talismans)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchTalismansGalleryAsync(string userId, List<Talismans> talismans)
     {
         return _guard.RunForUserAsync(
             "talismans_gallery.create.insertBatchTalismansGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class TalismansGalleryServiceGuard : ITalismansGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTalismanGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTalismanGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "talismans_gallery.update.updateTalismanGalleryPowerAsync",

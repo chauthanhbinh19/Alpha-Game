@@ -34,7 +34,7 @@ public sealed class UserWeaponsServiceGuard : IUserWeaponsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserWeaponAsync(string userId, Weapons weapon)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserWeaponAsync(string userId, Weapons weapon)
     {
         return _guard.RunForUserAsync(
             "user_weapons.create.insertOrUpdateUserWeaponAsync",
@@ -44,7 +44,7 @@ public sealed class UserWeaponsServiceGuard : IUserWeaponsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserWeaponsBatchAsync(string userId, List<Weapons> weapons)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserWeaponsBatchAsync(string userId, List<Weapons> weapons)
     {
         return _guard.RunForUserAsync(
             "user_weapons.create.insertOrUpdateUserWeaponsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserWeaponsServiceGuard : IUserWeaponsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserWeaponLevelAsync(string userId, Weapons weapon, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserWeaponLevelAsync(string userId, Weapons weapon, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_weapons.update.updateUserWeaponLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserWeaponsServiceGuard : IUserWeaponsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserWeaponStarAsync(string userId, Weapons weapon)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserWeaponStarAsync(string userId, Weapons weapon)
     {
         return _guard.RunForUserAsync(
             "user_weapons.update.updateUserWeaponStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserWeaponsServiceGuard : IUserWeaponsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserWeaponQuantityAsync(string userId, Weapons weapon, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserWeaponQuantityAsync(string userId, Weapons weapon, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_weapons.update.updateUserWeaponQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserWeaponsServiceGuard : IUserWeaponsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserWeaponAffinityAsync(string userId, Weapons weapon, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserWeaponAffinityAsync(string userId, Weapons weapon, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_weapons.update.updateUserWeaponAffinityAsync",

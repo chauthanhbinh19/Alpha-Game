@@ -224,7 +224,7 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Furnitures>> InsertFurnitureGalleryAsync(string userId, string id, Furnitures furniture)
+    public async Task<DatabaseResponseResultDTO<Furnitures>> InsertFurnitureGalleryAsync(string userId, string id, Furnitures furniture)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(furniture.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Furnitures>
+                return new DatabaseResponseResultDTO<Furnitures>
                 {
                     Data = furniture,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Furnitures>.Inserted(furniture);
+            return DatabaseResponseResultDTO<Furnitures>.Inserted(furniture);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Furnitures>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Furnitures>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Furnitures>>> InsertBatchFurnituresGalleryAsync(string userId, List<Furnitures> furnitures)
+    public async Task<DatabaseResponseResultDTO<List<Furnitures>>> InsertBatchFurnituresGalleryAsync(string userId, List<Furnitures> furnitures)
     {
         if (furnitures == null || furnitures.Count == 0)
         {
-            return InsertOrUpdateResult<List<Furnitures>>.Inserted(new List<Furnitures>());
+            return DatabaseResponseResultDTO<List<Furnitures>>.Inserted(new List<Furnitures>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Furnitures>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Furnitures>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Furnitures>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Furnitures>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusFurnitureGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusFurnitureGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusFurnitureGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusFurnituresGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusFurnituresGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusFurnituresGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarFurnitureGalleryAsync(string userId, string furnitureId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarFurnitureGalleryAsync(string userId, string furnitureId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarFurnitureGalleryAsync(string userId, string furnitureId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarFurnitureGalleryAsync(string userId, string furnitureId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string FurnitureId, double CurrentStar)>>> UpdateBatchCurrentStarFurnituresGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string FurnitureId, double CurrentStar)>>> UpdateBatchCurrentStarFurnituresGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string FurnitureId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string FurnitureId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string FurnitureId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string FurnitureId, double CurrentStar)>>
             {
                 Data = new List<(string FurnitureId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string FurnitureId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string FurnitureId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Furnitures> GetFurnitureCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateFurnitureGalleryPowerAsync(string userId, string Id, Furnitures furniture)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateFurnitureGalleryPowerAsync(string userId, string Id, Furnitures furniture)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class FurnituresGalleryRepository : IFurnituresGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

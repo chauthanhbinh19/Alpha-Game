@@ -22,7 +22,7 @@ public sealed class PathOfLordImprintsServiceGuard : IPathOfLordImprintsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertPathOfLordImprintAsync(PathOfLordImprintCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertPathOfLordImprintAsync(PathOfLordImprintCreateDTO dto)
     {
         return _guard.RunAsync(
             "path_of_lord_imprints.create.insertPathOfLordImprintAsync",
@@ -31,7 +31,7 @@ public sealed class PathOfLordImprintsServiceGuard : IPathOfLordImprintsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdatePathOfLordImprintAsync(PathOfLordImprintUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdatePathOfLordImprintAsync(PathOfLordImprintUpdateDTO dto)
     {
         return _guard.RunAsync(
             "path_of_lord_imprints.update.updatePathOfLordImprintAsync",

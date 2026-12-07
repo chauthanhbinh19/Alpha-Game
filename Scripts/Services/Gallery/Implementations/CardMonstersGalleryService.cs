@@ -29,12 +29,12 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         return await _cardMonstersGalleryRepository.GetCardMonstersCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardMonsterGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertCardMonsterGalleryAsync(string userId, string Id)
     {
         var checkResult = await _cardMonstersService.IsCardMonsterDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusCardMonsterGalleryAsync(string userId, string cardMonsterId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusCardMonsterGalleryAsync(string userId, string cardMonsterId)
     {
         var checkResult = await _cardMonstersService.IsCardMonsterDeletedOrInactiveAsync(cardMonsterId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusCardMonstersGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusCardMonstersGalleryAsync(string userId)
     {
         var updateResult = await _cardMonstersGalleryRepository.UpdateBatchStatusCardMonstersGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         return await _cardMonstersGalleryRepository.SumPowerCardMonstersGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarCardMonsterGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarCardMonsterGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _cardMonstersService.IsCardMonsterDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarCardMonsterGalleryAsync(string userId, string cardMonsterId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarCardMonsterGalleryAsync(string userId, string cardMonsterId)
     {
         var checkResult = await _cardMonstersService.IsCardMonsterDeletedOrInactiveAsync(cardMonsterId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarCardMonstersGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarCardMonstersGalleryAsync(string userId)
     {
         var updateResult = await _cardMonstersGalleryRepository.UpdateBatchCurrentStarCardMonstersGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchCardMonstersGalleryAsync(string userId, List<CardMonsters> cardMonsters)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchCardMonstersGalleryAsync(string userId, List<CardMonsters> cardMonsters)
     {
         var insertResult = await _cardMonstersGalleryRepository.InsertBatchCardMonstersGalleryAsync(userId, cardMonsters);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardMonsterGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCardMonsterGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _cardMonstersService.IsCardMonsterDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class CardMonstersGalleryService : ICardMonstersGalleryService
         ICardMonstersRepository _repository = new CardMonstersRepository();
         CardMonstersService _service = new CardMonstersService(_repository);
         await _cardMonstersGalleryRepository.UpdateCardMonsterGalleryPowerAsync(userId, Id, await _service.GetCardMonsterByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

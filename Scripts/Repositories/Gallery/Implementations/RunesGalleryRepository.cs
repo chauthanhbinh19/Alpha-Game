@@ -203,7 +203,7 @@ public class RunesGalleryRepository : IRunesGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Runes>> InsertRuneGalleryAsync(string userId, string id, Runes rune)
+    public async Task<DatabaseResponseResultDTO<Runes>> InsertRuneGalleryAsync(string userId, string id, Runes rune)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(rune.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -230,7 +230,7 @@ public class RunesGalleryRepository : IRunesGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Runes>
+                return new DatabaseResponseResultDTO<Runes>
                 {
                     Data = rune,
                     OperationType = DatabaseOperationType.None,
@@ -363,19 +363,19 @@ public class RunesGalleryRepository : IRunesGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Runes>.Inserted(rune);
+            return DatabaseResponseResultDTO<Runes>.Inserted(rune);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Runes>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Runes>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Runes>>> InsertBatchRunesGalleryAsync(string userId, List<Runes> runes)
+    public async Task<DatabaseResponseResultDTO<List<Runes>>> InsertBatchRunesGalleryAsync(string userId, List<Runes> runes)
     {
         if (runes == null || runes.Count == 0)
         {
-            return InsertOrUpdateResult<List<Runes>>.Inserted(new List<Runes>());
+            return DatabaseResponseResultDTO<List<Runes>>.Inserted(new List<Runes>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -548,15 +548,15 @@ public class RunesGalleryRepository : IRunesGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Runes>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Runes>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Runes>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Runes>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusRuneGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusRuneGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -583,12 +583,12 @@ public class RunesGalleryRepository : IRunesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -599,10 +599,10 @@ public class RunesGalleryRepository : IRunesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusRuneGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusRunesGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusRunesGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -627,12 +627,12 @@ public class RunesGalleryRepository : IRunesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -643,10 +643,10 @@ public class RunesGalleryRepository : IRunesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusRunesGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarRuneGalleryAsync(string userId, string runeId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarRuneGalleryAsync(string userId, string runeId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -673,12 +673,12 @@ public class RunesGalleryRepository : IRunesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -689,10 +689,10 @@ public class RunesGalleryRepository : IRunesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarRuneGalleryAsync(string userId, string runeId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarRuneGalleryAsync(string userId, string runeId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -730,10 +730,10 @@ public class RunesGalleryRepository : IRunesGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -743,10 +743,10 @@ public class RunesGalleryRepository : IRunesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string RuneId, double CurrentStar)>>> UpdateBatchCurrentStarRunesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string RuneId, double CurrentStar)>>> UpdateBatchCurrentStarRunesGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -790,10 +790,10 @@ public class RunesGalleryRepository : IRunesGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string RuneId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string RuneId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string RuneId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string RuneId, double CurrentStar)>>
             {
                 Data = new List<(string RuneId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -803,7 +803,7 @@ public class RunesGalleryRepository : IRunesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string RuneId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string RuneId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Runes> GetRuneCollectionByIdAsync(string userId, string objectId)
@@ -913,7 +913,7 @@ public class RunesGalleryRepository : IRunesGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateRuneGalleryPowerAsync(string userId, string id, Runes rune)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateRuneGalleryPowerAsync(string userId, string id, Runes rune)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1072,12 +1072,12 @@ public class RunesGalleryRepository : IRunesGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1088,7 +1088,7 @@ public class RunesGalleryRepository : IRunesGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

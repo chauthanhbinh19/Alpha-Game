@@ -22,7 +22,7 @@ public sealed class HISNsServiceGuard : IHISNsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertHISNAsync(HISNCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertHISNAsync(HISNCreateDTO dto)
     {
         return _guard.RunAsync(
             "hisns.create.insertHISNAsync",
@@ -31,7 +31,7 @@ public sealed class HISNsServiceGuard : IHISNsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateHISNAsync(HISNUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateHISNAsync(HISNUpdateDTO dto)
     {
         return _guard.RunAsync(
             "hisns.update.updateHISNAsync",

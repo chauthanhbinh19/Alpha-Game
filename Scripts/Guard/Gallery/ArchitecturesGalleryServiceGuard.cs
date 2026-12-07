@@ -33,7 +33,7 @@ public sealed class ArchitecturesGalleryServiceGuard : IArchitecturesGalleryServ
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertArchitectureGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertArchitectureGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "architectures_gallery.create.insertArchitectureGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class ArchitecturesGalleryServiceGuard : IArchitecturesGalleryServ
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusArchitectureGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusArchitectureGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "architectures_gallery.update.updateStatusArchitectureGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class ArchitecturesGalleryServiceGuard : IArchitecturesGalleryServ
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusArchitecturesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusArchitecturesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "architectures_gallery.update.updateBatchStatusArchitecturesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class ArchitecturesGalleryServiceGuard : IArchitecturesGalleryServ
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarArchitectureGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarArchitectureGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "architectures_gallery.update.updateTempStarArchitectureGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class ArchitecturesGalleryServiceGuard : IArchitecturesGalleryServ
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarArchitectureGalleryAsync(string userId, string architectureId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarArchitectureGalleryAsync(string userId, string architectureId)
     {
         return _guard.RunForUserAsync(
             "architectures_gallery.update.updateCurrentStarArchitectureGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class ArchitecturesGalleryServiceGuard : IArchitecturesGalleryServ
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarArchitecturesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarArchitecturesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "architectures_gallery.update.updateBatchCurrentStarArchitecturesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class ArchitecturesGalleryServiceGuard : IArchitecturesGalleryServ
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchArchitecturesGalleryAsync(string userId, List<Architectures> architectures)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchArchitecturesGalleryAsync(string userId, List<Architectures> architectures)
     {
         return _guard.RunForUserAsync(
             "architectures_gallery.create.insertBatchArchitecturesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class ArchitecturesGalleryServiceGuard : IArchitecturesGalleryServ
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateArchitectureGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateArchitectureGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "architectures_gallery.update.updateArchitectureGalleryPowerAsync",

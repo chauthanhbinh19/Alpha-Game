@@ -68,7 +68,7 @@ public sealed class CardColonelsServiceGuard : ICardColonelsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCardColonelAsync(CardColonelCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCardColonelAsync(CardColonelCreateDTO dto)
     {
         return _guard.RunAsync(
             "card_colonels.create.insertCardColonelAsync",
@@ -77,7 +77,7 @@ public sealed class CardColonelsServiceGuard : ICardColonelsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCardColonelAsync(CardColonelUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCardColonelAsync(CardColonelUpdateDTO dto)
     {
         return _guard.RunAsync(
             "card_colonels.update.updateCardColonelAsync",

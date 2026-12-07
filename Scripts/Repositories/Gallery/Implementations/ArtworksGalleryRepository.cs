@@ -224,7 +224,7 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Artworks>> InsertArtworkGalleryAsync(string userId, string id, Artworks artwork)
+    public async Task<DatabaseResponseResultDTO<Artworks>> InsertArtworkGalleryAsync(string userId, string id, Artworks artwork)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(artwork.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Artworks>
+                return new DatabaseResponseResultDTO<Artworks>
                 {
                     Data = artwork,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Artworks>.Inserted(artwork);
+            return DatabaseResponseResultDTO<Artworks>.Inserted(artwork);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Artworks>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Artworks>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Artworks>>> InsertBatchArtworksGalleryAsync(string userId, List<Artworks> artworks)
+    public async Task<DatabaseResponseResultDTO<List<Artworks>>> InsertBatchArtworksGalleryAsync(string userId, List<Artworks> artworks)
     {
         if (artworks == null || artworks.Count == 0)
         {
-            return InsertOrUpdateResult<List<Artworks>>.Inserted(new List<Artworks>());
+            return DatabaseResponseResultDTO<List<Artworks>>.Inserted(new List<Artworks>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Artworks>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Artworks>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Artworks>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Artworks>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusArtworkGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusArtworkGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusArtworkGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusArtworksGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusArtworksGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusArtworksGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarArtworkGalleryAsync(string userId, string artworkId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarArtworkGalleryAsync(string userId, string artworkId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarArtworkGalleryAsync(string userId, string artworkId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarArtworkGalleryAsync(string userId, string artworkId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string ArtworkId, double CurrentStar)>>> UpdateBatchCurrentStarArtworksGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string ArtworkId, double CurrentStar)>>> UpdateBatchCurrentStarArtworksGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string ArtworkId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string ArtworkId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string ArtworkId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string ArtworkId, double CurrentStar)>>
             {
                 Data = new List<(string ArtworkId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string ArtworkId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string ArtworkId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Artworks> GetArtworkCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateArtworkGalleryPowerAsync(string userId, string id, Artworks artwork)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateArtworkGalleryPowerAsync(string userId, string id, Artworks artwork)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class ArtworksGalleryRepository : IArtworksGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

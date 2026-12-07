@@ -34,7 +34,7 @@ public sealed class UserRelicsServiceGuard : IUserRelicsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRelicAsync(string userId, Relics relic)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRelicAsync(string userId, Relics relic)
     {
         return _guard.RunForUserAsync(
             "user_relics.create.insertOrUpdateUserRelicAsync",
@@ -44,7 +44,7 @@ public sealed class UserRelicsServiceGuard : IUserRelicsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRelicsBatchAsync(string userId, List<Relics> relics)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRelicsBatchAsync(string userId, List<Relics> relics)
     {
         return _guard.RunForUserAsync(
             "user_relics.create.insertOrUpdateUserRelicsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserRelicsServiceGuard : IUserRelicsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRelicLevelAsync(string userId, Relics relic, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRelicLevelAsync(string userId, Relics relic, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_relics.update.updateUserRelicLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserRelicsServiceGuard : IUserRelicsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRelicStarAsync(string userId, Relics relic)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRelicStarAsync(string userId, Relics relic)
     {
         return _guard.RunForUserAsync(
             "user_relics.update.updateUserRelicStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserRelicsServiceGuard : IUserRelicsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRelicQuantityAsync(string userId, Relics relic, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRelicQuantityAsync(string userId, Relics relic, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_relics.update.updateUserRelicQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserRelicsServiceGuard : IUserRelicsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserRelicAffinityAsync(string userId, Relics relic, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserRelicAffinityAsync(string userId, Relics relic, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_relics.update.updateUserRelicAffinityAsync",

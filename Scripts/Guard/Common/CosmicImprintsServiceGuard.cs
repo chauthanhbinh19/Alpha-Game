@@ -22,7 +22,7 @@ public sealed class CosmicImprintsServiceGuard : ICosmicImprintsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCosmicImprintAsync(CosmicImprintCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCosmicImprintAsync(CosmicImprintCreateDTO dto)
     {
         return _guard.RunAsync(
             "cosmic_imprints.create.insertCosmicImprintAsync",
@@ -31,7 +31,7 @@ public sealed class CosmicImprintsServiceGuard : ICosmicImprintsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCosmicImprintAsync(CosmicImprintUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCosmicImprintAsync(CosmicImprintUpdateDTO dto)
     {
         return _guard.RunAsync(
             "cosmic_imprints.update.updateCosmicImprintAsync",

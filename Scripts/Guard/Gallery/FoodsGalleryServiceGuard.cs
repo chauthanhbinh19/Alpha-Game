@@ -33,7 +33,7 @@ public sealed class FoodsGalleryServiceGuard : IFoodsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertFoodGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertFoodGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "foods_gallery.create.insertFoodGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class FoodsGalleryServiceGuard : IFoodsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusFoodGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusFoodGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "foods_gallery.update.updateStatusFoodGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class FoodsGalleryServiceGuard : IFoodsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusFoodsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusFoodsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "foods_gallery.update.updateBatchStatusFoodsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class FoodsGalleryServiceGuard : IFoodsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarFoodGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarFoodGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "foods_gallery.update.updateTempStarFoodGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class FoodsGalleryServiceGuard : IFoodsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarFoodGalleryAsync(string userId, string foodId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarFoodGalleryAsync(string userId, string foodId)
     {
         return _guard.RunForUserAsync(
             "foods_gallery.update.updateCurrentStarFoodGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class FoodsGalleryServiceGuard : IFoodsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarFoodsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarFoodsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "foods_gallery.update.updateBatchCurrentStarFoodsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class FoodsGalleryServiceGuard : IFoodsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchFoodsGalleryAsync(string userId, List<Foods> foods)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchFoodsGalleryAsync(string userId, List<Foods> foods)
     {
         return _guard.RunForUserAsync(
             "foods_gallery.create.insertBatchFoodsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class FoodsGalleryServiceGuard : IFoodsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateFoodGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateFoodGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "foods_gallery.update.updateFoodGalleryPowerAsync",

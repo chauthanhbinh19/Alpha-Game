@@ -203,7 +203,7 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<MechaBeasts>> InsertMechaBeastGalleryAsync(string userId, string id, MechaBeasts mechaBeast)
+    public async Task<DatabaseResponseResultDTO<MechaBeasts>> InsertMechaBeastGalleryAsync(string userId, string id, MechaBeasts mechaBeast)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(mechaBeast.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -230,7 +230,7 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<MechaBeasts>
+                return new DatabaseResponseResultDTO<MechaBeasts>
                 {
                     Data = mechaBeast,
                     OperationType = DatabaseOperationType.None,
@@ -363,19 +363,19 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<MechaBeasts>.Inserted(mechaBeast);
+            return DatabaseResponseResultDTO<MechaBeasts>.Inserted(mechaBeast);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<MechaBeasts>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<MechaBeasts>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<MechaBeasts>>> InsertBatchMechaBeastsGalleryAsync(string userId, List<MechaBeasts> mechaBeasts)
+    public async Task<DatabaseResponseResultDTO<List<MechaBeasts>>> InsertBatchMechaBeastsGalleryAsync(string userId, List<MechaBeasts> mechaBeasts)
     {
         if (mechaBeasts == null || mechaBeasts.Count == 0)
         {
-            return InsertOrUpdateResult<List<MechaBeasts>>.Inserted(new List<MechaBeasts>());
+            return DatabaseResponseResultDTO<List<MechaBeasts>>.Inserted(new List<MechaBeasts>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -548,15 +548,15 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<MechaBeasts>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<MechaBeasts>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<MechaBeasts>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<MechaBeasts>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusMechaBeastGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusMechaBeastGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -583,12 +583,12 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -599,10 +599,10 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusMechaBeastGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusMechaBeastsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusMechaBeastsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -627,12 +627,12 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -643,10 +643,10 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusMechaBeastsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarMechaBeastGalleryAsync(string userId, string mechaBeastId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarMechaBeastGalleryAsync(string userId, string mechaBeastId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -673,12 +673,12 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -689,10 +689,10 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarMechaBeastGalleryAsync(string userId, string mechaBeastId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarMechaBeastGalleryAsync(string userId, string mechaBeastId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -730,10 +730,10 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -743,10 +743,10 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string MechaBeastId, double CurrentStar)>>> UpdateBatchCurrentStarMechaBeastsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string MechaBeastId, double CurrentStar)>>> UpdateBatchCurrentStarMechaBeastsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -790,10 +790,10 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string MechaBeastId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string MechaBeastId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string MechaBeastId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string MechaBeastId, double CurrentStar)>>
             {
                 Data = new List<(string MechaBeastId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -803,7 +803,7 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string MechaBeastId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string MechaBeastId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<MechaBeasts> GetMechaBeastCollectionByIdAsync(string userId, string objectId)
@@ -913,7 +913,7 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateMechaBeastGalleryPowerAsync(string userId, string id, MechaBeasts mechaBeast)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateMechaBeastGalleryPowerAsync(string userId, string id, MechaBeasts mechaBeast)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1072,12 +1072,12 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1088,7 +1088,7 @@ public class MechaBeastsGalleryRepository : IMechaBeastsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

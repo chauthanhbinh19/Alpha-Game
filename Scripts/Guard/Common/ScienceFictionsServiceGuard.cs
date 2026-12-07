@@ -23,7 +23,7 @@ public sealed class ScienceFictionsServiceGuard : IScienceFictionsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertScienceFictionAsync(ScienceFictionCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertScienceFictionAsync(ScienceFictionCreateDTO dto)
     {
         return _guard.RunAsync(
             "science_fictions.create.insertScienceFictionAsync",
@@ -32,7 +32,7 @@ public sealed class ScienceFictionsServiceGuard : IScienceFictionsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateScienceFictionAsync(ScienceFictionUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateScienceFictionAsync(ScienceFictionUpdateDTO dto)
     {
         return _guard.RunAsync(
             "science_fictions.update.updateScienceFictionAsync",

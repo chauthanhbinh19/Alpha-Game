@@ -32,7 +32,7 @@ public sealed class ShopsServiceGuard : IShopsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertShopAsync(Shops shop)
+    public Task<DatabaseResponseResultDTO<bool>> InsertShopAsync(Shops shop)
     {
         return _guard.RunAsync(
             "shops.create.insertShopAsync",
@@ -41,7 +41,7 @@ public sealed class ShopsServiceGuard : IShopsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateShopDetailsBatchAsync(Shops shop)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateShopDetailsBatchAsync(Shops shop)
     {
         return _guard.RunAsync(
             "shops.create.insertOrUpdateShopDetailsBatchAsync",

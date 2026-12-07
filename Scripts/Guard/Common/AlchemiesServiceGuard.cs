@@ -68,7 +68,7 @@ public sealed class AlchemiesServiceGuard : IAlchemiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertAlchemyAsync(AlchemyCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertAlchemyAsync(AlchemyCreateDTO dto)
     {
         return _guard.RunAsync(
             "alchemies.create.insertAlchemyAsync",
@@ -77,7 +77,7 @@ public sealed class AlchemiesServiceGuard : IAlchemiesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateAlchemyAsync(AlchemyUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateAlchemyAsync(AlchemyUpdateDTO dto)
     {
         return _guard.RunAsync(
             "alchemies.update.updateAlchemyAsync",

@@ -9,8 +9,8 @@ public interface ICardMonstersRepository
     Task<List<CardMonsters>> GetCardMonstersSimpleAsync();
     Task<List<CardMonsters>> GetCardMonstersWithoutLimitAsync();
     Task<int> GetCardMonstersCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<CardMonsters>> InsertCardMonsterAsync(CardMonsters entity);
-    Task<InsertOrUpdateResult<CardMonsters>> UpdateCardMonsterAsync(CardMonsters entity);
+    Task<DatabaseResponseResultDTO<CardMonsters>> InsertCardMonsterAsync(CardMonsters entity);
+    Task<DatabaseResponseResultDTO<CardMonsters>> UpdateCardMonsterAsync(CardMonsters entity);
     Task<bool> IsCardMonsterDeletedOrInactiveAsync(string id);
     Task<List<CardMonsters>> GetCardMonstersRandomAsync(string type, int pageSize);
     Task<List<CardMonsters>> GetAllCardMonstersAsync(string type);

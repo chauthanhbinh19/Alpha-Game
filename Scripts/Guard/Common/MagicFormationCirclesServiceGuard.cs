@@ -68,7 +68,7 @@ public sealed class MagicFormationCirclesServiceGuard : IMagicFormationCirclesSe
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertMagicFormationCircleAsync(MagicFormationCircleCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertMagicFormationCircleAsync(MagicFormationCircleCreateDTO dto)
     {
         return _guard.RunAsync(
             "magic_formation_circles.create.insertMagicFormationCircleAsync",
@@ -77,7 +77,7 @@ public sealed class MagicFormationCirclesServiceGuard : IMagicFormationCirclesSe
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateMagicFormationCircleAsync(MagicFormationCircleUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateMagicFormationCircleAsync(MagicFormationCircleUpdateDTO dto)
     {
         return _guard.RunAsync(
             "magic_formation_circles.update.updateMagicFormationCircleAsync",

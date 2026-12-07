@@ -68,7 +68,7 @@ public sealed class TalismansServiceGuard : ITalismansService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertTalismanAsync(TalismanCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertTalismanAsync(TalismanCreateDTO dto)
     {
         return _guard.RunAsync(
             "talismans.create.insertTalismanAsync",
@@ -77,7 +77,7 @@ public sealed class TalismansServiceGuard : ITalismansService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTalismanAsync(TalismanUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTalismanAsync(TalismanUpdateDTO dto)
     {
         return _guard.RunAsync(
             "talismans.update.updateTalismanAsync",

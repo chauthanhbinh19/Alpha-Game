@@ -3,6 +3,6 @@ using System.Threading.Tasks;
 public interface IHIRNsRepository
 {
     Task<HIRNs> GetHIRNByIdAsync(string id);
-    Task<InsertOrUpdateResult<HIRNs>> InsertHIRNAsync(HIRNs hirn);
-    Task<InsertOrUpdateResult<HIRNs>> UpdateHIRNAsync(HIRNs hirn);
+    Task<DatabaseResponseResultDTO<HIRNs>> InsertHIRNAsync(HIRNs hirn);
+    Task<DatabaseResponseResultDTO<HIRNs>> UpdateHIRNAsync(HIRNs hirn);
 }

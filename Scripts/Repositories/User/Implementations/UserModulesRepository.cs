@@ -57,12 +57,12 @@ public class UserModulesRepository : IUserModulesRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserModules>> InsertOrUpdateUserModulesAsync(string userId, UserModules module, string objectId, string userTable, string objectColumn, List<RecipeItemDetailDTO> totalDeductions = null)
+    public async Task<DatabaseResponseResultDTO<UserModules>> InsertOrUpdateUserModulesAsync(string userId, UserModules module, string objectId, string userTable, string objectColumn, List<RecipeItemDetailDTO> totalDeductions = null)
     {
         // 1. Guard Clause: Kiểm tra tham số đầu vào
         if (module == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(objectId))
         {
-            return InsertOrUpdateResult<UserModules>.Failure("Dữ liệu module hoặc tham số ID không hợp lệ.");
+            return DatabaseResponseResultDTO<UserModules>.Failure("Dữ liệu module hoặc tham số ID không hợp lệ.");
         }
 
         // Sanitize/Validate tên bảng và tên cột để tránh SQL Injection
@@ -71,7 +71,7 @@ public class UserModulesRepository : IUserModulesRepository
 
         if (string.IsNullOrWhiteSpace(safeUserTable) || string.IsNullOrWhiteSpace(safeObjectColumn))
         {
-            return InsertOrUpdateResult<UserModules>.Failure("Tên bảng hoặc tên cột truyền vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserModules>.Failure("Tên bảng hoặc tên cột truyền vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -149,7 +149,7 @@ public class UserModulesRepository : IUserModulesRepository
                         if (ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserModules>.Failure(
+                            return DatabaseResponseResultDTO<UserModules>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({rawObjectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {ownedQty}.");
                         }
@@ -189,7 +189,7 @@ public class UserModulesRepository : IUserModulesRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserModules>.Failure($"Thất bại khi cập nhật số lượng cho loại {rawObjectType}.");
+                            return DatabaseResponseResultDTO<UserModules>.Failure($"Thất bại khi cập nhật số lượng cho loại {rawObjectType}.");
                         }
                     }
                 }
@@ -231,28 +231,28 @@ public class UserModulesRepository : IUserModulesRepository
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserModules>.Inserted(module);
+                return DatabaseResponseResultDTO<UserModules>.Inserted(module);
             }
             else if (rowsAffected >= 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<UserModules>.Updated(module);
+                return DatabaseResponseResultDTO<UserModules>.Updated(module);
             }
             else
             {
-                return InsertOrUpdateResult<UserModules>.Failure("Không thể thực hiện lưu hoặc cập nhật module.");
+                return DatabaseResponseResultDTO<UserModules>.Failure("Không thể thực hiện lưu hoặc cập nhật module.");
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserModulesAsync MySqlError]: {ex.Message}");
-            return InsertOrUpdateResult<UserModules>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserModules>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserModulesAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserModules>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserModules>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserModules> GetSumUserModulesAsync(string userId, string objectId, string userTable, string objectColumn)

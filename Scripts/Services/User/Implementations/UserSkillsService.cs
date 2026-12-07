@@ -45,12 +45,12 @@ public class UserSkillsService : IUserSkillsService
         return await _userSkillsRepository.GetUserSkillsCountAsync(userId, search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSkillAsync(string userId, Skills skill)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSkillAsync(string userId, Skills skill)
     {
         var checkSkillResult = await _skillsService.IsSkillDeletedOrInactiveAsync(skill.Id);
         if (checkSkillResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -63,7 +63,7 @@ public class UserSkillsService : IUserSkillsService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -74,7 +74,7 @@ public class UserSkillsService : IUserSkillsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -85,23 +85,23 @@ public class UserSkillsService : IUserSkillsService
 
         await _skillsGalleryService.InsertSkillGalleryAsync(userId, skill.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSkillsBatchAsync(string userId, List<Skills> skilles)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSkillsBatchAsync(string userId, List<Skills> skilles)
     {
         var repositoryResult = await _userSkillsRepository.InsertOrUpdateUserSkillsBatchAsync(userId, skilles);
 
         // 1. Kiểm tra Null hoặc nếu Repository trả về không thành công
         if (repositoryResult?.Data == null || !repositoryResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -118,32 +118,20 @@ public class UserSkillsService : IUserSkillsService
         }
 
         // 3. Mapping kết quả OperationType trả về gọn gàng
-        return repositoryResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = repositoryResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return repositoryResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserSkillLevelAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserSkillLevelAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (skill == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Skill is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Skill is required.");
         }
 
         var checkResult = await _skillsService.IsSkillDeletedOrInactiveAsync(skill.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -159,7 +147,7 @@ public class UserSkillsService : IUserSkillsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -168,21 +156,21 @@ public class UserSkillsService : IUserSkillsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserSkillStarAsync(string userId, Skills skill)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserSkillStarAsync(string userId, Skills skill)
     {
         var checkSkillResult = await _skillsService.IsSkillDeletedOrInactiveAsync(skill.Id);
         if (checkSkillResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -195,7 +183,7 @@ public class UserSkillsService : IUserSkillsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -206,33 +194,33 @@ public class UserSkillsService : IUserSkillsService
 
         await _skillsGalleryService.UpdateTempStarSkillGalleryAsync(userId, skill.Id, skill.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserSkillQuantityAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserSkillQuantityAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userSkillsRepository.UpdateUserSkillQuantityAsync(userId, skill, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserSkillAffinityAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserSkillAffinityAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (skill == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Skill is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Skill is required.");
         }
 
         var checkResult = await _skillsService.IsSkillDeletedOrInactiveAsync(skill.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -248,7 +236,7 @@ public class UserSkillsService : IUserSkillsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -257,11 +245,11 @@ public class UserSkillsService : IUserSkillsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
@@ -553,112 +541,112 @@ public class UserSkillsService : IUserSkillsService
     }
 
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserCardHeroSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserCardHeroSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.InsertUserCardHeroSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserCardCaptainSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserCardCaptainSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.InsertUserCardCaptainSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserCardColonelSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserCardColonelSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.InsertUserCardColonelSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserCardGeneralSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserCardGeneralSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.InsertUserCardGeneralSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserCardAdmiralSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserCardAdmiralSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.InsertUserCardAdmiralSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserCardMilitarySkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserCardMilitarySkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.InsertUserCardMilitarySkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserCardMonsterSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserCardMonsterSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.InsertUserCardMonsterSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserCardSpellSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserCardSpellSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.InsertUserCardSpellSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserCardSoldierSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserCardSoldierSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.InsertUserCardSoldierSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> DeleteUserCardHeroSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> DeleteUserCardHeroSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.DeleteUserCardHeroSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> DeleteUserCardCaptainSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> DeleteUserCardCaptainSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.DeleteUserCardCaptainSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> DeleteUserCardColonelSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> DeleteUserCardColonelSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.DeleteUserCardColonelSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> DeleteUserCardGeneralSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> DeleteUserCardGeneralSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.DeleteUserCardGeneralSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> DeleteUserCardAdmiralSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> DeleteUserCardAdmiralSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.DeleteUserCardAdmiralSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> DeleteUserCardMonsterSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> DeleteUserCardMonsterSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.DeleteUserCardMonsterSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> DeleteUserCardMilitarySkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> DeleteUserCardMilitarySkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.DeleteUserCardMilitarySkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> DeleteUserCardSpellSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> DeleteUserCardSpellSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.DeleteUserCardSpellSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> DeleteUserCardSoldierSkillsAsync(string userId, string cardId, string skillId, int position)
+    public async Task<DatabaseResponseResultDTO<bool>> DeleteUserCardSoldierSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         await _userSkillsRepository.DeleteUserCardSoldierSkillsAsync(userId, cardId, skillId, position);
-        return InsertOrUpdateResult<bool>.Inserted(true);
+        return DatabaseResponseResultDTO<bool>.Inserted(true);
     }
 
     public async Task<int> AssignRandomSkillsToUserCardHeroesAsync(string userId)

@@ -33,7 +33,7 @@ public sealed class SpiritBeastsGalleryServiceGuard : ISpiritBeastsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertSpiritBeastGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertSpiritBeastGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "spirit_beasts_gallery.create.insertSpiritBeastGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class SpiritBeastsGalleryServiceGuard : ISpiritBeastsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusSpiritBeastGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusSpiritBeastGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "spirit_beasts_gallery.update.updateStatusSpiritBeastGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class SpiritBeastsGalleryServiceGuard : ISpiritBeastsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusSpiritBeastsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusSpiritBeastsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "spirit_beasts_gallery.update.updateBatchStatusSpiritBeastsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class SpiritBeastsGalleryServiceGuard : ISpiritBeastsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarSpiritBeastGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarSpiritBeastGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "spirit_beasts_gallery.update.updateTempStarSpiritBeastGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class SpiritBeastsGalleryServiceGuard : ISpiritBeastsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarSpiritBeastGalleryAsync(string userId, string spiritBeastId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarSpiritBeastGalleryAsync(string userId, string spiritBeastId)
     {
         return _guard.RunForUserAsync(
             "spirit_beasts_gallery.update.updateCurrentStarSpiritBeastGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class SpiritBeastsGalleryServiceGuard : ISpiritBeastsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarSpiritBeastsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarSpiritBeastsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "spirit_beasts_gallery.update.updateBatchCurrentStarSpiritBeastsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class SpiritBeastsGalleryServiceGuard : ISpiritBeastsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchSpiritBeastsGalleryAsync(string userId, List<SpiritBeasts> spiritBeasts)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchSpiritBeastsGalleryAsync(string userId, List<SpiritBeasts> spiritBeasts)
     {
         return _guard.RunForUserAsync(
             "spirit_beasts_gallery.create.insertBatchSpiritBeastsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class SpiritBeastsGalleryServiceGuard : ISpiritBeastsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateSpiritBeastGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateSpiritBeastGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "spirit_beasts_gallery.update.updateSpiritBeastGalleryPowerAsync",

@@ -22,7 +22,7 @@ public sealed class HITNsServiceGuard : IHITNsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertHITNAsync(HITNCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertHITNAsync(HITNCreateDTO dto)
     {
         return _guard.RunAsync(
             "hitns.create.insertHITNAsync",
@@ -31,7 +31,7 @@ public sealed class HITNsServiceGuard : IHITNsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateHITNAsync(HITNUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateHITNAsync(HITNUpdateDTO dto)
     {
         return _guard.RunAsync(
             "hitns.update.updateHITNAsync",

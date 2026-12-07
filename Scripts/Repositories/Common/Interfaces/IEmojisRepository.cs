@@ -8,8 +8,8 @@ public interface IEmojisRepository
     Task<List<Emojis>> GetEmojisSimpleAsync();
     Task<List<Emojis>> GetEmojisWithoutLimitAsync();
     Task<int> GetEmojisCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<Emojis>> InsertEmojiAsync(Emojis entity);
-    Task<InsertOrUpdateResult<Emojis>> UpdateEmojiAsync(Emojis entity);
+    Task<DatabaseResponseResultDTO<Emojis>> InsertEmojiAsync(Emojis entity);
+    Task<DatabaseResponseResultDTO<Emojis>> UpdateEmojiAsync(Emojis entity);
     Task<bool> IsEmojiDeletedOrInactiveAsync(string id);
     Task<List<Emojis>> GetEmojisWithPriceAsync(int pageSize, int offset);
     Task<int> GetEmojisWithPriceCountAsync();

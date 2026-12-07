@@ -203,7 +203,7 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Avatars>> InsertAvatarGalleryAsync(string userId, string id, Avatars avatar)
+    public async Task<DatabaseResponseResultDTO<Avatars>> InsertAvatarGalleryAsync(string userId, string id, Avatars avatar)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(avatar.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -230,7 +230,7 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Avatars>
+                return new DatabaseResponseResultDTO<Avatars>
                 {
                     Data = avatar,
                     OperationType = DatabaseOperationType.None,
@@ -363,19 +363,19 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Avatars>.Inserted(avatar);
+            return DatabaseResponseResultDTO<Avatars>.Inserted(avatar);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Avatars>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Avatars>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Avatars>>> InsertBatchAvatarsGalleryAsync(string userId, List<Avatars> avatars)
+    public async Task<DatabaseResponseResultDTO<List<Avatars>>> InsertBatchAvatarsGalleryAsync(string userId, List<Avatars> avatars)
     {
         if (avatars == null || avatars.Count == 0)
         {
-            return InsertOrUpdateResult<List<Avatars>>.Inserted(new List<Avatars>());
+            return DatabaseResponseResultDTO<List<Avatars>>.Inserted(new List<Avatars>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -548,15 +548,15 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Avatars>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Avatars>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Avatars>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Avatars>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusAvatarGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusAvatarGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -583,12 +583,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -599,10 +599,10 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusAvatarGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusAvatarsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusAvatarsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -627,12 +627,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -643,10 +643,10 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusAvatarsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarAvatarGalleryAsync(string userId, string avatarId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarAvatarGalleryAsync(string userId, string avatarId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -673,12 +673,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -689,10 +689,10 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarAvatarGalleryAsync(string userId, string avatarId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarAvatarGalleryAsync(string userId, string avatarId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -730,10 +730,10 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -743,10 +743,10 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string AvatarId, double CurrentStar)>>> UpdateBatchCurrentStarAvatarsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string AvatarId, double CurrentStar)>>> UpdateBatchCurrentStarAvatarsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -790,10 +790,10 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string AvatarId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string AvatarId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string AvatarId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string AvatarId, double CurrentStar)>>
             {
                 Data = new List<(string AvatarId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -803,7 +803,7 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string AvatarId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string AvatarId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Avatars> GetAvatarCollectionByIdAsync(string userId, string objectId)
@@ -913,7 +913,7 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateAvatarGalleryPowerAsync(string userId, string id, Avatars avatar)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateAvatarGalleryPowerAsync(string userId, string id, Avatars avatar)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1072,12 +1072,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1088,7 +1088,7 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

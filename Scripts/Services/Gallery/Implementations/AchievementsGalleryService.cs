@@ -30,12 +30,12 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         return await _achievementsGalleryRepository.GetAchievementsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertAchievementGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertAchievementGalleryAsync(string userId, string Id)
     {
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -48,7 +48,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -57,7 +57,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -70,12 +70,12 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         return await _achievementsGalleryRepository.SumPowerAchievementsGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateAchievementGalleryPowerAsync(string userId, string Id, Achievements AchievementFromDB)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateAchievementGalleryPowerAsync(string userId, string Id, Achievements AchievementFromDB)
     {
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -85,7 +85,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         }
         
         await _achievementsGalleryRepository.UpdateAchievementGalleryPowerAsync(userId, Id, AchievementFromDB);
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -93,12 +93,12 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarAchievementGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarAchievementGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -111,7 +111,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -120,7 +120,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -128,12 +128,12 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusAchievementGalleryAsync(string userId, string achievementId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusAchievementGalleryAsync(string userId, string achievementId)
     {
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(achievementId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -146,7 +146,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -155,7 +155,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -163,7 +163,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusAchievementsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusAchievementsGalleryAsync(string userId)
     {
         var updateResult = await _achievementsGalleryRepository.UpdateBatchStatusAchievementsGalleryAsync(userId);
 
@@ -171,7 +171,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -180,7 +180,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -188,12 +188,12 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarAchievementGalleryAsync(string userId, string achievementId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarAchievementGalleryAsync(string userId, string achievementId)
     {
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(achievementId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -206,7 +206,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -215,7 +215,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -223,7 +223,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarAchievementsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarAchievementsGalleryAsync(string userId)
     {
         var updateResult = await _achievementsGalleryRepository.UpdateBatchCurrentStarAchievementsGalleryAsync(userId);
 
@@ -232,7 +232,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -241,7 +241,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -249,13 +249,13 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchAchievementsGalleryAsync(string userId, List<Achievements> achievements)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchAchievementsGalleryAsync(string userId, List<Achievements> achievements)
     {
         var insertResult = await _achievementsGalleryRepository.InsertBatchAchievementsGalleryAsync(userId, achievements);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -264,7 +264,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,

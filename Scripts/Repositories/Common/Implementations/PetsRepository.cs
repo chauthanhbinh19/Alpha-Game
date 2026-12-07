@@ -402,7 +402,7 @@ public class PetsRepository : IPetsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Pets>> InsertPetAsync(Pets entity)
+    public async Task<DatabaseResponseResultDTO<Pets>> InsertPetAsync(Pets entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -455,18 +455,18 @@ public class PetsRepository : IPetsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Pets>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Pets>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Pets>.Failure();
+                return DatabaseResponseResultDTO<Pets>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Pets>.Failure($"Failed When Insert Pet: {ex.Message}");
+            return DatabaseResponseResultDTO<Pets>.Failure($"Failed When Insert Pet: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Pets>> UpdatePetAsync(Pets entity)
+    public async Task<DatabaseResponseResultDTO<Pets>> UpdatePetAsync(Pets entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -544,15 +544,15 @@ public class PetsRepository : IPetsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Pets>.Updated(entity);
+                    return DatabaseResponseResultDTO<Pets>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Pets>.Failure();
+                return DatabaseResponseResultDTO<Pets>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Pets>.Failure($"Failed When Update Pet: {ex.Message}");
+            return DatabaseResponseResultDTO<Pets>.Failure($"Failed When Update Pet: {ex.Message}");
         }
     }
     public async Task<bool> IsPetDeletedOrInactiveAsync(string id)

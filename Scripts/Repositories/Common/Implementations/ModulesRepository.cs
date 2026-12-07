@@ -46,11 +46,11 @@ public class ModulesRepository : IModulesRepository
 
         return module;
     }
-    public async Task<InsertOrUpdateResult<Modules>> InsertModuleAsync(Modules module)
+    public async Task<DatabaseResponseResultDTO<Modules>> InsertModuleAsync(Modules module)
     {
         if (module == null || string.IsNullOrEmpty(module.Id))
         {
-            return InsertOrUpdateResult<Modules>.Failure("Dữ liệu Module hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Modules>.Failure("Dữ liệu Module hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class ModulesRepository : IModulesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Modules>.Inserted(module)
-                : InsertOrUpdateResult<Modules>.Failure("Thêm mới Module thất bại.");
+                ? DatabaseResponseResultDTO<Modules>.Inserted(module)
+                : DatabaseResponseResultDTO<Modules>.Failure("Thêm mới Module thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertModule: " + ex.Message);
-            return InsertOrUpdateResult<Modules>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<Modules>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Modules>> UpdateModuleAsync(Modules module)
+    public async Task<DatabaseResponseResultDTO<Modules>> UpdateModuleAsync(Modules module)
     {
         if (module == null || string.IsNullOrEmpty(module.Id))
         {
-            return InsertOrUpdateResult<Modules>.Failure("Dữ liệu Module hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Modules>.Failure("Dữ liệu Module hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class ModulesRepository : IModulesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Modules>.Updated(module)
-                : InsertOrUpdateResult<Modules>.Failure("Không tìm thấy Module để cập nhật.");
+                ? DatabaseResponseResultDTO<Modules>.Updated(module)
+                : DatabaseResponseResultDTO<Modules>.Failure("Không tìm thấy Module để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateModule: " + ex.Message);
-            return InsertOrUpdateResult<Modules>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<Modules>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

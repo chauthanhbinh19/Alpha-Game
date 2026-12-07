@@ -33,7 +33,7 @@ public sealed class MagicFormationCirclesGalleryServiceGuard : IMagicFormationCi
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertMagicFormationCircleGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertMagicFormationCircleGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "magic_formation_circles_gallery.create.insertMagicFormationCircleGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class MagicFormationCirclesGalleryServiceGuard : IMagicFormationCi
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusMagicFormationCircleGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusMagicFormationCircleGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "magic_formation_circles_gallery.update.updateStatusMagicFormationCircleGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class MagicFormationCirclesGalleryServiceGuard : IMagicFormationCi
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusMagicFormationCirclesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusMagicFormationCirclesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "magic_formation_circles_gallery.update.updateBatchStatusMagicFormationCirclesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class MagicFormationCirclesGalleryServiceGuard : IMagicFormationCi
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarMagicFormationCircleGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarMagicFormationCircleGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "magic_formation_circles_gallery.update.updateTempStarMagicFormationCircleGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class MagicFormationCirclesGalleryServiceGuard : IMagicFormationCi
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarMagicFormationCircleGalleryAsync(string userId, string magicFormationCircleId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarMagicFormationCircleGalleryAsync(string userId, string magicFormationCircleId)
     {
         return _guard.RunForUserAsync(
             "magic_formation_circles_gallery.update.updateCurrentStarMagicFormationCircleGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class MagicFormationCirclesGalleryServiceGuard : IMagicFormationCi
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarMagicFormationCirclesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarMagicFormationCirclesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "magic_formation_circles_gallery.update.updateBatchCurrentStarMagicFormationCirclesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class MagicFormationCirclesGalleryServiceGuard : IMagicFormationCi
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchMagicFormationCirclesGalleryAsync(string userId, List<MagicFormationCircles> magicFormationCircles)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchMagicFormationCirclesGalleryAsync(string userId, List<MagicFormationCircles> magicFormationCircles)
     {
         return _guard.RunForUserAsync(
             "magic_formation_circles_gallery.create.insertBatchMagicFormationCirclesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class MagicFormationCirclesGalleryServiceGuard : IMagicFormationCi
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateMagicFormationCircleGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateMagicFormationCircleGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "magic_formation_circles_gallery.update.updateMagicFormationCircleGalleryPowerAsync",

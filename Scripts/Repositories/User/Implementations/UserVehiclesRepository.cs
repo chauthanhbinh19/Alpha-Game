@@ -248,7 +248,7 @@ public class UserVehiclesRepository : IUserVehiclesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Vehicles>> InsertOrUpdateUserVehicleAsync(string userId, Vehicles vehicle)
+    public async Task<DatabaseResponseResultDTO<Vehicles>> InsertOrUpdateUserVehicleAsync(string userId, Vehicles vehicle)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -361,26 +361,26 @@ public class UserVehiclesRepository : IUserVehiclesRepository
             // MySQL quy ước: Insert mới = 1, Update = 2, Không thay đổi = 0
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<Vehicles>.Inserted(vehicle);
+                return DatabaseResponseResultDTO<Vehicles>.Inserted(vehicle);
             }
             else if (rowsAffected == 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<Vehicles>.Updated(vehicle);
+                return DatabaseResponseResultDTO<Vehicles>.Updated(vehicle);
             }
 
-            return InsertOrUpdateResult<Vehicles>.Failure();
+            return DatabaseResponseResultDTO<Vehicles>.Failure();
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Database Error: " + ex.Message);
-            return InsertOrUpdateResult<Vehicles>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Vehicles>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<BatchOperationResultDTO<Vehicles>>> InsertOrUpdateUserVehiclesBatchAsync(string userId, List<Vehicles> vehicles)
+    public async Task<DatabaseResponseResultDTO<BatchOperationResultDTO<Vehicles>>> InsertOrUpdateUserVehiclesBatchAsync(string userId, List<Vehicles> vehicles)
     {
         if (vehicles == null || vehicles.Count == 0)
         {
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Vehicles>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Vehicles>>
             {
                 Data = new BatchOperationResultDTO<Vehicles>(),
                 OperationType = DatabaseOperationType.None,
@@ -571,7 +571,7 @@ public class UserVehiclesRepository : IUserVehiclesRepository
                 operationType = DatabaseOperationType.Updated;
             }
 
-            return new InsertOrUpdateResult<BatchOperationResultDTO<Vehicles>>
+            return new DatabaseResponseResultDTO<BatchOperationResultDTO<Vehicles>>
             {
                 Data = batchResult,
                 OperationType = operationType
@@ -580,15 +580,15 @@ public class UserVehiclesRepository : IUserVehiclesRepository
         catch (Exception ex)
         {
             Debug.LogError("Batch Error: " + ex.Message);
-            return InsertOrUpdateResult<BatchOperationResultDTO<Vehicles>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<BatchOperationResultDTO<Vehicles>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserVehicleLevelAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserVehicleLevelAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (vehicle == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(vehicle.Id) || vehicle.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ vehicle không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ vehicle không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -654,7 +654,7 @@ public class UserVehiclesRepository : IUserVehiclesRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -693,7 +693,7 @@ public class UserVehiclesRepository : IUserVehiclesRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -726,32 +726,32 @@ public class UserVehiclesRepository : IUserVehiclesRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Vehicle không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Vehicle không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserVehicleLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserVehicleLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserVehicleStarAsync(string userId, Vehicles vehicle)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserVehicleStarAsync(string userId, Vehicles vehicle)
     {
         if (vehicle == null)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -790,11 +790,11 @@ public class UserVehiclesRepository : IUserVehiclesRepository
 
             if (rowsAffected > 0)
             {
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -805,15 +805,15 @@ public class UserVehiclesRepository : IUserVehiclesRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateUserVehicleStar: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserVehicleQuantityAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserVehicleQuantityAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (vehicle == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(vehicle.Id) || vehicle.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ vehicle không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ vehicle không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -879,7 +879,7 @@ public class UserVehiclesRepository : IUserVehiclesRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -918,7 +918,7 @@ public class UserVehiclesRepository : IUserVehiclesRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -949,33 +949,33 @@ public class UserVehiclesRepository : IUserVehiclesRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Vehicle không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Vehicle không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserVehicleLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserVehicleLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserVehicleAffinityAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserVehicleAffinityAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (vehicle == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(vehicle.Id) || vehicle.Level < 1)
         {
-            return InsertOrUpdateResult<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ vehicle không hợp lệ.");
+            return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu đầu vào hoặc cấp độ vehicle không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -1041,7 +1041,7 @@ public class UserVehiclesRepository : IUserVehiclesRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure(
+                            return DatabaseResponseResultDTO<bool>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -1080,7 +1080,7 @@ public class UserVehiclesRepository : IUserVehiclesRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<bool>.Failure($"Thất bại khi cập nhật số lượng nguyên liệu cho loại {objectType}.");
                         }
                     }
                 }
@@ -1113,25 +1113,25 @@ public class UserVehiclesRepository : IUserVehiclesRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<bool>.Failure("Thất bại: Vehicle không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<bool>.Failure("Thất bại: Vehicle không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             // Trả về kết quả Thành công (nếu rowsAffected == 1 là insert mới, > 1 là update)
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserVehicleLevelAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[UpdateUserVehicleLevelAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<bool>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<Vehicles> GetUserVehicleByIdAsync(string userId, string Id)

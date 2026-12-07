@@ -54,7 +54,7 @@ public sealed class UserPetsServiceGuard : IUserPetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPetAsync(string userId, Pets pet)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPetAsync(string userId, Pets pet)
     {
         return _guard.RunForUserAsync(
             "user_pets.create.insertOrUpdateUserPetAsync",
@@ -64,7 +64,7 @@ public sealed class UserPetsServiceGuard : IUserPetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPetsBatchAsync(string userId, List<Pets> pets)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPetsBatchAsync(string userId, List<Pets> pets)
     {
         return _guard.RunForUserAsync(
             "user_pets.create.insertOrUpdateUserPetsBatchAsync",
@@ -74,7 +74,7 @@ public sealed class UserPetsServiceGuard : IUserPetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserPetLevelAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserPetLevelAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_pets.update.updateUserPetLevelAsync",
@@ -84,7 +84,7 @@ public sealed class UserPetsServiceGuard : IUserPetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserPetStarAsync(string userId, Pets pet)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserPetStarAsync(string userId, Pets pet)
     {
         return _guard.RunForUserAsync(
             "user_pets.update.updateUserPetStarAsync",
@@ -94,7 +94,7 @@ public sealed class UserPetsServiceGuard : IUserPetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserPetQuantityAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserPetQuantityAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_pets.update.updateUserPetQuantityAsync",
@@ -104,7 +104,7 @@ public sealed class UserPetsServiceGuard : IUserPetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserPetAffinityAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserPetAffinityAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_pets.update.updateUserPetAffinityAsync",
@@ -114,7 +114,7 @@ public sealed class UserPetsServiceGuard : IUserPetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTeamUserPetAsync(string userId, string teamId, string cardId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTeamUserPetAsync(string userId, string teamId, string cardId)
     {
         return _guard.RunForUserAsync(
             "user_pets.update.updateTeamUserPetAsync",

@@ -104,7 +104,7 @@ public sealed class UserCardSpellsServiceGuard : IUserCardSpellsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTeamUserCardSpellAsync(string userId, string teamId, string position, string cardId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTeamUserCardSpellAsync(string userId, string teamId, string position, string cardId)
     {
         return _guard.RunForUserAsync(
             "user_card_spells.update.updateTeamUserCardSpellAsync",
@@ -144,7 +144,7 @@ public sealed class UserCardSpellsServiceGuard : IUserCardSpellsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardSpellAsync(string userId, CardSpells cardSpell)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardSpellAsync(string userId, CardSpells cardSpell)
     {
         return _guard.RunForUserAsync(
             "user_card_spells.create.insertOrUpdateUserCardSpellAsync",
@@ -154,7 +154,7 @@ public sealed class UserCardSpellsServiceGuard : IUserCardSpellsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardSpellsBatchAsync(string userId, List<CardSpells> cardSpells)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardSpellsBatchAsync(string userId, List<CardSpells> cardSpells)
     {
         return _guard.RunForUserAsync(
             "user_card_spells.create.insertOrUpdateUserCardSpellsBatchAsync",
@@ -164,7 +164,7 @@ public sealed class UserCardSpellsServiceGuard : IUserCardSpellsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardSpellLevelAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSpellLevelAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_card_spells.update.updateUserCardSpellLevelAsync",
@@ -174,7 +174,7 @@ public sealed class UserCardSpellsServiceGuard : IUserCardSpellsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardSpellStarAsync(string userId, CardSpells cardSpell)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSpellStarAsync(string userId, CardSpells cardSpell)
     {
         return _guard.RunForUserAsync(
             "user_card_spells.update.updateUserCardSpellStarAsync",
@@ -184,7 +184,7 @@ public sealed class UserCardSpellsServiceGuard : IUserCardSpellsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardSpellQuantityAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSpellQuantityAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_card_spells.update.updateUserCardSpellQuantityAsync",
@@ -194,7 +194,7 @@ public sealed class UserCardSpellsServiceGuard : IUserCardSpellsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardSpellAffinityAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSpellAffinityAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_card_spells.update.updateUserCardSpellAffinityAsync",

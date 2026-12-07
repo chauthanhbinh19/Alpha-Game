@@ -223,7 +223,7 @@ public class BooksGalleryRepository : IBooksGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Books>> InsertBookGalleryAsync(string userId, string id, Books book)
+    public async Task<DatabaseResponseResultDTO<Books>> InsertBookGalleryAsync(string userId, string id, Books book)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(book.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -250,7 +250,7 @@ public class BooksGalleryRepository : IBooksGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Books>
+                return new DatabaseResponseResultDTO<Books>
                 {
                     Data = book,
                     OperationType = DatabaseOperationType.None,
@@ -383,19 +383,19 @@ public class BooksGalleryRepository : IBooksGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Books>.Inserted(book);
+            return DatabaseResponseResultDTO<Books>.Inserted(book);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Books>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Books>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Books>>> InsertBatchBooksGalleryAsync(string userId, List<Books> books)
+    public async Task<DatabaseResponseResultDTO<List<Books>>> InsertBatchBooksGalleryAsync(string userId, List<Books> books)
     {
         if (books == null || books.Count == 0)
         {
-            return InsertOrUpdateResult<List<Books>>.Inserted(new List<Books>());
+            return DatabaseResponseResultDTO<List<Books>>.Inserted(new List<Books>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -568,15 +568,15 @@ public class BooksGalleryRepository : IBooksGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Books>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Books>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Books>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Books>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusBookGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusBookGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -603,12 +603,12 @@ public class BooksGalleryRepository : IBooksGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -619,10 +619,10 @@ public class BooksGalleryRepository : IBooksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusBookGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBooksGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBooksGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -647,12 +647,12 @@ public class BooksGalleryRepository : IBooksGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -663,10 +663,10 @@ public class BooksGalleryRepository : IBooksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusBooksGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarBookGalleryAsync(string userId, string bookId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarBookGalleryAsync(string userId, string bookId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -693,12 +693,12 @@ public class BooksGalleryRepository : IBooksGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -709,10 +709,10 @@ public class BooksGalleryRepository : IBooksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarBookGalleryAsync(string userId, string bookId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarBookGalleryAsync(string userId, string bookId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -750,10 +750,10 @@ public class BooksGalleryRepository : IBooksGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -763,10 +763,10 @@ public class BooksGalleryRepository : IBooksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string BookId, double CurrentStar)>>> UpdateBatchCurrentStarBooksGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string BookId, double CurrentStar)>>> UpdateBatchCurrentStarBooksGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -810,10 +810,10 @@ public class BooksGalleryRepository : IBooksGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string BookId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string BookId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string BookId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string BookId, double CurrentStar)>>
             {
                 Data = new List<(string BookId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -823,7 +823,7 @@ public class BooksGalleryRepository : IBooksGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string BookId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string BookId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Books> GetBookCollectionByIdAsync(string userId, string objectId)
@@ -933,7 +933,7 @@ public class BooksGalleryRepository : IBooksGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBookGalleryPowerAsync(string userId, string id, Books book)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBookGalleryPowerAsync(string userId, string id, Books book)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1084,12 +1084,12 @@ public class BooksGalleryRepository : IBooksGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1100,7 +1100,7 @@ public class BooksGalleryRepository : IBooksGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

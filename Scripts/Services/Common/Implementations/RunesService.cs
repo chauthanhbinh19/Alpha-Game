@@ -30,12 +30,12 @@ public class RunesService : IRunesService
         return await _runesRepository.GetRunesCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertRuneAsync(RuneCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertRuneAsync(RuneCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -47,17 +47,17 @@ public class RunesService : IRunesService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateRuneAsync(RuneUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateRuneAsync(RuneUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -70,10 +70,10 @@ public class RunesService : IRunesService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
     public Task<bool> IsRuneDeletedOrInactiveAsync(string id)

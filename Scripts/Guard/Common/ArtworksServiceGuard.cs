@@ -68,7 +68,7 @@ public sealed class ArtworksServiceGuard : IArtworksService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertArtworkAsync(ArtworkCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertArtworkAsync(ArtworkCreateDTO dto)
     {
         return _guard.RunAsync(
             "artworks.create.insertArtworkAsync",
@@ -77,7 +77,7 @@ public sealed class ArtworksServiceGuard : IArtworksService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateArtworkAsync(ArtworkUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateArtworkAsync(ArtworkUpdateDTO dto)
     {
         return _guard.RunAsync(
             "artworks.update.updateArtworkAsync",

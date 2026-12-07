@@ -59,7 +59,7 @@ public sealed class SpiritBeastsServiceGuard : ISpiritBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertSpiritBeastAsync(SpiritBeastCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertSpiritBeastAsync(SpiritBeastCreateDTO dto)
     {
         return _guard.RunAsync(
             "spirit_beasts.create.insertSpiritBeastAsync",
@@ -68,7 +68,7 @@ public sealed class SpiritBeastsServiceGuard : ISpiritBeastsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateSpiritBeastAsync(SpiritBeastUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateSpiritBeastAsync(SpiritBeastUpdateDTO dto)
     {
         return _guard.RunAsync(
             "spirit_beasts.update.updateSpiritBeastAsync",

@@ -7,8 +7,8 @@ public interface IAchievementsRepository
     Task<List<Achievements>> GetAchievementsSimpleAsync();
     Task<List<Achievements>> GetAchievementsWithoutLimitAsync();
     Task<int> GetAchievementsCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<Achievements>> InsertAchievementAsync(Achievements entity);
-    Task<InsertOrUpdateResult<Achievements>> UpdateAchievementAsync(Achievements entity);
+    Task<DatabaseResponseResultDTO<Achievements>> InsertAchievementAsync(Achievements entity);
+    Task<DatabaseResponseResultDTO<Achievements>> UpdateAchievementAsync(Achievements entity);
     Task<bool> IsAchievementDeletedOrInactiveAsync(string id);
     Task<Achievements> GetAchievementByIdAsync(string id);
     Task<List<Achievements>> GetAchievementsWithPriceAsync(int pageSize, int offset);

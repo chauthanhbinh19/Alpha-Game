@@ -34,7 +34,7 @@ public sealed class UserCollaborationEquipmentsServiceGuard : IUserCollaboration
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCollaborationEquipmentAsync(string userId, CollaborationEquipments collaborationEquipment)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCollaborationEquipmentAsync(string userId, CollaborationEquipments collaborationEquipment)
     {
         return _guard.RunForUserAsync(
             "user_collaboration_equipments.create.insertOrUpdateUserCollaborationEquipmentAsync",
@@ -44,7 +44,7 @@ public sealed class UserCollaborationEquipmentsServiceGuard : IUserCollaboration
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCollaborationEquipmentsBatchAsync(string userId, List<CollaborationEquipments> collaborationEquipments)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCollaborationEquipmentsBatchAsync(string userId, List<CollaborationEquipments> collaborationEquipments)
     {
         return _guard.RunForUserAsync(
             "user_collaboration_equipments.create.insertOrUpdateUserCollaborationEquipmentsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserCollaborationEquipmentsServiceGuard : IUserCollaboration
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationEquipmentLevelAsync(string userId, CollaborationEquipments collaborationEquipment, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationEquipmentLevelAsync(string userId, CollaborationEquipments collaborationEquipment, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_collaboration_equipments.update.updateUserCollaborationEquipmentLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserCollaborationEquipmentsServiceGuard : IUserCollaboration
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationEquipmentStarAsync(string userId, CollaborationEquipments collaborationEquipment)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationEquipmentStarAsync(string userId, CollaborationEquipments collaborationEquipment)
     {
         return _guard.RunForUserAsync(
             "user_collaboration_equipments.update.updateUserCollaborationEquipmentStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserCollaborationEquipmentsServiceGuard : IUserCollaboration
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationEquipmentQuantityAsync(string userId, CollaborationEquipments collaborationEquipment, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationEquipmentQuantityAsync(string userId, CollaborationEquipments collaborationEquipment, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_collaboration_equipments.update.updateUserCollaborationEquipmentQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserCollaborationEquipmentsServiceGuard : IUserCollaboration
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationEquipmentAffinityAsync(string userId, CollaborationEquipments collaborationEquipment, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationEquipmentAffinityAsync(string userId, CollaborationEquipments collaborationEquipment, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_collaboration_equipments.update.updateUserCollaborationEquipmentAffinityAsync",

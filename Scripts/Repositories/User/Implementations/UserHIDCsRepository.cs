@@ -109,12 +109,12 @@ public class UserHIDCsRepository : IUserHIDCsRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserHIDCs>> InsertOrUpdateUserHIDCsAsync(string userId, UserHIDCs userHIDC, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserHIDCs>> InsertOrUpdateUserHIDCsAsync(string userId, UserHIDCs userHIDC, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userHIDC == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserHIDCs>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserHIDCs>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserHIDCsRepository : IUserHIDCsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserHIDCs>.Failure(
+                            return DatabaseResponseResultDTO<UserHIDCs>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserHIDCsRepository : IUserHIDCsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserHIDCs>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserHIDCs>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserHIDCsRepository : IUserHIDCsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserHIDCs>.Failure("Thất bại: HIDC không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserHIDCs>.Failure("Thất bại: HIDC không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserHIDCs>.Inserted(userHIDC);
+                return DatabaseResponseResultDTO<UserHIDCs>.Inserted(userHIDC);
             }
             else
             {
-                return InsertOrUpdateResult<UserHIDCs>.Updated(userHIDC);
+                return DatabaseResponseResultDTO<UserHIDCs>.Updated(userHIDC);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserHIDCsAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserHIDCs>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserHIDCs>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserHIDCsAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserHIDCs>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserHIDCs>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserHIDCs> GetSumUserHIDCsAsync(string userId)

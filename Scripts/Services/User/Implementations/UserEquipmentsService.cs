@@ -127,12 +127,12 @@ public class UserEquipmentsService : IUserEquipmentsService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEquipmentAsync(string userId, Equipments equipment)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEquipmentAsync(string userId, Equipments equipment)
     {
         var checkEquipmentResult = await _equipmentsService.IsEquipmentDeletedOrInactiveAsync(equipment.Id);
         if (checkEquipmentResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -145,7 +145,7 @@ public class UserEquipmentsService : IUserEquipmentsService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class UserEquipmentsService : IUserEquipmentsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -168,7 +168,7 @@ public class UserEquipmentsService : IUserEquipmentsService
         await _equipmentsGalleryService.InsertEquipmentGalleryAsync(userId, equipment.Id);
 
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -177,14 +177,14 @@ public class UserEquipmentsService : IUserEquipmentsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEquipmentsBatchAsync(string userId, List<(Equipments data, double quantity)> result)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEquipmentsBatchAsync(string userId, List<(Equipments data, double quantity)> result)
     {
         var repositoryResult = await _userEquipmentsRepository.InsertOrUpdateUserEquipmentsBatchAsync(userId, result);
 
         // 1. Kiểm tra Null hoặc nếu Repository trả về không thành công
         if (repositoryResult?.Data == null || !repositoryResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -201,27 +201,15 @@ public class UserEquipmentsService : IUserEquipmentsService
         }
 
         // 3. Mapping kết quả OperationType trả về gọn gàng
-        return repositoryResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = repositoryResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return repositoryResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentLevelAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentLevelAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
     {
         var checkEquipmentResult = await _equipmentsService.IsEquipmentDeletedOrInactiveAsync(equipment.Id);
         if (checkEquipmentResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -234,7 +222,7 @@ public class UserEquipmentsService : IUserEquipmentsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -243,7 +231,7 @@ public class UserEquipmentsService : IUserEquipmentsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -252,12 +240,12 @@ public class UserEquipmentsService : IUserEquipmentsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentStarAsync(string userId, Equipments equipment)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentStarAsync(string userId, Equipments equipment)
     {
         var checkEquipmentResult = await _equipmentsService.IsEquipmentDeletedOrInactiveAsync(equipment.Id);
         if (checkEquipmentResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -270,7 +258,7 @@ public class UserEquipmentsService : IUserEquipmentsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -281,7 +269,7 @@ public class UserEquipmentsService : IUserEquipmentsService
 
         await _equipmentsGalleryService.UpdateTempStarEquipmentGalleryAsync(userId, equipment.Id, equipment.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -290,19 +278,19 @@ public class UserEquipmentsService : IUserEquipmentsService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentQuantityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentQuantityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userEquipmentsRepository.UpdateUserEquipmentQuantityAsync(userId, equipment, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentAffinityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentAffinityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
     {
         var checkEquipmentResult = await _equipmentsService.IsEquipmentDeletedOrInactiveAsync(equipment.Id);
         if (checkEquipmentResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -315,7 +303,7 @@ public class UserEquipmentsService : IUserEquipmentsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -324,7 +312,7 @@ public class UserEquipmentsService : IUserEquipmentsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,

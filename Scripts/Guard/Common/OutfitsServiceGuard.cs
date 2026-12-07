@@ -68,7 +68,7 @@ public sealed class OutfitsServiceGuard : IOutfitsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOutfitAsync(OutfitCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOutfitAsync(OutfitCreateDTO dto)
     {
         return _guard.RunAsync(
             "outfits.create.insertOutfitAsync",
@@ -77,7 +77,7 @@ public sealed class OutfitsServiceGuard : IOutfitsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateOutfitAsync(OutfitUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateOutfitAsync(OutfitUpdateDTO dto)
     {
         return _guard.RunAsync(
             "outfits.update.updateOutfitAsync",

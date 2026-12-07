@@ -46,11 +46,11 @@ public class ResearchsRepository : IResearchsRepository
 
         return sswn;
     }
-    public async Task<InsertOrUpdateResult<Researchs>> InsertResearchAsync(Researchs research)
+    public async Task<DatabaseResponseResultDTO<Researchs>> InsertResearchAsync(Researchs research)
     {
         if (research == null || string.IsNullOrEmpty(research.Id))
         {
-            return InsertOrUpdateResult<Researchs>.Failure("Dữ liệu Research hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Researchs>.Failure("Dữ liệu Research hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class ResearchsRepository : IResearchsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Researchs>.Inserted(research)
-                : InsertOrUpdateResult<Researchs>.Failure("Thêm mới Research thất bại.");
+                ? DatabaseResponseResultDTO<Researchs>.Inserted(research)
+                : DatabaseResponseResultDTO<Researchs>.Failure("Thêm mới Research thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertResearch: " + ex.Message);
-            return InsertOrUpdateResult<Researchs>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<Researchs>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Researchs>> UpdateResearchAsync(Researchs research)
+    public async Task<DatabaseResponseResultDTO<Researchs>> UpdateResearchAsync(Researchs research)
     {
         if (research == null || string.IsNullOrEmpty(research.Id))
         {
-            return InsertOrUpdateResult<Researchs>.Failure("Dữ liệu Research hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Researchs>.Failure("Dữ liệu Research hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class ResearchsRepository : IResearchsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Researchs>.Updated(research)
-                : InsertOrUpdateResult<Researchs>.Failure("Không tìm thấy Research để cập nhật.");
+                ? DatabaseResponseResultDTO<Researchs>.Updated(research)
+                : DatabaseResponseResultDTO<Researchs>.Failure("Không tìm thấy Research để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateResearch: " + ex.Message);
-            return InsertOrUpdateResult<Researchs>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<Researchs>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

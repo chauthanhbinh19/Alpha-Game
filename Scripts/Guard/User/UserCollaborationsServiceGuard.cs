@@ -34,7 +34,7 @@ public sealed class UserCollaborationsServiceGuard : IUserCollaborationsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCollaborationAsync(string userId, Collaborations collaboration)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCollaborationAsync(string userId, Collaborations collaboration)
     {
         return _guard.RunForUserAsync(
             "user_collaborations.create.insertOrUpdateUserCollaborationAsync",
@@ -44,7 +44,7 @@ public sealed class UserCollaborationsServiceGuard : IUserCollaborationsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCollaborationsBatchAsync(string userId, List<Collaborations> collaborations)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCollaborationsBatchAsync(string userId, List<Collaborations> collaborations)
     {
         return _guard.RunForUserAsync(
             "user_collaborations.create.insertOrUpdateUserCollaborationsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserCollaborationsServiceGuard : IUserCollaborationsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationLevelAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationLevelAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_collaborations.update.updateUserCollaborationLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserCollaborationsServiceGuard : IUserCollaborationsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationStarAsync(string userId, Collaborations collaboration)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationStarAsync(string userId, Collaborations collaboration)
     {
         return _guard.RunForUserAsync(
             "user_collaborations.update.updateUserCollaborationStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserCollaborationsServiceGuard : IUserCollaborationsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationQuantityAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationQuantityAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_collaborations.update.updateUserCollaborationQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserCollaborationsServiceGuard : IUserCollaborationsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCollaborationAffinityAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCollaborationAffinityAsync(string userId, Collaborations collaboration, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_collaborations.update.updateUserCollaborationAffinityAsync",

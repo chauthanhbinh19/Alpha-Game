@@ -33,7 +33,7 @@ public sealed class SymbolsGalleryServiceGuard : ISymbolsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertSymbolGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertSymbolGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "symbols_gallery.create.insertSymbolGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class SymbolsGalleryServiceGuard : ISymbolsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusSymbolGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusSymbolGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "symbols_gallery.update.updateStatusSymbolGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class SymbolsGalleryServiceGuard : ISymbolsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusSymbolsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusSymbolsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "symbols_gallery.update.updateBatchStatusSymbolsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class SymbolsGalleryServiceGuard : ISymbolsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarSymbolGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarSymbolGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "symbols_gallery.update.updateTempStarSymbolGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class SymbolsGalleryServiceGuard : ISymbolsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarSymbolGalleryAsync(string userId, string symbolId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarSymbolGalleryAsync(string userId, string symbolId)
     {
         return _guard.RunForUserAsync(
             "symbols_gallery.update.updateCurrentStarSymbolGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class SymbolsGalleryServiceGuard : ISymbolsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarSymbolsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarSymbolsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "symbols_gallery.update.updateBatchCurrentStarSymbolsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class SymbolsGalleryServiceGuard : ISymbolsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchSymbolsGalleryAsync(string userId, List<Symbols> symbols)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchSymbolsGalleryAsync(string userId, List<Symbols> symbols)
     {
         return _guard.RunForUserAsync(
             "symbols_gallery.create.insertBatchSymbolsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class SymbolsGalleryServiceGuard : ISymbolsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateSymbolGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateSymbolGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "symbols_gallery.update.updateSymbolGalleryPowerAsync",

@@ -22,7 +22,7 @@ public sealed class SSWNsServiceGuard : ISSWNsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertSSWNAsync(SSWNCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertSSWNAsync(SSWNCreateDTO dto)
     {
         return _guard.RunAsync(
             "sswns.create.insertSSWNAsync",
@@ -31,7 +31,7 @@ public sealed class SSWNsServiceGuard : ISSWNsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateSSWNAsync(SSWNUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateSSWNAsync(SSWNUpdateDTO dto)
     {
         return _guard.RunAsync(
             "sswns.update.updateSSWNAsync",

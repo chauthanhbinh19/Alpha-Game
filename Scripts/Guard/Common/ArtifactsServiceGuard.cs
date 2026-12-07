@@ -59,7 +59,7 @@ public sealed class ArtifactsServiceGuard : IArtifactsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertArtifactAsync(ArtifactCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertArtifactAsync(ArtifactCreateDTO dto)
     {
         return _guard.RunAsync(
             "artifacts.create.insertArtifactAsync",
@@ -68,7 +68,7 @@ public sealed class ArtifactsServiceGuard : IArtifactsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateArtifactAsync(ArtifactUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateArtifactAsync(ArtifactUpdateDTO dto)
     {
         return _guard.RunAsync(
             "artifacts.update.updateArtifactAsync",

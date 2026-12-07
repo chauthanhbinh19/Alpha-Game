@@ -204,7 +204,7 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Emojis>> InsertEmojiGalleryAsync(string userId, string id, Emojis emoji)
+    public async Task<DatabaseResponseResultDTO<Emojis>> InsertEmojiGalleryAsync(string userId, string id, Emojis emoji)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(emoji.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -231,7 +231,7 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Emojis>
+                return new DatabaseResponseResultDTO<Emojis>
                 {
                     Data = emoji,
                     OperationType = DatabaseOperationType.None,
@@ -364,19 +364,19 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Emojis>.Inserted(emoji);
+            return DatabaseResponseResultDTO<Emojis>.Inserted(emoji);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Emojis>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Emojis>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Emojis>>> InsertBatchEmojisGalleryAsync(string userId, List<Emojis> emojis)
+    public async Task<DatabaseResponseResultDTO<List<Emojis>>> InsertBatchEmojisGalleryAsync(string userId, List<Emojis> emojis)
     {
         if (emojis == null || emojis.Count == 0)
         {
-            return InsertOrUpdateResult<List<Emojis>>.Inserted(new List<Emojis>());
+            return DatabaseResponseResultDTO<List<Emojis>>.Inserted(new List<Emojis>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -549,15 +549,15 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Emojis>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Emojis>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Emojis>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Emojis>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusEmojiGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusEmojiGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -584,12 +584,12 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -600,10 +600,10 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusEmojiGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusEmojisGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusEmojisGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -628,12 +628,12 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -644,10 +644,10 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusEmojisGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarEmojiGalleryAsync(string userId, string emojiId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarEmojiGalleryAsync(string userId, string emojiId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -674,12 +674,12 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -690,10 +690,10 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarEmojiGalleryAsync(string userId, string emojiId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarEmojiGalleryAsync(string userId, string emojiId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -731,10 +731,10 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -744,10 +744,10 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string EmojiId, double CurrentStar)>>> UpdateBatchCurrentStarEmojisGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string EmojiId, double CurrentStar)>>> UpdateBatchCurrentStarEmojisGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -791,10 +791,10 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string EmojiId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string EmojiId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string EmojiId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string EmojiId, double CurrentStar)>>
             {
                 Data = new List<(string EmojiId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -804,7 +804,7 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string EmojiId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string EmojiId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Emojis> GetEmojiCollectionByIdAsync(string userId, string objectId)
@@ -914,7 +914,7 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateEmojiGalleryPowerAsync(string userId, string id, Emojis emoji)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateEmojiGalleryPowerAsync(string userId, string id, Emojis emoji)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1073,12 +1073,12 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1089,7 +1089,7 @@ public class EmojisGalleryRepository : IEmojisGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

@@ -224,7 +224,7 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Buildings>> InsertBuildingGalleryAsync(string userId, string id, Buildings building)
+    public async Task<DatabaseResponseResultDTO<Buildings>> InsertBuildingGalleryAsync(string userId, string id, Buildings building)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(building.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Buildings>
+                return new DatabaseResponseResultDTO<Buildings>
                 {
                     Data = building,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Buildings>.Inserted(building);
+            return DatabaseResponseResultDTO<Buildings>.Inserted(building);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Buildings>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Buildings>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Buildings>>> InsertBatchBuildingsGalleryAsync(string userId, List<Buildings> buildings)
+    public async Task<DatabaseResponseResultDTO<List<Buildings>>> InsertBatchBuildingsGalleryAsync(string userId, List<Buildings> buildings)
     {
         if (buildings == null || buildings.Count == 0)
         {
-            return InsertOrUpdateResult<List<Buildings>>.Inserted(new List<Buildings>());
+            return DatabaseResponseResultDTO<List<Buildings>>.Inserted(new List<Buildings>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Buildings>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Buildings>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Buildings>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Buildings>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusBuildingGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusBuildingGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusBuildingGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBuildingsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBuildingsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusBuildingsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarBuildingGalleryAsync(string userId, string buildingId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarBuildingGalleryAsync(string userId, string buildingId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarBuildingGalleryAsync(string userId, string buildingId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarBuildingGalleryAsync(string userId, string buildingId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string BuildingId, double CurrentStar)>>> UpdateBatchCurrentStarBuildingsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string BuildingId, double CurrentStar)>>> UpdateBatchCurrentStarBuildingsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string BuildingId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string BuildingId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string BuildingId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string BuildingId, double CurrentStar)>>
             {
                 Data = new List<(string BuildingId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string BuildingId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string BuildingId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Buildings> GetBuildingCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBuildingGalleryPowerAsync(string userId, string id, Buildings building)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBuildingGalleryPowerAsync(string userId, string id, Buildings building)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class BuildingsGalleryRepository : IBuildingsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

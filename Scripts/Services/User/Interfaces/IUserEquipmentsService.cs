@@ -8,12 +8,12 @@ public interface IUserEquipmentsService
     Task<List<Equipments>> GetUserAllEquipmentsAsync(string userId);
     Task<int> GetUserEquipmentsCountAsync(string userId, string search, string type, string rare);
     Task<Equipments> GetUserEquipmentsByIdAsync(string userId, string Id);
-    Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEquipmentAsync(string userId, Equipments equipment);
-    Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEquipmentsBatchAsync(string userId, List<(Equipments data, double quantity)> list);
-    Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentLevelAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions);
-    Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentStarAsync(string userId, Equipments equipment);
-    Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentQuantityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions);
-    Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentAffinityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEquipmentAsync(string userId, Equipments equipment);
+    Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEquipmentsBatchAsync(string userId, List<(Equipments data, double quantity)> list);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentLevelAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentStarAsync(string userId, Equipments equipment);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentQuantityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentAffinityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions);
     Task UpdateUserCurrencyAsync(string userId, string Id, double amount);
     Task InsertUserCardHeroEquipmentsAsync(string userId, string Id, Equipments equipment, int position);
     Task InsertUserCardCaptainEquipmentsAsync(string userId, string Id, Equipments equipment, int position);

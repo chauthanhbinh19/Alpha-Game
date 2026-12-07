@@ -34,7 +34,7 @@ public sealed class UserSpiritBeastsServiceGuard : IUserSpiritBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSpiritBeastAsync(string userId, SpiritBeasts spiritBeast)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSpiritBeastAsync(string userId, SpiritBeasts spiritBeast)
     {
         return _guard.RunForUserAsync(
             "user_spirit_beasts.create.insertOrUpdateUserSpiritBeastAsync",
@@ -44,7 +44,7 @@ public sealed class UserSpiritBeastsServiceGuard : IUserSpiritBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSpiritBeastsBatchAsync(string userId, List<SpiritBeasts> spiritBeasts)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSpiritBeastsBatchAsync(string userId, List<SpiritBeasts> spiritBeasts)
     {
         return _guard.RunForUserAsync(
             "user_spirit_beasts.create.insertOrUpdateUserSpiritBeastsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserSpiritBeastsServiceGuard : IUserSpiritBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSpiritBeastLevelAsync(string userId, SpiritBeasts spiritBeast, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSpiritBeastLevelAsync(string userId, SpiritBeasts spiritBeast, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_spirit_beasts.update.updateUserSpiritBeastLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserSpiritBeastsServiceGuard : IUserSpiritBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSpiritBeastStarAsync(string userId, SpiritBeasts spiritBeast)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSpiritBeastStarAsync(string userId, SpiritBeasts spiritBeast)
     {
         return _guard.RunForUserAsync(
             "user_spirit_beasts.update.updateUserSpiritBeastStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserSpiritBeastsServiceGuard : IUserSpiritBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSpiritBeastQuantityAsync(string userId, SpiritBeasts spiritBeast, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSpiritBeastQuantityAsync(string userId, SpiritBeasts spiritBeast, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_spirit_beasts.update.updateUserSpiritBeastQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserSpiritBeastsServiceGuard : IUserSpiritBeastsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSpiritBeastAffinityAsync(string userId, SpiritBeasts spiritBeast, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSpiritBeastAffinityAsync(string userId, SpiritBeasts spiritBeast, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_spirit_beasts.update.updateUserSpiritBeastAffinityAsync",

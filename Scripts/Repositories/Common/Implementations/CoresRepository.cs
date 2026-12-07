@@ -358,7 +358,7 @@ public class CoresRepository : ICoresRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Cores>> InsertCoreAsync(Cores entity)
+    public async Task<DatabaseResponseResultDTO<Cores>> InsertCoreAsync(Cores entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -419,18 +419,18 @@ public class CoresRepository : ICoresRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Cores>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Cores>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Cores>.Failure();
+                return DatabaseResponseResultDTO<Cores>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Cores>.Failure($"Failed When Insert Core: {ex.Message}");
+            return DatabaseResponseResultDTO<Cores>.Failure($"Failed When Insert Core: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Cores>> UpdateCoreAsync(Cores entity)
+    public async Task<DatabaseResponseResultDTO<Cores>> UpdateCoreAsync(Cores entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -518,15 +518,15 @@ public class CoresRepository : ICoresRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Cores>.Updated(entity);
+                    return DatabaseResponseResultDTO<Cores>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Cores>.Failure();
+                return DatabaseResponseResultDTO<Cores>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Cores>.Failure($"Failed When Update Core: {ex.Message}");
+            return DatabaseResponseResultDTO<Cores>.Failure($"Failed When Update Core: {ex.Message}");
         }
     }
     public async Task<bool> IsCoreDeletedOrInactiveAsync(string id)

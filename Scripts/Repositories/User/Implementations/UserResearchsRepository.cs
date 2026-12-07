@@ -109,12 +109,12 @@ public class UserResearchsRepository : IUserResearchsRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserResearchs>> InsertOrUpdateUserResearchsAsync(string userId, UserResearchs userResearch, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserResearchs>> InsertOrUpdateUserResearchsAsync(string userId, UserResearchs userResearch, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userResearch == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserResearchs>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserResearchs>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserResearchsRepository : IUserResearchsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserResearchs>.Failure(
+                            return DatabaseResponseResultDTO<UserResearchs>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserResearchsRepository : IUserResearchsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserResearchs>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserResearchs>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserResearchsRepository : IUserResearchsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserResearchs>.Failure("Thất bại: Research không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserResearchs>.Failure("Thất bại: Research không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserResearchs>.Inserted(userResearch);
+                return DatabaseResponseResultDTO<UserResearchs>.Inserted(userResearch);
             }
             else
             {
-                return InsertOrUpdateResult<UserResearchs>.Updated(userResearch);
+                return DatabaseResponseResultDTO<UserResearchs>.Updated(userResearch);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserResearchsAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserResearchs>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserResearchs>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserResearchsAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserResearchs>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserResearchs>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserResearchs> GetSumUserResearchsAsync(string userId)

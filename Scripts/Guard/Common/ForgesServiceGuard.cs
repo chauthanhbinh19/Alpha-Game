@@ -68,7 +68,7 @@ public sealed class ForgesServiceGuard : IForgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertForgeAsync(ForgeCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertForgeAsync(ForgeCreateDTO dto)
     {
         return _guard.RunAsync(
             "forges.create.insertForgeAsync",
@@ -77,7 +77,7 @@ public sealed class ForgesServiceGuard : IForgesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateForgeAsync(ForgeUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateForgeAsync(ForgeUpdateDTO dto)
     {
         return _guard.RunAsync(
             "forges.update.updateForgeAsync",

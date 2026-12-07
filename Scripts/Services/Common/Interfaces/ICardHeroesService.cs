@@ -9,8 +9,8 @@ public interface ICardHeroesService
     Task<List<CardHeroes>> GetCardHeroesSimpleAsync();
     Task<List<CardHeroes>> GetCardHeroesWithoutLimitAsync();
     Task<int> GetCardHeroesCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertCardHeroAsync(CardHeroCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateCardHeroAsync(CardHeroUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertCardHeroAsync(CardHeroCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateCardHeroAsync(CardHeroUpdateDTO dto);
     Task<bool> IsCardHeroDeletedOrInactiveAsync(string id);
     Task<List<CardHeroes>> GetCardHeroesRandomAsync(string type, int pageSize);
     Task<List<CardHeroes>> GetAllCardHeroesAsync(string type);

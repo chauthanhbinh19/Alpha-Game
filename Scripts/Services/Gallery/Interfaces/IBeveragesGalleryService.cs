@@ -5,14 +5,14 @@ public interface IBeveragesGalleryService
 {
     Task<List<Beverages>> GetBeveragesCollectionAsync(string userId, string search, int pageSize, int offset, string rare);
     Task<int> GetBeveragesCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertBeverageGalleryAsync(string userId, string Id);
-    Task<InsertOrUpdateResult<bool>> UpdateStatusBeverageGalleryAsync(string userId, string Id);
-    Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBeveragesGalleryAsync(string userId);
-    Task<InsertOrUpdateResult<bool>> UpdateTempStarBeverageGalleryAsync(string userId, string id, double star);
-    Task<InsertOrUpdateResult<bool>> UpdateCurrentStarBeverageGalleryAsync(string userId, string beverageId);
-    Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarBeveragesGalleryAsync(string userId);
-    Task<InsertOrUpdateResult<bool>> InsertBatchBeveragesGalleryAsync(string userId, List<Beverages> beverages);
+    Task<DatabaseResponseResultDTO<bool>> InsertBeverageGalleryAsync(string userId, string Id);
+    Task<DatabaseResponseResultDTO<bool>> UpdateStatusBeverageGalleryAsync(string userId, string Id);
+    Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBeveragesGalleryAsync(string userId);
+    Task<DatabaseResponseResultDTO<bool>> UpdateTempStarBeverageGalleryAsync(string userId, string id, double star);
+    Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarBeverageGalleryAsync(string userId, string beverageId);
+    Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarBeveragesGalleryAsync(string userId);
+    Task<DatabaseResponseResultDTO<bool>> InsertBatchBeveragesGalleryAsync(string userId, List<Beverages> beverages);
     Task<Beverages> GetBeverageCollectionByIdAsync(string userId, string beverageId);
-    Task<InsertOrUpdateResult<bool>> UpdateBeverageGalleryPowerAsync(string userId, string id);
+    Task<DatabaseResponseResultDTO<bool>> UpdateBeverageGalleryPowerAsync(string userId, string id);
     Task<Beverages> SumPowerBeveragesGalleryAsync(string userId);
 }

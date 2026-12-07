@@ -24,7 +24,7 @@ public sealed class UserUpgradesServiceGuard : IUserUpgradesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserUpgradesAsync(string userId, UserUpgrades upgrade, IStats stat, List<RecipeItemDetailDTO> totalDeductions = null)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserUpgradesAsync(string userId, UserUpgrades upgrade, IStats stat, List<RecipeItemDetailDTO> totalDeductions = null)
     {
         return _guard.RunForUserAsync(
             "user_upgrades.create.insertOrUpdateUserUpgradesAsync",

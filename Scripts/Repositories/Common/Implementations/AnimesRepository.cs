@@ -47,7 +47,7 @@ public class AnimesRepository : IAnimesRepository
 
         return anime;
     }
-    public async Task<InsertOrUpdateResult<Animes>> InsertAnimeAsync(Animes anime)
+    public async Task<DatabaseResponseResultDTO<Animes>> InsertAnimeAsync(Animes anime)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         string insertSQL = @"INSERT INTO animes (id, name, base_multiplier, max_level) 
@@ -67,16 +67,16 @@ public class AnimesRepository : IAnimesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Animes>.Inserted(anime)
-                : InsertOrUpdateResult<Animes>.Failure("Thêm mới Anime thất bại.");
+                ? DatabaseResponseResultDTO<Animes>.Inserted(anime)
+                : DatabaseResponseResultDTO<Animes>.Failure("Thêm mới Anime thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertAnime: " + ex.Message);
-            return InsertOrUpdateResult<Animes>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<Animes>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Animes>> UpdateAnimeAsync(Animes anime)
+    public async Task<DatabaseResponseResultDTO<Animes>> UpdateAnimeAsync(Animes anime)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         string updateSQL = @"UPDATE animes 
@@ -99,13 +99,13 @@ public class AnimesRepository : IAnimesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Animes>.Updated(anime)
-                : InsertOrUpdateResult<Animes>.Failure("Không tìm thấy Anime để cập nhật.");
+                ? DatabaseResponseResultDTO<Animes>.Updated(anime)
+                : DatabaseResponseResultDTO<Animes>.Failure("Không tìm thấy Anime để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateAnime: " + ex.Message);
-            return InsertOrUpdateResult<Animes>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<Animes>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

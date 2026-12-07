@@ -33,7 +33,7 @@ public sealed class BadgesGalleryServiceGuard : IBadgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBadgeGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBadgeGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "badges_gallery.create.insertBadgeGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class BadgesGalleryServiceGuard : IBadgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusBadgeGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusBadgeGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "badges_gallery.update.updateStatusBadgeGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class BadgesGalleryServiceGuard : IBadgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBadgesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBadgesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "badges_gallery.update.updateBatchStatusBadgesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class BadgesGalleryServiceGuard : IBadgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarBadgeGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarBadgeGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "badges_gallery.update.updateTempStarBadgeGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class BadgesGalleryServiceGuard : IBadgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarBadgeGalleryAsync(string userId, string badgeId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarBadgeGalleryAsync(string userId, string badgeId)
     {
         return _guard.RunForUserAsync(
             "badges_gallery.update.updateCurrentStarBadgeGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class BadgesGalleryServiceGuard : IBadgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarBadgesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarBadgesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "badges_gallery.update.updateBatchCurrentStarBadgesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class BadgesGalleryServiceGuard : IBadgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchBadgesGalleryAsync(string userId, List<Badges> badges)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchBadgesGalleryAsync(string userId, List<Badges> badges)
     {
         return _guard.RunForUserAsync(
             "badges_gallery.create.insertBatchBadgesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class BadgesGalleryServiceGuard : IBadgesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBadgeGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBadgeGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "badges_gallery.update.updateBadgeGalleryPowerAsync",

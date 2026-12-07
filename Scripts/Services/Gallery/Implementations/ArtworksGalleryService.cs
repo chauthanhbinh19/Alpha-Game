@@ -29,12 +29,12 @@ public class ArtworksGalleryService : IArtworksGalleryService
         return await _artworksGalleryRepository.GetArtworksCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertArtworkGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertArtworkGalleryAsync(string userId, string Id)
     {
         var checkResult = await _artworksService.IsArtworkDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class ArtworksGalleryService : IArtworksGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusArtworkGalleryAsync(string userId, string artworkId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusArtworkGalleryAsync(string userId, string artworkId)
     {
         var checkResult = await _artworksService.IsArtworkDeletedOrInactiveAsync(artworkId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusArtworksGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusArtworksGalleryAsync(string userId)
     {
         var updateResult = await _artworksGalleryRepository.UpdateBatchStatusArtworksGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class ArtworksGalleryService : IArtworksGalleryService
         return await _artworksGalleryRepository.SumPowerArtworksGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarArtworkGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarArtworkGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _artworksService.IsArtworkDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class ArtworksGalleryService : IArtworksGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarArtworkGalleryAsync(string userId, string artworkId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarArtworkGalleryAsync(string userId, string artworkId)
     {
         var checkResult = await _artworksService.IsArtworkDeletedOrInactiveAsync(artworkId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarArtworksGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarArtworksGalleryAsync(string userId)
     {
         var updateResult = await _artworksGalleryRepository.UpdateBatchCurrentStarArtworksGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class ArtworksGalleryService : IArtworksGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchArtworksGalleryAsync(string userId, List<Artworks> artworks)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchArtworksGalleryAsync(string userId, List<Artworks> artworks)
     {
         var insertResult = await _artworksGalleryRepository.InsertBatchArtworksGalleryAsync(userId, artworks);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class ArtworksGalleryService : IArtworksGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateArtworkGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateArtworkGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _artworksService.IsArtworkDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class ArtworksGalleryService : IArtworksGalleryService
         IArtworksRepository _repository = new ArtworksRepository();
         ArtworksService _service = new ArtworksService(_repository);
         await _artworksGalleryRepository.UpdateArtworkGalleryPowerAsync(userId, Id, await _service.GetArtworkByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

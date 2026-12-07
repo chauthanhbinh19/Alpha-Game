@@ -224,7 +224,7 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Fashions>> InsertFashionGalleryAsync(string userId, string id, Fashions fashion)
+    public async Task<DatabaseResponseResultDTO<Fashions>> InsertFashionGalleryAsync(string userId, string id, Fashions fashion)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(fashion.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Fashions>
+                return new DatabaseResponseResultDTO<Fashions>
                 {
                     Data = fashion,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Fashions>.Inserted(fashion);
+            return DatabaseResponseResultDTO<Fashions>.Inserted(fashion);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Fashions>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Fashions>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Fashions>>> InsertBatchFashionsGalleryAsync(string userId, List<Fashions> fashions)
+    public async Task<DatabaseResponseResultDTO<List<Fashions>>> InsertBatchFashionsGalleryAsync(string userId, List<Fashions> fashions)
     {
         if (fashions == null || fashions.Count == 0)
         {
-            return InsertOrUpdateResult<List<Fashions>>.Inserted(new List<Fashions>());
+            return DatabaseResponseResultDTO<List<Fashions>>.Inserted(new List<Fashions>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Fashions>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Fashions>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Fashions>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Fashions>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusFashionGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusFashionGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusFashionGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusFashionsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusFashionsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusFashionsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarFashionGalleryAsync(string userId, string fashionId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarFashionGalleryAsync(string userId, string fashionId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarFashionGalleryAsync(string userId, string fashionId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarFashionGalleryAsync(string userId, string fashionId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string FashionId, double CurrentStar)>>> UpdateBatchCurrentStarFashionsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string FashionId, double CurrentStar)>>> UpdateBatchCurrentStarFashionsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string FashionId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string FashionId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string FashionId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string FashionId, double CurrentStar)>>
             {
                 Data = new List<(string FashionId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string FashionId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string FashionId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Fashions> GetFashionCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateFashionGalleryPowerAsync(string userId, string Id, Fashions fashion)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateFashionGalleryPowerAsync(string userId, string Id, Fashions fashion)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class FashionsGalleryRepository : IFashionsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

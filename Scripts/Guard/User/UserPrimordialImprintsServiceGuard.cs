@@ -24,7 +24,7 @@ public sealed class UserPrimordialImprintsServiceGuard : IUserPrimordialImprints
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPrimordialImprintsAsync(string userId, UserPrimordialImprints PrimordialImprints, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPrimordialImprintsAsync(string userId, UserPrimordialImprints PrimordialImprints, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_primordial_imprints.create.insertOrUpdateUserPrimordialImprintsAsync",

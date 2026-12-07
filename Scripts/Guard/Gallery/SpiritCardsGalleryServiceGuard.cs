@@ -33,7 +33,7 @@ public sealed class SpiritCardsGalleryServiceGuard : ISpiritCardsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertSpiritCardGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertSpiritCardGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "spirit_cards_gallery.create.insertSpiritCardGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class SpiritCardsGalleryServiceGuard : ISpiritCardsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusSpiritCardGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusSpiritCardGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "spirit_cards_gallery.update.updateStatusSpiritCardGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class SpiritCardsGalleryServiceGuard : ISpiritCardsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusSpiritCardsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusSpiritCardsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "spirit_cards_gallery.update.updateBatchStatusSpiritCardsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class SpiritCardsGalleryServiceGuard : ISpiritCardsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarSpiritCardGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarSpiritCardGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "spirit_cards_gallery.update.updateTempStarSpiritCardGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class SpiritCardsGalleryServiceGuard : ISpiritCardsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarSpiritCardGalleryAsync(string userId, string spiritCardId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarSpiritCardGalleryAsync(string userId, string spiritCardId)
     {
         return _guard.RunForUserAsync(
             "spirit_cards_gallery.update.updateCurrentStarSpiritCardGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class SpiritCardsGalleryServiceGuard : ISpiritCardsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarSpiritCardsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarSpiritCardsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "spirit_cards_gallery.update.updateBatchCurrentStarSpiritCardsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class SpiritCardsGalleryServiceGuard : ISpiritCardsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchSpiritCardsGalleryAsync(string userId, List<SpiritCards> spiritCards)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchSpiritCardsGalleryAsync(string userId, List<SpiritCards> spiritCards)
     {
         return _guard.RunForUserAsync(
             "spirit_cards_gallery.create.insertBatchSpiritCardsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class SpiritCardsGalleryServiceGuard : ISpiritCardsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateSpiritCardGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateSpiritCardGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "spirit_cards_gallery.update.updateSpiritCardGalleryPowerAsync",

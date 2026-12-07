@@ -9,7 +9,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
     /// Kiểm tra trạng thái người dùng có hợp lệ để giao dịch hay không.
     /// </summary>
     /// <returns>Trả về Success nếu hợp lệ, ngược lại trả về Failure kèm thông báo lỗi.</returns>
-    public async Task<InsertOrUpdateResult<bool>> CheckUserStatusAsync(string userId, MySqlConnection connection, MySqlTransaction transaction = null)
+    public async Task<DatabaseResponseResultDTO<bool>> CheckUserStatusAsync(string userId, MySqlConnection connection, MySqlTransaction transaction = null)
     {
         string checkUserSQL = @"
         SELECT is_active, is_deleted 
@@ -24,7 +24,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
         if (!await reader.ReadAsync())
         {
-            return InsertOrUpdateResult<bool>.Failure(MessageConstants.USER_NOT_FOUND);
+            return DatabaseResponseResultDTO<bool>.Failure(MessageConstants.USER_NOT_FOUND);
         }
 
         bool isActive = Convert.ToBoolean(reader["is_active"]);
@@ -32,17 +32,17 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
         if (isDeleted)
         {
-            return InsertOrUpdateResult<bool>.Failure(MessageConstants.USER_DELETED);
+            return DatabaseResponseResultDTO<bool>.Failure(MessageConstants.USER_DELETED);
         }
 
         if (!isActive)
         {
-            return InsertOrUpdateResult<bool>.Failure(MessageConstants.USER_INACTIVE);
+            return DatabaseResponseResultDTO<bool>.Failure(MessageConstants.USER_INACTIVE);
         }
 
-        return InsertOrUpdateResult<bool>.Success(true);
+        return DatabaseResponseResultDTO<bool>.Success(true);
     }
-    public async Task<InsertOrUpdateResult<CardHeroes>> InsertOrUpdateUserCardHeroAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardHeroes>> InsertOrUpdateUserCardHeroAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -58,7 +58,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardHeroes>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardHeroes>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -101,14 +101,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardHeroes>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardHeroes>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardHeroes>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardHeroes>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -138,7 +138,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardHeroes>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardHeroes>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -178,7 +178,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardHero == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardHeroes>.Failure(MessageConstants.CARD_HEROES_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardHeroes>.Failure(MessageConstants.CARD_HEROES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_heroes (Cộng dồn số lượng)
@@ -258,21 +258,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardHeroes>.Inserted(cardHero);
+                return DatabaseResponseResultDTO<CardHeroes>.Inserted(cardHero);
             }
             else
             {
-                return InsertOrUpdateResult<CardHeroes>.Updated(cardHero);
+                return DatabaseResponseResultDTO<CardHeroes>.Updated(cardHero);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardHeroes>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardHeroes>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Achievements>> InsertOrUpdateUserAchievementAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Achievements>> InsertOrUpdateUserAchievementAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -288,7 +288,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Achievements>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Achievements>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -331,14 +331,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Achievements>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Achievements>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Achievements>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Achievements>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -368,7 +368,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Achievements>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Achievements>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -408,7 +408,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (achievement == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Achievements>.Failure(MessageConstants.ACHIEVEMENTS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Achievements>.Failure(MessageConstants.ACHIEVEMENTS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_achievements (Cộng dồn số lượng)
@@ -488,21 +488,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Achievements>.Inserted(achievement);
+                return DatabaseResponseResultDTO<Achievements>.Inserted(achievement);
             }
             else
             {
-                return InsertOrUpdateResult<Achievements>.Updated(achievement);
+                return DatabaseResponseResultDTO<Achievements>.Updated(achievement);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Achievements>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Achievements>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Books>> InsertOrUpdateUserBookAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Books>> InsertOrUpdateUserBookAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -518,7 +518,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Books>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Books>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -561,14 +561,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Books>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Books>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Books>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Books>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -598,7 +598,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Books>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Books>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -638,7 +638,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (book == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Books>.Failure(MessageConstants.BOOKS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Books>.Failure(MessageConstants.BOOKS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_books (Cộng dồn số lượng)
@@ -718,21 +718,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Books>.Inserted(book);
+                return DatabaseResponseResultDTO<Books>.Inserted(book);
             }
             else
             {
-                return InsertOrUpdateResult<Books>.Updated(book);
+                return DatabaseResponseResultDTO<Books>.Updated(book);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Books>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Books>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Pets>> InsertOrUpdateUserPetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Pets>> InsertOrUpdateUserPetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -748,7 +748,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Pets>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Pets>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -791,14 +791,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Pets>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Pets>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Pets>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Pets>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -828,7 +828,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Pets>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Pets>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -868,7 +868,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (pet == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Pets>.Failure(MessageConstants.PETS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Pets>.Failure(MessageConstants.PETS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_pets (Cộng dồn số lượng)
@@ -948,21 +948,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Pets>.Inserted(pet);
+                return DatabaseResponseResultDTO<Pets>.Inserted(pet);
             }
             else
             {
-                return InsertOrUpdateResult<Pets>.Updated(pet);
+                return DatabaseResponseResultDTO<Pets>.Updated(pet);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Pets>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Pets>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CardCaptains>> InsertOrUpdateUserCardCaptainAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardCaptains>> InsertOrUpdateUserCardCaptainAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -978,7 +978,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardCaptains>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardCaptains>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -1021,14 +1021,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardCaptains>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardCaptains>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardCaptains>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardCaptains>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -1058,7 +1058,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardCaptains>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardCaptains>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -1098,7 +1098,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardCaptain == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardCaptains>.Failure(MessageConstants.CARD_CAPTAINS_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardCaptains>.Failure(MessageConstants.CARD_CAPTAINS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_captains (Cộng dồn số lượng)
@@ -1178,21 +1178,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardCaptains>.Inserted(cardCaptain);
+                return DatabaseResponseResultDTO<CardCaptains>.Inserted(cardCaptain);
             }
             else
             {
-                return InsertOrUpdateResult<CardCaptains>.Updated(cardCaptain);
+                return DatabaseResponseResultDTO<CardCaptains>.Updated(cardCaptain);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardCaptains>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardCaptains>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CollaborationEquipments>> InsertOrUpdateUserCollaborationEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CollaborationEquipments>> InsertOrUpdateUserCollaborationEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -1208,7 +1208,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CollaborationEquipments>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CollaborationEquipments>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -1251,14 +1251,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CollaborationEquipments>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CollaborationEquipments>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CollaborationEquipments>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CollaborationEquipments>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -1288,7 +1288,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CollaborationEquipments>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CollaborationEquipments>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -1328,7 +1328,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (collaborationEquipment == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CollaborationEquipments>.Failure(MessageConstants.COLLABORATION_EQUIPMENTS_NOT_FOUND);
+                return DatabaseResponseResultDTO<CollaborationEquipments>.Failure(MessageConstants.COLLABORATION_EQUIPMENTS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_collaboration_equipments (Cộng dồn số lượng)
@@ -1408,21 +1408,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CollaborationEquipments>.Inserted(collaborationEquipment);
+                return DatabaseResponseResultDTO<CollaborationEquipments>.Inserted(collaborationEquipment);
             }
             else
             {
-                return InsertOrUpdateResult<CollaborationEquipments>.Updated(collaborationEquipment);
+                return DatabaseResponseResultDTO<CollaborationEquipments>.Updated(collaborationEquipment);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CollaborationEquipments>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CollaborationEquipments>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CardMilitaries>> InsertOrUpdateUserCardMilitaryAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardMilitaries>> InsertOrUpdateUserCardMilitaryAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -1438,7 +1438,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMilitaries>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardMilitaries>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -1481,14 +1481,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMilitaries>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardMilitaries>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMilitaries>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardMilitaries>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -1518,7 +1518,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMilitaries>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardMilitaries>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -1558,7 +1558,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardMilitary == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMilitaries>.Failure(MessageConstants.CARD_MILITARIES_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardMilitaries>.Failure(MessageConstants.CARD_MILITARIES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_militaries (Cộng dồn số lượng)
@@ -1638,21 +1638,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardMilitaries>.Inserted(cardMilitary);
+                return DatabaseResponseResultDTO<CardMilitaries>.Inserted(cardMilitary);
             }
             else
             {
-                return InsertOrUpdateResult<CardMilitaries>.Updated(cardMilitary);
+                return DatabaseResponseResultDTO<CardMilitaries>.Updated(cardMilitary);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardMilitaries>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardMilitaries>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CardSpells>> InsertOrUpdateUserCardSpellAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardSpells>> InsertOrUpdateUserCardSpellAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -1668,7 +1668,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSpells>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardSpells>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -1711,14 +1711,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSpells>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardSpells>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSpells>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardSpells>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -1748,7 +1748,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSpells>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardSpells>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -1788,7 +1788,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardSpell == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSpells>.Failure(MessageConstants.CARD_SPELLS_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardSpells>.Failure(MessageConstants.CARD_SPELLS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_spells (Cộng dồn số lượng)
@@ -1868,21 +1868,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardSpells>.Inserted(cardSpell);
+                return DatabaseResponseResultDTO<CardSpells>.Inserted(cardSpell);
             }
             else
             {
-                return InsertOrUpdateResult<CardSpells>.Updated(cardSpell);
+                return DatabaseResponseResultDTO<CardSpells>.Updated(cardSpell);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardSpells>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardSpells>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Collaborations>> InsertOrUpdateUserCollaborationAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Collaborations>> InsertOrUpdateUserCollaborationAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -1898,7 +1898,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Collaborations>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Collaborations>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -1941,14 +1941,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Collaborations>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Collaborations>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Collaborations>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Collaborations>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -1978,7 +1978,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Collaborations>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Collaborations>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -2018,7 +2018,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (collaboration == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Collaborations>.Failure(MessageConstants.COLLABORATIONS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Collaborations>.Failure(MessageConstants.COLLABORATIONS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_collaborations (Cộng dồn số lượng)
@@ -2098,21 +2098,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Collaborations>.Inserted(collaboration);
+                return DatabaseResponseResultDTO<Collaborations>.Inserted(collaboration);
             }
             else
             {
-                return InsertOrUpdateResult<Collaborations>.Updated(collaboration);
+                return DatabaseResponseResultDTO<Collaborations>.Updated(collaboration);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Collaborations>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Collaborations>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CardMonsters>> InsertOrUpdateUserCardMonsterAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardMonsters>> InsertOrUpdateUserCardMonsterAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -2128,7 +2128,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMonsters>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardMonsters>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -2171,14 +2171,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMonsters>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardMonsters>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMonsters>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardMonsters>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -2208,7 +2208,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMonsters>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardMonsters>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -2248,7 +2248,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardMonster == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardMonsters>.Failure(MessageConstants.CARD_MONSTERS_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardMonsters>.Failure(MessageConstants.CARD_MONSTERS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_monsters (Cộng dồn số lượng)
@@ -2328,21 +2328,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardMonsters>.Inserted(cardMonster);
+                return DatabaseResponseResultDTO<CardMonsters>.Inserted(cardMonster);
             }
             else
             {
-                return InsertOrUpdateResult<CardMonsters>.Updated(cardMonster);
+                return DatabaseResponseResultDTO<CardMonsters>.Updated(cardMonster);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardMonsters>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardMonsters>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Equipments>> InsertOrUpdateUserEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Equipments>> InsertOrUpdateUserEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -2358,7 +2358,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Equipments>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Equipments>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -2401,14 +2401,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Equipments>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Equipments>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Equipments>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Equipments>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -2438,7 +2438,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Equipments>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Equipments>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -2478,7 +2478,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (equipment == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Equipments>.Failure(MessageConstants.EQUIPMENTS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Equipments>.Failure(MessageConstants.EQUIPMENTS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_equipments (Cộng dồn số lượng)
@@ -2558,21 +2558,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Equipments>.Inserted(equipment);
+                return DatabaseResponseResultDTO<Equipments>.Inserted(equipment);
             }
             else
             {
-                return InsertOrUpdateResult<Equipments>.Updated(equipment);
+                return DatabaseResponseResultDTO<Equipments>.Updated(equipment);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Equipments>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Equipments>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Medals>> InsertOrUpdateUserMedalAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Medals>> InsertOrUpdateUserMedalAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -2588,7 +2588,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Medals>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Medals>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -2631,14 +2631,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Medals>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Medals>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Medals>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Medals>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -2668,7 +2668,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Medals>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Medals>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -2708,7 +2708,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (medal == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Medals>.Failure(MessageConstants.MEDALS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Medals>.Failure(MessageConstants.MEDALS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_medals (Cộng dồn số lượng)
@@ -2788,21 +2788,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Medals>.Inserted(medal);
+                return DatabaseResponseResultDTO<Medals>.Inserted(medal);
             }
             else
             {
-                return InsertOrUpdateResult<Medals>.Updated(medal);
+                return DatabaseResponseResultDTO<Medals>.Updated(medal);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Medals>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Medals>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Skills>> InsertOrUpdateUserSkillAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Skills>> InsertOrUpdateUserSkillAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -2818,7 +2818,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Skills>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Skills>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -2861,14 +2861,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Skills>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Skills>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Skills>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Skills>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -2898,7 +2898,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Skills>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Skills>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -2938,7 +2938,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (skill == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Skills>.Failure(MessageConstants.SKILLS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Skills>.Failure(MessageConstants.SKILLS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_skills (Cộng dồn số lượng)
@@ -3018,21 +3018,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Skills>.Inserted(skill);
+                return DatabaseResponseResultDTO<Skills>.Inserted(skill);
             }
             else
             {
-                return InsertOrUpdateResult<Skills>.Updated(skill);
+                return DatabaseResponseResultDTO<Skills>.Updated(skill);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Skills>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Skills>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Symbols>> InsertOrUpdateUserSymbolAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Symbols>> InsertOrUpdateUserSymbolAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -3048,7 +3048,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Symbols>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Symbols>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -3091,14 +3091,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Symbols>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Symbols>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Symbols>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Symbols>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -3128,7 +3128,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Symbols>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Symbols>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -3168,7 +3168,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (symbol == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Symbols>.Failure(MessageConstants.SYMBOLS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Symbols>.Failure(MessageConstants.SYMBOLS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_symbols (Cộng dồn số lượng)
@@ -3248,21 +3248,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Symbols>.Inserted(symbol);
+                return DatabaseResponseResultDTO<Symbols>.Inserted(symbol);
             }
             else
             {
-                return InsertOrUpdateResult<Symbols>.Updated(symbol);
+                return DatabaseResponseResultDTO<Symbols>.Updated(symbol);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Symbols>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Symbols>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Titles>> InsertOrUpdateUserTitleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Titles>> InsertOrUpdateUserTitleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -3278,7 +3278,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Titles>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Titles>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -3321,14 +3321,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Titles>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Titles>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Titles>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Titles>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -3358,7 +3358,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Titles>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Titles>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -3398,7 +3398,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (title == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Titles>.Failure(MessageConstants.TITLES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Titles>.Failure(MessageConstants.TITLES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_titles (Cộng dồn số lượng)
@@ -3478,21 +3478,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Titles>.Inserted(title);
+                return DatabaseResponseResultDTO<Titles>.Inserted(title);
             }
             else
             {
-                return InsertOrUpdateResult<Titles>.Updated(title);
+                return DatabaseResponseResultDTO<Titles>.Updated(title);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Titles>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Titles>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<MagicFormationCircles>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<MagicFormationCircles>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -3508,7 +3508,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MagicFormationCircles>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<MagicFormationCircles>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -3551,14 +3551,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MagicFormationCircles>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<MagicFormationCircles>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MagicFormationCircles>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<MagicFormationCircles>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -3588,7 +3588,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MagicFormationCircles>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<MagicFormationCircles>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -3628,7 +3628,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (magicFormationCircle == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MagicFormationCircles>.Failure(MessageConstants.MAGIC_FORMATION_CIRCLES_NOT_FOUND);
+                return DatabaseResponseResultDTO<MagicFormationCircles>.Failure(MessageConstants.MAGIC_FORMATION_CIRCLES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_magic_formation_circles (Cộng dồn số lượng)
@@ -3708,21 +3708,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<MagicFormationCircles>.Inserted(magicFormationCircle);
+                return DatabaseResponseResultDTO<MagicFormationCircles>.Inserted(magicFormationCircle);
             }
             else
             {
-                return InsertOrUpdateResult<MagicFormationCircles>.Updated(magicFormationCircle);
+                return DatabaseResponseResultDTO<MagicFormationCircles>.Updated(magicFormationCircle);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<MagicFormationCircles>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<MagicFormationCircles>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Relics>> InsertOrUpdateUserRelicAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Relics>> InsertOrUpdateUserRelicAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -3738,7 +3738,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Relics>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Relics>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -3781,14 +3781,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Relics>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Relics>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Relics>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Relics>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -3818,7 +3818,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Relics>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Relics>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -3858,7 +3858,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (relic == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Relics>.Failure(MessageConstants.RELICS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Relics>.Failure(MessageConstants.RELICS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_relics (Cộng dồn số lượng)
@@ -3938,21 +3938,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Relics>.Inserted(relic);
+                return DatabaseResponseResultDTO<Relics>.Inserted(relic);
             }
             else
             {
-                return InsertOrUpdateResult<Relics>.Updated(relic);
+                return DatabaseResponseResultDTO<Relics>.Updated(relic);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Relics>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Relics>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CardColonels>> InsertOrUpdateUserCardColonelAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardColonels>> InsertOrUpdateUserCardColonelAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -3968,7 +3968,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardColonels>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardColonels>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -4011,14 +4011,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardColonels>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardColonels>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardColonels>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardColonels>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -4048,7 +4048,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardColonels>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardColonels>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -4088,7 +4088,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardColonel == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardColonels>.Failure(MessageConstants.CARD_COLONELS_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardColonels>.Failure(MessageConstants.CARD_COLONELS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_colonels (Cộng dồn số lượng)
@@ -4168,21 +4168,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardColonels>.Inserted(cardColonel);
+                return DatabaseResponseResultDTO<CardColonels>.Inserted(cardColonel);
             }
             else
             {
-                return InsertOrUpdateResult<CardColonels>.Updated(cardColonel);
+                return DatabaseResponseResultDTO<CardColonels>.Updated(cardColonel);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardColonels>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardColonels>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CardGenerals>> InsertOrUpdateUserCardGeneralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardGenerals>> InsertOrUpdateUserCardGeneralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -4198,7 +4198,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardGenerals>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardGenerals>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -4241,14 +4241,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardGenerals>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardGenerals>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardGenerals>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardGenerals>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -4278,7 +4278,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardGenerals>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardGenerals>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -4318,7 +4318,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardGeneral == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardGenerals>.Failure(MessageConstants.CARD_GENERALS_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardGenerals>.Failure(MessageConstants.CARD_GENERALS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_generals (Cộng dồn số lượng)
@@ -4398,21 +4398,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardGenerals>.Inserted(cardGeneral);
+                return DatabaseResponseResultDTO<CardGenerals>.Inserted(cardGeneral);
             }
             else
             {
-                return InsertOrUpdateResult<CardGenerals>.Updated(cardGeneral);
+                return DatabaseResponseResultDTO<CardGenerals>.Updated(cardGeneral);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardGenerals>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardGenerals>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CardAdmirals>> InsertOrUpdateUserCardAdmiralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardAdmirals>> InsertOrUpdateUserCardAdmiralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -4428,7 +4428,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardAdmirals>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardAdmirals>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -4471,14 +4471,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardAdmirals>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardAdmirals>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardAdmirals>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardAdmirals>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -4508,7 +4508,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardAdmirals>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardAdmirals>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -4548,7 +4548,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardAdmiral == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardAdmirals>.Failure(MessageConstants.CARD_ADMIRALS_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardAdmirals>.Failure(MessageConstants.CARD_ADMIRALS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_admirals (Cộng dồn số lượng)
@@ -4628,21 +4628,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardAdmirals>.Inserted(cardAdmiral);
+                return DatabaseResponseResultDTO<CardAdmirals>.Inserted(cardAdmiral);
             }
             else
             {
-                return InsertOrUpdateResult<CardAdmirals>.Updated(cardAdmiral);
+                return DatabaseResponseResultDTO<CardAdmirals>.Updated(cardAdmiral);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardAdmirals>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardAdmirals>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CardSoldiers>> InsertOrUpdateUserCardSoldierAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardSoldiers>> InsertOrUpdateUserCardSoldierAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -4658,7 +4658,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSoldiers>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardSoldiers>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -4701,14 +4701,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSoldiers>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardSoldiers>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSoldiers>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardSoldiers>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -4738,7 +4738,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSoldiers>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardSoldiers>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -4778,7 +4778,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardSoldier == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardSoldiers>.Failure(MessageConstants.CARD_SOLDIERS_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardSoldiers>.Failure(MessageConstants.CARD_SOLDIERS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_soldiers (Cộng dồn số lượng)
@@ -4858,21 +4858,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardSoldiers>.Inserted(cardSoldier);
+                return DatabaseResponseResultDTO<CardSoldiers>.Inserted(cardSoldier);
             }
             else
             {
-                return InsertOrUpdateResult<CardSoldiers>.Updated(cardSoldier);
+                return DatabaseResponseResultDTO<CardSoldiers>.Updated(cardSoldier);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardSoldiers>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardSoldiers>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Borders>> InsertOrUpdateUserBorderAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Borders>> InsertOrUpdateUserBorderAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -4888,7 +4888,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Borders>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Borders>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -4931,14 +4931,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Borders>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Borders>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Borders>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Borders>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -4968,7 +4968,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Borders>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Borders>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -5008,7 +5008,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (border == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Borders>.Failure(MessageConstants.BORDERS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Borders>.Failure(MessageConstants.BORDERS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_borders (Cộng dồn số lượng)
@@ -5088,21 +5088,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Borders>.Inserted(border);
+                return DatabaseResponseResultDTO<Borders>.Inserted(border);
             }
             else
             {
-                return InsertOrUpdateResult<Borders>.Updated(border);
+                return DatabaseResponseResultDTO<Borders>.Updated(border);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Borders>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Borders>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Talismans>> InsertOrUpdateUserTalismanAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Talismans>> InsertOrUpdateUserTalismanAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -5118,7 +5118,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Talismans>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Talismans>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -5161,14 +5161,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Talismans>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Talismans>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Talismans>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Talismans>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -5198,7 +5198,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Talismans>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Talismans>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -5238,7 +5238,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (talisman == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Talismans>.Failure(MessageConstants.TALISMANS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Talismans>.Failure(MessageConstants.TALISMANS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_talismans (Cộng dồn số lượng)
@@ -5318,21 +5318,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Talismans>.Inserted(talisman);
+                return DatabaseResponseResultDTO<Talismans>.Inserted(talisman);
             }
             else
             {
-                return InsertOrUpdateResult<Talismans>.Updated(talisman);
+                return DatabaseResponseResultDTO<Talismans>.Updated(talisman);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Talismans>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Talismans>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Puppets>> InsertOrUpdateUserPuppetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Puppets>> InsertOrUpdateUserPuppetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -5348,7 +5348,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Puppets>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Puppets>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -5391,14 +5391,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Puppets>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Puppets>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Puppets>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Puppets>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -5428,7 +5428,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Puppets>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Puppets>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -5468,7 +5468,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (puppet == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Puppets>.Failure(MessageConstants.PUPPETS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Puppets>.Failure(MessageConstants.PUPPETS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_puppets (Cộng dồn số lượng)
@@ -5548,21 +5548,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Puppets>.Inserted(puppet);
+                return DatabaseResponseResultDTO<Puppets>.Inserted(puppet);
             }
             else
             {
-                return InsertOrUpdateResult<Puppets>.Updated(puppet);
+                return DatabaseResponseResultDTO<Puppets>.Updated(puppet);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Puppets>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Puppets>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Alchemies>> InsertOrUpdateUserAlchemyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Alchemies>> InsertOrUpdateUserAlchemyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -5578,7 +5578,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Alchemies>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Alchemies>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -5621,14 +5621,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Alchemies>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Alchemies>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Alchemies>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Alchemies>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -5658,7 +5658,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Alchemies>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Alchemies>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -5698,7 +5698,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (alchemy == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Alchemies>.Failure(MessageConstants.ALCHEMIES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Alchemies>.Failure(MessageConstants.ALCHEMIES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_alchemies (Cộng dồn số lượng)
@@ -5778,21 +5778,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Alchemies>.Inserted(alchemy);
+                return DatabaseResponseResultDTO<Alchemies>.Inserted(alchemy);
             }
             else
             {
-                return InsertOrUpdateResult<Alchemies>.Updated(alchemy);
+                return DatabaseResponseResultDTO<Alchemies>.Updated(alchemy);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Alchemies>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Alchemies>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Forges>> InsertOrUpdateUserForgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Forges>> InsertOrUpdateUserForgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -5808,7 +5808,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Forges>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Forges>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -5851,14 +5851,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Forges>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Forges>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Forges>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Forges>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -5888,7 +5888,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Forges>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Forges>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -5928,7 +5928,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (forge == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Forges>.Failure(MessageConstants.FORGES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Forges>.Failure(MessageConstants.FORGES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_forges (Cộng dồn số lượng)
@@ -6008,21 +6008,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Forges>.Inserted(forge);
+                return DatabaseResponseResultDTO<Forges>.Inserted(forge);
             }
             else
             {
-                return InsertOrUpdateResult<Forges>.Updated(forge);
+                return DatabaseResponseResultDTO<Forges>.Updated(forge);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Forges>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Forges>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CardLives>> InsertOrUpdateUserCardLifeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<CardLives>> InsertOrUpdateUserCardLifeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -6038,7 +6038,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardLives>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<CardLives>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -6081,14 +6081,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardLives>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<CardLives>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardLives>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<CardLives>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -6118,7 +6118,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardLives>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<CardLives>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -6158,7 +6158,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (cardLife == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<CardLives>.Failure(MessageConstants.CARD_LIVES_NOT_FOUND);
+                return DatabaseResponseResultDTO<CardLives>.Failure(MessageConstants.CARD_LIVES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_card_lives (Cộng dồn số lượng)
@@ -6238,21 +6238,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<CardLives>.Inserted(cardLife);
+                return DatabaseResponseResultDTO<CardLives>.Inserted(cardLife);
             }
             else
             {
-                return InsertOrUpdateResult<CardLives>.Updated(cardLife);
+                return DatabaseResponseResultDTO<CardLives>.Updated(cardLife);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<CardLives>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardLives>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Artworks>> InsertOrUpdateUserArtworkAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Artworks>> InsertOrUpdateUserArtworkAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -6268,7 +6268,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artworks>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Artworks>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -6311,14 +6311,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artworks>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Artworks>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artworks>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Artworks>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -6348,7 +6348,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artworks>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Artworks>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -6388,7 +6388,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (artwork == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artworks>.Failure(MessageConstants.ARTWORKS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Artworks>.Failure(MessageConstants.ARTWORKS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_artworks (Cộng dồn số lượng)
@@ -6468,21 +6468,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Artworks>.Inserted(artwork);
+                return DatabaseResponseResultDTO<Artworks>.Inserted(artwork);
             }
             else
             {
-                return InsertOrUpdateResult<Artworks>.Updated(artwork);
+                return DatabaseResponseResultDTO<Artworks>.Updated(artwork);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Artworks>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Artworks>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<SpiritBeasts>> InsertOrUpdateUserSpiritBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<SpiritBeasts>> InsertOrUpdateUserSpiritBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -6498,7 +6498,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritBeasts>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<SpiritBeasts>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -6541,14 +6541,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritBeasts>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<SpiritBeasts>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritBeasts>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<SpiritBeasts>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -6578,7 +6578,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritBeasts>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<SpiritBeasts>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -6618,7 +6618,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (spiritBeast == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritBeasts>.Failure(MessageConstants.SPIRIT_BEASTS_NOT_FOUND);
+                return DatabaseResponseResultDTO<SpiritBeasts>.Failure(MessageConstants.SPIRIT_BEASTS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_spirit_beasts (Cộng dồn số lượng)
@@ -6698,21 +6698,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<SpiritBeasts>.Inserted(spiritBeast);
+                return DatabaseResponseResultDTO<SpiritBeasts>.Inserted(spiritBeast);
             }
             else
             {
-                return InsertOrUpdateResult<SpiritBeasts>.Updated(spiritBeast);
+                return DatabaseResponseResultDTO<SpiritBeasts>.Updated(spiritBeast);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<SpiritBeasts>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<SpiritBeasts>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Avatars>> InsertOrUpdateUserAvatarAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Avatars>> InsertOrUpdateUserAvatarAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -6728,7 +6728,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Avatars>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Avatars>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -6771,14 +6771,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Avatars>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Avatars>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Avatars>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Avatars>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -6808,7 +6808,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Avatars>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Avatars>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -6848,7 +6848,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (avatar == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Avatars>.Failure(MessageConstants.AVATARS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Avatars>.Failure(MessageConstants.AVATARS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_avatars (Cộng dồn số lượng)
@@ -6928,21 +6928,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Avatars>.Inserted(avatar);
+                return DatabaseResponseResultDTO<Avatars>.Inserted(avatar);
             }
             else
             {
-                return InsertOrUpdateResult<Avatars>.Updated(avatar);
+                return DatabaseResponseResultDTO<Avatars>.Updated(avatar);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Avatars>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Avatars>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<SpiritCards>> InsertOrUpdateUserSpiritCardAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<SpiritCards>> InsertOrUpdateUserSpiritCardAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -6958,7 +6958,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritCards>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<SpiritCards>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -7001,14 +7001,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritCards>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<SpiritCards>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritCards>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<SpiritCards>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -7038,7 +7038,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritCards>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<SpiritCards>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -7078,7 +7078,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (spiritCard == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<SpiritCards>.Failure(MessageConstants.SPIRIT_CARDS_NOT_FOUND);
+                return DatabaseResponseResultDTO<SpiritCards>.Failure(MessageConstants.SPIRIT_CARDS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_spirit_cards (Cộng dồn số lượng)
@@ -7158,21 +7158,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<SpiritCards>.Inserted(spiritCard);
+                return DatabaseResponseResultDTO<SpiritCards>.Inserted(spiritCard);
             }
             else
             {
-                return InsertOrUpdateResult<SpiritCards>.Updated(spiritCard);
+                return DatabaseResponseResultDTO<SpiritCards>.Updated(spiritCard);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<SpiritCards>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<SpiritCards>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Artifacts>> InsertOrUpdateUserArtifactAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Artifacts>> InsertOrUpdateUserArtifactAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -7188,7 +7188,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artifacts>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Artifacts>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -7231,14 +7231,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artifacts>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Artifacts>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artifacts>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Artifacts>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -7268,7 +7268,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artifacts>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Artifacts>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -7308,7 +7308,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (artifact == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Artifacts>.Failure(MessageConstants.ARTIFACTS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Artifacts>.Failure(MessageConstants.ARTIFACTS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_artifacts (Cộng dồn số lượng)
@@ -7388,21 +7388,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Artifacts>.Inserted(artifact);
+                return DatabaseResponseResultDTO<Artifacts>.Inserted(artifact);
             }
             else
             {
-                return InsertOrUpdateResult<Artifacts>.Updated(artifact);
+                return DatabaseResponseResultDTO<Artifacts>.Updated(artifact);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Artifacts>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Artifacts>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Architectures>> InsertOrUpdateUserArchitectureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Architectures>> InsertOrUpdateUserArchitectureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -7418,7 +7418,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Architectures>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Architectures>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -7461,14 +7461,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Architectures>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Architectures>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Architectures>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Architectures>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -7498,7 +7498,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Architectures>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Architectures>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -7538,7 +7538,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (architecture == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Architectures>.Failure(MessageConstants.ARCHITECTURES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Architectures>.Failure(MessageConstants.ARCHITECTURES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_architectures (Cộng dồn số lượng)
@@ -7618,21 +7618,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Architectures>.Inserted(architecture);
+                return DatabaseResponseResultDTO<Architectures>.Inserted(architecture);
             }
             else
             {
-                return InsertOrUpdateResult<Architectures>.Updated(architecture);
+                return DatabaseResponseResultDTO<Architectures>.Updated(architecture);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Architectures>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Architectures>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Technologies>> InsertOrUpdateUserTechnologyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Technologies>> InsertOrUpdateUserTechnologyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -7648,7 +7648,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Technologies>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Technologies>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -7691,14 +7691,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Technologies>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Technologies>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Technologies>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Technologies>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -7728,7 +7728,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Technologies>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Technologies>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -7768,7 +7768,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (technology == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Technologies>.Failure(MessageConstants.TECHNOLOGIES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Technologies>.Failure(MessageConstants.TECHNOLOGIES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_technologies (Cộng dồn số lượng)
@@ -7848,21 +7848,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Technologies>.Inserted(technology);
+                return DatabaseResponseResultDTO<Technologies>.Inserted(technology);
             }
             else
             {
-                return InsertOrUpdateResult<Technologies>.Updated(technology);
+                return DatabaseResponseResultDTO<Technologies>.Updated(technology);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Technologies>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Technologies>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Vehicles>> InsertOrUpdateUserVehicleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Vehicles>> InsertOrUpdateUserVehicleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -7878,7 +7878,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Vehicles>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Vehicles>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -7921,14 +7921,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Vehicles>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Vehicles>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Vehicles>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Vehicles>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -7958,7 +7958,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Vehicles>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Vehicles>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -7998,7 +7998,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (vehicle == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Vehicles>.Failure(MessageConstants.VEHICLES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Vehicles>.Failure(MessageConstants.VEHICLES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_vehicles (Cộng dồn số lượng)
@@ -8078,21 +8078,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Vehicles>.Inserted(vehicle);
+                return DatabaseResponseResultDTO<Vehicles>.Inserted(vehicle);
             }
             else
             {
-                return InsertOrUpdateResult<Vehicles>.Updated(vehicle);
+                return DatabaseResponseResultDTO<Vehicles>.Updated(vehicle);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Vehicles>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Vehicles>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Cores>> InsertOrUpdateUserCoreAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Cores>> InsertOrUpdateUserCoreAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -8108,7 +8108,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Cores>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Cores>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -8151,14 +8151,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Cores>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Cores>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Cores>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Cores>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -8188,7 +8188,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Cores>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Cores>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -8228,7 +8228,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (core == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Cores>.Failure(MessageConstants.CORES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Cores>.Failure(MessageConstants.CORES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_cores (Cộng dồn số lượng)
@@ -8308,21 +8308,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Cores>.Inserted(core);
+                return DatabaseResponseResultDTO<Cores>.Inserted(core);
             }
             else
             {
-                return InsertOrUpdateResult<Cores>.Updated(core);
+                return DatabaseResponseResultDTO<Cores>.Updated(core);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Cores>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Cores>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Weapons>> InsertOrUpdateUserWeaponAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Weapons>> InsertOrUpdateUserWeaponAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -8338,7 +8338,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Weapons>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Weapons>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -8381,14 +8381,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Weapons>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Weapons>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Weapons>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Weapons>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -8418,7 +8418,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Weapons>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Weapons>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -8458,7 +8458,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (weapon == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Weapons>.Failure(MessageConstants.WEAPONS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Weapons>.Failure(MessageConstants.WEAPONS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_weapons (Cộng dồn số lượng)
@@ -8538,21 +8538,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Weapons>.Inserted(weapon);
+                return DatabaseResponseResultDTO<Weapons>.Inserted(weapon);
             }
             else
             {
-                return InsertOrUpdateResult<Weapons>.Updated(weapon);
+                return DatabaseResponseResultDTO<Weapons>.Updated(weapon);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Weapons>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Weapons>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Robots>> InsertOrUpdateUserRobotAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Robots>> InsertOrUpdateUserRobotAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -8568,7 +8568,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Robots>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Robots>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -8611,14 +8611,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Robots>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Robots>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Robots>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Robots>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -8648,7 +8648,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Robots>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Robots>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -8688,7 +8688,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (robot == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Robots>.Failure(MessageConstants.ROBOTS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Robots>.Failure(MessageConstants.ROBOTS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_robots (Cộng dồn số lượng)
@@ -8768,21 +8768,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Robots>.Inserted(robot);
+                return DatabaseResponseResultDTO<Robots>.Inserted(robot);
             }
             else
             {
-                return InsertOrUpdateResult<Robots>.Updated(robot);
+                return DatabaseResponseResultDTO<Robots>.Updated(robot);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Robots>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Robots>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Badges>> InsertOrUpdateUserBadgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Badges>> InsertOrUpdateUserBadgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -8798,7 +8798,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Badges>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Badges>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -8841,14 +8841,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Badges>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Badges>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Badges>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Badges>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -8878,7 +8878,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Badges>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Badges>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -8918,7 +8918,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (badge == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Badges>.Failure(MessageConstants.BADGES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Badges>.Failure(MessageConstants.BADGES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_badges (Cộng dồn số lượng)
@@ -8998,21 +8998,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Badges>.Inserted(badge);
+                return DatabaseResponseResultDTO<Badges>.Inserted(badge);
             }
             else
             {
-                return InsertOrUpdateResult<Badges>.Updated(badge);
+                return DatabaseResponseResultDTO<Badges>.Updated(badge);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Badges>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Badges>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<MechaBeasts>> InsertOrUpdateUserMechaBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<MechaBeasts>> InsertOrUpdateUserMechaBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -9028,7 +9028,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MechaBeasts>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<MechaBeasts>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -9071,14 +9071,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MechaBeasts>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<MechaBeasts>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MechaBeasts>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<MechaBeasts>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -9108,7 +9108,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MechaBeasts>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<MechaBeasts>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -9148,7 +9148,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (mechaBeast == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<MechaBeasts>.Failure(MessageConstants.MECHA_BEASTS_NOT_FOUND);
+                return DatabaseResponseResultDTO<MechaBeasts>.Failure(MessageConstants.MECHA_BEASTS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_mecha_beasts (Cộng dồn số lượng)
@@ -9228,21 +9228,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<MechaBeasts>.Inserted(mechaBeast);
+                return DatabaseResponseResultDTO<MechaBeasts>.Inserted(mechaBeast);
             }
             else
             {
-                return InsertOrUpdateResult<MechaBeasts>.Updated(mechaBeast);
+                return DatabaseResponseResultDTO<MechaBeasts>.Updated(mechaBeast);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<MechaBeasts>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<MechaBeasts>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Runes>> InsertOrUpdateUserRuneAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Runes>> InsertOrUpdateUserRuneAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -9258,7 +9258,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Runes>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Runes>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -9301,14 +9301,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Runes>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Runes>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Runes>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Runes>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -9338,7 +9338,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Runes>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Runes>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -9378,7 +9378,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (rune == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Runes>.Failure(MessageConstants.RUNES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Runes>.Failure(MessageConstants.RUNES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_runes (Cộng dồn số lượng)
@@ -9458,21 +9458,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Runes>.Inserted(rune);
+                return DatabaseResponseResultDTO<Runes>.Inserted(rune);
             }
             else
             {
-                return InsertOrUpdateResult<Runes>.Updated(rune);
+                return DatabaseResponseResultDTO<Runes>.Updated(rune);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Runes>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Runes>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Furnitures>> InsertOrUpdateUserFurnitureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Furnitures>> InsertOrUpdateUserFurnitureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -9488,7 +9488,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Furnitures>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Furnitures>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -9531,14 +9531,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Furnitures>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Furnitures>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Furnitures>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Furnitures>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -9568,7 +9568,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Furnitures>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Furnitures>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -9608,7 +9608,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (furniture == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Furnitures>.Failure(MessageConstants.FURNITURES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Furnitures>.Failure(MessageConstants.FURNITURES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_furnitures (Cộng dồn số lượng)
@@ -9688,21 +9688,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Furnitures>.Inserted(furniture);
+                return DatabaseResponseResultDTO<Furnitures>.Inserted(furniture);
             }
             else
             {
-                return InsertOrUpdateResult<Furnitures>.Updated(furniture);
+                return DatabaseResponseResultDTO<Furnitures>.Updated(furniture);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Furnitures>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Furnitures>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Foods>> InsertOrUpdateUserFoodAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Foods>> InsertOrUpdateUserFoodAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -9718,7 +9718,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Foods>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Foods>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -9761,14 +9761,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Foods>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Foods>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Foods>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Foods>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -9798,7 +9798,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Foods>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Foods>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -9838,7 +9838,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (food == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Foods>.Failure(MessageConstants.FOODS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Foods>.Failure(MessageConstants.FOODS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_foods (Cộng dồn số lượng)
@@ -9918,21 +9918,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Foods>.Inserted(food);
+                return DatabaseResponseResultDTO<Foods>.Inserted(food);
             }
             else
             {
-                return InsertOrUpdateResult<Foods>.Updated(food);
+                return DatabaseResponseResultDTO<Foods>.Updated(food);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Foods>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Foods>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Beverages>> InsertOrUpdateUserBeverageAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Beverages>> InsertOrUpdateUserBeverageAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -9948,7 +9948,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Beverages>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Beverages>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -9991,14 +9991,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Beverages>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Beverages>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Beverages>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Beverages>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -10028,7 +10028,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Beverages>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Beverages>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -10068,7 +10068,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (beverage == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Beverages>.Failure(MessageConstants.BEVERAGES_NOT_FOUND);
+                return DatabaseResponseResultDTO<Beverages>.Failure(MessageConstants.BEVERAGES_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_beverages (Cộng dồn số lượng)
@@ -10148,21 +10148,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Beverages>.Inserted(beverage);
+                return DatabaseResponseResultDTO<Beverages>.Inserted(beverage);
             }
             else
             {
-                return InsertOrUpdateResult<Beverages>.Updated(beverage);
+                return DatabaseResponseResultDTO<Beverages>.Updated(beverage);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Beverages>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Beverages>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Buildings>> InsertOrUpdateUserBuildingAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Buildings>> InsertOrUpdateUserBuildingAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -10178,7 +10178,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Buildings>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Buildings>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -10221,14 +10221,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Buildings>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Buildings>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Buildings>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Buildings>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -10258,7 +10258,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Buildings>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Buildings>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -10298,7 +10298,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (building == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Buildings>.Failure(MessageConstants.BUILDINGS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Buildings>.Failure(MessageConstants.BUILDINGS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_buildings (Cộng dồn số lượng)
@@ -10378,21 +10378,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Buildings>.Inserted(building);
+                return DatabaseResponseResultDTO<Buildings>.Inserted(building);
             }
             else
             {
-                return InsertOrUpdateResult<Buildings>.Updated(building);
+                return DatabaseResponseResultDTO<Buildings>.Updated(building);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Buildings>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Buildings>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Plants>> InsertOrUpdateUserPlantAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Plants>> InsertOrUpdateUserPlantAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -10408,7 +10408,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Plants>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Plants>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -10451,14 +10451,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Plants>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Plants>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Plants>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Plants>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -10488,7 +10488,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Plants>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Plants>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -10528,7 +10528,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (plant == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Plants>.Failure(MessageConstants.PLANTS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Plants>.Failure(MessageConstants.PLANTS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_plants (Cộng dồn số lượng)
@@ -10608,21 +10608,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Plants>.Inserted(plant);
+                return DatabaseResponseResultDTO<Plants>.Inserted(plant);
             }
             else
             {
-                return InsertOrUpdateResult<Plants>.Updated(plant);
+                return DatabaseResponseResultDTO<Plants>.Updated(plant);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Plants>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Plants>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Fashions>> InsertOrUpdateUserFashionAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Fashions>> InsertOrUpdateUserFashionAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -10638,7 +10638,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Fashions>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Fashions>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -10681,14 +10681,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Fashions>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Fashions>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Fashions>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Fashions>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -10718,7 +10718,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Fashions>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Fashions>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -10758,7 +10758,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (fashion == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Fashions>.Failure(MessageConstants.FASHIONS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Fashions>.Failure(MessageConstants.FASHIONS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_fashions (Cộng dồn số lượng)
@@ -10838,21 +10838,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Fashions>.Inserted(fashion);
+                return DatabaseResponseResultDTO<Fashions>.Inserted(fashion);
             }
             else
             {
-                return InsertOrUpdateResult<Fashions>.Updated(fashion);
+                return DatabaseResponseResultDTO<Fashions>.Updated(fashion);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Fashions>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Fashions>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Emojis>> InsertOrUpdateUserEmojiAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Emojis>> InsertOrUpdateUserEmojiAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -10868,7 +10868,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Emojis>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Emojis>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -10911,14 +10911,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Emojis>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Emojis>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Emojis>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Emojis>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -10948,7 +10948,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Emojis>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Emojis>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -10988,7 +10988,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (emoji == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Emojis>.Failure(MessageConstants.EMOJIS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Emojis>.Failure(MessageConstants.EMOJIS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_emojis (Cộng dồn số lượng)
@@ -11068,21 +11068,21 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Emojis>.Inserted(emoji);
+                return DatabaseResponseResultDTO<Emojis>.Inserted(emoji);
             }
             else
             {
-                return InsertOrUpdateResult<Emojis>.Updated(emoji);
+                return DatabaseResponseResultDTO<Emojis>.Updated(emoji);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Emojis>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Emojis>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Outfits>> InsertOrUpdateUserOutfitAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<Outfits>> InsertOrUpdateUserOutfitAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         await using MySqlConnection connection = new MySqlConnection(connectionString);
@@ -11098,7 +11098,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!userCheckResult.IsSuccess)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Outfits>.Failure(userCheckResult.Message);
+                return DatabaseResponseResultDTO<Outfits>.Failure(userCheckResult.Message);
             }
 
             // 2. Kiểm tra Shop và Vật phẩm trong Shop (Shop_ID, ObjectId, Active = true, Deleted = false)
@@ -11141,14 +11141,14 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!shopItemExists)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Outfits>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
+                return DatabaseResponseResultDTO<Outfits>.Failure(MessageConstants.ITEM_NOT_FOUND_OR_INACTIVE);
             }
 
             // Kiểm tra giới hạn mua của người dùng
             if (buyLimit > 0 && (totalPurchased + purchaseCount) > buyLimit)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Outfits>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
+                return DatabaseResponseResultDTO<Outfits>.Failure($"Đã vượt quá giới hạn mua ({totalPurchased}/{buyLimit}).");
             }
 
             // 3. Kiểm tra số dư tiền tệ của User (Dùng FOR UPDATE để khóa ví tiền)
@@ -11178,7 +11178,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (!hasCurrencyRecord || userBalance < totalCost)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Outfits>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
+                return DatabaseResponseResultDTO<Outfits>.Failure(MessageConstants.INSUFFICIENT_BALANCE);
             }
 
             // 4. Trừ tiền của User
@@ -11218,7 +11218,7 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
             if (outfit == null)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<Outfits>.Failure(MessageConstants.OUTFITS_NOT_FOUND);
+                return DatabaseResponseResultDTO<Outfits>.Failure(MessageConstants.OUTFITS_NOT_FOUND);
             }
 
             // 6. UPSERT vào bảng user_outfits (Cộng dồn số lượng)
@@ -11298,18 +11298,18 @@ public class UserShopPurchaseRepository : IUserShopPurchaseRepository
 
             if (isInserted)
             {
-                return InsertOrUpdateResult<Outfits>.Inserted(outfit);
+                return DatabaseResponseResultDTO<Outfits>.Inserted(outfit);
             }
             else
             {
-                return InsertOrUpdateResult<Outfits>.Updated(outfit);
+                return DatabaseResponseResultDTO<Outfits>.Updated(outfit);
             }
         }
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError("Database Transaction Error: " + ex.Message);
-            return InsertOrUpdateResult<Outfits>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Outfits>.Failure(ex.Message);
         }
     }
 }

@@ -9,8 +9,8 @@ public interface ISpiritCardsService
     Task<List<SpiritCards>> GetSpiritCardsSimpleAsync();
     Task<List<SpiritCards>> GetSpiritCardsWithoutLimitAsync();
     Task<int> GetSpiritCardsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertSpiritCardAsync(SpiritCardCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateSpiritCardAsync(SpiritCardUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertSpiritCardAsync(SpiritCardCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateSpiritCardAsync(SpiritCardUpdateDTO dto);
     Task<bool> IsSpiritCardDeletedOrInactiveAsync(string id);
     Task<List<SpiritCards>> GetSpiritCardsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetSpiritCardsWithPriceCountAsync(string type);

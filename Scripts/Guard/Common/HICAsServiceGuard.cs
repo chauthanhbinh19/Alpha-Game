@@ -22,7 +22,7 @@ public sealed class HICAsServiceGuard : IHICAsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertHICAAsync(HICACreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertHICAAsync(HICACreateDTO dto)
     {
         return _guard.RunAsync(
             "hicas.create.insertHICAAsync",
@@ -31,7 +31,7 @@ public sealed class HICAsServiceGuard : IHICAsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateHICAAsync(HICAUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateHICAAsync(HICAUpdateDTO dto)
     {
         return _guard.RunAsync(
             "hicas.update.updateHICAAsync",

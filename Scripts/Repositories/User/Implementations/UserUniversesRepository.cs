@@ -109,12 +109,12 @@ public class UserUniversesRepository : IUserUniversesRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserUniverses>> InsertOrUpdateUserUniversesAsync(string userId, UserUniverses userUniverse, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserUniverses>> InsertOrUpdateUserUniversesAsync(string userId, UserUniverses userUniverse, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userUniverse == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserUniverses>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserUniverses>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserUniversesRepository : IUserUniversesRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserUniverses>.Failure(
+                            return DatabaseResponseResultDTO<UserUniverses>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserUniversesRepository : IUserUniversesRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserUniverses>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserUniverses>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserUniversesRepository : IUserUniversesRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserUniverses>.Failure("Thất bại: Universe không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserUniverses>.Failure("Thất bại: Universe không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserUniverses>.Inserted(userUniverse);
+                return DatabaseResponseResultDTO<UserUniverses>.Inserted(userUniverse);
             }
             else
             {
-                return InsertOrUpdateResult<UserUniverses>.Updated(userUniverse);
+                return DatabaseResponseResultDTO<UserUniverses>.Updated(userUniverse);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserUniversesAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserUniverses>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserUniverses>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserUniversesAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserUniverses>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserUniverses>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserUniverses> GetSumUserUniversesAsync(string userId)

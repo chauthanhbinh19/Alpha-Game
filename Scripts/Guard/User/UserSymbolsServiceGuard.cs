@@ -34,7 +34,7 @@ public sealed class UserSymbolsServiceGuard : IUserSymbolsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSymbolAsync(string userId, Symbols symbol)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSymbolAsync(string userId, Symbols symbol)
     {
         return _guard.RunForUserAsync(
             "user_symbols.create.insertOrUpdateUserSymbolAsync",
@@ -44,7 +44,7 @@ public sealed class UserSymbolsServiceGuard : IUserSymbolsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSymbolsBatchAsync(string userId, List<Symbols> symbols)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSymbolsBatchAsync(string userId, List<Symbols> symbols)
     {
         return _guard.RunForUserAsync(
             "user_symbols.create.insertOrUpdateUserSymbolsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserSymbolsServiceGuard : IUserSymbolsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSymbolLevelAsync(string userId, Symbols symbol, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSymbolLevelAsync(string userId, Symbols symbol, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_symbols.update.updateUserSymbolLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserSymbolsServiceGuard : IUserSymbolsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSymbolStarAsync(string userId, Symbols symbol)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSymbolStarAsync(string userId, Symbols symbol)
     {
         return _guard.RunForUserAsync(
             "user_symbols.update.updateUserSymbolStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserSymbolsServiceGuard : IUserSymbolsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSymbolQuantityAsync(string userId, Symbols symbol, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSymbolQuantityAsync(string userId, Symbols symbol, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_symbols.update.updateUserSymbolQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserSymbolsServiceGuard : IUserSymbolsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSymbolAffinityAsync(string userId, Symbols symbol, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSymbolAffinityAsync(string userId, Symbols symbol, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_symbols.update.updateUserSymbolAffinityAsync",

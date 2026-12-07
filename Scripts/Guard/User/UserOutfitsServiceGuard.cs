@@ -34,7 +34,7 @@ public sealed class UserOutfitsServiceGuard : IUserOutfitsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserOutfitAsync(string userId, Outfits outfit)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserOutfitAsync(string userId, Outfits outfit)
     {
         return _guard.RunForUserAsync(
             "user_outfits.create.insertOrUpdateUserOutfitAsync",
@@ -44,7 +44,7 @@ public sealed class UserOutfitsServiceGuard : IUserOutfitsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserOutfitsBatchAsync(string userId, List<Outfits> outfits)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserOutfitsBatchAsync(string userId, List<Outfits> outfits)
     {
         return _guard.RunForUserAsync(
             "user_outfits.create.insertOrUpdateUserOutfitsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserOutfitsServiceGuard : IUserOutfitsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserOutfitLevelAsync(string userId, Outfits outfit, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserOutfitLevelAsync(string userId, Outfits outfit, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_outfits.update.updateUserOutfitLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserOutfitsServiceGuard : IUserOutfitsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserOutfitStarAsync(string userId, Outfits outfit)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserOutfitStarAsync(string userId, Outfits outfit)
     {
         return _guard.RunForUserAsync(
             "user_outfits.update.updateUserOutfitStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserOutfitsServiceGuard : IUserOutfitsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserOutfitQuantityAsync(string userId, Outfits outfit, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserOutfitQuantityAsync(string userId, Outfits outfit, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_outfits.update.updateUserOutfitQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserOutfitsServiceGuard : IUserOutfitsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserOutfitAffinityAsync(string userId, Outfits outfit, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserOutfitAffinityAsync(string userId, Outfits outfit, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_outfits.update.updateUserOutfitAffinityAsync",

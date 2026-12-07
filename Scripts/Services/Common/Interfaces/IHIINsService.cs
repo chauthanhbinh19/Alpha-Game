@@ -3,6 +3,6 @@ using System.Threading.Tasks;
 public interface IHIINsService
 {
     Task<HIINs> GetHIINByIdAsync(string id);
-    Task<InsertOrUpdateResult<bool>> InsertHIINAsync(HIINCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateHIINAsync(HIINUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertHIINAsync(HIINCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateHIINAsync(HIINUpdateDTO dto);
 }

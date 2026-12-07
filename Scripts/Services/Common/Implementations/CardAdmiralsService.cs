@@ -35,12 +35,12 @@ public class CardAdmiralsService : ICardAdmiralsService
         return await _cardAdmiralsRepository.GetCardAdmiralsCountAsync(search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCardAdmiralAsync(CardAdmiralCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertCardAdmiralAsync(CardAdmiralCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -52,17 +52,17 @@ public class CardAdmiralsService : ICardAdmiralsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardAdmiralAsync(CardAdmiralUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCardAdmiralAsync(CardAdmiralUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -75,10 +75,10 @@ public class CardAdmiralsService : ICardAdmiralsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
     public Task<bool> IsCardAdmiralDeletedOrInactiveAsync(string id)

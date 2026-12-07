@@ -425,7 +425,7 @@ public class CardSpellsRepository : ICardSpellsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<CardSpells>> InsertCardSpellAsync(CardSpells entity)
+    public async Task<DatabaseResponseResultDTO<CardSpells>> InsertCardSpellAsync(CardSpells entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -478,18 +478,18 @@ public class CardSpellsRepository : ICardSpellsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardSpells>.Inserted(entity);
+                    return DatabaseResponseResultDTO<CardSpells>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<CardSpells>.Failure();
+                return DatabaseResponseResultDTO<CardSpells>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardSpells>.Failure($"Failed When Insert Card Spell: {ex.Message}");
+            return DatabaseResponseResultDTO<CardSpells>.Failure($"Failed When Insert Card Spell: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<CardSpells>> UpdateCardSpellAsync(CardSpells entity)
+    public async Task<DatabaseResponseResultDTO<CardSpells>> UpdateCardSpellAsync(CardSpells entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -567,15 +567,15 @@ public class CardSpellsRepository : ICardSpellsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardSpells>.Updated(entity);
+                    return DatabaseResponseResultDTO<CardSpells>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<CardSpells>.Failure();
+                return DatabaseResponseResultDTO<CardSpells>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardSpells>.Failure($"Failed When Update Card Spell: {ex.Message}");
+            return DatabaseResponseResultDTO<CardSpells>.Failure($"Failed When Update Card Spell: {ex.Message}");
         }
     }
     public async Task<bool> IsCardSpellDeletedOrInactiveAsync(string id)

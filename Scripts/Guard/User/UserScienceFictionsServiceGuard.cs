@@ -24,7 +24,7 @@ public sealed class UserScienceFictionsServiceGuard : IUserScienceFictionsServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserScienceFictionsAsync(string userId, UserScienceFictions scienceFiction, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserScienceFictionsAsync(string userId, UserScienceFictions scienceFiction, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_science_fictions.create.insertOrUpdateUserScienceFictionsAsync",

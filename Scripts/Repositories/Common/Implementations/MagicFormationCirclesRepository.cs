@@ -413,7 +413,7 @@ public class MagicFormationCirclesRepository : IMagicFormationCirclesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<MagicFormationCircles>> InsertMagicFormationCircleAsync(MagicFormationCircles entity)
+    public async Task<DatabaseResponseResultDTO<MagicFormationCircles>> InsertMagicFormationCircleAsync(MagicFormationCircles entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -474,18 +474,18 @@ public class MagicFormationCirclesRepository : IMagicFormationCirclesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<MagicFormationCircles>.Inserted(entity);
+                    return DatabaseResponseResultDTO<MagicFormationCircles>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<MagicFormationCircles>.Failure();
+                return DatabaseResponseResultDTO<MagicFormationCircles>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<MagicFormationCircles>.Failure($"Failed When Insert Magic Formation Circle: {ex.Message}");
+            return DatabaseResponseResultDTO<MagicFormationCircles>.Failure($"Failed When Insert Magic Formation Circle: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<MagicFormationCircles>> UpdateMagicFormationCircleAsync(MagicFormationCircles entity)
+    public async Task<DatabaseResponseResultDTO<MagicFormationCircles>> UpdateMagicFormationCircleAsync(MagicFormationCircles entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -574,15 +574,15 @@ public class MagicFormationCirclesRepository : IMagicFormationCirclesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<MagicFormationCircles>.Updated(entity);
+                    return DatabaseResponseResultDTO<MagicFormationCircles>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<MagicFormationCircles>.Failure();
+                return DatabaseResponseResultDTO<MagicFormationCircles>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<MagicFormationCircles>.Failure($"Failed When Update Magic Formation Circle: {ex.Message}");
+            return DatabaseResponseResultDTO<MagicFormationCircles>.Failure($"Failed When Update Magic Formation Circle: {ex.Message}");
         }
     }
     public async Task<bool> IsMagicFormationCircleDeletedOrInactiveAsync(string id)

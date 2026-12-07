@@ -109,12 +109,12 @@ public class UserArchivesRepository : IUserArchivesRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserArchives>> InsertOrUpdateUserArchivesAsync(string userId, UserArchives userArchive, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserArchives>> InsertOrUpdateUserArchivesAsync(string userId, UserArchives userArchive, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userArchive == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserArchives>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserArchives>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserArchivesRepository : IUserArchivesRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserArchives>.Failure(
+                            return DatabaseResponseResultDTO<UserArchives>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserArchivesRepository : IUserArchivesRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserArchives>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserArchives>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserArchivesRepository : IUserArchivesRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserArchives>.Failure("Thất bại: Archive không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserArchives>.Failure("Thất bại: Archive không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserArchives>.Inserted(userArchive);
+                return DatabaseResponseResultDTO<UserArchives>.Inserted(userArchive);
             }
             else
             {
-                return InsertOrUpdateResult<UserArchives>.Updated(userArchive);
+                return DatabaseResponseResultDTO<UserArchives>.Updated(userArchive);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserArchivesAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserArchives>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserArchives>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserArchivesAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserArchives>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserArchives>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserArchives> GetSumUserArchivesAsync(string userId)

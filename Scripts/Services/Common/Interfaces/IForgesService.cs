@@ -9,8 +9,8 @@ public interface IForgesService
     Task<List<Forges>> GetForgesSimpleAsync();
     Task<List<Forges>> GetForgesWithoutLimitAsync();
     Task<int> GetForgesCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertForgeAsync(ForgeCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateForgeAsync(ForgeUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertForgeAsync(ForgeCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateForgeAsync(ForgeUpdateDTO dto);
     Task<bool> IsForgeDeletedOrInactiveAsync(string id);
     Task<List<Forges>> GetForgesWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetForgesWithPriceCountAsync(string type);

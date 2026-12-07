@@ -371,7 +371,7 @@ public class CardLivesRepository : ICardLivesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<CardLives>> InsertCardLifeAsync(CardLives entity)
+    public async Task<DatabaseResponseResultDTO<CardLives>> InsertCardLifeAsync(CardLives entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -434,18 +434,18 @@ public class CardLivesRepository : ICardLivesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardLives>.Inserted(entity);
+                    return DatabaseResponseResultDTO<CardLives>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<CardLives>.Failure();
+                return DatabaseResponseResultDTO<CardLives>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardLives>.Failure($"Failed When Insert Card Life: {ex.Message}");
+            return DatabaseResponseResultDTO<CardLives>.Failure($"Failed When Insert Card Life: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<CardLives>> UpdateCardLifeAsync(CardLives entity)
+    public async Task<DatabaseResponseResultDTO<CardLives>> UpdateCardLifeAsync(CardLives entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -534,15 +534,15 @@ public class CardLivesRepository : ICardLivesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardLives>.Updated(entity);
+                    return DatabaseResponseResultDTO<CardLives>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<CardLives>.Failure();
+                return DatabaseResponseResultDTO<CardLives>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardLives>.Failure($"Failed When Update Card Life: {ex.Message}");
+            return DatabaseResponseResultDTO<CardLives>.Failure($"Failed When Update Card Life: {ex.Message}");
         }
     }
     public async Task<bool> IsCardLifeDeletedOrInactiveAsync(string id)

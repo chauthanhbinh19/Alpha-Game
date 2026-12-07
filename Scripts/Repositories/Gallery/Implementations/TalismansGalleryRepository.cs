@@ -224,7 +224,7 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Talismans>> InsertTalismanGalleryAsync(string userId, string id, Talismans talisman)
+    public async Task<DatabaseResponseResultDTO<Talismans>> InsertTalismanGalleryAsync(string userId, string id, Talismans talisman)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(talisman.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Talismans>
+                return new DatabaseResponseResultDTO<Talismans>
                 {
                     Data = talisman,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Talismans>.Inserted(talisman);
+            return DatabaseResponseResultDTO<Talismans>.Inserted(talisman);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Talismans>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Talismans>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Talismans>>> InsertBatchTalismansGalleryAsync(string userId, List<Talismans> talismans)
+    public async Task<DatabaseResponseResultDTO<List<Talismans>>> InsertBatchTalismansGalleryAsync(string userId, List<Talismans> talismans)
     {
         if (talismans == null || talismans.Count == 0)
         {
-            return InsertOrUpdateResult<List<Talismans>>.Inserted(new List<Talismans>());
+            return DatabaseResponseResultDTO<List<Talismans>>.Inserted(new List<Talismans>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Talismans>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Talismans>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Talismans>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Talismans>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusTalismanGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusTalismanGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusTalismanGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusTalismansGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusTalismansGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusTalismansGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarTalismanGalleryAsync(string userId, string talismanId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarTalismanGalleryAsync(string userId, string talismanId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarTalismanGalleryAsync(string userId, string talismanId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarTalismanGalleryAsync(string userId, string talismanId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string TalismanId, double CurrentStar)>>> UpdateBatchCurrentStarTalismansGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string TalismanId, double CurrentStar)>>> UpdateBatchCurrentStarTalismansGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string TalismanId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string TalismanId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string TalismanId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string TalismanId, double CurrentStar)>>
             {
                 Data = new List<(string TalismanId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string TalismanId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string TalismanId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Talismans> GetTalismanCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateTalismanGalleryPowerAsync(string userId, string Id, Talismans talisman)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTalismanGalleryPowerAsync(string userId, string Id, Talismans talisman)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class TalismansGalleryRepository : ITalismansGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

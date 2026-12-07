@@ -51,7 +51,7 @@ public sealed class AchievementsServiceGuard : IAchievementsService
             () => _inner.GetAchievementsCountAsync(search, rare));
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertAchievementAsync(AchievementCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertAchievementAsync(AchievementCreateDTO dto)
     {
         return _guard.RunAsync(
             "achievements.create",
@@ -60,7 +60,7 @@ public sealed class AchievementsServiceGuard : IAchievementsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateAchievementAsync(AchievementUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateAchievementAsync(AchievementUpdateDTO dto)
     {
         return _guard.RunAsync(
             "achievements.update",

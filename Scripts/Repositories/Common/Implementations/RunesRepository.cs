@@ -349,7 +349,7 @@ public class RunesRepository : IRunesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Runes>> InsertRuneAsync(Runes entity)
+    public async Task<DatabaseResponseResultDTO<Runes>> InsertRuneAsync(Runes entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -410,18 +410,18 @@ public class RunesRepository : IRunesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Runes>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Runes>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Runes>.Failure();
+                return DatabaseResponseResultDTO<Runes>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Runes>.Failure($"Failed When Insert Rune: {ex.Message}");
+            return DatabaseResponseResultDTO<Runes>.Failure($"Failed When Insert Rune: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Runes>> UpdateRuneAsync(Runes entity)
+    public async Task<DatabaseResponseResultDTO<Runes>> UpdateRuneAsync(Runes entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -509,15 +509,15 @@ public class RunesRepository : IRunesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Runes>.Updated(entity);
+                    return DatabaseResponseResultDTO<Runes>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Runes>.Failure();
+                return DatabaseResponseResultDTO<Runes>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Runes>.Failure($"Failed When Update Rune: {ex.Message}");
+            return DatabaseResponseResultDTO<Runes>.Failure($"Failed When Update Rune: {ex.Message}");
         }
     }
     public async Task<bool> IsRuneDeletedOrInactiveAsync(string id)

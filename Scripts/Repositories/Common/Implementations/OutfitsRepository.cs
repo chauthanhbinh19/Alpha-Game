@@ -401,7 +401,7 @@ public class OutfitsRepository : IOutfitsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Outfits>> InsertOutfitAsync(Outfits entity)
+    public async Task<DatabaseResponseResultDTO<Outfits>> InsertOutfitAsync(Outfits entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -462,18 +462,18 @@ public class OutfitsRepository : IOutfitsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Outfits>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Outfits>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Outfits>.Failure();
+                return DatabaseResponseResultDTO<Outfits>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Outfits>.Failure($"Failed When Insert Outfit: {ex.Message}");
+            return DatabaseResponseResultDTO<Outfits>.Failure($"Failed When Insert Outfit: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Outfits>> UpdateOutfitAsync(Outfits entity)
+    public async Task<DatabaseResponseResultDTO<Outfits>> UpdateOutfitAsync(Outfits entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -562,15 +562,15 @@ public class OutfitsRepository : IOutfitsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Outfits>.Updated(entity);
+                    return DatabaseResponseResultDTO<Outfits>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Outfits>.Failure();
+                return DatabaseResponseResultDTO<Outfits>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Outfits>.Failure($"Failed When Update Outfit: {ex.Message}");
+            return DatabaseResponseResultDTO<Outfits>.Failure($"Failed When Update Outfit: {ex.Message}");
         }
     }
     public async Task<bool> IsOutfitDeletedOrInactiveAsync(string id)

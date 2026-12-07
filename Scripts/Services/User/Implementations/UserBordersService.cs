@@ -38,7 +38,7 @@ public class UserBordersService : IUserBordersService
         return await _userBordersRepository.GetUserBordersCountAsync(userId, search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertUserBorderByIdAsync(string borderId, string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertUserBorderByIdAsync(string borderId, string userId)
     {
         // IBordersRepository _repository = new BordersRepository();
         // BordersService _service = new BordersService(_repository);
@@ -46,7 +46,7 @@ public class UserBordersService : IUserBordersService
         var checkBorderResult = await _bordersService.IsBorderDeletedOrInactiveAsync(borderId);
         if (checkBorderResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -61,7 +61,7 @@ public class UserBordersService : IUserBordersService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -72,7 +72,7 @@ public class UserBordersService : IUserBordersService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -83,21 +83,21 @@ public class UserBordersService : IUserBordersService
 
         await _bordersGalleryService.InsertBorderGalleryAsync(userId, border.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBorderAsync(string userId, Borders border)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBorderAsync(string userId, Borders border)
     {
         var checkBorderResult = await _bordersService.IsBorderDeletedOrInactiveAsync(border.Id);
         if (checkBorderResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -110,7 +110,7 @@ public class UserBordersService : IUserBordersService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -121,7 +121,7 @@ public class UserBordersService : IUserBordersService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -132,22 +132,22 @@ public class UserBordersService : IUserBordersService
 
         await _bordersGalleryService.InsertBorderGalleryAsync(userId, border.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBordersBatchAsync(string userId, List<Borders> borders)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBordersBatchAsync(string userId, List<Borders> borders)
     {
         var insertOrUpdateResult = await _userBordersRepository.InsertOrUpdateUserBordersBatchAsync(userId, borders);
 
         if (insertOrUpdateResult?.Data == null || !insertOrUpdateResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -164,32 +164,20 @@ public class UserBordersService : IUserBordersService
             await _bordersGalleryService.InsertBatchBordersGalleryAsync(userId, newlyInsertedCards);
         }
 
-        return insertOrUpdateResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = insertOrUpdateResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return insertOrUpdateResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBorderLevelAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBorderLevelAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (border == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Border is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Border is required.");
         }
 
         var checkResult = await _bordersService.IsBorderDeletedOrInactiveAsync(border.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -205,7 +193,7 @@ public class UserBordersService : IUserBordersService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -214,21 +202,21 @@ public class UserBordersService : IUserBordersService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBorderStarAsync(string userId, Borders border)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBorderStarAsync(string userId, Borders border)
     {
         var checkBorderResult = await _bordersService.IsBorderDeletedOrInactiveAsync(border.Id);
         if (checkBorderResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -241,7 +229,7 @@ public class UserBordersService : IUserBordersService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -252,33 +240,33 @@ public class UserBordersService : IUserBordersService
 
         await _bordersGalleryService.UpdateTempStarBorderGalleryAsync(userId, border.Id, border.Star);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBorderQuantityAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBorderQuantityAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userBordersRepository.UpdateUserBorderQuantityAsync(userId, border, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserBorderAffinityAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserBorderAffinityAsync(string userId, Borders border, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (border == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Border is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Border is required.");
         }
 
         var checkResult = await _bordersService.IsBorderDeletedOrInactiveAsync(border.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -294,7 +282,7 @@ public class UserBordersService : IUserBordersService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -303,11 +291,11 @@ public class UserBordersService : IUserBordersService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }

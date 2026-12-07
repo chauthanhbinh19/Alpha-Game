@@ -429,7 +429,7 @@ public class CardGeneralsRepository : ICardGeneralsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<CardGenerals>> InsertCardGeneralAsync(CardGenerals entity)
+    public async Task<DatabaseResponseResultDTO<CardGenerals>> InsertCardGeneralAsync(CardGenerals entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -482,18 +482,18 @@ public class CardGeneralsRepository : ICardGeneralsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardGenerals>.Inserted(entity);
+                    return DatabaseResponseResultDTO<CardGenerals>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<CardGenerals>.Failure();
+                return DatabaseResponseResultDTO<CardGenerals>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardGenerals>.Failure($"Failed When Insert Card General: {ex.Message}");
+            return DatabaseResponseResultDTO<CardGenerals>.Failure($"Failed When Insert Card General: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<CardGenerals>> UpdateCardGeneralAsync(CardGenerals entity)
+    public async Task<DatabaseResponseResultDTO<CardGenerals>> UpdateCardGeneralAsync(CardGenerals entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -571,15 +571,15 @@ public class CardGeneralsRepository : ICardGeneralsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardGenerals>.Updated(entity);
+                    return DatabaseResponseResultDTO<CardGenerals>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<CardGenerals>.Failure();
+                return DatabaseResponseResultDTO<CardGenerals>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardGenerals>.Failure($"Failed When Update Card General: {ex.Message}");
+            return DatabaseResponseResultDTO<CardGenerals>.Failure($"Failed When Update Card General: {ex.Message}");
         }
     }
     public async Task<bool> IsCardGeneralDeletedOrInactiveAsync(string id)

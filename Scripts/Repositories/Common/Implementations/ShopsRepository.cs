@@ -93,11 +93,11 @@ public class ShopsRepository : IShopsRepository
 
         return result;
     }
-    public async Task<InsertOrUpdateResult<Shops>> InsertShopAsync(Shops shop)
+    public async Task<DatabaseResponseResultDTO<Shops>> InsertShopAsync(Shops shop)
     {
         if (shop == null)
         {
-            return InsertOrUpdateResult<Shops>.Failure("Dữ liệu shop truyền vào không được null.");
+            return DatabaseResponseResultDTO<Shops>.Failure("Dữ liệu shop truyền vào không được null.");
         }
 
         // 1. Sinh GUID nếu ShopId chưa tồn tại
@@ -175,31 +175,31 @@ public class ShopsRepository : IShopsRepository
                         await transaction.CommitAsync();
 
                         // Trả về kết quả thành công thông qua Factory Method Inserted
-                        return InsertOrUpdateResult<Shops>.Inserted(shop);
+                        return DatabaseResponseResultDTO<Shops>.Inserted(shop);
                     }
                     catch (Exception ex)
                     {
                         await transaction.RollbackAsync();
-                        return InsertOrUpdateResult<Shops>.Failure($"Lỗi Transaction: {ex.Message}");
+                        return DatabaseResponseResultDTO<Shops>.Failure($"Lỗi Transaction: {ex.Message}");
                     }
                 }
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Shops>.Failure($"Lỗi kết nối CSDL: {ex.Message}");
+            return DatabaseResponseResultDTO<Shops>.Failure($"Lỗi kết nối CSDL: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Shops>> InsertOrUpdateShopDetailsBatchAsync(Shops shop)
+    public async Task<DatabaseResponseResultDTO<Shops>> InsertOrUpdateShopDetailsBatchAsync(Shops shop)
     {
         if (shop == null || string.IsNullOrWhiteSpace(shop.ShopId))
         {
-            return InsertOrUpdateResult<Shops>.Failure("Dữ liệu shop hoặc ShopId không được để trống.");
+            return DatabaseResponseResultDTO<Shops>.Failure("Dữ liệu shop hoặc ShopId không được để trống.");
         }
 
         if (shop.ShopDetails == null || shop.ShopDetails.Count == 0)
         {
-            return InsertOrUpdateResult<Shops>.Success(shop, "Không có chi tiết shop nào để cập nhật.");
+            return DatabaseResponseResultDTO<Shops>.Success(shop, "Không có chi tiết shop nào để cập nhật.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -222,7 +222,7 @@ public class ShopsRepository : IShopsRepository
                             bool shopExists = Convert.ToInt32(await checkCmd.ExecuteScalarAsync()) > 0;
                             if (!shopExists)
                             {
-                                return InsertOrUpdateResult<Shops>.Failure($"Không tìm thấy ShopId: {shop.ShopId}");
+                                return DatabaseResponseResultDTO<Shops>.Failure($"Không tìm thấy ShopId: {shop.ShopId}");
                             }
                         }
 
@@ -332,19 +332,19 @@ public class ShopsRepository : IShopsRepository
 
                         await transaction.CommitAsync();
 
-                        return InsertOrUpdateResult<Shops>.Mixed(shop, $"Cập nhật batch {shop.ShopDetails.Count} shop_details thành công.");
+                        return DatabaseResponseResultDTO<Shops>.Mixed(shop, $"Cập nhật batch {shop.ShopDetails.Count} shop_details thành công.");
                     }
                     catch (Exception ex)
                     {
                         await transaction.RollbackAsync();
-                        return InsertOrUpdateResult<Shops>.Failure($"Lỗi Transaction Batch: {ex.Message}");
+                        return DatabaseResponseResultDTO<Shops>.Failure($"Lỗi Transaction Batch: {ex.Message}");
                     }
                 }
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Shops>.Failure($"Lỗi CSDL: {ex.Message}");
+            return DatabaseResponseResultDTO<Shops>.Failure($"Lỗi CSDL: {ex.Message}");
         }
     }
     public async Task<List<string>> GetShopCodeNamesAsync(string shopType = null)

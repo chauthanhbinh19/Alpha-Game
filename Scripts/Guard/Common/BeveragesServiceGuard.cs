@@ -59,7 +59,7 @@ public sealed class BeveragesServiceGuard : IBeveragesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBeverageAsync(BeverageCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBeverageAsync(BeverageCreateDTO dto)
     {
         return _guard.RunAsync(
             "beverages.create.insertBeverageAsync",
@@ -68,7 +68,7 @@ public sealed class BeveragesServiceGuard : IBeveragesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBeverageAsync(BeverageUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBeverageAsync(BeverageUpdateDTO dto)
     {
         return _guard.RunAsync(
             "beverages.update.updateBeverageAsync",

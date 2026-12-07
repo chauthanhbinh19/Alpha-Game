@@ -22,7 +22,7 @@ public sealed class HIENsServiceGuard : IHIENsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertHIENAsync(HIENCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertHIENAsync(HIENCreateDTO dto)
     {
         return _guard.RunAsync(
             "hiens.create.insertHIENAsync",
@@ -31,7 +31,7 @@ public sealed class HIENsServiceGuard : IHIENsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateHIENAsync(HIENUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateHIENAsync(HIENUpdateDTO dto)
     {
         return _guard.RunAsync(
             "hiens.update.updateHIENAsync",

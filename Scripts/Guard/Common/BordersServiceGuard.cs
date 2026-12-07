@@ -59,7 +59,7 @@ public sealed class BordersServiceGuard : IBordersService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBorderAsync(BorderCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBorderAsync(BorderCreateDTO dto)
     {
         return _guard.RunAsync(
             "borders.create.insertBorderAsync",
@@ -68,7 +68,7 @@ public sealed class BordersServiceGuard : IBordersService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBorderAsync(BorderUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBorderAsync(BorderUpdateDTO dto)
     {
         return _guard.RunAsync(
             "borders.update.updateBorderAsync",

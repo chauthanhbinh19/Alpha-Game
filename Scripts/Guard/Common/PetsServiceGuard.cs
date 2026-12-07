@@ -68,7 +68,7 @@ public sealed class PetsServiceGuard : IPetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertPetAsync(PetCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertPetAsync(PetCreateDTO dto)
     {
         return _guard.RunAsync(
             "pets.create.insertPetAsync",
@@ -77,7 +77,7 @@ public sealed class PetsServiceGuard : IPetsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdatePetAsync(PetUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdatePetAsync(PetUpdateDTO dto)
     {
         return _guard.RunAsync(
             "pets.update.updatePetAsync",

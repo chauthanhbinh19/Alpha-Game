@@ -8,8 +8,8 @@ public interface IPlantsRepository
     Task<List<Plants>> GetPlantsSimpleAsync();
     Task<List<Plants>> GetPlantsWithoutLimitAsync();
     Task<int> GetPlantsCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<Plants>> InsertPlantAsync(Plants entity);
-    Task<InsertOrUpdateResult<Plants>> UpdatePlantAsync(Plants entity);
+    Task<DatabaseResponseResultDTO<Plants>> InsertPlantAsync(Plants entity);
+    Task<DatabaseResponseResultDTO<Plants>> UpdatePlantAsync(Plants entity);
     Task<bool> IsPlantDeletedOrInactiveAsync(string id);
     Task<List<Plants>> GetPlantsWithPriceAsync(int pageSize, int offset);
     Task<int> GetPlantsWithPriceCountAsync();

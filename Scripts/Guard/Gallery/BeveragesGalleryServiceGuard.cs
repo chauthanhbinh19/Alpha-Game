@@ -33,7 +33,7 @@ public sealed class BeveragesGalleryServiceGuard : IBeveragesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBeverageGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBeverageGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "beverages_gallery.create.insertBeverageGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class BeveragesGalleryServiceGuard : IBeveragesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusBeverageGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusBeverageGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "beverages_gallery.update.updateStatusBeverageGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class BeveragesGalleryServiceGuard : IBeveragesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBeveragesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBeveragesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "beverages_gallery.update.updateBatchStatusBeveragesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class BeveragesGalleryServiceGuard : IBeveragesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarBeverageGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarBeverageGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "beverages_gallery.update.updateTempStarBeverageGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class BeveragesGalleryServiceGuard : IBeveragesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarBeverageGalleryAsync(string userId, string beverageId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarBeverageGalleryAsync(string userId, string beverageId)
     {
         return _guard.RunForUserAsync(
             "beverages_gallery.update.updateCurrentStarBeverageGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class BeveragesGalleryServiceGuard : IBeveragesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarBeveragesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarBeveragesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "beverages_gallery.update.updateBatchCurrentStarBeveragesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class BeveragesGalleryServiceGuard : IBeveragesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchBeveragesGalleryAsync(string userId, List<Beverages> beverages)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchBeveragesGalleryAsync(string userId, List<Beverages> beverages)
     {
         return _guard.RunForUserAsync(
             "beverages_gallery.create.insertBatchBeveragesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class BeveragesGalleryServiceGuard : IBeveragesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBeverageGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBeverageGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "beverages_gallery.update.updateBeverageGalleryPowerAsync",

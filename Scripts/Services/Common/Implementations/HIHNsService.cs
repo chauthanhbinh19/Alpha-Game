@@ -20,12 +20,12 @@ public class HIHNsService : IHIHNsService
     {
         return await _hihnsRepository.GetHIHNByIdAsync(id);
     }
-    public async Task<InsertOrUpdateResult<bool>> InsertHIHNAsync(HIHNCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertHIHNAsync(HIHNCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -37,17 +37,17 @@ public class HIHNsService : IHIHNsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateHIHNAsync(HIHNUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateHIHNAsync(HIHNUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -60,9 +60,9 @@ public class HIHNsService : IHIHNsService
 
         if (result.Data != null && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 }

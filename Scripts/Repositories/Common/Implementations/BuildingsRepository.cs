@@ -393,7 +393,7 @@ public class BuildingsRepository : IBuildingsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Buildings>> InsertBuildingAsync(Buildings entity)
+    public async Task<DatabaseResponseResultDTO<Buildings>> InsertBuildingAsync(Buildings entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -456,18 +456,18 @@ public class BuildingsRepository : IBuildingsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Buildings>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Buildings>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Buildings>.Failure();
+                return DatabaseResponseResultDTO<Buildings>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Buildings>.Failure($"Failed When Insert Building: {ex.Message}");
+            return DatabaseResponseResultDTO<Buildings>.Failure($"Failed When Insert Building: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Buildings>> UpdateBuildingAsync(Buildings entity)
+    public async Task<DatabaseResponseResultDTO<Buildings>> UpdateBuildingAsync(Buildings entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -556,15 +556,15 @@ public class BuildingsRepository : IBuildingsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Buildings>.Updated(entity);
+                    return DatabaseResponseResultDTO<Buildings>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Buildings>.Failure();
+                return DatabaseResponseResultDTO<Buildings>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Buildings>.Failure($"Failed When Update Building: {ex.Message}");
+            return DatabaseResponseResultDTO<Buildings>.Failure($"Failed When Update Building: {ex.Message}");
         }
     }
     public async Task<bool> IsBuildingDeletedOrInactiveAsync(string id)

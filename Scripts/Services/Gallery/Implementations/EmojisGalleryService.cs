@@ -29,12 +29,12 @@ public class EmojisGalleryService : IEmojisGalleryService
         return await _emojisGalleryRepository.GetEmojisCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertEmojiGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertEmojiGalleryAsync(string userId, string Id)
     {
         var checkResult = await _emojisService.IsEmojiDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class EmojisGalleryService : IEmojisGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class EmojisGalleryService : IEmojisGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class EmojisGalleryService : IEmojisGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusEmojiGalleryAsync(string userId, string emojiId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusEmojiGalleryAsync(string userId, string emojiId)
     {
         var checkResult = await _emojisService.IsEmojiDeletedOrInactiveAsync(emojiId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class EmojisGalleryService : IEmojisGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class EmojisGalleryService : IEmojisGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class EmojisGalleryService : IEmojisGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusEmojisGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusEmojisGalleryAsync(string userId)
     {
         var updateResult = await _emojisGalleryRepository.UpdateBatchStatusEmojisGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class EmojisGalleryService : IEmojisGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class EmojisGalleryService : IEmojisGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class EmojisGalleryService : IEmojisGalleryService
         return await _emojisGalleryRepository.SumPowerEmojisGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarEmojiGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarEmojiGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _emojisService.IsEmojiDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class EmojisGalleryService : IEmojisGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class EmojisGalleryService : IEmojisGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class EmojisGalleryService : IEmojisGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarEmojiGalleryAsync(string userId, string emojiId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarEmojiGalleryAsync(string userId, string emojiId)
     {
         var checkResult = await _emojisService.IsEmojiDeletedOrInactiveAsync(emojiId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class EmojisGalleryService : IEmojisGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class EmojisGalleryService : IEmojisGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class EmojisGalleryService : IEmojisGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarEmojisGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarEmojisGalleryAsync(string userId)
     {
         var updateResult = await _emojisGalleryRepository.UpdateBatchCurrentStarEmojisGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class EmojisGalleryService : IEmojisGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class EmojisGalleryService : IEmojisGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class EmojisGalleryService : IEmojisGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchEmojisGalleryAsync(string userId, List<Emojis> emojis)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchEmojisGalleryAsync(string userId, List<Emojis> emojis)
     {
         var insertResult = await _emojisGalleryRepository.InsertBatchEmojisGalleryAsync(userId, emojis);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class EmojisGalleryService : IEmojisGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class EmojisGalleryService : IEmojisGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateEmojiGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateEmojiGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _emojisService.IsEmojiDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class EmojisGalleryService : IEmojisGalleryService
         IEmojisRepository _repository = new EmojisRepository();
         EmojisService _service = new EmojisService(_repository);
         await _emojisGalleryRepository.UpdateEmojiGalleryPowerAsync(userId, Id, await _service.GetEmojiByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

@@ -59,7 +59,7 @@ public sealed class EmojisServiceGuard : IEmojisService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertEmojiAsync(EmojiCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertEmojiAsync(EmojiCreateDTO dto)
     {
         return _guard.RunAsync(
             "emojis.create.insertEmojiAsync",
@@ -68,7 +68,7 @@ public sealed class EmojisServiceGuard : IEmojisService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateEmojiAsync(EmojiUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateEmojiAsync(EmojiUpdateDTO dto)
     {
         return _guard.RunAsync(
             "emojis.update.updateEmojiAsync",

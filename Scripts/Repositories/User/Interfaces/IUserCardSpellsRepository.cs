@@ -14,12 +14,12 @@ public interface IUserCardSpellsRepository
     Task<int> GetUserCardSpellsCountAsync(string userId, string search, string type, string rare);
     Task<int> GetUserCardSpellsTeamsPositionCountAsync(string userId, string team_id, string position);
     Task<int> GetUserCardSpellsTeamsCountAsync(string userId, string team_id);
-    Task<InsertOrUpdateResult<CardSpells>> InsertOrUpdateUserCardSpellAsync(string userId, CardSpells cardSpell);
-    Task<InsertOrUpdateResult<BatchOperationResultDTO<CardSpells>>> InsertOrUpdateUserCardSpellsBatchAsync(string userId, List<CardSpells> cardSpells);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardSpellLevelAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardSpellStarAsync(string userId, CardSpells cardSpell);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardSpellQuantityAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardSpellAffinityAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<CardSpells>> InsertOrUpdateUserCardSpellAsync(string userId, CardSpells cardSpell);
+    Task<DatabaseResponseResultDTO<BatchOperationResultDTO<CardSpells>>> InsertOrUpdateUserCardSpellsBatchAsync(string userId, List<CardSpells> cardSpells);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSpellLevelAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSpellStarAsync(string userId, CardSpells cardSpell);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSpellQuantityAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardSpellAffinityAsync(string userId, CardSpells cardSpell, List<RecipeItemDetailDTO> totalDeductions);
     Task<CardSpells> GetUserCardSpellByIdAsync(string userId, string Id);
     Task<List<string>> GetTeamIdsAsync(string userId);
     Task<BaseStats> GetTeamTotalStatsAsync(string userId);

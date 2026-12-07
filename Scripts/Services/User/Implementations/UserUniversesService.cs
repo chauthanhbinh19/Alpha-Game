@@ -21,13 +21,13 @@ public class UserUniversesService : IUserUniversesService
         return await _userUniversesRepository.GetSumUserUniversesAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserUniversesAsync(string userId, UserUniverses userUniverses, string id, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserUniversesAsync(string userId, UserUniverses userUniverses, string id, List<RecipeItemDetailDTO> totalDeductions)
     {
         var insertOrUpdateResult = await _userUniversesRepository.InsertOrUpdateUserUniversesAsync(userId, userUniverses, id, totalDeductions);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -38,7 +38,7 @@ public class UserUniversesService : IUserUniversesService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -47,7 +47,7 @@ public class UserUniversesService : IUserUniversesService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,

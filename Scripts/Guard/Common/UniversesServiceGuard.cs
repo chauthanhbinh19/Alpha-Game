@@ -22,7 +22,7 @@ public sealed class UniversesServiceGuard : IUniversesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUniverseAsync(UniverseCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUniverseAsync(UniverseCreateDTO dto)
     {
         return _guard.RunAsync(
             "universes.create.insertUniverseAsync",
@@ -31,7 +31,7 @@ public sealed class UniversesServiceGuard : IUniversesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUniverseAsync(UniverseUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUniverseAsync(UniverseUpdateDTO dto)
     {
         return _guard.RunAsync(
             "universes.update.updateUniverseAsync",

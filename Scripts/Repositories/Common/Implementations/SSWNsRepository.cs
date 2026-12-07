@@ -46,11 +46,11 @@ public class SSWNsRepository : ISSWNsRepository
 
         return sswn;
     }
-    public async Task<InsertOrUpdateResult<SSWNs>> InsertSSWNAsync(SSWNs sswn)
+    public async Task<DatabaseResponseResultDTO<SSWNs>> InsertSSWNAsync(SSWNs sswn)
     {
         if (sswn == null || string.IsNullOrEmpty(sswn.Id))
         {
-            return InsertOrUpdateResult<SSWNs>.Failure("Dữ liệu SSWN hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<SSWNs>.Failure("Dữ liệu SSWN hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class SSWNsRepository : ISSWNsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<SSWNs>.Inserted(sswn)
-                : InsertOrUpdateResult<SSWNs>.Failure("Thêm mới SSWN thất bại.");
+                ? DatabaseResponseResultDTO<SSWNs>.Inserted(sswn)
+                : DatabaseResponseResultDTO<SSWNs>.Failure("Thêm mới SSWN thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertSSWN: " + ex.Message);
-            return InsertOrUpdateResult<SSWNs>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<SSWNs>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<SSWNs>> UpdateSSWNAsync(SSWNs sswn)
+    public async Task<DatabaseResponseResultDTO<SSWNs>> UpdateSSWNAsync(SSWNs sswn)
     {
         if (sswn == null || string.IsNullOrEmpty(sswn.Id))
         {
-            return InsertOrUpdateResult<SSWNs>.Failure("Dữ liệu SSWN hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<SSWNs>.Failure("Dữ liệu SSWN hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class SSWNsRepository : ISSWNsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<SSWNs>.Updated(sswn)
-                : InsertOrUpdateResult<SSWNs>.Failure("Không tìm thấy SSWN để cập nhật.");
+                ? DatabaseResponseResultDTO<SSWNs>.Updated(sswn)
+                : DatabaseResponseResultDTO<SSWNs>.Failure("Không tìm thấy SSWN để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateSSWN: " + ex.Message);
-            return InsertOrUpdateResult<SSWNs>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<SSWNs>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

@@ -14,12 +14,12 @@ public interface IUserCardCaptainsRepository
     Task<int> GetUserCardCaptainsCountAsync(string userId, string search, string type, string rare);
     Task<int> GetUserCardCaptainsTeamsPositionCountAsync(string userId, string team_id, string position);
     Task<int> GetUserCardCaptainsTeamsCountAsync(string userId, string team_id);
-    Task<InsertOrUpdateResult<CardCaptains>> InsertOrUpdateUserCardCaptainAsync(string userId, CardCaptains cardCaptain);
-    Task<InsertOrUpdateResult<BatchOperationResultDTO<CardCaptains>>> InsertOrUpdateUserCardCaptainsBatchAsync(string userId, List<CardCaptains> cardCaptains);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardCaptainLevelAsync(string userId, CardCaptains cardCaptain, List<RecipeItemDetailDTO> totalDeductions);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardCaptainStarAsync(string userId, CardCaptains cardCaptain);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardCaptainQuantityAsync(string userId, CardCaptains cardCaptain, List<RecipeItemDetailDTO> totalDeductions);
-    Task<InsertOrUpdateResult<bool>> UpdateUserCardCaptainAffinityAsync(string userId, CardCaptains cardCaptain, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<CardCaptains>> InsertOrUpdateUserCardCaptainAsync(string userId, CardCaptains cardCaptain);
+    Task<DatabaseResponseResultDTO<BatchOperationResultDTO<CardCaptains>>> InsertOrUpdateUserCardCaptainsBatchAsync(string userId, List<CardCaptains> cardCaptains);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardCaptainLevelAsync(string userId, CardCaptains cardCaptain, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardCaptainStarAsync(string userId, CardCaptains cardCaptain);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardCaptainQuantityAsync(string userId, CardCaptains cardCaptain, List<RecipeItemDetailDTO> totalDeductions);
+    Task<DatabaseResponseResultDTO<bool>> UpdateUserCardCaptainAffinityAsync(string userId, CardCaptains cardCaptain, List<RecipeItemDetailDTO> totalDeductions);
     Task<CardCaptains> GetUserCardCaptainByIdAsync(string userId, string Id);
     Task<List<string>> GetTeamIdsAsync(string userId);
     Task<BaseStats> GetTeamTotalStatsAsync(string userId);

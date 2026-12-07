@@ -202,7 +202,7 @@ public class BordersGalleryRepository : IBordersGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Borders>> InsertBorderGalleryAsync(string userId, string id, Borders border)
+    public async Task<DatabaseResponseResultDTO<Borders>> InsertBorderGalleryAsync(string userId, string id, Borders border)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(border.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -229,7 +229,7 @@ public class BordersGalleryRepository : IBordersGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Borders>
+                return new DatabaseResponseResultDTO<Borders>
                 {
                     Data = border,
                     OperationType = DatabaseOperationType.None,
@@ -362,19 +362,19 @@ public class BordersGalleryRepository : IBordersGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Borders>.Inserted(border);
+            return DatabaseResponseResultDTO<Borders>.Inserted(border);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Borders>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Borders>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Borders>>> InsertBatchBordersGalleryAsync(string userId, List<Borders> borders)
+    public async Task<DatabaseResponseResultDTO<List<Borders>>> InsertBatchBordersGalleryAsync(string userId, List<Borders> borders)
     {
         if (borders == null || borders.Count == 0)
         {
-            return InsertOrUpdateResult<List<Borders>>.Inserted(new List<Borders>());
+            return DatabaseResponseResultDTO<List<Borders>>.Inserted(new List<Borders>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -547,15 +547,15 @@ public class BordersGalleryRepository : IBordersGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Borders>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Borders>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Borders>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Borders>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusBorderGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusBorderGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -582,12 +582,12 @@ public class BordersGalleryRepository : IBordersGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -598,10 +598,10 @@ public class BordersGalleryRepository : IBordersGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusBorderGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBordersGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBordersGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -626,12 +626,12 @@ public class BordersGalleryRepository : IBordersGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -642,10 +642,10 @@ public class BordersGalleryRepository : IBordersGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusBordersGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarBorderGalleryAsync(string userId, string borderId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarBorderGalleryAsync(string userId, string borderId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -672,12 +672,12 @@ public class BordersGalleryRepository : IBordersGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -688,10 +688,10 @@ public class BordersGalleryRepository : IBordersGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarBorderGalleryAsync(string userId, string borderId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarBorderGalleryAsync(string userId, string borderId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -729,10 +729,10 @@ public class BordersGalleryRepository : IBordersGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -742,10 +742,10 @@ public class BordersGalleryRepository : IBordersGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string BorderId, double CurrentStar)>>> UpdateBatchCurrentStarBordersGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string BorderId, double CurrentStar)>>> UpdateBatchCurrentStarBordersGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -789,10 +789,10 @@ public class BordersGalleryRepository : IBordersGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string BorderId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string BorderId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string BorderId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string BorderId, double CurrentStar)>>
             {
                 Data = new List<(string BorderId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -802,7 +802,7 @@ public class BordersGalleryRepository : IBordersGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string BorderId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string BorderId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Borders> GetBorderCollectionByIdAsync(string userId, string objectId)
@@ -912,7 +912,7 @@ public class BordersGalleryRepository : IBordersGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBorderGalleryPowerAsync(string userId, string id, Borders border)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBorderGalleryPowerAsync(string userId, string id, Borders border)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1071,12 +1071,12 @@ public class BordersGalleryRepository : IBordersGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1087,7 +1087,7 @@ public class BordersGalleryRepository : IBordersGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

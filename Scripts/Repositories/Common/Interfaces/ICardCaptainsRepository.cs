@@ -9,8 +9,8 @@ public interface ICardCaptainsRepository
     Task<List<CardCaptains>> GetCardCaptainsSimpleAsync();
     Task<List<CardCaptains>> GetCardCaptainsWithoutLimitAsync();
     Task<int> GetCardCaptainsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<CardCaptains>> InsertCardCaptainAsync(CardCaptains entity);
-    Task<InsertOrUpdateResult<CardCaptains>> UpdateCardCaptainAsync(CardCaptains entity);
+    Task<DatabaseResponseResultDTO<CardCaptains>> InsertCardCaptainAsync(CardCaptains entity);
+    Task<DatabaseResponseResultDTO<CardCaptains>> UpdateCardCaptainAsync(CardCaptains entity);
     Task<bool> IsCardCaptainDeletedOrInactiveAsync(string id);
     Task<List<CardCaptains>> GetCardCaptainsRandomAsync(string type, int pageSize);
     Task<List<CardCaptains>> GetAllCardCaptainsAsync(string type);

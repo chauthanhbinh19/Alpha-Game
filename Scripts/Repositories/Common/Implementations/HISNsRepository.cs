@@ -46,11 +46,11 @@ public class HISNsRepository : IHISNsRepository
 
         return hisn;
     }
-    public async Task<InsertOrUpdateResult<HISNs>> InsertHISNAsync(HISNs hisn)
+    public async Task<DatabaseResponseResultDTO<HISNs>> InsertHISNAsync(HISNs hisn)
     {
         if (hisn == null || string.IsNullOrEmpty(hisn.Id))
         {
-            return InsertOrUpdateResult<HISNs>.Failure("Dữ liệu HISN hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HISNs>.Failure("Dữ liệu HISN hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class HISNsRepository : IHISNsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HISNs>.Inserted(hisn)
-                : InsertOrUpdateResult<HISNs>.Failure("Thêm mới HISN thất bại.");
+                ? DatabaseResponseResultDTO<HISNs>.Inserted(hisn)
+                : DatabaseResponseResultDTO<HISNs>.Failure("Thêm mới HISN thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertHISN: " + ex.Message);
-            return InsertOrUpdateResult<HISNs>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<HISNs>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<HISNs>> UpdateHISNAsync(HISNs hisn)
+    public async Task<DatabaseResponseResultDTO<HISNs>> UpdateHISNAsync(HISNs hisn)
     {
         if (hisn == null || string.IsNullOrEmpty(hisn.Id))
         {
-            return InsertOrUpdateResult<HISNs>.Failure("Dữ liệu HISN hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HISNs>.Failure("Dữ liệu HISN hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class HISNsRepository : IHISNsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HISNs>.Updated(hisn)
-                : InsertOrUpdateResult<HISNs>.Failure("Không tìm thấy HISN để cập nhật.");
+                ? DatabaseResponseResultDTO<HISNs>.Updated(hisn)
+                : DatabaseResponseResultDTO<HISNs>.Failure("Không tìm thấy HISN để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateHISN: " + ex.Message);
-            return InsertOrUpdateResult<HISNs>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<HISNs>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

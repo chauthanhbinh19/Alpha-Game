@@ -408,7 +408,7 @@ public class EquipmentsRepository : IEquipmentsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Equipments>> InsertEquipmentAsync(Equipments entity)
+    public async Task<DatabaseResponseResultDTO<Equipments>> InsertEquipmentAsync(Equipments entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -469,18 +469,18 @@ public class EquipmentsRepository : IEquipmentsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Equipments>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Equipments>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Equipments>.Failure();
+                return DatabaseResponseResultDTO<Equipments>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Equipments>.Failure($"Failed When Insert Equipment: {ex.Message}");
+            return DatabaseResponseResultDTO<Equipments>.Failure($"Failed When Insert Equipment: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Equipments>> UpdateEquipmentAsync(Equipments entity)
+    public async Task<DatabaseResponseResultDTO<Equipments>> UpdateEquipmentAsync(Equipments entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -571,15 +571,15 @@ public class EquipmentsRepository : IEquipmentsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Equipments>.Updated(entity);
+                    return DatabaseResponseResultDTO<Equipments>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Equipments>.Failure();
+                return DatabaseResponseResultDTO<Equipments>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Equipments>.Failure($"Failed When Update Equipment: {ex.Message}");
+            return DatabaseResponseResultDTO<Equipments>.Failure($"Failed When Update Equipment: {ex.Message}");
         }
     }
     public async Task<bool> IsEquipmentDeletedOrInactiveAsync(string id)

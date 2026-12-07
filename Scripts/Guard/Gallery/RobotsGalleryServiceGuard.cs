@@ -33,7 +33,7 @@ public sealed class RobotsGalleryServiceGuard : IRobotsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertRobotGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertRobotGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "robots_gallery.create.insertRobotGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class RobotsGalleryServiceGuard : IRobotsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusRobotGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusRobotGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "robots_gallery.update.updateStatusRobotGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class RobotsGalleryServiceGuard : IRobotsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusRobotsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusRobotsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "robots_gallery.update.updateBatchStatusRobotsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class RobotsGalleryServiceGuard : IRobotsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarRobotGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarRobotGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "robots_gallery.update.updateTempStarRobotGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class RobotsGalleryServiceGuard : IRobotsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarRobotGalleryAsync(string userId, string robotId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarRobotGalleryAsync(string userId, string robotId)
     {
         return _guard.RunForUserAsync(
             "robots_gallery.update.updateCurrentStarRobotGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class RobotsGalleryServiceGuard : IRobotsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarRobotsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarRobotsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "robots_gallery.update.updateBatchCurrentStarRobotsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class RobotsGalleryServiceGuard : IRobotsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchRobotsGalleryAsync(string userId, List<Robots> robots)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchRobotsGalleryAsync(string userId, List<Robots> robots)
     {
         return _guard.RunForUserAsync(
             "robots_gallery.create.insertBatchRobotsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class RobotsGalleryServiceGuard : IRobotsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateRobotGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateRobotGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "robots_gallery.update.updateRobotGalleryPowerAsync",

@@ -45,11 +45,11 @@ public class ScienceFictionsRepository : IScienceFictionsRepository
 
         return scienceFiction;
     }
-    public async Task<InsertOrUpdateResult<ScienceFictions>> InsertScienceFictionAsync(ScienceFictions scienceFiction)
+    public async Task<DatabaseResponseResultDTO<ScienceFictions>> InsertScienceFictionAsync(ScienceFictions scienceFiction)
     {
         if (scienceFiction == null || string.IsNullOrEmpty(scienceFiction.Id))
         {
-            return InsertOrUpdateResult<ScienceFictions>.Failure("Dữ liệu ScienceFiction hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<ScienceFictions>.Failure("Dữ liệu ScienceFiction hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -70,20 +70,20 @@ public class ScienceFictionsRepository : IScienceFictionsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<ScienceFictions>.Inserted(scienceFiction)
-                : InsertOrUpdateResult<ScienceFictions>.Failure("Thêm mới ScienceFiction thất bại.");
+                ? DatabaseResponseResultDTO<ScienceFictions>.Inserted(scienceFiction)
+                : DatabaseResponseResultDTO<ScienceFictions>.Failure("Thêm mới ScienceFiction thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertScienceFiction: " + ex.Message);
-            return InsertOrUpdateResult<ScienceFictions>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<ScienceFictions>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<ScienceFictions>> UpdateScienceFictionAsync(ScienceFictions scienceFiction)
+    public async Task<DatabaseResponseResultDTO<ScienceFictions>> UpdateScienceFictionAsync(ScienceFictions scienceFiction)
     {
         if (scienceFiction == null || string.IsNullOrEmpty(scienceFiction.Id))
         {
-            return InsertOrUpdateResult<ScienceFictions>.Failure("Dữ liệu ScienceFiction hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<ScienceFictions>.Failure("Dữ liệu ScienceFiction hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -107,13 +107,13 @@ public class ScienceFictionsRepository : IScienceFictionsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<ScienceFictions>.Updated(scienceFiction)
-                : InsertOrUpdateResult<ScienceFictions>.Failure("Không tìm thấy ScienceFiction để cập nhật.");
+                ? DatabaseResponseResultDTO<ScienceFictions>.Updated(scienceFiction)
+                : DatabaseResponseResultDTO<ScienceFictions>.Failure("Không tìm thấy ScienceFiction để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateScienceFiction: " + ex.Message);
-            return InsertOrUpdateResult<ScienceFictions>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<ScienceFictions>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

@@ -388,7 +388,7 @@ public class CollaborationEquipmentsRepository : ICollaborationEquipmentsReposit
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<CollaborationEquipments>> InsertCollaborationEquipmentAsync(CollaborationEquipments entity)
+    public async Task<DatabaseResponseResultDTO<CollaborationEquipments>> InsertCollaborationEquipmentAsync(CollaborationEquipments entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -449,18 +449,18 @@ public class CollaborationEquipmentsRepository : ICollaborationEquipmentsReposit
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CollaborationEquipments>.Inserted(entity);
+                    return DatabaseResponseResultDTO<CollaborationEquipments>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<CollaborationEquipments>.Failure();
+                return DatabaseResponseResultDTO<CollaborationEquipments>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CollaborationEquipments>.Failure($"Failed When Insert Collaboration Equipment: {ex.Message}");
+            return DatabaseResponseResultDTO<CollaborationEquipments>.Failure($"Failed When Insert Collaboration Equipment: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<CollaborationEquipments>> UpdateCollaborationEquipmentAsync(CollaborationEquipments entity)
+    public async Task<DatabaseResponseResultDTO<CollaborationEquipments>> UpdateCollaborationEquipmentAsync(CollaborationEquipments entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -549,15 +549,15 @@ public class CollaborationEquipmentsRepository : ICollaborationEquipmentsReposit
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CollaborationEquipments>.Updated(entity);
+                    return DatabaseResponseResultDTO<CollaborationEquipments>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<CollaborationEquipments>.Failure();
+                return DatabaseResponseResultDTO<CollaborationEquipments>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CollaborationEquipments>.Failure($"Failed When Update Collaboration Equipment: {ex.Message}");
+            return DatabaseResponseResultDTO<CollaborationEquipments>.Failure($"Failed When Update Collaboration Equipment: {ex.Message}");
         }
     }
     public async Task<bool> IsCollaborationEquipmentDeletedOrInactiveAsync(string id)

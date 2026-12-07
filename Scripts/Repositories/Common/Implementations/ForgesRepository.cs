@@ -395,7 +395,7 @@ public class ForgesRepository : IForgesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Forges>> InsertForgeAsync(Forges entity)
+    public async Task<DatabaseResponseResultDTO<Forges>> InsertForgeAsync(Forges entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -456,18 +456,18 @@ public class ForgesRepository : IForgesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Forges>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Forges>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Forges>.Failure();
+                return DatabaseResponseResultDTO<Forges>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Forges>.Failure($"Failed When Insert Forge: {ex.Message}");
+            return DatabaseResponseResultDTO<Forges>.Failure($"Failed When Insert Forge: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Forges>> UpdateForgeAsync(Forges entity)
+    public async Task<DatabaseResponseResultDTO<Forges>> UpdateForgeAsync(Forges entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -556,15 +556,15 @@ public class ForgesRepository : IForgesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Forges>.Updated(entity);
+                    return DatabaseResponseResultDTO<Forges>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Forges>.Failure();
+                return DatabaseResponseResultDTO<Forges>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Forges>.Failure($"Failed When Update Forge: {ex.Message}");
+            return DatabaseResponseResultDTO<Forges>.Failure($"Failed When Update Forge: {ex.Message}");
         }
     }
     public async Task<bool> IsForgeDeletedOrInactiveAsync(string id)

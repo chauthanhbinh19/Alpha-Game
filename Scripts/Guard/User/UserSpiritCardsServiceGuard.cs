@@ -34,7 +34,7 @@ public sealed class UserSpiritCardsServiceGuard : IUserSpiritCardsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSpiritCardAsync(string userId, SpiritCards spiritCard)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSpiritCardAsync(string userId, SpiritCards spiritCard)
     {
         return _guard.RunForUserAsync(
             "user_spirit_cards.create.insertOrUpdateUserSpiritCardAsync",
@@ -44,7 +44,7 @@ public sealed class UserSpiritCardsServiceGuard : IUserSpiritCardsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSpiritCardsBatchAsync(string userId, List<SpiritCards> spiritCards)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSpiritCardsBatchAsync(string userId, List<SpiritCards> spiritCards)
     {
         return _guard.RunForUserAsync(
             "user_spirit_cards.create.insertOrUpdateUserSpiritCardsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserSpiritCardsServiceGuard : IUserSpiritCardsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSpiritCardLevelAsync(string userId, SpiritCards spiritCard, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSpiritCardLevelAsync(string userId, SpiritCards spiritCard, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_spirit_cards.update.updateUserSpiritCardLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserSpiritCardsServiceGuard : IUserSpiritCardsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSpiritCardStarAsync(string userId, SpiritCards spiritCard)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSpiritCardStarAsync(string userId, SpiritCards spiritCard)
     {
         return _guard.RunForUserAsync(
             "user_spirit_cards.update.updateUserSpiritCardStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserSpiritCardsServiceGuard : IUserSpiritCardsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSpiritCardQuantityAsync(string userId, SpiritCards spiritCard, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSpiritCardQuantityAsync(string userId, SpiritCards spiritCard, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_spirit_cards.update.updateUserSpiritCardQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserSpiritCardsServiceGuard : IUserSpiritCardsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSpiritCardAffinityAsync(string userId, SpiritCards spiritCard, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSpiritCardAffinityAsync(string userId, SpiritCards spiritCard, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_spirit_cards.update.updateUserSpiritCardAffinityAsync",

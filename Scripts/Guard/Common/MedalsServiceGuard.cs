@@ -59,7 +59,7 @@ public sealed class MedalsServiceGuard : IMedalsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertMedalAsync(MedalCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertMedalAsync(MedalCreateDTO dto)
     {
         return _guard.RunAsync(
             "medals.create.insertMedalAsync",
@@ -68,7 +68,7 @@ public sealed class MedalsServiceGuard : IMedalsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateMedalAsync(MedalUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateMedalAsync(MedalUpdateDTO dto)
     {
         return _guard.RunAsync(
             "medals.update.updateMedalAsync",

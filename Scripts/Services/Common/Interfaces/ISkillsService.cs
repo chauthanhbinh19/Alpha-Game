@@ -8,8 +8,8 @@ public interface ISkillsService
     Task<List<Skills>> GetSkillsSimpleAsync();
     Task<List<Skills>> GetSkillsWithoutLimitAsync();
     Task<int> GetSkillsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertSkillAsync(SkillCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateSkillAsync(SkillUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertSkillAsync(SkillCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateSkillAsync(SkillUpdateDTO dto);
     Task<bool> IsSkillDeletedOrInactiveAsync(string id);
     Task<List<Skills>> GetSkillsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetSkillsWithPriceCountAsync(string type);

@@ -46,11 +46,11 @@ public class CosmicImprintsRepository : ICosmicImprintsRepository
 
         return hisn;
     }
-    public async Task<InsertOrUpdateResult<CosmicImprints>> InsertCosmicImprintAsync(CosmicImprints hisn)
+    public async Task<DatabaseResponseResultDTO<CosmicImprints>> InsertCosmicImprintAsync(CosmicImprints hisn)
     {
         if (hisn == null || string.IsNullOrEmpty(hisn.Id))
         {
-            return InsertOrUpdateResult<CosmicImprints>.Failure("Dữ liệu CosmicImprint hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<CosmicImprints>.Failure("Dữ liệu CosmicImprint hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class CosmicImprintsRepository : ICosmicImprintsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<CosmicImprints>.Inserted(hisn)
-                : InsertOrUpdateResult<CosmicImprints>.Failure("Thêm mới CosmicImprint thất bại.");
+                ? DatabaseResponseResultDTO<CosmicImprints>.Inserted(hisn)
+                : DatabaseResponseResultDTO<CosmicImprints>.Failure("Thêm mới CosmicImprint thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertCosmicImprint: " + ex.Message);
-            return InsertOrUpdateResult<CosmicImprints>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<CosmicImprints>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<CosmicImprints>> UpdateCosmicImprintAsync(CosmicImprints hisn)
+    public async Task<DatabaseResponseResultDTO<CosmicImprints>> UpdateCosmicImprintAsync(CosmicImprints hisn)
     {
         if (hisn == null || string.IsNullOrEmpty(hisn.Id))
         {
-            return InsertOrUpdateResult<CosmicImprints>.Failure("Dữ liệu CosmicImprint hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<CosmicImprints>.Failure("Dữ liệu CosmicImprint hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class CosmicImprintsRepository : ICosmicImprintsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<CosmicImprints>.Updated(hisn)
-                : InsertOrUpdateResult<CosmicImprints>.Failure("Không tìm thấy CosmicImprint để cập nhật.");
+                ? DatabaseResponseResultDTO<CosmicImprints>.Updated(hisn)
+                : DatabaseResponseResultDTO<CosmicImprints>.Failure("Không tìm thấy CosmicImprint để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateCosmicImprint: " + ex.Message);
-            return InsertOrUpdateResult<CosmicImprints>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<CosmicImprints>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

@@ -5,14 +5,14 @@ public interface IBadgesGalleryService
 {
     Task<List<Badges>> GetBadgesCollectionAsync(string userId, string search, int pageSize, int offset, string rare);
     Task<int> GetBadgesCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertBadgeGalleryAsync(string userId, string Id);
-    Task<InsertOrUpdateResult<bool>> UpdateStatusBadgeGalleryAsync(string userId, string Id);
-    Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBadgesGalleryAsync(string userId);
-    Task<InsertOrUpdateResult<bool>> UpdateTempStarBadgeGalleryAsync(string userId, string id, double star);
-    Task<InsertOrUpdateResult<bool>> UpdateCurrentStarBadgeGalleryAsync(string userId, string badgeId);
-    Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarBadgesGalleryAsync(string userId);
-    Task<InsertOrUpdateResult<bool>> InsertBatchBadgesGalleryAsync(string userId, List<Badges> badges);
+    Task<DatabaseResponseResultDTO<bool>> InsertBadgeGalleryAsync(string userId, string Id);
+    Task<DatabaseResponseResultDTO<bool>> UpdateStatusBadgeGalleryAsync(string userId, string Id);
+    Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBadgesGalleryAsync(string userId);
+    Task<DatabaseResponseResultDTO<bool>> UpdateTempStarBadgeGalleryAsync(string userId, string id, double star);
+    Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarBadgeGalleryAsync(string userId, string badgeId);
+    Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarBadgesGalleryAsync(string userId);
+    Task<DatabaseResponseResultDTO<bool>> InsertBatchBadgesGalleryAsync(string userId, List<Badges> badges);
     Task<Badges> GetBadgeCollectionByIdAsync(string userId, string objectId);
-    Task<InsertOrUpdateResult<bool>> UpdateBadgeGalleryPowerAsync(string userId, string id);
+    Task<DatabaseResponseResultDTO<bool>> UpdateBadgeGalleryPowerAsync(string userId, string id);
     Task<Badges> SumPowerBadgesGalleryAsync(string userId);
 }

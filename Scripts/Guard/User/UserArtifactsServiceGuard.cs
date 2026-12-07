@@ -34,7 +34,7 @@ public sealed class UserArtifactsServiceGuard : IUserArtifactsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArtifactAsync(string userId, Artifacts artifact)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArtifactAsync(string userId, Artifacts artifact)
     {
         return _guard.RunForUserAsync(
             "user_artifacts.create.insertOrUpdateUserArtifactAsync",
@@ -44,7 +44,7 @@ public sealed class UserArtifactsServiceGuard : IUserArtifactsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArtifactsBatchAsync(string userId, List<Artifacts> artifacts)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArtifactsBatchAsync(string userId, List<Artifacts> artifacts)
     {
         return _guard.RunForUserAsync(
             "user_artifacts.create.insertOrUpdateUserArtifactsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserArtifactsServiceGuard : IUserArtifactsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArtifactLevelAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArtifactLevelAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_artifacts.update.updateUserArtifactLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserArtifactsServiceGuard : IUserArtifactsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArtifactStarAsync(string userId, Artifacts artifact)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArtifactStarAsync(string userId, Artifacts artifact)
     {
         return _guard.RunForUserAsync(
             "user_artifacts.update.updateUserArtifactStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserArtifactsServiceGuard : IUserArtifactsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArtifactQuantityAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArtifactQuantityAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_artifacts.update.updateUserArtifactQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserArtifactsServiceGuard : IUserArtifactsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArtifactAffinityAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArtifactAffinityAsync(string userId, Artifacts artifact, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_artifacts.update.updateUserArtifactAffinityAsync",

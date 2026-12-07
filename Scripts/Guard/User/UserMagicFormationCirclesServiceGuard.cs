@@ -34,7 +34,7 @@ public sealed class UserMagicFormationCirclesServiceGuard : IUserMagicFormationC
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, MagicFormationCircles magicFormationCircle)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, MagicFormationCircles magicFormationCircle)
     {
         return _guard.RunForUserAsync(
             "user_magic_formation_circles.create.insertOrUpdateUserMagicFormationCircleAsync",
@@ -44,7 +44,7 @@ public sealed class UserMagicFormationCirclesServiceGuard : IUserMagicFormationC
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMagicFormationCirclesBatchAsync(string userId, List<MagicFormationCircles> magicFormationCircles)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMagicFormationCirclesBatchAsync(string userId, List<MagicFormationCircles> magicFormationCircles)
     {
         return _guard.RunForUserAsync(
             "user_magic_formation_circles.create.insertOrUpdateUserMagicFormationCirclesBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserMagicFormationCirclesServiceGuard : IUserMagicFormationC
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMagicFormationCircleLevelAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMagicFormationCircleLevelAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_magic_formation_circles.update.updateUserMagicFormationCircleLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserMagicFormationCirclesServiceGuard : IUserMagicFormationC
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMagicFormationCircleStarAsync(string userId, MagicFormationCircles magicFormationCircle)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMagicFormationCircleStarAsync(string userId, MagicFormationCircles magicFormationCircle)
     {
         return _guard.RunForUserAsync(
             "user_magic_formation_circles.update.updateUserMagicFormationCircleStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserMagicFormationCirclesServiceGuard : IUserMagicFormationC
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMagicFormationCircleQuantityAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMagicFormationCircleQuantityAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_magic_formation_circles.update.updateUserMagicFormationCircleQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserMagicFormationCirclesServiceGuard : IUserMagicFormationC
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserMagicFormationCircleAffinityAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserMagicFormationCircleAffinityAsync(string userId, MagicFormationCircles magicFormationCircle, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_magic_formation_circles.update.updateUserMagicFormationCircleAffinityAsync",

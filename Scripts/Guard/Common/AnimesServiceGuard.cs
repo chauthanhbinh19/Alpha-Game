@@ -22,7 +22,7 @@ public sealed class AnimesServiceGuard : IAnimesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertAnimeAsync(AnimeCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertAnimeAsync(AnimeCreateDTO dto)
     {
         return _guard.RunAsync(
             "animes.create.insertAnimeAsync",
@@ -31,7 +31,7 @@ public sealed class AnimesServiceGuard : IAnimesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateAnimeAsync(AnimeUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateAnimeAsync(AnimeUpdateDTO dto)
     {
         return _guard.RunAsync(
             "animes.update.updateAnimeAsync",

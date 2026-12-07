@@ -68,7 +68,7 @@ public sealed class BuildingsServiceGuard : IBuildingsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBuildingAsync(BuildingCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBuildingAsync(BuildingCreateDTO dto)
     {
         return _guard.RunAsync(
             "buildings.create.insertBuildingAsync",
@@ -77,7 +77,7 @@ public sealed class BuildingsServiceGuard : IBuildingsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBuildingAsync(BuildingUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBuildingAsync(BuildingUpdateDTO dto)
     {
         return _guard.RunAsync(
             "buildings.update.updateBuildingAsync",

@@ -330,7 +330,7 @@ public class ArtifactsRepository : IArtifactsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Artifacts>> InsertArtifactAsync(Artifacts entity)
+    public async Task<DatabaseResponseResultDTO<Artifacts>> InsertArtifactAsync(Artifacts entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -393,18 +393,18 @@ public class ArtifactsRepository : IArtifactsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Artifacts>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Artifacts>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Artifacts>.Failure();
+                return DatabaseResponseResultDTO<Artifacts>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Artifacts>.Failure($"Failed When Insert Artifact: {ex.Message}");
+            return DatabaseResponseResultDTO<Artifacts>.Failure($"Failed When Insert Artifact: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Artifacts>> UpdateArtifactAsync(Artifacts entity)
+    public async Task<DatabaseResponseResultDTO<Artifacts>> UpdateArtifactAsync(Artifacts entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -492,15 +492,15 @@ public class ArtifactsRepository : IArtifactsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Artifacts>.Updated(entity);
+                    return DatabaseResponseResultDTO<Artifacts>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Artifacts>.Failure();
+                return DatabaseResponseResultDTO<Artifacts>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Artifacts>.Failure($"Failed When Update Artifact: {ex.Message}");
+            return DatabaseResponseResultDTO<Artifacts>.Failure($"Failed When Update Artifact: {ex.Message}");
         }
     }
     public async Task<bool> IsArtifactDeletedOrInactiveAsync(string id)

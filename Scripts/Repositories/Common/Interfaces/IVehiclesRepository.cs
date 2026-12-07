@@ -9,8 +9,8 @@ public interface IVehiclesRepository
     Task<List<Vehicles>> GetVehiclesSimpleAsync();
     Task<List<Vehicles>> GetVehiclesWithoutLimitAsync();
     Task<int> GetVehiclesCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<Vehicles>> InsertVehicleAsync(Vehicles entity);
-    Task<InsertOrUpdateResult<Vehicles>> UpdateVehicleAsync(Vehicles entity);
+    Task<DatabaseResponseResultDTO<Vehicles>> InsertVehicleAsync(Vehicles entity);
+    Task<DatabaseResponseResultDTO<Vehicles>> UpdateVehicleAsync(Vehicles entity);
     Task<bool> IsVehicleDeletedOrInactiveAsync(string id);
     Task<List<Vehicles>> GetVehiclesWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetVehiclesWithPriceCountAsync(string type);

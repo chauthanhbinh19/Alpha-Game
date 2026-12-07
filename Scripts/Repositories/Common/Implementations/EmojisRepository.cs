@@ -358,7 +358,7 @@ public class EmojisRepository : IEmojisRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Emojis>> InsertEmojiAsync(Emojis entity)
+    public async Task<DatabaseResponseResultDTO<Emojis>> InsertEmojiAsync(Emojis entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -419,18 +419,18 @@ public class EmojisRepository : IEmojisRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Emojis>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Emojis>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Emojis>.Failure();
+                return DatabaseResponseResultDTO<Emojis>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Emojis>.Failure($"Failed When Insert Emoji: {ex.Message}");
+            return DatabaseResponseResultDTO<Emojis>.Failure($"Failed When Insert Emoji: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Emojis>> UpdateEmojiAsync(Emojis entity)
+    public async Task<DatabaseResponseResultDTO<Emojis>> UpdateEmojiAsync(Emojis entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -518,15 +518,15 @@ public class EmojisRepository : IEmojisRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Emojis>.Updated(entity);
+                    return DatabaseResponseResultDTO<Emojis>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Emojis>.Failure();
+                return DatabaseResponseResultDTO<Emojis>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Emojis>.Failure($"Failed When Update Emoji: {ex.Message}");
+            return DatabaseResponseResultDTO<Emojis>.Failure($"Failed When Update Emoji: {ex.Message}");
         }
     }
     public async Task<bool> IsEmojiDeletedOrInactiveAsync(string id)

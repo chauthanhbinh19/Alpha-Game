@@ -59,7 +59,7 @@ public sealed class BadgesServiceGuard : IBadgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBadgeAsync(BadgeCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBadgeAsync(BadgeCreateDTO dto)
     {
         return _guard.RunAsync(
             "badges.create.insertBadgeAsync",
@@ -68,7 +68,7 @@ public sealed class BadgesServiceGuard : IBadgesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBadgeAsync(BadgeUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBadgeAsync(BadgeUpdateDTO dto)
     {
         return _guard.RunAsync(
             "badges.update.updateBadgeAsync",

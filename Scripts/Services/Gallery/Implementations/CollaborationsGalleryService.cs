@@ -29,12 +29,12 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         return await _collaborationsGalleryRepository.GetCollaborationsCountAsync(search, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCollaborationGalleryAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertCollaborationGalleryAsync(string userId, string Id)
     {
         var checkResult = await _collaborationsService.IsCollaborationDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -47,7 +47,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -56,7 +56,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -64,12 +64,12 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusCollaborationGalleryAsync(string userId, string collaborationId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusCollaborationGalleryAsync(string userId, string collaborationId)
     {
         var checkResult = await _collaborationsService.IsCollaborationDeletedOrInactiveAsync(collaborationId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -82,7 +82,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -91,7 +91,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -99,7 +99,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusCollaborationsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusCollaborationsGalleryAsync(string userId)
     {
         var updateResult = await _collaborationsGalleryRepository.UpdateBatchStatusCollaborationsGalleryAsync(userId);
 
@@ -107,7 +107,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         updateResult.OperationType != DatabaseOperationType.Updated ||
         !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -116,7 +116,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -129,12 +129,12 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         return await _collaborationsGalleryRepository.SumPowerCollaborationsGalleryAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTempStarCollaborationGalleryAsync(string userId, string Id, double star)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTempStarCollaborationGalleryAsync(string userId, string Id, double star)
     {
         var checkResult = await _collaborationsService.IsCollaborationDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -147,7 +147,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -156,7 +156,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,
@@ -164,12 +164,12 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrentStarCollaborationGalleryAsync(string userId, string collaborationId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarCollaborationGalleryAsync(string userId, string collaborationId)
     {
         var checkResult = await _collaborationsService.IsCollaborationDeletedOrInactiveAsync(collaborationId);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -182,7 +182,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -191,7 +191,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -199,7 +199,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarCollaborationsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarCollaborationsGalleryAsync(string userId)
     {
         var updateResult = await _collaborationsGalleryRepository.UpdateBatchCurrentStarCollaborationsGalleryAsync(userId);
 
@@ -208,7 +208,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
             updateResult.Data == null ||
             !updateResult.Data.Any())
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -217,7 +217,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = true,
@@ -225,13 +225,13 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertBatchCollaborationsGalleryAsync(string userId, List<Collaborations> collaborations)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertBatchCollaborationsGalleryAsync(string userId, List<Collaborations> collaborations)
     {
         var insertResult = await _collaborationsGalleryRepository.InsertBatchCollaborationsGalleryAsync(userId, collaborations);
 
         if (insertResult == null || insertResult.OperationType != DatabaseOperationType.Inserted)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -240,7 +240,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
             };
         }
 
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
             IsChangePower = false,
@@ -255,12 +255,12 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCollaborationGalleryPowerAsync(string userId, string Id)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCollaborationGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _collaborationsService.IsCollaborationDeletedOrInactiveAsync(Id);
         if(checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -272,7 +272,7 @@ public class CollaborationsGalleryService : ICollaborationsGalleryService
         ICollaborationsRepository _repository = new CollaborationsRepository();
         CollaborationsService _service = new CollaborationsService(_repository);
         await _collaborationsGalleryRepository.UpdateCollaborationGalleryPowerAsync(userId, Id, await _service.GetCollaborationByIdAsync(Id));
-        return new InsertOrUpdateResult<bool>{
+        return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,
             IsChangePower = false,

@@ -68,7 +68,7 @@ public sealed class SpiritCardsServiceGuard : ISpiritCardsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertSpiritCardAsync(SpiritCardCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertSpiritCardAsync(SpiritCardCreateDTO dto)
     {
         return _guard.RunAsync(
             "spirit_cards.create.insertSpiritCardAsync",
@@ -77,7 +77,7 @@ public sealed class SpiritCardsServiceGuard : ISpiritCardsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateSpiritCardAsync(SpiritCardUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateSpiritCardAsync(SpiritCardUpdateDTO dto)
     {
         return _guard.RunAsync(
             "spirit_cards.update.updateSpiritCardAsync",

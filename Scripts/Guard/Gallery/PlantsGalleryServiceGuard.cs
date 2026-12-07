@@ -33,7 +33,7 @@ public sealed class PlantsGalleryServiceGuard : IPlantsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertPlantGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertPlantGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "plants_gallery.create.insertPlantGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class PlantsGalleryServiceGuard : IPlantsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusPlantGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusPlantGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "plants_gallery.update.updateStatusPlantGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class PlantsGalleryServiceGuard : IPlantsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusPlantsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusPlantsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "plants_gallery.update.updateBatchStatusPlantsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class PlantsGalleryServiceGuard : IPlantsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarPlantGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarPlantGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "plants_gallery.update.updateTempStarPlantGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class PlantsGalleryServiceGuard : IPlantsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarPlantGalleryAsync(string userId, string plantId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarPlantGalleryAsync(string userId, string plantId)
     {
         return _guard.RunForUserAsync(
             "plants_gallery.update.updateCurrentStarPlantGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class PlantsGalleryServiceGuard : IPlantsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarPlantsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarPlantsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "plants_gallery.update.updateBatchCurrentStarPlantsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class PlantsGalleryServiceGuard : IPlantsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchPlantsGalleryAsync(string userId, List<Plants> plants)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchPlantsGalleryAsync(string userId, List<Plants> plants)
     {
         return _guard.RunForUserAsync(
             "plants_gallery.create.insertBatchPlantsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class PlantsGalleryServiceGuard : IPlantsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdatePlantGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdatePlantGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "plants_gallery.update.updatePlantGalleryPowerAsync",

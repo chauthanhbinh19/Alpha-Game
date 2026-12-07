@@ -33,7 +33,7 @@ public sealed class AchievementsGalleryServiceGuard : IAchievementsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertAchievementGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertAchievementGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "achievements_gallery.create.insertAchievementGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class AchievementsGalleryServiceGuard : IAchievementsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusAchievementGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusAchievementGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "achievements_gallery.update.updateStatusAchievementGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class AchievementsGalleryServiceGuard : IAchievementsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusAchievementsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusAchievementsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "achievements_gallery.update.updateBatchStatusAchievementsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class AchievementsGalleryServiceGuard : IAchievementsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarAchievementGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarAchievementGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "achievements_gallery.update.updateTempStarAchievementGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class AchievementsGalleryServiceGuard : IAchievementsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarAchievementGalleryAsync(string userId, string achievementId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarAchievementGalleryAsync(string userId, string achievementId)
     {
         return _guard.RunForUserAsync(
             "achievements_gallery.update.updateCurrentStarAchievementGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class AchievementsGalleryServiceGuard : IAchievementsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarAchievementsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarAchievementsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "achievements_gallery.update.updateBatchCurrentStarAchievementsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class AchievementsGalleryServiceGuard : IAchievementsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchAchievementsGalleryAsync(string userId, List<Achievements> achievements)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchAchievementsGalleryAsync(string userId, List<Achievements> achievements)
     {
         return _guard.RunForUserAsync(
             "achievements_gallery.create.insertBatchAchievementsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class AchievementsGalleryServiceGuard : IAchievementsGalleryServic
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateAchievementGalleryPowerAsync(string userId, string id, Achievements AchievementFromDB)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateAchievementGalleryPowerAsync(string userId, string id, Achievements AchievementFromDB)
     {
         return _guard.RunForUserAsync(
             "achievements_gallery.update.updateAchievementGalleryPowerAsync",

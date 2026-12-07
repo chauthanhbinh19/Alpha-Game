@@ -84,7 +84,7 @@ public class UserModulesService : IUserModulesService
         return await _userModulesRepository.GetSumUserModulesAsync(userId, stat.Id, mapping.Table, mapping.Column);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserModulesAsync(string userId, UserModules module, IStats stat, List<RecipeItemDetailDTO> totalDeductions = null)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserModulesAsync(string userId, UserModules module, IStats stat, List<RecipeItemDetailDTO> totalDeductions = null)
     {
         if (!ModuleMappings.TryGetValue(stat.GetType(), out var mapping))
         {
@@ -96,7 +96,7 @@ public class UserModulesService : IUserModulesService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -107,7 +107,7 @@ public class UserModulesService : IUserModulesService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -116,7 +116,7 @@ public class UserModulesService : IUserModulesService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,

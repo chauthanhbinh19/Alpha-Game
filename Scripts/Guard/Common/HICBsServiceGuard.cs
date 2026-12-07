@@ -22,7 +22,7 @@ public sealed class HICBsServiceGuard : IHICBsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertHICBAsync(HICBCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertHICBAsync(HICBCreateDTO dto)
     {
         return _guard.RunAsync(
             "hicbs.create.insertHICBAsync",
@@ -31,7 +31,7 @@ public sealed class HICBsServiceGuard : IHICBsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateHICBAsync(HICBUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateHICBAsync(HICBUpdateDTO dto)
     {
         return _guard.RunAsync(
             "hicbs.update.updateHICBAsync",

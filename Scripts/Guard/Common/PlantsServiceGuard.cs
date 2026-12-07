@@ -59,7 +59,7 @@ public sealed class PlantsServiceGuard : IPlantsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertPlantAsync(PlantCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertPlantAsync(PlantCreateDTO dto)
     {
         return _guard.RunAsync(
             "plants.create.insertPlantAsync",
@@ -68,7 +68,7 @@ public sealed class PlantsServiceGuard : IPlantsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdatePlantAsync(PlantUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdatePlantAsync(PlantUpdateDTO dto)
     {
         return _guard.RunAsync(
             "plants.update.updatePlantAsync",

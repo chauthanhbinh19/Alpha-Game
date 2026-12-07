@@ -414,12 +414,12 @@ public class UserPetsService : IUserPetsService
         return await _userPetsRepository.GetUserPetsCountAsync(userId, search, type, rare);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPetAsync(string userId, Pets pet)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPetAsync(string userId, Pets pet)
     {
         var checkPetResult = await _petsService.IsPetDeletedOrInactiveAsync(pet.Id);
         if (checkPetResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -432,7 +432,7 @@ public class UserPetsService : IUserPetsService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -443,7 +443,7 @@ public class UserPetsService : IUserPetsService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -454,23 +454,23 @@ public class UserPetsService : IUserPetsService
 
         await _petsGalleryService.InsertPetGalleryAsync(userId, pet.Id);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.INSERTED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPetsBatchAsync(string userId, List<Pets> pet)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPetsBatchAsync(string userId, List<Pets> pet)
     {
         var repositoryResult = await _userPetsRepository.InsertOrUpdateUserPetsBatchAsync(userId, pet);
 
         // 1. Kiểm tra Null hoặc nếu Repository trả về không thành công
         if (repositoryResult?.Data == null || !repositoryResult.IsSuccess)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -487,32 +487,20 @@ public class UserPetsService : IUserPetsService
         }
 
         // 3. Mapping kết quả OperationType trả về gọn gàng
-        return repositoryResult.OperationType switch
-        {
-            DatabaseOperationType.Mixed => InsertOrUpdateResult<bool>.Mixed(true),
-            DatabaseOperationType.Inserted => InsertOrUpdateResult<bool>.Inserted(true),
-            DatabaseOperationType.Updated => InsertOrUpdateResult<bool>.Updated(true),
-            _ => new InsertOrUpdateResult<bool>
-            {
-                Data = false,
-                OperationType = DatabaseOperationType.None,
-                IsChangePower = false,
-                Message = repositoryResult.Message ?? MessageConstants.NOTHING_WAS_UPDATED
-            }
-        };
+        return repositoryResult.WithData(true);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPetLevelAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPetLevelAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (pet == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Pet is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Pet is required.");
         }
 
         var checkResult = await _petsService.IsPetDeletedOrInactiveAsync(pet.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -528,7 +516,7 @@ public class UserPetsService : IUserPetsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -537,21 +525,21 @@ public class UserPetsService : IUserPetsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPetStarAsync(string userId, Pets pet)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPetStarAsync(string userId, Pets pet)
     {
         var checkPetResult = await _petsService.IsPetDeletedOrInactiveAsync(pet.Id);
         if (checkPetResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -564,7 +552,7 @@ public class UserPetsService : IUserPetsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -575,33 +563,33 @@ public class UserPetsService : IUserPetsService
 
         await _petsGalleryService.UpdateTempStarPetGalleryAsync(userId, pet.Id, pet.Star);
 
-        return new InsertOrUpdateResult<bool>
-            {
-                Data = true,
-                OperationType = DatabaseOperationType.Updated,
-                IsChangePower = false,
-                Message = MessageConstants.UPDATED_SUCCESSFULLY
-            };
+        return new DatabaseResponseResultDTO<bool>
+        {
+            Data = true,
+            OperationType = DatabaseOperationType.Updated,
+            IsChangePower = true,
+            Message = MessageConstants.UPDATED_SUCCESSFULLY
+        };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPetQuantityAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPetQuantityAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
     {
         var result = await _userPetsRepository.UpdateUserPetQuantityAsync(userId, pet, totalDeductions);
 
         return result;
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateUserPetAffinityAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateUserPetAffinityAsync(string userId, Pets pet, List<RecipeItemDetailDTO> totalDeductions)
     {
         if (pet == null)
         {
-            return InsertOrUpdateResult<bool>.Failure("Pet is required.");
+            return DatabaseResponseResultDTO<bool>.Failure("Pet is required.");
         }
 
         var checkResult = await _petsService.IsPetDeletedOrInactiveAsync(pet.Id);
         if (checkResult)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -617,7 +605,7 @@ public class UserPetsService : IUserPetsService
 
         if (updateResult == null || updateResult.OperationType != DatabaseOperationType.Updated || !updateResult.Data)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -626,25 +614,25 @@ public class UserPetsService : IUserPetsService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Updated,
-            IsChangePower = false,
+            IsChangePower = true,
             Message = MessageConstants.UPDATED_SUCCESSFULLY
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateTeamUserPetAsync(string userId, string teamId, string cardId)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateTeamUserPetAsync(string userId, string teamId, string cardId)
     {
         await _userPetsRepository.UpdateTeamUserPetAsync(userId, teamId, cardId);
-        return new InsertOrUpdateResult<bool>
-            {
-                Data = true,
-                OperationType = DatabaseOperationType.Updated,
-                IsChangePower = false,
-                Message = MessageConstants.UPDATED_SUCCESSFULLY
-            };
+        return new DatabaseResponseResultDTO<bool>
+        {
+            Data = true,
+            OperationType = DatabaseOperationType.Updated,
+            IsChangePower = true,
+            Message = MessageConstants.UPDATED_SUCCESSFULLY
+        };
     }
 
     public async Task<Pets> GetUserPetByIdAsync(string userId, string Id)

@@ -46,11 +46,11 @@ public class UniversesRepository : IUniversesRepository
 
         return universe;
     }
-    public async Task<InsertOrUpdateResult<Universes>> InsertUniverseAsync(Universes universe)
+    public async Task<DatabaseResponseResultDTO<Universes>> InsertUniverseAsync(Universes universe)
     {
         if (universe == null || string.IsNullOrEmpty(universe.Id))
         {
-            return InsertOrUpdateResult<Universes>.Failure("Dữ liệu Universe hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Universes>.Failure("Dữ liệu Universe hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class UniversesRepository : IUniversesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Universes>.Inserted(universe)
-                : InsertOrUpdateResult<Universes>.Failure("Thêm mới Universe thất bại.");
+                ? DatabaseResponseResultDTO<Universes>.Inserted(universe)
+                : DatabaseResponseResultDTO<Universes>.Failure("Thêm mới Universe thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertUniverse: " + ex.Message);
-            return InsertOrUpdateResult<Universes>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<Universes>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Universes>> UpdateUniverseAsync(Universes universe)
+    public async Task<DatabaseResponseResultDTO<Universes>> UpdateUniverseAsync(Universes universe)
     {
         if (universe == null || string.IsNullOrEmpty(universe.Id))
         {
-            return InsertOrUpdateResult<Universes>.Failure("Dữ liệu Universe hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Universes>.Failure("Dữ liệu Universe hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class UniversesRepository : IUniversesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Universes>.Updated(universe)
-                : InsertOrUpdateResult<Universes>.Failure("Không tìm thấy Universe để cập nhật.");
+                ? DatabaseResponseResultDTO<Universes>.Updated(universe)
+                : DatabaseResponseResultDTO<Universes>.Failure("Không tìm thấy Universe để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateUniverse: " + ex.Message);
-            return InsertOrUpdateResult<Universes>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<Universes>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

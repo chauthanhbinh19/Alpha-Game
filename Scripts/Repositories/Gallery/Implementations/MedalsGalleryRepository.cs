@@ -202,7 +202,7 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Medals>> InsertMedalGalleryAsync(string userId, string id, Medals medal)
+    public async Task<DatabaseResponseResultDTO<Medals>> InsertMedalGalleryAsync(string userId, string id, Medals medal)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(medal.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -229,7 +229,7 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Medals>
+                return new DatabaseResponseResultDTO<Medals>
                 {
                     Data = medal,
                     OperationType = DatabaseOperationType.None,
@@ -362,19 +362,19 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Medals>.Inserted(medal);
+            return DatabaseResponseResultDTO<Medals>.Inserted(medal);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Medals>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Medals>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Medals>>> InsertBatchMedalsGalleryAsync(string userId, List<Medals> medals)
+    public async Task<DatabaseResponseResultDTO<List<Medals>>> InsertBatchMedalsGalleryAsync(string userId, List<Medals> medals)
     {
         if (medals == null || medals.Count == 0)
         {
-            return InsertOrUpdateResult<List<Medals>>.Inserted(new List<Medals>());
+            return DatabaseResponseResultDTO<List<Medals>>.Inserted(new List<Medals>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -547,15 +547,15 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Medals>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Medals>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Medals>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Medals>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusMedalGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusMedalGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -582,12 +582,12 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -598,10 +598,10 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusMedalGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusMedalsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusMedalsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -626,12 +626,12 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -642,10 +642,10 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusMedalsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarMedalGalleryAsync(string userId, string medalId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarMedalGalleryAsync(string userId, string medalId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -672,12 +672,12 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -688,10 +688,10 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarMedalGalleryAsync(string userId, string medalId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarMedalGalleryAsync(string userId, string medalId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -729,10 +729,10 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -742,10 +742,10 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string MedalId, double CurrentStar)>>> UpdateBatchCurrentStarMedalsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string MedalId, double CurrentStar)>>> UpdateBatchCurrentStarMedalsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -789,10 +789,10 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string MedalId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string MedalId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string MedalId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string MedalId, double CurrentStar)>>
             {
                 Data = new List<(string MedalId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -802,7 +802,7 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string MedalId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string MedalId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Medals> GetMedalCollectionByIdAsync(string userId, string objectId)
@@ -912,7 +912,7 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateMedalGalleryPowerAsync(string userId, string id, Medals medal)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateMedalGalleryPowerAsync(string userId, string id, Medals medal)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1071,12 +1071,12 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1087,7 +1087,7 @@ public class MedalsGalleryRepository : IMedalsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

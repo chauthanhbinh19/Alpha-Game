@@ -225,7 +225,7 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Alchemies>> InsertAlchemyGalleryAsync(string userId, string id, Alchemies alchemy)
+    public async Task<DatabaseResponseResultDTO<Alchemies>> InsertAlchemyGalleryAsync(string userId, string id, Alchemies alchemy)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(alchemy.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -252,7 +252,7 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Alchemies>
+                return new DatabaseResponseResultDTO<Alchemies>
                 {
                     Data = alchemy,
                     OperationType = DatabaseOperationType.None,
@@ -385,19 +385,19 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Alchemies>.Inserted(alchemy);
+            return DatabaseResponseResultDTO<Alchemies>.Inserted(alchemy);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Alchemies>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Alchemies>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Alchemies>>> InsertBatchAlchemiesGalleryAsync(string userId, List<Alchemies> alchemies)
+    public async Task<DatabaseResponseResultDTO<List<Alchemies>>> InsertBatchAlchemiesGalleryAsync(string userId, List<Alchemies> alchemies)
     {
         if (alchemies == null || alchemies.Count == 0)
         {
-            return InsertOrUpdateResult<List<Alchemies>>.Inserted(new List<Alchemies>());
+            return DatabaseResponseResultDTO<List<Alchemies>>.Inserted(new List<Alchemies>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -570,15 +570,15 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Alchemies>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Alchemies>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Alchemies>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Alchemies>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusAlchemyGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusAlchemyGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -605,12 +605,12 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -621,10 +621,10 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusAlchemyGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusAlchemiesGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusAlchemiesGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -649,12 +649,12 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -665,10 +665,10 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusAlchemiesGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarAlchemyGalleryAsync(string userId, string alchemyId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarAlchemyGalleryAsync(string userId, string alchemyId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -695,12 +695,12 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -711,10 +711,10 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarAlchemyGalleryAsync(string userId, string alchemyId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarAlchemyGalleryAsync(string userId, string alchemyId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -752,10 +752,10 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -765,10 +765,10 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string AlchemyId, double CurrentStar)>>> UpdateBatchCurrentStarAlchemiesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string AlchemyId, double CurrentStar)>>> UpdateBatchCurrentStarAlchemiesGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -812,10 +812,10 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string AlchemyId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string AlchemyId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string AlchemyId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string AlchemyId, double CurrentStar)>>
             {
                 Data = new List<(string AlchemyId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -825,7 +825,7 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string AlchemyId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string AlchemyId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Alchemies> GetAlchemyCollectionByIdAsync(string userId, string objectId)
@@ -935,7 +935,7 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateAlchemyGalleryPowerAsync(string userId, string id, Alchemies alchemy)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateAlchemyGalleryPowerAsync(string userId, string id, Alchemies alchemy)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1086,12 +1086,12 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1102,7 +1102,7 @@ public class AlchemiesGalleryRepository : IAlchemiesGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

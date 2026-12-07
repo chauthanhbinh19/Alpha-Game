@@ -335,7 +335,7 @@ public class AchievementsRepository : IAchievementsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Achievements>> InsertAchievementAsync(Achievements entity)
+    public async Task<DatabaseResponseResultDTO<Achievements>> InsertAchievementAsync(Achievements entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -398,18 +398,18 @@ public class AchievementsRepository : IAchievementsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Achievements>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Achievements>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Achievements>.Failure();
+                return DatabaseResponseResultDTO<Achievements>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Achievements>.Failure($"Failed When Insert Achievement: {ex.Message}");
+            return DatabaseResponseResultDTO<Achievements>.Failure($"Failed When Insert Achievement: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Achievements>> UpdateAchievementAsync(Achievements entity)
+    public async Task<DatabaseResponseResultDTO<Achievements>> UpdateAchievementAsync(Achievements entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -496,15 +496,15 @@ public class AchievementsRepository : IAchievementsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Achievements>.Updated(entity);
+                    return DatabaseResponseResultDTO<Achievements>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Achievements>.Failure();
+                return DatabaseResponseResultDTO<Achievements>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Achievements>.Failure($"Failed When Update Achievement: {ex.Message}");
+            return DatabaseResponseResultDTO<Achievements>.Failure($"Failed When Update Achievement: {ex.Message}");
         }
     }
     public async Task<bool> IsAchievementDeletedOrInactiveAsync(string id)

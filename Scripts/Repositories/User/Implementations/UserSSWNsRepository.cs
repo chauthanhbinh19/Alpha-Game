@@ -109,12 +109,12 @@ public class UserSSWNsRepository : IUserSSWNsRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserSSWNs>> InsertOrUpdateUserSSWNsAsync(string userId, UserSSWNs userSSWN, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserSSWNs>> InsertOrUpdateUserSSWNsAsync(string userId, UserSSWNs userSSWN, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userSSWN == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserSSWNs>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserSSWNs>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserSSWNsRepository : IUserSSWNsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserSSWNs>.Failure(
+                            return DatabaseResponseResultDTO<UserSSWNs>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserSSWNsRepository : IUserSSWNsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserSSWNs>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserSSWNs>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserSSWNsRepository : IUserSSWNsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserSSWNs>.Failure("Thất bại: SSWN không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserSSWNs>.Failure("Thất bại: SSWN không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserSSWNs>.Inserted(userSSWN);
+                return DatabaseResponseResultDTO<UserSSWNs>.Inserted(userSSWN);
             }
             else
             {
-                return InsertOrUpdateResult<UserSSWNs>.Updated(userSSWN);
+                return DatabaseResponseResultDTO<UserSSWNs>.Updated(userSSWN);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserSSWNsAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserSSWNs>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserSSWNs>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserSSWNsAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserSSWNs>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserSSWNs>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserSSWNs> GetSumUserSSWNsAsync(string userId)

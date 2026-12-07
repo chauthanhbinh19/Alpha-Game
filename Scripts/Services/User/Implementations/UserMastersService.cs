@@ -46,7 +46,7 @@ public class UserMastersService : IUserMastersService
         return await _userMastersRepository.GetSumUserMastersAsync(userId, stat.Id, mapping.Table, mapping.Column);
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMastersAsync(string userId, UserMasters Masters, IStats stat, List<RecipeItemDetailDTO> totalDeductions = null)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMastersAsync(string userId, UserMasters Masters, IStats stat, List<RecipeItemDetailDTO> totalDeductions = null)
     {
         if (!ModuleMappings.TryGetValue(stat.GetType(), out var mapping))
         {
@@ -58,7 +58,7 @@ public class UserMastersService : IUserMastersService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -69,7 +69,7 @@ public class UserMastersService : IUserMastersService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -78,7 +78,7 @@ public class UserMastersService : IUserMastersService
             };
         }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,

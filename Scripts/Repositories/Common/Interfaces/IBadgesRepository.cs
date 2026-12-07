@@ -8,8 +8,8 @@ public interface IBadgesRepository
     Task<List<Badges>> GetBadgesSimpleAsync();
     Task<List<Badges>> GetBadgesWithoutLimitAsync();
     Task<int> GetBadgesCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<Badges>> InsertBadgeAsync(Badges entity);
-    Task<InsertOrUpdateResult<Badges>> UpdateBadgeAsync(Badges entity);
+    Task<DatabaseResponseResultDTO<Badges>> InsertBadgeAsync(Badges entity);
+    Task<DatabaseResponseResultDTO<Badges>> UpdateBadgeAsync(Badges entity);
     Task<bool> IsBadgeDeletedOrInactiveAsync(string id);
     Task<List<Badges>> GetBadgesWithPriceAsync(int pageSize, int offset);
     Task<int> GetBadgesWithPriceCountAsync();

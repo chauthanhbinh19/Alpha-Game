@@ -109,12 +109,12 @@ public class UserHICAsRepository : IUserHICAsRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserHICAs>> InsertOrUpdateUserHICAsAsync(string userId, UserHICAs userHICA, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserHICAs>> InsertOrUpdateUserHICAsAsync(string userId, UserHICAs userHICA, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userHICA == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserHICAs>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserHICAs>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserHICAsRepository : IUserHICAsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserHICAs>.Failure(
+                            return DatabaseResponseResultDTO<UserHICAs>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserHICAsRepository : IUserHICAsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserHICAs>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserHICAs>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserHICAsRepository : IUserHICAsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserHICAs>.Failure("Thất bại: HICA không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserHICAs>.Failure("Thất bại: HICA không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserHICAs>.Inserted(userHICA);
+                return DatabaseResponseResultDTO<UserHICAs>.Inserted(userHICA);
             }
             else
             {
-                return InsertOrUpdateResult<UserHICAs>.Updated(userHICA);
+                return DatabaseResponseResultDTO<UserHICAs>.Updated(userHICA);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserHICAsAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserHICAs>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserHICAs>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserHICAsAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserHICAs>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserHICAs>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserHICAs> GetSumUserHICAsAsync(string userId)

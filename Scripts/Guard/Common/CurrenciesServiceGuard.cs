@@ -23,7 +23,7 @@ public sealed class CurrenciesServiceGuard : ICurrenciesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCurrencyAsync(CurrencyCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCurrencyAsync(CurrencyCreateDTO dto)
     {
         return _guard.RunAsync(
             "currencies.create.insertCurrencyAsync",
@@ -32,7 +32,7 @@ public sealed class CurrenciesServiceGuard : ICurrenciesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrencyAsync(CurrencyUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrencyAsync(CurrencyUpdateDTO dto)
     {
         return _guard.RunAsync(
             "currencies.update.updateCurrencyAsync",

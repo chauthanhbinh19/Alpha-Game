@@ -414,7 +414,7 @@ public class AlchemiesRepository : IAlchemiesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Alchemies>> InsertAlchemyAsync(Alchemies entity)
+    public async Task<DatabaseResponseResultDTO<Alchemies>> InsertAlchemyAsync(Alchemies entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -477,18 +477,18 @@ public class AlchemiesRepository : IAlchemiesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Alchemies>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Alchemies>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Alchemies>.Failure();
+                return DatabaseResponseResultDTO<Alchemies>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Alchemies>.Failure($"Failed When Insert Alchemy: {ex.Message}");
+            return DatabaseResponseResultDTO<Alchemies>.Failure($"Failed When Insert Alchemy: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Alchemies>> UpdateAlchemyAsync(Alchemies entity)
+    public async Task<DatabaseResponseResultDTO<Alchemies>> UpdateAlchemyAsync(Alchemies entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -577,15 +577,15 @@ public class AlchemiesRepository : IAlchemiesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Alchemies>.Updated(entity);
+                    return DatabaseResponseResultDTO<Alchemies>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Alchemies>.Failure();
+                return DatabaseResponseResultDTO<Alchemies>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Alchemies>.Failure($"Failed When Update Alchemy: {ex.Message}");
+            return DatabaseResponseResultDTO<Alchemies>.Failure($"Failed When Update Alchemy: {ex.Message}");
         }
     }
     public async Task<bool> IsAlchemyDeletedOrInactiveAsync(string id)

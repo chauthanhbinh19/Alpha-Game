@@ -22,7 +22,7 @@ public sealed class MastersServiceGuard : IMastersService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertMasterAsync(MasterCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertMasterAsync(MasterCreateDTO dto)
     {
         return _guard.RunAsync(
             "masters.create.insertMasterAsync",
@@ -31,7 +31,7 @@ public sealed class MastersServiceGuard : IMastersService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateMasterAsync(MasterUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateMasterAsync(MasterUpdateDTO dto)
     {
         return _guard.RunAsync(
             "masters.update.updateMasterAsync",

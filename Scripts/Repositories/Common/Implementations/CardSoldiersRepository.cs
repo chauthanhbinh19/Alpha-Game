@@ -447,7 +447,7 @@ public class CardSoldiersRepository : ICardSoldiersRepository
 
         return cardSoldiers;
     }
-    public async Task<InsertOrUpdateResult<CardSoldiers>> InsertCardSoldierAsync(CardSoldiers entity)
+    public async Task<DatabaseResponseResultDTO<CardSoldiers>> InsertCardSoldierAsync(CardSoldiers entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -500,18 +500,18 @@ public class CardSoldiersRepository : ICardSoldiersRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardSoldiers>.Inserted(entity);
+                    return DatabaseResponseResultDTO<CardSoldiers>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<CardSoldiers>.Failure();
+                return DatabaseResponseResultDTO<CardSoldiers>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardSoldiers>.Failure($"Failed When Insert Card Soldier: {ex.Message}");
+            return DatabaseResponseResultDTO<CardSoldiers>.Failure($"Failed When Insert Card Soldier: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<CardSoldiers>> UpdateCardSoldierAsync(CardSoldiers entity)
+    public async Task<DatabaseResponseResultDTO<CardSoldiers>> UpdateCardSoldierAsync(CardSoldiers entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -589,15 +589,15 @@ public class CardSoldiersRepository : ICardSoldiersRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardSoldiers>.Updated(entity);
+                    return DatabaseResponseResultDTO<CardSoldiers>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<CardSoldiers>.Failure();
+                return DatabaseResponseResultDTO<CardSoldiers>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardSoldiers>.Failure($"Failed When Update Card Soldier: {ex.Message}");
+            return DatabaseResponseResultDTO<CardSoldiers>.Failure($"Failed When Update Card Soldier: {ex.Message}");
         }
     }
     public async Task<bool> IsCardSoldierDeletedOrInactiveAsync(string id)

@@ -8,8 +8,8 @@ public interface IMechaBeastsRepository
     Task<List<MechaBeasts>> GetMechaBeastsSimpleAsync();
     Task<List<MechaBeasts>> GetMechaBeastsWithoutLimitAsync();
     Task<int> GetMechaBeastsCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<MechaBeasts>> InsertMechaBeastAsync(MechaBeasts entity);
-    Task<InsertOrUpdateResult<MechaBeasts>> UpdateMechaBeastAsync(MechaBeasts entity);
+    Task<DatabaseResponseResultDTO<MechaBeasts>> InsertMechaBeastAsync(MechaBeasts entity);
+    Task<DatabaseResponseResultDTO<MechaBeasts>> UpdateMechaBeastAsync(MechaBeasts entity);
     Task<bool> IsMechaBeastDeletedOrInactiveAsync(string id);
     Task<List<MechaBeasts>> GetMechaBeastsWithPriceAsync(int pageSize, int offset);
     Task<int> GetMechaBeastsWithPriceCountAsync();

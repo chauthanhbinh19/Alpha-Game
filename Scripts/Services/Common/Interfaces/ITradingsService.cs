@@ -6,10 +6,10 @@ public interface ITradingsService
 {
     Task<Tradings> GetTradingAsync(string codeName, string tradingType, string userId);
     Task<List<Tradings>> GetAllAsync();
-    Task<InsertOrUpdateResult<Tradings>> InsertTradingAsync(Tradings model);
-    Task<InsertOrUpdateResult<Tradings>> UpdateTradingAsync(Tradings model);
+    Task<DatabaseResponseResultDTO<Tradings>> InsertTradingAsync(Tradings model);
+    Task<DatabaseResponseResultDTO<Tradings>> UpdateTradingAsync(Tradings model);
     Task<bool> DeleteAsync(string id);
-    Task<InsertOrUpdateResult<TradingDTO>> ExecuteTradingAsync(
+    Task<DatabaseResponseResultDTO<TradingDTO>> ExecuteTradingAsync(
         string userId,
         TradingDTO tradingDto,
         IEnumerable<TradingInventoryItemDTO> requiredItems,

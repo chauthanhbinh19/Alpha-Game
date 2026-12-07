@@ -358,7 +358,7 @@ public class TitlesRepository : ITitlesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Titles>> InsertTitleAsync(Titles entity)
+    public async Task<DatabaseResponseResultDTO<Titles>> InsertTitleAsync(Titles entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -419,18 +419,18 @@ public class TitlesRepository : ITitlesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Titles>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Titles>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Titles>.Failure();
+                return DatabaseResponseResultDTO<Titles>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Titles>.Failure($"Failed When Insert Title: {ex.Message}");
+            return DatabaseResponseResultDTO<Titles>.Failure($"Failed When Insert Title: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Titles>> UpdateTitleAsync(Titles entity)
+    public async Task<DatabaseResponseResultDTO<Titles>> UpdateTitleAsync(Titles entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -517,15 +517,15 @@ public class TitlesRepository : ITitlesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Titles>.Updated(entity);
+                    return DatabaseResponseResultDTO<Titles>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Titles>.Failure();
+                return DatabaseResponseResultDTO<Titles>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Titles>.Failure($"Failed When Update Title: {ex.Message}");
+            return DatabaseResponseResultDTO<Titles>.Failure($"Failed When Update Title: {ex.Message}");
         }
     }
     public async Task<bool> IsTitleDeletedOrInactiveAsync(string id)

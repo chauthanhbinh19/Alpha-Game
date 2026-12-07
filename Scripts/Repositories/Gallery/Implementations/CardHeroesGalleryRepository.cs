@@ -288,7 +288,7 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<CardHeroes>> InsertCardHeroGalleryAsync(string userId, string id, CardHeroes cardHero)
+    public async Task<DatabaseResponseResultDTO<CardHeroes>> InsertCardHeroGalleryAsync(string userId, string id, CardHeroes cardHero)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(cardHero.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -315,7 +315,7 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<CardHeroes>
+                return new DatabaseResponseResultDTO<CardHeroes>
                 {
                     Data = cardHero,
                     OperationType = DatabaseOperationType.None,
@@ -448,19 +448,19 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<CardHeroes>.Inserted(cardHero);
+            return DatabaseResponseResultDTO<CardHeroes>.Inserted(cardHero);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<CardHeroes>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<CardHeroes>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<CardHeroes>>> InsertBatchCardHeroesGalleryAsync(string userId, List<CardHeroes> cardHeroes)
+    public async Task<DatabaseResponseResultDTO<List<CardHeroes>>> InsertBatchCardHeroesGalleryAsync(string userId, List<CardHeroes> cardHeroes)
     {
         if (cardHeroes == null || cardHeroes.Count == 0)
         {
-            return InsertOrUpdateResult<List<CardHeroes>>.Inserted(new List<CardHeroes>());
+            return DatabaseResponseResultDTO<List<CardHeroes>>.Inserted(new List<CardHeroes>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -633,15 +633,15 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<CardHeroes>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<CardHeroes>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<CardHeroes>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<CardHeroes>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusCardHeroGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusCardHeroGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -668,12 +668,12 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -684,10 +684,10 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusCardHeroGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusCardHeroesGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusCardHeroesGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -712,12 +712,12 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -728,10 +728,10 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusCardHeroesGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarCardHeroGalleryAsync(string userId, string cardHeroId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarCardHeroGalleryAsync(string userId, string cardHeroId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -758,12 +758,12 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -774,10 +774,10 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarCardHeroGalleryAsync(string userId, string cardHeroId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarCardHeroGalleryAsync(string userId, string cardHeroId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -815,10 +815,10 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -828,10 +828,10 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string CardHeroId, double CurrentStar)>>> UpdateBatchCurrentStarCardHeroesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string CardHeroId, double CurrentStar)>>> UpdateBatchCurrentStarCardHeroesGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -875,10 +875,10 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string CardHeroId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string CardHeroId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string CardHeroId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string CardHeroId, double CurrentStar)>>
             {
                 Data = new List<(string CardHeroId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -888,7 +888,7 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string CardHeroId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string CardHeroId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<CardHeroes> GetCardHeroCollectionByIdAsync(string userId, string objectId)
@@ -998,7 +998,7 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateCardHeroGalleryPowerAsync(string userId, string id, CardHeroes cardHero)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCardHeroGalleryPowerAsync(string userId, string id, CardHeroes cardHero)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1149,12 +1149,12 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1165,7 +1165,7 @@ public class CardHeroesGalleryRepository : ICardHeroesGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

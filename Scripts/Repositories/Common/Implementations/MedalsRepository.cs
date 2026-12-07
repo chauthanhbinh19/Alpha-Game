@@ -350,7 +350,7 @@ public class MedalsRepository : IMedalsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Medals>> InsertMedalAsync(Medals entity)
+    public async Task<DatabaseResponseResultDTO<Medals>> InsertMedalAsync(Medals entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -411,18 +411,18 @@ public class MedalsRepository : IMedalsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Medals>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Medals>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Medals>.Failure();
+                return DatabaseResponseResultDTO<Medals>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Medals>.Failure($"Failed When Insert Medal: {ex.Message}");
+            return DatabaseResponseResultDTO<Medals>.Failure($"Failed When Insert Medal: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Medals>> UpdateMedalAsync(Medals entity)
+    public async Task<DatabaseResponseResultDTO<Medals>> UpdateMedalAsync(Medals entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -509,15 +509,15 @@ public class MedalsRepository : IMedalsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Medals>.Updated(entity);
+                    return DatabaseResponseResultDTO<Medals>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Medals>.Failure();
+                return DatabaseResponseResultDTO<Medals>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Medals>.Failure($"Failed When Update Medal: {ex.Message}");
+            return DatabaseResponseResultDTO<Medals>.Failure($"Failed When Update Medal: {ex.Message}");
         }
     }
     public async Task<bool> IsMedalDeletedOrInactiveAsync(string id)

@@ -8,8 +8,8 @@ public interface IRobotsRepository
     Task<List<Robots>> GetRobotsSimpleAsync();
     Task<List<Robots>> GetRobotsWithoutLimitAsync();
     Task<int> GetRobotsCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<Robots>> InsertRobotAsync(Robots entity);
-    Task<InsertOrUpdateResult<Robots>> UpdateRobotAsync(Robots entity);
+    Task<DatabaseResponseResultDTO<Robots>> InsertRobotAsync(Robots entity);
+    Task<DatabaseResponseResultDTO<Robots>> UpdateRobotAsync(Robots entity);
     Task<bool> IsRobotDeletedOrInactiveAsync(string id);
     Task<List<Robots>> GetRobotsWithPriceAsync(int pageSize, int offset);
     Task<int> GetRobotsWithPriceCountAsync();

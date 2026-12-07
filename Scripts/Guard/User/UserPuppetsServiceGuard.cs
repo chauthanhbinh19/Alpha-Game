@@ -34,7 +34,7 @@ public sealed class UserPuppetsServiceGuard : IUserPuppetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPuppetAsync(string userId, Puppets puppet)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPuppetAsync(string userId, Puppets puppet)
     {
         return _guard.RunForUserAsync(
             "user_puppets.create.insertOrUpdateUserPuppetAsync",
@@ -44,7 +44,7 @@ public sealed class UserPuppetsServiceGuard : IUserPuppetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPuppetsBatchAsync(string userId, List<Puppets> puppets)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPuppetsBatchAsync(string userId, List<Puppets> puppets)
     {
         return _guard.RunForUserAsync(
             "user_puppets.create.insertOrUpdateUserPuppetsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserPuppetsServiceGuard : IUserPuppetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserPuppetLevelAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetLevelAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_puppets.update.updateUserPuppetLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserPuppetsServiceGuard : IUserPuppetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserPuppetStarAsync(string userId, Puppets puppet)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetStarAsync(string userId, Puppets puppet)
     {
         return _guard.RunForUserAsync(
             "user_puppets.update.updateUserPuppetStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserPuppetsServiceGuard : IUserPuppetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserPuppetQuantityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetQuantityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_puppets.update.updateUserPuppetQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserPuppetsServiceGuard : IUserPuppetsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserPuppetAffinityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserPuppetAffinityAsync(string userId, Puppets puppet, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_puppets.update.updateUserPuppetAffinityAsync",

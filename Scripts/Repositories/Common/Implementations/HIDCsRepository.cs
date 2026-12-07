@@ -46,11 +46,11 @@ public class HIDCsRepository : IHIDCsRepository
 
         return hidc;
     }
-    public async Task<InsertOrUpdateResult<HIDCs>> InsertHIDCAsync(HIDCs hidc)
+    public async Task<DatabaseResponseResultDTO<HIDCs>> InsertHIDCAsync(HIDCs hidc)
     {
         if (hidc == null || string.IsNullOrEmpty(hidc.Id))
         {
-            return InsertOrUpdateResult<HIDCs>.Failure("Dữ liệu HIDC hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HIDCs>.Failure("Dữ liệu HIDC hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class HIDCsRepository : IHIDCsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HIDCs>.Inserted(hidc)
-                : InsertOrUpdateResult<HIDCs>.Failure("Thêm mới HIDC thất bại.");
+                ? DatabaseResponseResultDTO<HIDCs>.Inserted(hidc)
+                : DatabaseResponseResultDTO<HIDCs>.Failure("Thêm mới HIDC thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertHIDC: " + ex.Message);
-            return InsertOrUpdateResult<HIDCs>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<HIDCs>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<HIDCs>> UpdateHIDCAsync(HIDCs hidc)
+    public async Task<DatabaseResponseResultDTO<HIDCs>> UpdateHIDCAsync(HIDCs hidc)
     {
         if (hidc == null || string.IsNullOrEmpty(hidc.Id))
         {
-            return InsertOrUpdateResult<HIDCs>.Failure("Dữ liệu HIDC hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HIDCs>.Failure("Dữ liệu HIDC hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class HIDCsRepository : IHIDCsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HIDCs>.Updated(hidc)
-                : InsertOrUpdateResult<HIDCs>.Failure("Không tìm thấy HIDC để cập nhật.");
+                ? DatabaseResponseResultDTO<HIDCs>.Updated(hidc)
+                : DatabaseResponseResultDTO<HIDCs>.Failure("Không tìm thấy HIDC để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateHIDC: " + ex.Message);
-            return InsertOrUpdateResult<HIDCs>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<HIDCs>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

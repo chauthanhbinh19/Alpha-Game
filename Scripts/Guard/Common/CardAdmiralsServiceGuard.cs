@@ -68,7 +68,7 @@ public sealed class CardAdmiralsServiceGuard : ICardAdmiralsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCardAdmiralAsync(CardAdmiralCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCardAdmiralAsync(CardAdmiralCreateDTO dto)
     {
         return _guard.RunAsync(
             "card_admirals.create.insertCardAdmiralAsync",
@@ -77,7 +77,7 @@ public sealed class CardAdmiralsServiceGuard : ICardAdmiralsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCardAdmiralAsync(CardAdmiralUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCardAdmiralAsync(CardAdmiralUpdateDTO dto)
     {
         return _guard.RunAsync(
             "card_admirals.update.updateCardAdmiralAsync",

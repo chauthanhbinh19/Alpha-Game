@@ -46,11 +46,11 @@ public class PathOfLordImprintsRepository : IPathOfLordImprintsRepository
 
         return hisn;
     }
-    public async Task<InsertOrUpdateResult<PathOfLordImprints>> InsertPathOfLordImprintAsync(PathOfLordImprints hisn)
+    public async Task<DatabaseResponseResultDTO<PathOfLordImprints>> InsertPathOfLordImprintAsync(PathOfLordImprints hisn)
     {
         if (hisn == null || string.IsNullOrEmpty(hisn.Id))
         {
-            return InsertOrUpdateResult<PathOfLordImprints>.Failure("Dữ liệu PathOfLordImprint hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<PathOfLordImprints>.Failure("Dữ liệu PathOfLordImprint hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class PathOfLordImprintsRepository : IPathOfLordImprintsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<PathOfLordImprints>.Inserted(hisn)
-                : InsertOrUpdateResult<PathOfLordImprints>.Failure("Thêm mới PathOfLordImprint thất bại.");
+                ? DatabaseResponseResultDTO<PathOfLordImprints>.Inserted(hisn)
+                : DatabaseResponseResultDTO<PathOfLordImprints>.Failure("Thêm mới PathOfLordImprint thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertPathOfLordImprint: " + ex.Message);
-            return InsertOrUpdateResult<PathOfLordImprints>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<PathOfLordImprints>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<PathOfLordImprints>> UpdatePathOfLordImprintAsync(PathOfLordImprints hisn)
+    public async Task<DatabaseResponseResultDTO<PathOfLordImprints>> UpdatePathOfLordImprintAsync(PathOfLordImprints hisn)
     {
         if (hisn == null || string.IsNullOrEmpty(hisn.Id))
         {
-            return InsertOrUpdateResult<PathOfLordImprints>.Failure("Dữ liệu PathOfLordImprint hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<PathOfLordImprints>.Failure("Dữ liệu PathOfLordImprint hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class PathOfLordImprintsRepository : IPathOfLordImprintsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<PathOfLordImprints>.Updated(hisn)
-                : InsertOrUpdateResult<PathOfLordImprints>.Failure("Không tìm thấy PathOfLordImprint để cập nhật.");
+                ? DatabaseResponseResultDTO<PathOfLordImprints>.Updated(hisn)
+                : DatabaseResponseResultDTO<PathOfLordImprints>.Failure("Không tìm thấy PathOfLordImprint để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdatePathOfLordImprint: " + ex.Message);
-            return InsertOrUpdateResult<PathOfLordImprints>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<PathOfLordImprints>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

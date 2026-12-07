@@ -444,7 +444,7 @@ public class CardColonelsRepository : ICardColonelsRepository
 
         return cardColonels;
     }
-    public async Task<InsertOrUpdateResult<CardColonels>> InsertCardColonelAsync(CardColonels entity)
+    public async Task<DatabaseResponseResultDTO<CardColonels>> InsertCardColonelAsync(CardColonels entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -497,18 +497,18 @@ public class CardColonelsRepository : ICardColonelsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardColonels>.Inserted(entity);
+                    return DatabaseResponseResultDTO<CardColonels>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<CardColonels>.Failure();
+                return DatabaseResponseResultDTO<CardColonels>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardColonels>.Failure($"Failed When Insert Card Colonel: {ex.Message}");
+            return DatabaseResponseResultDTO<CardColonels>.Failure($"Failed When Insert Card Colonel: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<CardColonels>> UpdateCardColonelAsync(CardColonels entity)
+    public async Task<DatabaseResponseResultDTO<CardColonels>> UpdateCardColonelAsync(CardColonels entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -586,15 +586,15 @@ public class CardColonelsRepository : ICardColonelsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<CardColonels>.Updated(entity);
+                    return DatabaseResponseResultDTO<CardColonels>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<CardColonels>.Failure();
+                return DatabaseResponseResultDTO<CardColonels>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<CardColonels>.Failure($"Failed When Update Card Colonel: {ex.Message}");
+            return DatabaseResponseResultDTO<CardColonels>.Failure($"Failed When Update Card Colonel: {ex.Message}");
         }
     }
     public async Task<bool> IsCardColonelDeletedOrInactiveAsync(string id)

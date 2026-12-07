@@ -34,7 +34,7 @@ public sealed class UserBadgesServiceGuard : IUserBadgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBadgeAsync(string userId, Badges badge)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBadgeAsync(string userId, Badges badge)
     {
         return _guard.RunForUserAsync(
             "user_badges.create.insertOrUpdateUserBadgeAsync",
@@ -44,7 +44,7 @@ public sealed class UserBadgesServiceGuard : IUserBadgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBadgesBatchAsync(string userId, List<Badges> badges)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBadgesBatchAsync(string userId, List<Badges> badges)
     {
         return _guard.RunForUserAsync(
             "user_badges.create.insertOrUpdateUserBadgesBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserBadgesServiceGuard : IUserBadgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBadgeLevelAsync(string userId, Badges badge, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBadgeLevelAsync(string userId, Badges badge, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_badges.update.updateUserBadgeLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserBadgesServiceGuard : IUserBadgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBadgeStarAsync(string userId, Badges badge)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBadgeStarAsync(string userId, Badges badge)
     {
         return _guard.RunForUserAsync(
             "user_badges.update.updateUserBadgeStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserBadgesServiceGuard : IUserBadgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBadgeQuantityAsync(string userId, Badges badge, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBadgeQuantityAsync(string userId, Badges badge, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_badges.update.updateUserBadgeQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserBadgesServiceGuard : IUserBadgesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserBadgeAffinityAsync(string userId, Badges badge, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserBadgeAffinityAsync(string userId, Badges badge, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_badges.update.updateUserBadgeAffinityAsync",

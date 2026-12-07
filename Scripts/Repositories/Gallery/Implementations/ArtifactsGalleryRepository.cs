@@ -203,7 +203,7 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Artifacts>> InsertArtifactGalleryAsync(string userId, string id, Artifacts artifact)
+    public async Task<DatabaseResponseResultDTO<Artifacts>> InsertArtifactGalleryAsync(string userId, string id, Artifacts artifact)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(artifact.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -230,7 +230,7 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Artifacts>
+                return new DatabaseResponseResultDTO<Artifacts>
                 {
                     Data = artifact,
                     OperationType = DatabaseOperationType.None,
@@ -363,19 +363,19 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Artifacts>.Inserted(artifact);
+            return DatabaseResponseResultDTO<Artifacts>.Inserted(artifact);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Artifacts>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Artifacts>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Artifacts>>> InsertBatchArtifactsGalleryAsync(string userId, List<Artifacts> artifacts)
+    public async Task<DatabaseResponseResultDTO<List<Artifacts>>> InsertBatchArtifactsGalleryAsync(string userId, List<Artifacts> artifacts)
     {
         if (artifacts == null || artifacts.Count == 0)
         {
-            return InsertOrUpdateResult<List<Artifacts>>.Inserted(new List<Artifacts>());
+            return DatabaseResponseResultDTO<List<Artifacts>>.Inserted(new List<Artifacts>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -548,15 +548,15 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Artifacts>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Artifacts>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Artifacts>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Artifacts>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusArtifactGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusArtifactGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -583,12 +583,12 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -599,10 +599,10 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusArtifactGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusArtifactsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusArtifactsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -627,12 +627,12 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -643,10 +643,10 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusArtifactsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarArtifactGalleryAsync(string userId, string artifactId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarArtifactGalleryAsync(string userId, string artifactId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -673,12 +673,12 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -689,10 +689,10 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarArtifactGalleryAsync(string userId, string artifactId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarArtifactGalleryAsync(string userId, string artifactId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -730,10 +730,10 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -743,10 +743,10 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string ArtifactId, double CurrentStar)>>> UpdateBatchCurrentStarArtifactsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string ArtifactId, double CurrentStar)>>> UpdateBatchCurrentStarArtifactsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -790,10 +790,10 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string ArtifactId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string ArtifactId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string ArtifactId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string ArtifactId, double CurrentStar)>>
             {
                 Data = new List<(string ArtifactId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -803,7 +803,7 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string ArtifactId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string ArtifactId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Artifacts> GetArtifactCollectionByIdAsync(string userId, string objectId)
@@ -913,7 +913,7 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateArtifactGalleryPowerAsync(string userId, string id, Artifacts artifact)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateArtifactGalleryPowerAsync(string userId, string id, Artifacts artifact)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1072,12 +1072,12 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1088,7 +1088,7 @@ public class ArtifactsGalleryRepository : IArtifactsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

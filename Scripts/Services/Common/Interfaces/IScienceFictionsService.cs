@@ -3,6 +3,6 @@ using System.Threading.Tasks;
 public interface IScienceFictionsService
 { 
     Task<ScienceFictions> GetScienceFictionByIdAsync(string id);
-    Task<InsertOrUpdateResult<bool>> InsertScienceFictionAsync(ScienceFictionCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateScienceFictionAsync(ScienceFictionUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertScienceFictionAsync(ScienceFictionCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateScienceFictionAsync(ScienceFictionUpdateDTO dto);
 }

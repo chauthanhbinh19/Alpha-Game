@@ -68,7 +68,7 @@ public sealed class BooksServiceGuard : IBooksService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBookAsync(BookCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBookAsync(BookCreateDTO dto)
     {
         return _guard.RunAsync(
             "books.create.insertBookAsync",
@@ -77,7 +77,7 @@ public sealed class BooksServiceGuard : IBooksService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBookAsync(BookUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBookAsync(BookUpdateDTO dto)
     {
         return _guard.RunAsync(
             "books.update.updateBookAsync",

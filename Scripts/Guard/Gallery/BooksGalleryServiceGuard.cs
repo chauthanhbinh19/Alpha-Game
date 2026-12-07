@@ -33,7 +33,7 @@ public sealed class BooksGalleryServiceGuard : IBooksGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBookGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBookGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "books_gallery.create.insertBookGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class BooksGalleryServiceGuard : IBooksGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusBookGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusBookGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "books_gallery.update.updateStatusBookGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class BooksGalleryServiceGuard : IBooksGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBooksGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBooksGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "books_gallery.update.updateBatchStatusBooksGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class BooksGalleryServiceGuard : IBooksGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarBookGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarBookGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "books_gallery.update.updateTempStarBookGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class BooksGalleryServiceGuard : IBooksGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarBookGalleryAsync(string userId, string bookId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarBookGalleryAsync(string userId, string bookId)
     {
         return _guard.RunForUserAsync(
             "books_gallery.update.updateCurrentStarBookGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class BooksGalleryServiceGuard : IBooksGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarBooksGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarBooksGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "books_gallery.update.updateBatchCurrentStarBooksGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class BooksGalleryServiceGuard : IBooksGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchBooksGalleryAsync(string userId, List<Books> books)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchBooksGalleryAsync(string userId, List<Books> books)
     {
         return _guard.RunForUserAsync(
             "books_gallery.create.insertBatchBooksGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class BooksGalleryServiceGuard : IBooksGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBookGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBookGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "books_gallery.update.updateBookGalleryPowerAsync",

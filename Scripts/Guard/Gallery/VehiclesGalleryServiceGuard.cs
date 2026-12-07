@@ -33,7 +33,7 @@ public sealed class VehiclesGalleryServiceGuard : IVehiclesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertVehicleGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertVehicleGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "vehicles_gallery.create.insertVehicleGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class VehiclesGalleryServiceGuard : IVehiclesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusVehicleGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusVehicleGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "vehicles_gallery.update.updateStatusVehicleGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class VehiclesGalleryServiceGuard : IVehiclesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusVehiclesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusVehiclesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "vehicles_gallery.update.updateBatchStatusVehiclesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class VehiclesGalleryServiceGuard : IVehiclesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarVehicleGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarVehicleGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "vehicles_gallery.update.updateTempStarVehicleGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class VehiclesGalleryServiceGuard : IVehiclesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarVehicleGalleryAsync(string userId, string vehicleId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarVehicleGalleryAsync(string userId, string vehicleId)
     {
         return _guard.RunForUserAsync(
             "vehicles_gallery.update.updateCurrentStarVehicleGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class VehiclesGalleryServiceGuard : IVehiclesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarVehiclesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarVehiclesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "vehicles_gallery.update.updateBatchCurrentStarVehiclesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class VehiclesGalleryServiceGuard : IVehiclesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchVehiclesGalleryAsync(string userId, List<Vehicles> vehicles)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchVehiclesGalleryAsync(string userId, List<Vehicles> vehicles)
     {
         return _guard.RunForUserAsync(
             "vehicles_gallery.create.insertBatchVehiclesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class VehiclesGalleryServiceGuard : IVehiclesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateVehicleGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateVehicleGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "vehicles_gallery.update.updateVehicleGalleryPowerAsync",

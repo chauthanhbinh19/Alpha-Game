@@ -68,7 +68,7 @@ public sealed class SymbolsServiceGuard : ISymbolsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertSymbolAsync(SymbolCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertSymbolAsync(SymbolCreateDTO dto)
     {
         return _guard.RunAsync(
             "symbols.create.insertSymbolAsync",
@@ -77,7 +77,7 @@ public sealed class SymbolsServiceGuard : ISymbolsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateSymbolAsync(SymbolUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateSymbolAsync(SymbolUpdateDTO dto)
     {
         return _guard.RunAsync(
             "symbols.update.updateSymbolAsync",

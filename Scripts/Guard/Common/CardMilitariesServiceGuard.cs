@@ -68,7 +68,7 @@ public sealed class CardMilitariesServiceGuard : ICardMilitariesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCardMilitaryAsync(CardMilitaryCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCardMilitaryAsync(CardMilitaryCreateDTO dto)
     {
         return _guard.RunAsync(
             "card_militaries.create.insertCardMilitaryAsync",
@@ -77,7 +77,7 @@ public sealed class CardMilitariesServiceGuard : ICardMilitariesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCardMilitaryAsync(CardMilitaryUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCardMilitaryAsync(CardMilitaryUpdateDTO dto)
     {
         return _guard.RunAsync(
             "card_militaries.update.updateCardMilitaryAsync",

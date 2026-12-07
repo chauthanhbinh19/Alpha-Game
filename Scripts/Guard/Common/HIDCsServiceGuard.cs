@@ -22,7 +22,7 @@ public sealed class HIDCsServiceGuard : IHIDCsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertHIDCAsync(HIDCCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertHIDCAsync(HIDCCreateDTO dto)
     {
         return _guard.RunAsync(
             "hidcs.create.insertHIDCAsync",
@@ -31,7 +31,7 @@ public sealed class HIDCsServiceGuard : IHIDCsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateHIDCAsync(HIDCUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateHIDCAsync(HIDCUpdateDTO dto)
     {
         return _guard.RunAsync(
             "hidcs.update.updateHIDCAsync",

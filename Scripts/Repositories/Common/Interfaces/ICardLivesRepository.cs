@@ -9,8 +9,8 @@ public interface ICardLivesRepository
     Task<List<CardLives>> GetCardLivesSimpleAsync();
     Task<List<CardLives>> GetCardLivesWithoutLimitAsync();
     Task<int> GetCardLivesCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<CardLives>> InsertCardLifeAsync(CardLives entity);
-    Task<InsertOrUpdateResult<CardLives>> UpdateCardLifeAsync(CardLives entity);
+    Task<DatabaseResponseResultDTO<CardLives>> InsertCardLifeAsync(CardLives entity);
+    Task<DatabaseResponseResultDTO<CardLives>> UpdateCardLifeAsync(CardLives entity);
     Task<bool> IsCardLifeDeletedOrInactiveAsync(string id);
     Task<List<CardLives>> GetCardLivesWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetCardLivesWithPriceCountAsync(string type);

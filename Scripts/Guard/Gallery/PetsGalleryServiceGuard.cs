@@ -33,7 +33,7 @@ public sealed class PetsGalleryServiceGuard : IPetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertPetGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertPetGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "pets_gallery.create.insertPetGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class PetsGalleryServiceGuard : IPetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusPetGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusPetGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "pets_gallery.update.updateStatusPetGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class PetsGalleryServiceGuard : IPetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusPetsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusPetsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "pets_gallery.update.updateBatchStatusPetsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class PetsGalleryServiceGuard : IPetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarPetGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarPetGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "pets_gallery.update.updateTempStarPetGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class PetsGalleryServiceGuard : IPetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarPetGalleryAsync(string userId, string petId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarPetGalleryAsync(string userId, string petId)
     {
         return _guard.RunForUserAsync(
             "pets_gallery.update.updateCurrentStarPetGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class PetsGalleryServiceGuard : IPetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarPetsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarPetsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "pets_gallery.update.updateBatchCurrentStarPetsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class PetsGalleryServiceGuard : IPetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchPetsGalleryAsync(string userId, List<Pets> pets)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchPetsGalleryAsync(string userId, List<Pets> pets)
     {
         return _guard.RunForUserAsync(
             "pets_gallery.create.insertBatchPetsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class PetsGalleryServiceGuard : IPetsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdatePetGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdatePetGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "pets_gallery.update.updatePetGalleryPowerAsync",

@@ -68,7 +68,7 @@ public sealed class WeaponsServiceGuard : IWeaponsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertWeaponAsync(WeaponCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertWeaponAsync(WeaponCreateDTO dto)
     {
         return _guard.RunAsync(
             "weapons.create.insertWeaponAsync",
@@ -77,7 +77,7 @@ public sealed class WeaponsServiceGuard : IWeaponsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateWeaponAsync(WeaponUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateWeaponAsync(WeaponUpdateDTO dto)
     {
         return _guard.RunAsync(
             "weapons.update.updateWeaponAsync",

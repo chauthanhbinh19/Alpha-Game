@@ -202,7 +202,7 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Robots>> InsertRobotGalleryAsync(string userId, string id, Robots robot)
+    public async Task<DatabaseResponseResultDTO<Robots>> InsertRobotGalleryAsync(string userId, string id, Robots robot)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(robot.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -229,7 +229,7 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Robots>
+                return new DatabaseResponseResultDTO<Robots>
                 {
                     Data = robot,
                     OperationType = DatabaseOperationType.None,
@@ -362,19 +362,19 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Robots>.Inserted(robot);
+            return DatabaseResponseResultDTO<Robots>.Inserted(robot);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Robots>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Robots>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Robots>>> InsertBatchRobotsGalleryAsync(string userId, List<Robots> robots)
+    public async Task<DatabaseResponseResultDTO<List<Robots>>> InsertBatchRobotsGalleryAsync(string userId, List<Robots> robots)
     {
         if (robots == null || robots.Count == 0)
         {
-            return InsertOrUpdateResult<List<Robots>>.Inserted(new List<Robots>());
+            return DatabaseResponseResultDTO<List<Robots>>.Inserted(new List<Robots>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -547,15 +547,15 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Robots>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Robots>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Robots>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Robots>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusRobotGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusRobotGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -582,12 +582,12 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -598,10 +598,10 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusRobotGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusRobotsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusRobotsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -626,12 +626,12 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -642,10 +642,10 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusRobotsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarRobotGalleryAsync(string userId, string robotId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarRobotGalleryAsync(string userId, string robotId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -672,12 +672,12 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -688,10 +688,10 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarRobotGalleryAsync(string userId, string robotId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarRobotGalleryAsync(string userId, string robotId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -729,10 +729,10 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -742,10 +742,10 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string RobotId, double CurrentStar)>>> UpdateBatchCurrentStarRobotsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string RobotId, double CurrentStar)>>> UpdateBatchCurrentStarRobotsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -789,10 +789,10 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string RobotId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string RobotId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string RobotId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string RobotId, double CurrentStar)>>
             {
                 Data = new List<(string RobotId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -802,7 +802,7 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string RobotId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string RobotId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Robots> GetRobotCollectionByIdAsync(string userId, string objectId)
@@ -912,7 +912,7 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateRobotGalleryPowerAsync(string userId, string id, Robots robot)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateRobotGalleryPowerAsync(string userId, string id, Robots robot)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1071,12 +1071,12 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1087,7 +1087,7 @@ public class RobotsGalleryRepository : IRobotsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

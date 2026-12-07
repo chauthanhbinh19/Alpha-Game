@@ -339,7 +339,7 @@ public class BordersRepository : IBordersRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Borders>> InsertBorderAsync(Borders entity)
+    public async Task<DatabaseResponseResultDTO<Borders>> InsertBorderAsync(Borders entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -402,18 +402,18 @@ public class BordersRepository : IBordersRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Borders>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Borders>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Borders>.Failure();
+                return DatabaseResponseResultDTO<Borders>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Borders>.Failure($"Failed When Insert Border: {ex.Message}");
+            return DatabaseResponseResultDTO<Borders>.Failure($"Failed When Insert Border: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Borders>> UpdateBorderAsync(Borders entity)
+    public async Task<DatabaseResponseResultDTO<Borders>> UpdateBorderAsync(Borders entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -500,15 +500,15 @@ public class BordersRepository : IBordersRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Borders>.Updated(entity);
+                    return DatabaseResponseResultDTO<Borders>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Borders>.Failure();
+                return DatabaseResponseResultDTO<Borders>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Borders>.Failure($"Failed When Update Border: {ex.Message}");
+            return DatabaseResponseResultDTO<Borders>.Failure($"Failed When Update Border: {ex.Message}");
         }
     }
     public async Task<bool> IsBorderDeletedOrInactiveAsync(string id)

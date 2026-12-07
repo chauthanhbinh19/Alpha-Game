@@ -68,7 +68,7 @@ public sealed class CardCaptainsServiceGuard : ICardCaptainsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCardCaptainAsync(CardCaptainCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCardCaptainAsync(CardCaptainCreateDTO dto)
     {
         return _guard.RunAsync(
             "card_captains.create.insertCardCaptainAsync",
@@ -77,7 +77,7 @@ public sealed class CardCaptainsServiceGuard : ICardCaptainsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCardCaptainAsync(CardCaptainUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCardCaptainAsync(CardCaptainUpdateDTO dto)
     {
         return _guard.RunAsync(
             "card_captains.update.updateCardCaptainAsync",

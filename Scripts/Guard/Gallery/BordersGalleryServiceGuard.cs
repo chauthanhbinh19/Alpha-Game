@@ -33,7 +33,7 @@ public sealed class BordersGalleryServiceGuard : IBordersGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBorderGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBorderGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "borders_gallery.create.insertBorderGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class BordersGalleryServiceGuard : IBordersGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusBorderGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusBorderGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "borders_gallery.update.updateStatusBorderGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class BordersGalleryServiceGuard : IBordersGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBordersGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBordersGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "borders_gallery.update.updateBatchStatusBordersGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class BordersGalleryServiceGuard : IBordersGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarBorderGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarBorderGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "borders_gallery.update.updateTempStarBorderGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class BordersGalleryServiceGuard : IBordersGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarBorderGalleryAsync(string userId, string borderId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarBorderGalleryAsync(string userId, string borderId)
     {
         return _guard.RunForUserAsync(
             "borders_gallery.update.updateCurrentStarBorderGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class BordersGalleryServiceGuard : IBordersGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarBordersGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarBordersGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "borders_gallery.update.updateBatchCurrentStarBordersGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class BordersGalleryServiceGuard : IBordersGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchBordersGalleryAsync(string userId, List<Borders> borders)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchBordersGalleryAsync(string userId, List<Borders> borders)
     {
         return _guard.RunForUserAsync(
             "borders_gallery.create.insertBatchBordersGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class BordersGalleryServiceGuard : IBordersGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBorderGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBorderGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "borders_gallery.update.updateBorderGalleryPowerAsync",

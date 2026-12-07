@@ -34,7 +34,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSkillAsync(string userId, Skills skill)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSkillAsync(string userId, Skills skill)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertOrUpdateUserSkillAsync",
@@ -44,7 +44,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSkillsBatchAsync(string userId, List<Skills> skills)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSkillsBatchAsync(string userId, List<Skills> skills)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertOrUpdateUserSkillsBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSkillLevelAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSkillLevelAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_skills.update.updateUserSkillLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSkillStarAsync(string userId, Skills skill)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSkillStarAsync(string userId, Skills skill)
     {
         return _guard.RunForUserAsync(
             "user_skills.update.updateUserSkillStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSkillQuantityAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSkillQuantityAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_skills.update.updateUserSkillQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserSkillAffinityAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserSkillAffinityAsync(string userId, Skills skill, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_skills.update.updateUserSkillAffinityAsync",
@@ -323,7 +323,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserCardHeroSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserCardHeroSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertUserCardHeroSkillsAsync",
@@ -333,7 +333,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserCardCaptainSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserCardCaptainSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertUserCardCaptainSkillsAsync",
@@ -343,7 +343,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserCardColonelSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserCardColonelSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertUserCardColonelSkillsAsync",
@@ -353,7 +353,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserCardGeneralSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserCardGeneralSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertUserCardGeneralSkillsAsync",
@@ -363,7 +363,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserCardAdmiralSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserCardAdmiralSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertUserCardAdmiralSkillsAsync",
@@ -373,7 +373,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserCardMilitarySkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserCardMilitarySkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertUserCardMilitarySkillsAsync",
@@ -383,7 +383,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserCardMonsterSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserCardMonsterSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertUserCardMonsterSkillsAsync",
@@ -393,7 +393,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserCardSpellSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserCardSpellSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertUserCardSpellSkillsAsync",
@@ -403,7 +403,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserCardSoldierSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserCardSoldierSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.create.insertUserCardSoldierSkillsAsync",
@@ -413,7 +413,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> DeleteUserCardHeroSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> DeleteUserCardHeroSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.delete.deleteUserCardHeroSkillsAsync",
@@ -423,7 +423,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> DeleteUserCardCaptainSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> DeleteUserCardCaptainSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.delete.deleteUserCardCaptainSkillsAsync",
@@ -433,7 +433,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> DeleteUserCardColonelSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> DeleteUserCardColonelSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.delete.deleteUserCardColonelSkillsAsync",
@@ -443,7 +443,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> DeleteUserCardGeneralSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> DeleteUserCardGeneralSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.delete.deleteUserCardGeneralSkillsAsync",
@@ -453,7 +453,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> DeleteUserCardAdmiralSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> DeleteUserCardAdmiralSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.delete.deleteUserCardAdmiralSkillsAsync",
@@ -463,7 +463,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> DeleteUserCardMonsterSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> DeleteUserCardMonsterSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.delete.deleteUserCardMonsterSkillsAsync",
@@ -473,7 +473,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> DeleteUserCardMilitarySkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> DeleteUserCardMilitarySkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.delete.deleteUserCardMilitarySkillsAsync",
@@ -483,7 +483,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> DeleteUserCardSpellSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> DeleteUserCardSpellSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.delete.deleteUserCardSpellSkillsAsync",
@@ -493,7 +493,7 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> DeleteUserCardSoldierSkillsAsync(string userId, string cardId, string skillId, int position)
+    public Task<DatabaseResponseResultDTO<bool>> DeleteUserCardSoldierSkillsAsync(string userId, string cardId, string skillId, int position)
     {
         return _guard.RunForUserAsync(
             "user_skills.delete.deleteUserCardSoldierSkillsAsync",

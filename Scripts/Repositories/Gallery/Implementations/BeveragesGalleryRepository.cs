@@ -203,7 +203,7 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Beverages>> InsertBeverageGalleryAsync(string userId, string id, Beverages beverage)
+    public async Task<DatabaseResponseResultDTO<Beverages>> InsertBeverageGalleryAsync(string userId, string id, Beverages beverage)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(beverage.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -230,7 +230,7 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Beverages>
+                return new DatabaseResponseResultDTO<Beverages>
                 {
                     Data = beverage,
                     OperationType = DatabaseOperationType.None,
@@ -363,19 +363,19 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Beverages>.Inserted(beverage);
+            return DatabaseResponseResultDTO<Beverages>.Inserted(beverage);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Beverages>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Beverages>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Beverages>>> InsertBatchBeveragesGalleryAsync(string userId, List<Beverages> beverages)
+    public async Task<DatabaseResponseResultDTO<List<Beverages>>> InsertBatchBeveragesGalleryAsync(string userId, List<Beverages> beverages)
     {
         if (beverages == null || beverages.Count == 0)
         {
-            return InsertOrUpdateResult<List<Beverages>>.Inserted(new List<Beverages>());
+            return DatabaseResponseResultDTO<List<Beverages>>.Inserted(new List<Beverages>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -548,15 +548,15 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Beverages>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Beverages>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Beverages>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Beverages>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusBeverageGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusBeverageGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -583,12 +583,12 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -599,10 +599,10 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusBeverageGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusBeveragesGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusBeveragesGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -627,12 +627,12 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -643,10 +643,10 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusBeveragesGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarBeverageGalleryAsync(string userId, string beverageId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarBeverageGalleryAsync(string userId, string beverageId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -673,12 +673,12 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -689,10 +689,10 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarBeverageGalleryAsync(string userId, string beverageId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarBeverageGalleryAsync(string userId, string beverageId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -730,10 +730,10 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -743,10 +743,10 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string BeverageId, double CurrentStar)>>> UpdateBatchCurrentStarBeveragesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string BeverageId, double CurrentStar)>>> UpdateBatchCurrentStarBeveragesGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -790,10 +790,10 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string BeverageId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string BeverageId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string BeverageId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string BeverageId, double CurrentStar)>>
             {
                 Data = new List<(string BeverageId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -803,7 +803,7 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string BeverageId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string BeverageId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Beverages> GetBeverageCollectionByIdAsync(string userId, string objectId)
@@ -913,7 +913,7 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBeverageGalleryPowerAsync(string userId, string id, Beverages beverage)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBeverageGalleryPowerAsync(string userId, string id, Beverages beverage)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1072,12 +1072,12 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1088,7 +1088,7 @@ public class BeveragesGalleryRepository : IBeveragesGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

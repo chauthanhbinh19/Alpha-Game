@@ -8,8 +8,8 @@ public interface ITechnologiesService
     Task<List<Technologies>> GetTechnologiesSimpleAsync();
     Task<List<Technologies>> GetTechnologiesWithoutLimitAsync();
     Task<int> GetTechnologiesCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertTechnologyAsync(TechnologyCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateTechnologyAsync(TechnologyUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertTechnologyAsync(TechnologyCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateTechnologyAsync(TechnologyUpdateDTO dto);
     Task<bool> IsTechnologyDeletedOrInactiveAsync(string id);
     Task<List<Technologies>> GetTechnologiesWithPriceAsync(int pageSize, int offset);
     Task<int> GetTechnologiesWithPriceCountAsync();

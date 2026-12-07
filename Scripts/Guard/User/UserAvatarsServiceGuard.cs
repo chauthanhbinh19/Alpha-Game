@@ -34,7 +34,7 @@ public sealed class UserAvatarsServiceGuard : IUserAvatarsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUserAvatarByIdAsync(string avatarId, string userId)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUserAvatarByIdAsync(string avatarId, string userId)
     {
         return _guard.RunForUserAsync(
             "user_avatars.create.insertUserAvatarByIdAsync",
@@ -44,7 +44,7 @@ public sealed class UserAvatarsServiceGuard : IUserAvatarsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAvatarAsync(string userId, Avatars avatar)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAvatarAsync(string userId, Avatars avatar)
     {
         return _guard.RunForUserAsync(
             "user_avatars.create.insertOrUpdateUserAvatarAsync",
@@ -54,7 +54,7 @@ public sealed class UserAvatarsServiceGuard : IUserAvatarsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAvatarsBatchAsync(string userId, List<Avatars> avatars)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAvatarsBatchAsync(string userId, List<Avatars> avatars)
     {
         return _guard.RunForUserAsync(
             "user_avatars.create.insertOrUpdateUserAvatarsBatchAsync",
@@ -64,7 +64,7 @@ public sealed class UserAvatarsServiceGuard : IUserAvatarsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAvatarLevelAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAvatarLevelAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_avatars.update.updateUserAvatarLevelAsync",
@@ -74,7 +74,7 @@ public sealed class UserAvatarsServiceGuard : IUserAvatarsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAvatarStarAsync(string userId, Avatars avatar)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAvatarStarAsync(string userId, Avatars avatar)
     {
         return _guard.RunForUserAsync(
             "user_avatars.update.updateUserAvatarStarAsync",
@@ -84,7 +84,7 @@ public sealed class UserAvatarsServiceGuard : IUserAvatarsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAvatarQuantityAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAvatarQuantityAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_avatars.update.updateUserAvatarQuantityAsync",
@@ -94,7 +94,7 @@ public sealed class UserAvatarsServiceGuard : IUserAvatarsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAvatarAffinityAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAvatarAffinityAsync(string userId, Avatars avatar, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_avatars.update.updateUserAvatarAffinityAsync",

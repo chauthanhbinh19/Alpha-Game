@@ -33,7 +33,7 @@ public sealed class AvatarsGalleryServiceGuard : IAvatarsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertAvatarGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertAvatarGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "avatars_gallery.create.insertAvatarGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class AvatarsGalleryServiceGuard : IAvatarsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusAvatarGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusAvatarGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "avatars_gallery.update.updateStatusAvatarGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class AvatarsGalleryServiceGuard : IAvatarsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusAvatarsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusAvatarsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "avatars_gallery.update.updateBatchStatusAvatarsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class AvatarsGalleryServiceGuard : IAvatarsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarAvatarGalleryAsync(string userId, string id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarAvatarGalleryAsync(string userId, string id, double star)
     {
         return _guard.RunForUserAsync(
             "avatars_gallery.update.updateTempStarAvatarGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class AvatarsGalleryServiceGuard : IAvatarsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarAvatarGalleryAsync(string userId, string avatarId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarAvatarGalleryAsync(string userId, string avatarId)
     {
         return _guard.RunForUserAsync(
             "avatars_gallery.update.updateCurrentStarAvatarGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class AvatarsGalleryServiceGuard : IAvatarsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarAvatarsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarAvatarsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "avatars_gallery.update.updateBatchCurrentStarAvatarsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class AvatarsGalleryServiceGuard : IAvatarsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchAvatarsGalleryAsync(string userId, List<Avatars> avatars)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchAvatarsGalleryAsync(string userId, List<Avatars> avatars)
     {
         return _guard.RunForUserAsync(
             "avatars_gallery.create.insertBatchAvatarsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class AvatarsGalleryServiceGuard : IAvatarsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateAvatarGalleryPowerAsync(string userId, string id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateAvatarGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "avatars_gallery.update.updateAvatarGalleryPowerAsync",

@@ -109,12 +109,12 @@ public class UserCosmicImprintsRepository : IUserCosmicImprintsRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserCosmicImprints>> InsertOrUpdateUserCosmicImprintsAsync(string userId, UserCosmicImprints userCosmicImprint, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserCosmicImprints>> InsertOrUpdateUserCosmicImprintsAsync(string userId, UserCosmicImprints userCosmicImprint, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userCosmicImprint == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserCosmicImprints>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserCosmicImprints>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserCosmicImprintsRepository : IUserCosmicImprintsRepository
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserCosmicImprints>.Failure(
+                            return DatabaseResponseResultDTO<UserCosmicImprints>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserCosmicImprintsRepository : IUserCosmicImprintsRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserCosmicImprints>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserCosmicImprints>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserCosmicImprintsRepository : IUserCosmicImprintsRepository
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserCosmicImprints>.Failure("Thất bại: CosmicImprint không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserCosmicImprints>.Failure("Thất bại: CosmicImprint không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserCosmicImprints>.Inserted(userCosmicImprint);
+                return DatabaseResponseResultDTO<UserCosmicImprints>.Inserted(userCosmicImprint);
             }
             else
             {
-                return InsertOrUpdateResult<UserCosmicImprints>.Updated(userCosmicImprint);
+                return DatabaseResponseResultDTO<UserCosmicImprints>.Updated(userCosmicImprint);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserCosmicImprintsAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserCosmicImprints>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserCosmicImprints>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserCosmicImprintsAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserCosmicImprints>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserCosmicImprints>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserCosmicImprints> GetSumUserCosmicImprintsAsync(string userId)

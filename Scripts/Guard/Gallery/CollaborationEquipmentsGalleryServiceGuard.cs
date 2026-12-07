@@ -33,7 +33,7 @@ public sealed class CollaborationEquipmentsGalleryServiceGuard : ICollaborationE
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCollaborationEquipmentGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCollaborationEquipmentGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "collaboration_equipments_gallery.create.insertCollaborationEquipmentGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class CollaborationEquipmentsGalleryServiceGuard : ICollaborationE
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusCollaborationEquipmentGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusCollaborationEquipmentGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "collaboration_equipments_gallery.update.updateStatusCollaborationEquipmentGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class CollaborationEquipmentsGalleryServiceGuard : ICollaborationE
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusCollaborationEquipmentsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusCollaborationEquipmentsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "collaboration_equipments_gallery.update.updateBatchStatusCollaborationEquipmentsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class CollaborationEquipmentsGalleryServiceGuard : ICollaborationE
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarCollaborationEquipmentGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarCollaborationEquipmentGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "collaboration_equipments_gallery.update.updateTempStarCollaborationEquipmentGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class CollaborationEquipmentsGalleryServiceGuard : ICollaborationE
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarCollaborationEquipmentGalleryAsync(string userId, string collaborationEquipmentId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarCollaborationEquipmentGalleryAsync(string userId, string collaborationEquipmentId)
     {
         return _guard.RunForUserAsync(
             "collaboration_equipments_gallery.update.updateCurrentStarCollaborationEquipmentGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class CollaborationEquipmentsGalleryServiceGuard : ICollaborationE
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarCollaborationEquipmentsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarCollaborationEquipmentsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "collaboration_equipments_gallery.update.updateBatchCurrentStarCollaborationEquipmentsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class CollaborationEquipmentsGalleryServiceGuard : ICollaborationE
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchCollaborationEquipmentsGalleryAsync(string userId, List<CollaborationEquipments> collaborationEquipments)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchCollaborationEquipmentsGalleryAsync(string userId, List<CollaborationEquipments> collaborationEquipments)
     {
         return _guard.RunForUserAsync(
             "collaboration_equipments_gallery.create.insertBatchCollaborationEquipmentsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class CollaborationEquipmentsGalleryServiceGuard : ICollaborationE
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCollaborationEquipmentGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCollaborationEquipmentGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "collaboration_equipments_gallery.update.updateCollaborationEquipmentGalleryPowerAsync",

@@ -46,11 +46,11 @@ public class MastersRepository : IMastersRepository
 
         return master;
     }
-    public async Task<InsertOrUpdateResult<Masters>> InsertMasterAsync(Masters master)
+    public async Task<DatabaseResponseResultDTO<Masters>> InsertMasterAsync(Masters master)
     {
         if (master == null || string.IsNullOrEmpty(master.Id))
         {
-            return InsertOrUpdateResult<Masters>.Failure("Dữ liệu Master hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Masters>.Failure("Dữ liệu Master hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class MastersRepository : IMastersRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Masters>.Inserted(master)
-                : InsertOrUpdateResult<Masters>.Failure("Thêm mới Master thất bại.");
+                ? DatabaseResponseResultDTO<Masters>.Inserted(master)
+                : DatabaseResponseResultDTO<Masters>.Failure("Thêm mới Master thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertMaster: " + ex.Message);
-            return InsertOrUpdateResult<Masters>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<Masters>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Masters>> UpdateMasterAsync(Masters master)
+    public async Task<DatabaseResponseResultDTO<Masters>> UpdateMasterAsync(Masters master)
     {
         if (master == null || string.IsNullOrEmpty(master.Id))
         {
-            return InsertOrUpdateResult<Masters>.Failure("Dữ liệu Master hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Masters>.Failure("Dữ liệu Master hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class MastersRepository : IMastersRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Masters>.Updated(master)
-                : InsertOrUpdateResult<Masters>.Failure("Không tìm thấy Master để cập nhật.");
+                ? DatabaseResponseResultDTO<Masters>.Updated(master)
+                : DatabaseResponseResultDTO<Masters>.Failure("Không tìm thấy Master để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateMaster: " + ex.Message);
-            return InsertOrUpdateResult<Masters>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<Masters>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

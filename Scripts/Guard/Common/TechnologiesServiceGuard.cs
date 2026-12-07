@@ -59,7 +59,7 @@ public sealed class TechnologiesServiceGuard : ITechnologiesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertTechnologyAsync(TechnologyCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertTechnologyAsync(TechnologyCreateDTO dto)
     {
         return _guard.RunAsync(
             "technologies.create.insertTechnologyAsync",
@@ -68,7 +68,7 @@ public sealed class TechnologiesServiceGuard : ITechnologiesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTechnologyAsync(TechnologyUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTechnologyAsync(TechnologyUpdateDTO dto)
     {
         return _guard.RunAsync(
             "technologies.update.updateTechnologyAsync",

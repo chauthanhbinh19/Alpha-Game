@@ -24,7 +24,7 @@ public sealed class UserModulesServiceGuard : IUserModulesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserModulesAsync(string userId, UserModules module, IStats stat, List<RecipeItemDetailDTO> totalDeductions = null)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserModulesAsync(string userId, UserModules module, IStats stat, List<RecipeItemDetailDTO> totalDeductions = null)
     {
         return _guard.RunForUserAsync(
             "user_modules.create.insertOrUpdateUserModulesAsync",

@@ -384,7 +384,7 @@ public class SkillsRepository : ISkillsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Skills>> InsertSkillAsync(Skills entity)
+    public async Task<DatabaseResponseResultDTO<Skills>> InsertSkillAsync(Skills entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -437,18 +437,18 @@ public class SkillsRepository : ISkillsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Skills>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Skills>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Skills>.Failure();
+                return DatabaseResponseResultDTO<Skills>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Skills>.Failure($"Failed When Insert Skill: {ex.Message}");
+            return DatabaseResponseResultDTO<Skills>.Failure($"Failed When Insert Skill: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Skills>> UpdateSkillAsync(Skills entity)
+    public async Task<DatabaseResponseResultDTO<Skills>> UpdateSkillAsync(Skills entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -529,15 +529,15 @@ public class SkillsRepository : ISkillsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Skills>.Updated(entity);
+                    return DatabaseResponseResultDTO<Skills>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Skills>.Failure();
+                return DatabaseResponseResultDTO<Skills>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Skills>.Failure($"Failed When Update Skill: {ex.Message}");
+            return DatabaseResponseResultDTO<Skills>.Failure($"Failed When Update Skill: {ex.Message}");
         }
     }
     public async Task<bool> IsSkillDeletedOrInactiveAsync(string id)

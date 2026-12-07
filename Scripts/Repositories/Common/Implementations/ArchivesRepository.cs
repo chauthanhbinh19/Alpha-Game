@@ -47,11 +47,11 @@ public class ArchivesRepository : IArchivesRepository
 
         return archive;
     }
-    public async Task<InsertOrUpdateResult<Archives>> InsertArchiveAsync(Archives archive)
+    public async Task<DatabaseResponseResultDTO<Archives>> InsertArchiveAsync(Archives archive)
     {
         if (archive == null || string.IsNullOrEmpty(archive.Id))
         {
-            return InsertOrUpdateResult<Archives>.Failure("Dữ liệu Archive hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Archives>.Failure("Dữ liệu Archive hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -72,20 +72,20 @@ public class ArchivesRepository : IArchivesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Archives>.Inserted(archive)
-                : InsertOrUpdateResult<Archives>.Failure("Thêm mới Archive thất bại.");
+                ? DatabaseResponseResultDTO<Archives>.Inserted(archive)
+                : DatabaseResponseResultDTO<Archives>.Failure("Thêm mới Archive thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertArchive: " + ex.Message);
-            return InsertOrUpdateResult<Archives>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<Archives>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<Archives>> UpdateArchiveAsync(Archives archive)
+    public async Task<DatabaseResponseResultDTO<Archives>> UpdateArchiveAsync(Archives archive)
     {
         if (archive == null || string.IsNullOrEmpty(archive.Id))
         {
-            return InsertOrUpdateResult<Archives>.Failure("Dữ liệu Archive hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<Archives>.Failure("Dữ liệu Archive hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -109,13 +109,13 @@ public class ArchivesRepository : IArchivesRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<Archives>.Updated(archive)
-                : InsertOrUpdateResult<Archives>.Failure("Không tìm thấy Archive để cập nhật.");
+                ? DatabaseResponseResultDTO<Archives>.Updated(archive)
+                : DatabaseResponseResultDTO<Archives>.Failure("Không tìm thấy Archive để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateArchive: " + ex.Message);
-            return InsertOrUpdateResult<Archives>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<Archives>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

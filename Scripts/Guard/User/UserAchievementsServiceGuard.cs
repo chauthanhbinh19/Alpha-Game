@@ -36,7 +36,7 @@ public sealed class UserAchievementsServiceGuard : IUserAchievementsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAchievementAsync(string userId, Achievements achievement)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAchievementAsync(string userId, Achievements achievement)
     {
         return _guard.RunForUserAsync(
             "user_achievements.create.insertOrUpdateUserAchievementAsync",
@@ -46,7 +46,7 @@ public sealed class UserAchievementsServiceGuard : IUserAchievementsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAchievementsBatchAsync(string userId, List<Achievements> achievements)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAchievementsBatchAsync(string userId, List<Achievements> achievements)
     {
         return _guard.RunForUserAsync(
             "user_achievements.create.insertOrUpdateUserAchievementsBatchAsync",
@@ -56,7 +56,7 @@ public sealed class UserAchievementsServiceGuard : IUserAchievementsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAchievementLevelAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAchievementLevelAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_achievements.update.updateUserAchievementLevelAsync",
@@ -66,7 +66,7 @@ public sealed class UserAchievementsServiceGuard : IUserAchievementsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAchievementStarAsync(string userId, Achievements achievement)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAchievementStarAsync(string userId, Achievements achievement)
     {
         return _guard.RunForUserAsync(
             "user_achievements.update.updateUserAchievementStarAsync",
@@ -76,7 +76,7 @@ public sealed class UserAchievementsServiceGuard : IUserAchievementsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAchievementQuantityAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAchievementQuantityAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_achievements.update.updateUserAchievementQuantityAsync",
@@ -86,7 +86,7 @@ public sealed class UserAchievementsServiceGuard : IUserAchievementsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserAchievementAffinityAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserAchievementAffinityAsync(string userId, Achievements achievement, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_achievements.update.updateUserAchievementAffinityAsync",

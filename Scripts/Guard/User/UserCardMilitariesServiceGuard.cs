@@ -104,7 +104,7 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTeamUserCardMilitaryAsync(string userId, string teamId, string position, string cardId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTeamUserCardMilitaryAsync(string userId, string teamId, string position, string cardId)
     {
         return _guard.RunForUserAsync(
             "user_card_militaries.update.updateTeamUserCardMilitaryAsync",
@@ -144,7 +144,7 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardMilitaryAsync(string userId, CardMilitaries cardMilitary)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardMilitaryAsync(string userId, CardMilitaries cardMilitary)
     {
         return _guard.RunForUserAsync(
             "user_card_militaries.create.insertOrUpdateUserCardMilitaryAsync",
@@ -154,7 +154,7 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardMilitariesBatchAsync(string userId, List<CardMilitaries> cardMilitaries)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardMilitariesBatchAsync(string userId, List<CardMilitaries> cardMilitaries)
     {
         return _guard.RunForUserAsync(
             "user_card_militaries.create.insertOrUpdateUserCardMilitariesBatchAsync",
@@ -164,7 +164,7 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardMilitaryLevelAsync(string userId, CardMilitaries cardMilitary, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardMilitaryLevelAsync(string userId, CardMilitaries cardMilitary, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_card_militaries.update.updateUserCardMilitaryLevelAsync",
@@ -174,7 +174,7 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardMilitaryStarAsync(string userId, CardMilitaries cardMilitary)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardMilitaryStarAsync(string userId, CardMilitaries cardMilitary)
     {
         return _guard.RunForUserAsync(
             "user_card_militaries.update.updateUserCardMilitaryStarAsync",
@@ -184,7 +184,7 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardMilitaryQuantityAsync(string userId, CardMilitaries cardMilitary, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardMilitaryQuantityAsync(string userId, CardMilitaries cardMilitary, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_card_militaries.update.updateUserCardMilitaryQuantityAsync",
@@ -194,7 +194,7 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCardMilitaryAffinityAsync(string userId, CardMilitaries cardMilitary, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCardMilitaryAffinityAsync(string userId, CardMilitaries cardMilitary, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_card_militaries.update.updateUserCardMilitaryAffinityAsync",

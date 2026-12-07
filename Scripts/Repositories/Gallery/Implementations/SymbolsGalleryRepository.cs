@@ -224,7 +224,7 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Symbols>> InsertSymbolGalleryAsync(string userId, string id, Symbols symbol)
+    public async Task<DatabaseResponseResultDTO<Symbols>> InsertSymbolGalleryAsync(string userId, string id, Symbols symbol)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(symbol.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<Symbols>
+                return new DatabaseResponseResultDTO<Symbols>
                 {
                     Data = symbol,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<Symbols>.Inserted(symbol);
+            return DatabaseResponseResultDTO<Symbols>.Inserted(symbol);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<Symbols>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<Symbols>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<Symbols>>> InsertBatchSymbolsGalleryAsync(string userId, List<Symbols> symbols)
+    public async Task<DatabaseResponseResultDTO<List<Symbols>>> InsertBatchSymbolsGalleryAsync(string userId, List<Symbols> symbols)
     {
         if (symbols == null || symbols.Count == 0)
         {
-            return InsertOrUpdateResult<List<Symbols>>.Inserted(new List<Symbols>());
+            return DatabaseResponseResultDTO<List<Symbols>>.Inserted(new List<Symbols>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<Symbols>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<Symbols>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<Symbols>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<Symbols>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusSymbolGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusSymbolGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusSymbolGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusSymbolsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusSymbolsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusSymbolsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarSymbolGalleryAsync(string userId, string symbolId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarSymbolGalleryAsync(string userId, string symbolId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarSymbolGalleryAsync(string userId, string symbolId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarSymbolGalleryAsync(string userId, string symbolId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string SymbolId, double CurrentStar)>>> UpdateBatchCurrentStarSymbolsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string SymbolId, double CurrentStar)>>> UpdateBatchCurrentStarSymbolsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string SymbolId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string SymbolId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string SymbolId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string SymbolId, double CurrentStar)>>
             {
                 Data = new List<(string SymbolId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string SymbolId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string SymbolId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<Symbols> GetSymbolCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateSymbolGalleryPowerAsync(string userId, string Id, Symbols symbol)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateSymbolGalleryPowerAsync(string userId, string Id, Symbols symbol)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class SymbolsGalleryRepository : ISymbolsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

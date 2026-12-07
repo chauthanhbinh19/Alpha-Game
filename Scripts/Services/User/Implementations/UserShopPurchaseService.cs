@@ -469,9 +469,9 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
     public static IUserShopPurchaseService Create() => ServiceContainer.GetService<IUserShopPurchaseService>();
 
-    public async Task<InsertOrUpdateResult<bool>> PurchaseObjectFromShop(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> PurchaseObjectFromShop(string userId, ShopDTO shopDTO, int purchaseCount)
     {
-        // InsertOrUpdateResult<bool> result = new InsertOrUpdateResult<bool>();.
+        // DatabaseResponseResultDTO<bool> result = new DatabaseResponseResultDTO<bool>();.
        Debug.Log(shopDTO.ShopDetail.ObjectType);
         switch (shopDTO.ShopDetail.ObjectType)
         {
@@ -672,11 +672,11 @@ public class UserShopPurchaseService : IUserShopPurchaseService
                 return await InsertOrUpdateUserOutfitAsync(userId, shopDTO, purchaseCount);
 
             default:
-                return InsertOrUpdateResult<bool>.Inserted(false);
+                return DatabaseResponseResultDTO<bool>.Inserted(false);
         }
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardHeroAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardHeroAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
 
         // var oldRobotTask = _robotsService.SumPowerRobotsPercentAsync(userId);
@@ -691,7 +691,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -702,7 +702,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -713,7 +713,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -741,7 +741,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         //     PowerManager currentPower = await _powerManagerService.GetUserStatsAsync(userId);
         //     await _powerManagerService.UpdateUserStatsAsync(userId, currentPower + totalDelta);
 
-            // return new InsertOrUpdateResult<bool>
+            // return new DatabaseResponseResultDTO<bool>
             // {
             //     Data = true,
             //     OperationType = DatabaseOperationType.Inserted,
@@ -750,7 +750,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
             // };
         // }
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -759,13 +759,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAchievementAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAchievementAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserAchievementAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -776,7 +776,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -787,7 +787,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -798,7 +798,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _achievementGalleryService.InsertAchievementGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -807,13 +807,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBookAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBookAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserBookAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -835,7 +835,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -846,7 +846,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _booksGalleryService.InsertBookGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -855,13 +855,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserPetAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -872,7 +872,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -883,7 +883,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -894,7 +894,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _petsGalleryService.InsertPetGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -903,13 +903,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardCaptainAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardCaptainAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCardCaptainAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -920,7 +920,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -931,7 +931,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -942,7 +942,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _cardCaptainsGalleryService.InsertCardCaptainGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -951,13 +951,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCollaborationEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCollaborationEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCollaborationEquipmentAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -968,7 +968,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -979,7 +979,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -990,7 +990,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _collaborationEquipmentsGalleryService.InsertCollaborationEquipmentGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -999,13 +999,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardMilitaryAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardMilitaryAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCardMilitaryAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1016,7 +1016,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1027,7 +1027,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1038,7 +1038,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _cardMilitariesGalleryService.InsertCardMilitaryGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1047,13 +1047,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardSpellAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardSpellAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCardSpellAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1064,7 +1064,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1075,7 +1075,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1086,7 +1086,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _cardSpellsGalleryService.InsertCardSpellGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1095,13 +1095,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCollaborationAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCollaborationAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCollaborationAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1112,7 +1112,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1123,7 +1123,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1134,7 +1134,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _collaborationsGalleryService.InsertCollaborationGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1143,13 +1143,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardMonsterAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardMonsterAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCardMonsterAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1160,7 +1160,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1171,7 +1171,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1182,7 +1182,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _cardMonstersGalleryService.InsertCardMonsterGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1191,13 +1191,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEquipmentAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserEquipmentAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1208,7 +1208,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1219,7 +1219,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1230,7 +1230,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _equipmentsGalleryService.InsertEquipmentGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1239,13 +1239,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMedalAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMedalAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserMedalAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1256,7 +1256,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1267,7 +1267,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1278,7 +1278,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _medalsGalleryService.InsertMedalGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1287,13 +1287,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSkillAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSkillAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserSkillAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1304,7 +1304,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1315,7 +1315,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1326,7 +1326,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _skillsGalleryService.InsertSkillGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1335,13 +1335,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSymbolAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSymbolAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserSymbolAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1352,7 +1352,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1363,7 +1363,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1374,7 +1374,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _symbolsGalleryService.InsertSymbolGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1383,13 +1383,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTitleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTitleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserTitleAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1400,7 +1400,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1411,7 +1411,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1422,7 +1422,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _titlesGalleryService.InsertTitleGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1431,13 +1431,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMagicFormationCircleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserMagicFormationCircleAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1448,7 +1448,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1459,7 +1459,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1470,7 +1470,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _magicFormationCirclesGalleryService.InsertMagicFormationCircleGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1479,13 +1479,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRelicAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRelicAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserRelicAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1496,7 +1496,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1507,7 +1507,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1518,7 +1518,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _relicsGalleryService.InsertRelicGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1527,13 +1527,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardColonelAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardColonelAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCardColonelAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1544,7 +1544,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1555,7 +1555,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1566,7 +1566,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _cardColonelsGalleryService.InsertCardColonelGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1575,13 +1575,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardGeneralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardGeneralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCardGeneralAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1592,7 +1592,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1603,7 +1603,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1614,7 +1614,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _cardGeneralsGalleryService.InsertCardGeneralGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1623,13 +1623,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardAdmiralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardAdmiralAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCardAdmiralAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1640,7 +1640,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1651,7 +1651,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1662,7 +1662,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _cardAdmiralsGalleryService.InsertCardAdmiralGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1671,13 +1671,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardSoldierAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardSoldierAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCardSoldierAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1688,7 +1688,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1699,7 +1699,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1710,7 +1710,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _cardSoldiersGalleryService.InsertCardSoldierGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1719,13 +1719,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBorderAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBorderAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserBorderAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1736,7 +1736,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1747,7 +1747,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1758,7 +1758,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _bordersGalleryService.InsertBorderGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1767,13 +1767,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTalismanAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTalismanAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserTalismanAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1784,7 +1784,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1795,7 +1795,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1806,7 +1806,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _talismansGalleryService.InsertTalismanGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1815,13 +1815,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPuppetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPuppetAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserPuppetAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1832,7 +1832,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1843,7 +1843,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1854,7 +1854,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _puppetsGalleryService.InsertPuppetGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1863,13 +1863,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAlchemyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAlchemyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserAlchemyAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1880,7 +1880,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1891,7 +1891,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1902,7 +1902,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _alchemiesGalleryService.InsertAlchemyGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1911,13 +1911,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserForgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserForgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserForgeAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1928,7 +1928,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1939,7 +1939,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1950,7 +1950,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _forgesGalleryService.InsertForgeGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -1959,13 +1959,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCardLifeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCardLifeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCardLifeAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -1976,7 +1976,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -1987,7 +1987,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -1998,7 +1998,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _cardLivesGalleryService.InsertCardLifeGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2007,13 +2007,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArtworkAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArtworkAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserArtworkAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2024,7 +2024,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2035,7 +2035,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2046,7 +2046,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _artworksGalleryService.InsertArtworkGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2055,13 +2055,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSpiritBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSpiritBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserSpiritBeastAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2072,7 +2072,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2083,7 +2083,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2094,7 +2094,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _spiritBeastsGalleryService.InsertSpiritBeastGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2103,13 +2103,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserAvatarAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserAvatarAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserAvatarAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2120,7 +2120,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2131,7 +2131,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2142,7 +2142,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _avatarsGalleryService.InsertAvatarGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2151,13 +2151,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserSpiritCardAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserSpiritCardAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserSpiritCardAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2168,7 +2168,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2179,7 +2179,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2190,7 +2190,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _spiritCardsGalleryService.InsertSpiritCardGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2199,13 +2199,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArtifactAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArtifactAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserArtifactAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2216,7 +2216,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2227,7 +2227,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2238,7 +2238,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _artifactsGalleryService.InsertArtifactGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2247,13 +2247,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArchitectureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArchitectureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserArchitectureAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2264,7 +2264,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2275,7 +2275,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2286,7 +2286,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _architecturesGalleryService.InsertArchitectureGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2295,13 +2295,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserTechnologyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserTechnologyAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserTechnologyAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2312,7 +2312,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2323,7 +2323,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2334,7 +2334,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _technologiesGalleryService.InsertTechnologyGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2343,13 +2343,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserVehicleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserVehicleAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserVehicleAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2360,7 +2360,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2371,7 +2371,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2382,7 +2382,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _vehiclesGalleryService.InsertVehicleGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2391,13 +2391,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCoreAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCoreAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserCoreAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2408,7 +2408,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2419,7 +2419,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2430,7 +2430,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _coresGalleryService.InsertCoreGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2439,13 +2439,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserWeaponAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserWeaponAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserWeaponAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2456,7 +2456,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2467,7 +2467,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2478,7 +2478,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _weaponsGalleryService.InsertWeaponGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2487,13 +2487,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRobotAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRobotAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserRobotAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2504,7 +2504,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2515,7 +2515,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2526,7 +2526,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _robotsGalleryService.InsertRobotGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2535,13 +2535,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBadgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBadgeAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserBadgeAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2552,7 +2552,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2563,7 +2563,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2574,7 +2574,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _badgesGalleryService.InsertBadgeGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2583,13 +2583,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserMechaBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserMechaBeastAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserMechaBeastAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2600,7 +2600,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2611,7 +2611,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2622,7 +2622,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _mechaBeastsGalleryService.InsertMechaBeastGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2631,13 +2631,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserRuneAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserRuneAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserRuneAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2648,7 +2648,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2659,7 +2659,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2670,7 +2670,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _runesGalleryService.InsertRuneGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2679,13 +2679,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserFurnitureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserFurnitureAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserFurnitureAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2696,7 +2696,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2707,7 +2707,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2718,7 +2718,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _furnituresGalleryService.InsertFurnitureGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2727,13 +2727,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserFoodAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserFoodAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserFoodAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2744,7 +2744,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2755,7 +2755,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2766,7 +2766,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _foodsGalleryService.InsertFoodGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2775,13 +2775,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBeverageAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBeverageAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserBeverageAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2792,7 +2792,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2803,7 +2803,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2814,7 +2814,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _beveragesGalleryService.InsertBeverageGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2823,13 +2823,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserBuildingAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserBuildingAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserBuildingAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2840,7 +2840,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2851,7 +2851,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2862,7 +2862,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _buildingsGalleryService.InsertBuildingGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2871,13 +2871,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserPlantAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPlantAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserPlantAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2888,7 +2888,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2899,7 +2899,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2910,7 +2910,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _plantsGalleryService.InsertPlantGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2919,13 +2919,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserFashionAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserFashionAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserFashionAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2936,7 +2936,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2947,7 +2947,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -2958,7 +2958,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _fashionsGalleryService.InsertFashionGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -2967,13 +2967,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEmojiAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEmojiAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserEmojiAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -2984,7 +2984,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -2995,7 +2995,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -3006,7 +3006,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _emojisGalleryService.InsertEmojiGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,
@@ -3015,13 +3015,13 @@ public class UserShopPurchaseService : IUserShopPurchaseService
         };
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserOutfitAsync(string userId, ShopDTO shopDTO, int purchaseCount)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserOutfitAsync(string userId, ShopDTO shopDTO, int purchaseCount)
     {
         var insertOrUpdateResult = await _userShopPurchaseRepository.InsertOrUpdateUserOutfitAsync(userId, shopDTO, purchaseCount);
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.None)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.None,
@@ -3032,7 +3032,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult == null || insertOrUpdateResult.OperationType == DatabaseOperationType.Failed)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = false,
                 OperationType = DatabaseOperationType.Failed,
@@ -3043,7 +3043,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         if (insertOrUpdateResult.OperationType == DatabaseOperationType.Updated)
         {
-            return new InsertOrUpdateResult<bool>
+            return new DatabaseResponseResultDTO<bool>
             {
                 Data = true,
                 OperationType = DatabaseOperationType.Updated,
@@ -3054,7 +3054,7 @@ public class UserShopPurchaseService : IUserShopPurchaseService
 
         await _outfitsGalleryService.InsertOutfitGalleryAsync(userId, shopDTO.ShopDetail.ObjectId);
 
-        return new InsertOrUpdateResult<bool>
+        return new DatabaseResponseResultDTO<bool>
         {
             Data = true,
             OperationType = DatabaseOperationType.Inserted,

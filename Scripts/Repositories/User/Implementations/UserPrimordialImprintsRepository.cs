@@ -109,12 +109,12 @@ public class UserPrimordialImprintsRepository : IUserPrimordialImprintsRepositor
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserPrimordialImprints>> InsertOrUpdateUserPrimordialImprintsAsync(string userId, UserPrimordialImprints userPrimordialImprint, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserPrimordialImprints>> InsertOrUpdateUserPrimordialImprintsAsync(string userId, UserPrimordialImprints userPrimordialImprint, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userPrimordialImprint == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserPrimordialImprints>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserPrimordialImprints>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserPrimordialImprintsRepository : IUserPrimordialImprintsRepositor
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserPrimordialImprints>.Failure(
+                            return DatabaseResponseResultDTO<UserPrimordialImprints>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserPrimordialImprintsRepository : IUserPrimordialImprintsRepositor
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserPrimordialImprints>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserPrimordialImprints>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserPrimordialImprintsRepository : IUserPrimordialImprintsRepositor
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserPrimordialImprints>.Failure("Thất bại: PrimordialImprint không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserPrimordialImprints>.Failure("Thất bại: PrimordialImprint không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserPrimordialImprints>.Inserted(userPrimordialImprint);
+                return DatabaseResponseResultDTO<UserPrimordialImprints>.Inserted(userPrimordialImprint);
             }
             else
             {
-                return InsertOrUpdateResult<UserPrimordialImprints>.Updated(userPrimordialImprint);
+                return DatabaseResponseResultDTO<UserPrimordialImprints>.Updated(userPrimordialImprint);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserPrimordialImprintsAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserPrimordialImprints>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserPrimordialImprints>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserPrimordialImprintsAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserPrimordialImprints>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserPrimordialImprints>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserPrimordialImprints> GetSumUserPrimordialImprintsAsync(string userId)

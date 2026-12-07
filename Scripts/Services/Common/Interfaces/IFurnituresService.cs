@@ -9,8 +9,8 @@ public interface IFurnituresService
     Task<List<Furnitures>> GetFurnituresSimpleAsync();
     Task<List<Furnitures>> GetFurnituresWithoutLimitAsync();
     Task<int> GetFurnituresCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<bool>> InsertFurnitureAsync(FurnitureCreateDTO dto);
-    Task<InsertOrUpdateResult<bool>> UpdateFurnitureAsync(FurnitureUpdateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> InsertFurnitureAsync(FurnitureCreateDTO dto);
+    Task<DatabaseResponseResultDTO<bool>> UpdateFurnitureAsync(FurnitureUpdateDTO dto);
     Task<bool> IsFurnitureDeletedOrInactiveAsync(string id);
     Task<List<Furnitures>> GetFurnituresWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetFurnituresWithPriceCountAsync(string type);

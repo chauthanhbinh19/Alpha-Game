@@ -59,7 +59,7 @@ public sealed class CoresServiceGuard : ICoresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCoreAsync(CoreCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCoreAsync(CoreCreateDTO dto)
     {
         return _guard.RunAsync(
             "cores.create.insertCoreAsync",
@@ -68,7 +68,7 @@ public sealed class CoresServiceGuard : ICoresService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCoreAsync(CoreUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCoreAsync(CoreUpdateDTO dto)
     {
         return _guard.RunAsync(
             "cores.update.updateCoreAsync",

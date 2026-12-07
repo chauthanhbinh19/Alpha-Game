@@ -46,11 +46,11 @@ public class HICBsRepository : IHICBsRepository
 
         return hicb;
     }
-    public async Task<InsertOrUpdateResult<HICBs>> InsertHICBAsync(HICBs hicb)
+    public async Task<DatabaseResponseResultDTO<HICBs>> InsertHICBAsync(HICBs hicb)
     {
         if (hicb == null || string.IsNullOrEmpty(hicb.Id))
         {
-            return InsertOrUpdateResult<HICBs>.Failure("Dữ liệu HICB hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HICBs>.Failure("Dữ liệu HICB hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -71,20 +71,20 @@ public class HICBsRepository : IHICBsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HICBs>.Inserted(hicb)
-                : InsertOrUpdateResult<HICBs>.Failure("Thêm mới HICB thất bại.");
+                ? DatabaseResponseResultDTO<HICBs>.Inserted(hicb)
+                : DatabaseResponseResultDTO<HICBs>.Failure("Thêm mới HICB thất bại.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error InsertHICB: " + ex.Message);
-            return InsertOrUpdateResult<HICBs>.Failure("Lỗi Insert: " + ex.Message);
+            return DatabaseResponseResultDTO<HICBs>.Failure("Lỗi Insert: " + ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<HICBs>> UpdateHICBAsync(HICBs hicb)
+    public async Task<DatabaseResponseResultDTO<HICBs>> UpdateHICBAsync(HICBs hicb)
     {
         if (hicb == null || string.IsNullOrEmpty(hicb.Id))
         {
-            return InsertOrUpdateResult<HICBs>.Failure("Dữ liệu HICB hoặc ID không hợp lệ.");
+            return DatabaseResponseResultDTO<HICBs>.Failure("Dữ liệu HICB hoặc ID không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -108,13 +108,13 @@ public class HICBsRepository : IHICBsRepository
             int rowsAffected = await command.ExecuteNonQueryAsync();
 
             return rowsAffected > 0
-                ? InsertOrUpdateResult<HICBs>.Updated(hicb)
-                : InsertOrUpdateResult<HICBs>.Failure("Không tìm thấy HICB để cập nhật.");
+                ? DatabaseResponseResultDTO<HICBs>.Updated(hicb)
+                : DatabaseResponseResultDTO<HICBs>.Failure("Không tìm thấy HICB để cập nhật.");
         }
         catch (Exception ex)
         {
             Debug.LogError("Error UpdateHICB: " + ex.Message);
-            return InsertOrUpdateResult<HICBs>.Failure("Lỗi Update: " + ex.Message);
+            return DatabaseResponseResultDTO<HICBs>.Failure("Lỗi Update: " + ex.Message);
         }
     }
 }

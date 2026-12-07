@@ -59,7 +59,7 @@ public sealed class RunesServiceGuard : IRunesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertRuneAsync(RuneCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertRuneAsync(RuneCreateDTO dto)
     {
         return _guard.RunAsync(
             "runes.create.insertRuneAsync",
@@ -68,7 +68,7 @@ public sealed class RunesServiceGuard : IRunesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateRuneAsync(RuneUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateRuneAsync(RuneUpdateDTO dto)
     {
         return _guard.RunAsync(
             "runes.update.updateRuneAsync",

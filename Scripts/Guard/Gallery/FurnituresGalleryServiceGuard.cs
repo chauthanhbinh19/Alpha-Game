@@ -33,7 +33,7 @@ public sealed class FurnituresGalleryServiceGuard : IFurnituresGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertFurnitureGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertFurnitureGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "furnitures_gallery.create.insertFurnitureGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class FurnituresGalleryServiceGuard : IFurnituresGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusFurnitureGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusFurnitureGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "furnitures_gallery.update.updateStatusFurnitureGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class FurnituresGalleryServiceGuard : IFurnituresGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusFurnituresGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusFurnituresGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "furnitures_gallery.update.updateBatchStatusFurnituresGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class FurnituresGalleryServiceGuard : IFurnituresGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarFurnitureGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarFurnitureGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "furnitures_gallery.update.updateTempStarFurnitureGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class FurnituresGalleryServiceGuard : IFurnituresGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarFurnitureGalleryAsync(string userId, string furnitureId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarFurnitureGalleryAsync(string userId, string furnitureId)
     {
         return _guard.RunForUserAsync(
             "furnitures_gallery.update.updateCurrentStarFurnitureGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class FurnituresGalleryServiceGuard : IFurnituresGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarFurnituresGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarFurnituresGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "furnitures_gallery.update.updateBatchCurrentStarFurnituresGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class FurnituresGalleryServiceGuard : IFurnituresGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchFurnituresGalleryAsync(string userId, List<Furnitures> furnitures)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchFurnituresGalleryAsync(string userId, List<Furnitures> furnitures)
     {
         return _guard.RunForUserAsync(
             "furnitures_gallery.create.insertBatchFurnituresGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class FurnituresGalleryServiceGuard : IFurnituresGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateFurnitureGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateFurnitureGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "furnitures_gallery.update.updateFurnitureGalleryPowerAsync",

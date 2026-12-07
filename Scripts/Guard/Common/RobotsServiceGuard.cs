@@ -59,7 +59,7 @@ public sealed class RobotsServiceGuard : IRobotsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertRobotAsync(RobotCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertRobotAsync(RobotCreateDTO dto)
     {
         return _guard.RunAsync(
             "robots.create.insertRobotAsync",
@@ -68,7 +68,7 @@ public sealed class RobotsServiceGuard : IRobotsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateRobotAsync(RobotUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateRobotAsync(RobotUpdateDTO dto)
     {
         return _guard.RunAsync(
             "robots.update.updateRobotAsync",

@@ -8,8 +8,8 @@ public interface ISpiritBeastsRepository
     Task<List<SpiritBeasts>> GetSpiritBeastsSimpleAsync();
     Task<List<SpiritBeasts>> GetSpiritBeastsWithoutLimitAsync();
     Task<int> GetSpiritBeastCountAsync(string search, string rare);
-    Task<InsertOrUpdateResult<SpiritBeasts>> InsertSpiritBeastAsync(SpiritBeasts entity);
-    Task<InsertOrUpdateResult<SpiritBeasts>> UpdateSpiritBeastAsync(SpiritBeasts entity);
+    Task<DatabaseResponseResultDTO<SpiritBeasts>> InsertSpiritBeastAsync(SpiritBeasts entity);
+    Task<DatabaseResponseResultDTO<SpiritBeasts>> UpdateSpiritBeastAsync(SpiritBeasts entity);
     Task<bool> IsSpiritBeastDeletedOrInactiveAsync(string id);
     Task<List<SpiritBeasts>> GetSpiritBeastsWithPriceAsync(int pageSize, int offset);
     Task<int> GetSpiritBeastsWithPriceCountAsync();

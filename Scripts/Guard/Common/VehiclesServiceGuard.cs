@@ -68,7 +68,7 @@ public sealed class VehiclesServiceGuard : IVehiclesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertVehicleAsync(VehicleCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertVehicleAsync(VehicleCreateDTO dto)
     {
         return _guard.RunAsync(
             "vehicles.create.insertVehicleAsync",
@@ -77,7 +77,7 @@ public sealed class VehiclesServiceGuard : IVehiclesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateVehicleAsync(VehicleUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateVehicleAsync(VehicleUpdateDTO dto)
     {
         return _guard.RunAsync(
             "vehicles.update.updateVehicleAsync",

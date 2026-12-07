@@ -22,7 +22,7 @@ public sealed class UpgradesServiceGuard : IUpgradesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertUpgradeAsync(UpgradeCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertUpgradeAsync(UpgradeCreateDTO dto)
     {
         return _guard.RunAsync(
             "upgrades.create.insertUpgradeAsync",
@@ -31,7 +31,7 @@ public sealed class UpgradesServiceGuard : IUpgradesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUpgradeAsync(UpgradeUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUpgradeAsync(UpgradeUpdateDTO dto)
     {
         return _guard.RunAsync(
             "upgrades.update.updateUpgradeAsync",

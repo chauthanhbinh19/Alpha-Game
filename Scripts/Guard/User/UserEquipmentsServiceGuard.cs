@@ -64,7 +64,7 @@ public sealed class UserEquipmentsServiceGuard : IUserEquipmentsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEquipmentAsync(string userId, Equipments equipment)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEquipmentAsync(string userId, Equipments equipment)
     {
         return _guard.RunForUserAsync(
             "user_equipments.create.insertOrUpdateUserEquipmentAsync",
@@ -74,7 +74,7 @@ public sealed class UserEquipmentsServiceGuard : IUserEquipmentsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEquipmentsBatchAsync(string userId, List<(Equipments data, double quantity)> list)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEquipmentsBatchAsync(string userId, List<(Equipments data, double quantity)> list)
     {
         return _guard.RunForUserAsync(
             "user_equipments.create.insertOrUpdateUserEquipmentsBatchAsync",
@@ -84,7 +84,7 @@ public sealed class UserEquipmentsServiceGuard : IUserEquipmentsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentLevelAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentLevelAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_equipments.update.updateUserEquipmentLevelAsync",
@@ -94,7 +94,7 @@ public sealed class UserEquipmentsServiceGuard : IUserEquipmentsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentStarAsync(string userId, Equipments equipment)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentStarAsync(string userId, Equipments equipment)
     {
         return _guard.RunForUserAsync(
             "user_equipments.update.updateUserEquipmentStarAsync",
@@ -104,7 +104,7 @@ public sealed class UserEquipmentsServiceGuard : IUserEquipmentsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentQuantityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentQuantityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_equipments.update.updateUserEquipmentQuantityAsync",
@@ -114,7 +114,7 @@ public sealed class UserEquipmentsServiceGuard : IUserEquipmentsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserEquipmentAffinityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserEquipmentAffinityAsync(string userId, Equipments equipment, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_equipments.update.updateUserEquipmentAffinityAsync",

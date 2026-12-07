@@ -9,8 +9,8 @@ public interface ISymbolsRepository
     Task<List<Symbols>> GetSymbolsSimpleAsync();
     Task<List<Symbols>> GetSymbolsWithoutLimitAsync();
     Task<int> GetSymbolsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<Symbols>> InsertSymbolAsync(Symbols entity);
-    Task<InsertOrUpdateResult<Symbols>> UpdateSymbolAsync(Symbols entity);
+    Task<DatabaseResponseResultDTO<Symbols>> InsertSymbolAsync(Symbols entity);
+    Task<DatabaseResponseResultDTO<Symbols>> UpdateSymbolAsync(Symbols entity);
     Task<bool> IsSymbolDeletedOrInactiveAsync(string id);
     Task<List<Symbols>> GetSymbolsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetSymbolsWithPriceCountAsync(string type);

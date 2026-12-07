@@ -34,7 +34,7 @@ public sealed class UserEmojisServiceGuard : IUserEmojisService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEmojiAsync(string userId, Emojis emoji)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEmojiAsync(string userId, Emojis emoji)
     {
         return _guard.RunForUserAsync(
             "user_emojis.create.insertOrUpdateUserEmojiAsync",
@@ -44,7 +44,7 @@ public sealed class UserEmojisServiceGuard : IUserEmojisService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserEmojisBatchAsync(string userId, List<Emojis> emojis)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserEmojisBatchAsync(string userId, List<Emojis> emojis)
     {
         return _guard.RunForUserAsync(
             "user_emojis.create.insertOrUpdateUserEmojisBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserEmojisServiceGuard : IUserEmojisService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserEmojiLevelAsync(string userId, Emojis emoji, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserEmojiLevelAsync(string userId, Emojis emoji, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_emojis.update.updateUserEmojiLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserEmojisServiceGuard : IUserEmojisService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserEmojiStarAsync(string userId, Emojis emoji)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserEmojiStarAsync(string userId, Emojis emoji)
     {
         return _guard.RunForUserAsync(
             "user_emojis.update.updateUserEmojiStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserEmojisServiceGuard : IUserEmojisService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserEmojiQuantityAsync(string userId, Emojis emoji, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserEmojiQuantityAsync(string userId, Emojis emoji, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_emojis.update.updateUserEmojiQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserEmojisServiceGuard : IUserEmojisService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserEmojiAffinityAsync(string userId, Emojis emoji, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserEmojiAffinityAsync(string userId, Emojis emoji, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_emojis.update.updateUserEmojiAffinityAsync",

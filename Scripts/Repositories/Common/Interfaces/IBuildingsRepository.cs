@@ -9,8 +9,8 @@ public interface IBuildingsRepository
     Task<List<Buildings>> GetBuildingsSimpleAsync();
     Task<List<Buildings>> GetBuildingsWithoutLimitAsync();
     Task<int> GetBuildingsCountAsync(string search, string type, string rare);
-    Task<InsertOrUpdateResult<Buildings>> InsertBuildingAsync(Buildings entity);
-    Task<InsertOrUpdateResult<Buildings>> UpdateBuildingAsync(Buildings entity);
+    Task<DatabaseResponseResultDTO<Buildings>> InsertBuildingAsync(Buildings entity);
+    Task<DatabaseResponseResultDTO<Buildings>> UpdateBuildingAsync(Buildings entity);
     Task<bool> IsBuildingDeletedOrInactiveAsync(string id);
     Task<List<Buildings>> GetBuildingsWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetBuildingsWithPriceCountAsync(string type);

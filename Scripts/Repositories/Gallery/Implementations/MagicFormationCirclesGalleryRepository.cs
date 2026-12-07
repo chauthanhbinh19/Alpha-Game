@@ -224,7 +224,7 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<MagicFormationCircles>> InsertMagicFormationCircleGalleryAsync(string userId, string id, MagicFormationCircles magicFormationCircle)
+    public async Task<DatabaseResponseResultDTO<MagicFormationCircles>> InsertMagicFormationCircleGalleryAsync(string userId, string id, MagicFormationCircles magicFormationCircle)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(magicFormationCircle.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<MagicFormationCircles>
+                return new DatabaseResponseResultDTO<MagicFormationCircles>
                 {
                     Data = magicFormationCircle,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<MagicFormationCircles>.Inserted(magicFormationCircle);
+            return DatabaseResponseResultDTO<MagicFormationCircles>.Inserted(magicFormationCircle);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<MagicFormationCircles>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<MagicFormationCircles>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<MagicFormationCircles>>> InsertBatchMagicFormationCirclesGalleryAsync(string userId, List<MagicFormationCircles> magicFormationCircles)
+    public async Task<DatabaseResponseResultDTO<List<MagicFormationCircles>>> InsertBatchMagicFormationCirclesGalleryAsync(string userId, List<MagicFormationCircles> magicFormationCircles)
     {
         if (magicFormationCircles == null || magicFormationCircles.Count == 0)
         {
-            return InsertOrUpdateResult<List<MagicFormationCircles>>.Inserted(new List<MagicFormationCircles>());
+            return DatabaseResponseResultDTO<List<MagicFormationCircles>>.Inserted(new List<MagicFormationCircles>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
                 }
             }
 
-            return InsertOrUpdateResult<List<MagicFormationCircles>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<MagicFormationCircles>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<MagicFormationCircles>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<MagicFormationCircles>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusMagicFormationCircleGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusMagicFormationCircleGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusMagicFormationCircleGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusMagicFormationCirclesGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusMagicFormationCirclesGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusMagicFormationCirclesGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarMagicFormationCircleGalleryAsync(string userId, string magicFormationCircleId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarMagicFormationCircleGalleryAsync(string userId, string magicFormationCircleId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarMagicFormationCircleGalleryAsync(string userId, string magicFormationCircleId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarMagicFormationCircleGalleryAsync(string userId, string magicFormationCircleId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string MagicFormationCircleId, double CurrentStar)>>> UpdateBatchCurrentStarMagicFormationCirclesGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string MagicFormationCircleId, double CurrentStar)>>> UpdateBatchCurrentStarMagicFormationCirclesGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string MagicFormationCircleId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string MagicFormationCircleId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string MagicFormationCircleId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string MagicFormationCircleId, double CurrentStar)>>
             {
                 Data = new List<(string MagicFormationCircleId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string MagicFormationCircleId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string MagicFormationCircleId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<MagicFormationCircles> GetMagicFormationCircleCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateMagicFormationCircleGalleryPowerAsync(string userId, string Id, MagicFormationCircles magicFormationCircle)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateMagicFormationCircleGalleryPowerAsync(string userId, string Id, MagicFormationCircles magicFormationCircle)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class MagicFormationCirclesGalleryRepository : IMagicFormationCirclesGall
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

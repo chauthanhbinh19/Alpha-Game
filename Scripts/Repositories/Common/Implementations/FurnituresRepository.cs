@@ -393,7 +393,7 @@ public class FurnituresRepository : IFurnituresRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Furnitures>> InsertFurnitureAsync(Furnitures entity)
+    public async Task<DatabaseResponseResultDTO<Furnitures>> InsertFurnitureAsync(Furnitures entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -454,18 +454,18 @@ public class FurnituresRepository : IFurnituresRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Furnitures>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Furnitures>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Furnitures>.Failure();
+                return DatabaseResponseResultDTO<Furnitures>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Furnitures>.Failure($"Failed When Insert Furniture: {ex.Message}");
+            return DatabaseResponseResultDTO<Furnitures>.Failure($"Failed When Insert Furniture: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Furnitures>> UpdateFurnitureAsync(Furnitures entity)
+    public async Task<DatabaseResponseResultDTO<Furnitures>> UpdateFurnitureAsync(Furnitures entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -554,15 +554,15 @@ public class FurnituresRepository : IFurnituresRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Furnitures>.Updated(entity);
+                    return DatabaseResponseResultDTO<Furnitures>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Furnitures>.Failure();
+                return DatabaseResponseResultDTO<Furnitures>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Furnitures>.Failure($"Failed When Update Furniture: {ex.Message}");
+            return DatabaseResponseResultDTO<Furnitures>.Failure($"Failed When Update Furniture: {ex.Message}");
         }
     }
     public async Task<bool> IsFurnitureDeletedOrInactiveAsync(string id)

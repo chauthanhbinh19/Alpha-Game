@@ -36,7 +36,7 @@ public sealed class UserArtworksServiceGuard : IUserArtworksService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArtworkAsync(string userId, Artworks artwork)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArtworkAsync(string userId, Artworks artwork)
     {
         return _guard.RunForUserAsync(
             "user_artworks.create.insertOrUpdateUserArtworkAsync",
@@ -46,7 +46,7 @@ public sealed class UserArtworksServiceGuard : IUserArtworksService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserArtworksBatchAsync(string userId, List<Artworks> artworks)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArtworksBatchAsync(string userId, List<Artworks> artworks)
     {
         return _guard.RunForUserAsync(
             "user_artworks.create.insertOrUpdateUserArtworksBatchAsync",
@@ -56,7 +56,7 @@ public sealed class UserArtworksServiceGuard : IUserArtworksService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArtworkLevelAsync(string userId, Artworks artwork, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArtworkLevelAsync(string userId, Artworks artwork, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_artworks.update.updateUserArtworkLevelAsync",
@@ -66,7 +66,7 @@ public sealed class UserArtworksServiceGuard : IUserArtworksService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArtworkStarAsync(string userId, Artworks artwork)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArtworkStarAsync(string userId, Artworks artwork)
     {
         return _guard.RunForUserAsync(
             "user_artworks.update.updateUserArtworkStarAsync",
@@ -76,7 +76,7 @@ public sealed class UserArtworksServiceGuard : IUserArtworksService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArtworkQuantityAsync(string userId, Artworks artwork, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArtworkQuantityAsync(string userId, Artworks artwork, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_artworks.update.updateUserArtworkQuantityAsync",
@@ -86,7 +86,7 @@ public sealed class UserArtworksServiceGuard : IUserArtworksService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserArtworkAffinityAsync(string userId, Artworks artwork, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserArtworkAffinityAsync(string userId, Artworks artwork, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_artworks.update.updateUserArtworkAffinityAsync",

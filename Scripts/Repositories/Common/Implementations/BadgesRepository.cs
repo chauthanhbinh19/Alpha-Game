@@ -348,7 +348,7 @@ public class BadgesRepository : IBadgesRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Badges>> InsertBadgeAsync(Badges entity)
+    public async Task<DatabaseResponseResultDTO<Badges>> InsertBadgeAsync(Badges entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -411,18 +411,18 @@ public class BadgesRepository : IBadgesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Badges>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Badges>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Badges>.Failure();
+                return DatabaseResponseResultDTO<Badges>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Badges>.Failure($"Failed When Insert Badge: {ex.Message}");
+            return DatabaseResponseResultDTO<Badges>.Failure($"Failed When Insert Badge: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Badges>> UpdateBadgeAsync(Badges entity)
+    public async Task<DatabaseResponseResultDTO<Badges>> UpdateBadgeAsync(Badges entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -510,15 +510,15 @@ public class BadgesRepository : IBadgesRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Badges>.Updated(entity);
+                    return DatabaseResponseResultDTO<Badges>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Badges>.Failure();
+                return DatabaseResponseResultDTO<Badges>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Badges>.Failure($"Failed When Update Badge: {ex.Message}");
+            return DatabaseResponseResultDTO<Badges>.Failure($"Failed When Update Badge: {ex.Message}");
         }
     }
     public async Task<bool> IsBadgeDeletedOrInactiveAsync(string id)

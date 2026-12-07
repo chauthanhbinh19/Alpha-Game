@@ -68,7 +68,7 @@ public sealed class CardHeroesServiceGuard : ICardHeroesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCardHeroAsync(CardHeroCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCardHeroAsync(CardHeroCreateDTO dto)
     {
         return _guard.RunAsync(
             "card_heroes.create.insertCardHeroAsync",
@@ -77,7 +77,7 @@ public sealed class CardHeroesServiceGuard : ICardHeroesService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCardHeroAsync(CardHeroUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCardHeroAsync(CardHeroUpdateDTO dto)
     {
         return _guard.RunAsync(
             "card_heroes.update.updateCardHeroAsync",

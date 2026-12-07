@@ -59,7 +59,7 @@ public sealed class FoodsServiceGuard : IFoodsService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertFoodAsync(FoodCreateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> InsertFoodAsync(FoodCreateDTO dto)
     {
         return _guard.RunAsync(
             "foods.create.insertFoodAsync",
@@ -68,7 +68,7 @@ public sealed class FoodsServiceGuard : IFoodsService
             dto);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateFoodAsync(FoodUpdateDTO dto)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateFoodAsync(FoodUpdateDTO dto)
     {
         return _guard.RunAsync(
             "foods.update.updateFoodAsync",

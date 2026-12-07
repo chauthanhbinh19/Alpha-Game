@@ -17,12 +17,12 @@ public class UserGearEquipmentService : IUserGearEquipmentService
         return await _userGearEquipmentRepository.GetUserGearEquipmentAsync(userId);
     }
 
-    public async Task<InsertOrUpdateResult<UserGearEquipment>> InsertOrUpdateUserGearEquipmentAsync(string userId, int numberOfGear)
+    public async Task<DatabaseResponseResultDTO<UserGearEquipment>> InsertOrUpdateUserGearEquipmentAsync(string userId, int numberOfGear)
     {
         return await _userGearEquipmentRepository.InsertOrUpdateUserGearEquipmentAsync(userId, numberOfGear);
     }
 
-    public async Task<InsertOrUpdateResult<UserGearEquipmentDetail>> InsertOrUpdateUserGearEquipmentDetailAsync(string userId, int numberOfGear, string equipmentId, int position)
+    public async Task<DatabaseResponseResultDTO<UserGearEquipmentDetail>> InsertOrUpdateUserGearEquipmentDetailAsync(string userId, int numberOfGear, string equipmentId, int position)
     {
         return await _userGearEquipmentRepository.InsertOrUpdateUserGearEquipmentDetailAsync(userId, numberOfGear, equipmentId, position);
     }
@@ -30,11 +30,11 @@ public class UserGearEquipmentService : IUserGearEquipmentService
     /// <summary>
     /// Hàm điều hướng chung xử lý Upsert Card Gear dựa vào loại thẻ (cardType)
     /// </summary>
-    public async Task<InsertOrUpdateResult<bool>> InsertOrUpdateCardGearEquipmentAsync(string cardType, string userId, string cardId, int numberOfGear)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateCardGearEquipmentAsync(string cardType, string userId, string cardId, int numberOfGear)
     {
         if (string.IsNullOrWhiteSpace(cardType))
         {
-            return InsertOrUpdateResult<bool>.Failure("Loại thẻ không được để trống.");
+            return DatabaseResponseResultDTO<bool>.Failure("Loại thẻ không được để trống.");
         }
 
         string normalizedType = cardType.Trim().ToLower();
@@ -50,7 +50,7 @@ public class UserGearEquipmentService : IUserGearEquipmentService
             "military" or "militaries" => await _userGearEquipmentRepository.InsertOrUpdateMilitaryGearEquipmentAsync(userId, cardId, numberOfGear),
             "soldier" or "soldiers" => await _userGearEquipmentRepository.InsertOrUpdateSoldierGearEquipmentAsync(userId, cardId, numberOfGear),
             "spell" or "spells" => await _userGearEquipmentRepository.InsertOrUpdateSpellGearEquipmentAsync(userId, cardId, numberOfGear),
-            _ => InsertOrUpdateResult<bool>.Failure($"Loại cardType '{cardType}' không hợp lệ hoặc chưa được hỗ trợ.")
+            _ => DatabaseResponseResultDTO<bool>.Failure($"Loại cardType '{cardType}' không hợp lệ hoặc chưa được hỗ trợ.")
         };
     }
 }

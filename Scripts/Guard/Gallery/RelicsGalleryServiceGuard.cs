@@ -33,7 +33,7 @@ public sealed class RelicsGalleryServiceGuard : IRelicsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertRelicGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertRelicGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "relics_gallery.create.insertRelicGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class RelicsGalleryServiceGuard : IRelicsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusRelicGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusRelicGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "relics_gallery.update.updateStatusRelicGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class RelicsGalleryServiceGuard : IRelicsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusRelicsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusRelicsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "relics_gallery.update.updateBatchStatusRelicsGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class RelicsGalleryServiceGuard : IRelicsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarRelicGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarRelicGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "relics_gallery.update.updateTempStarRelicGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class RelicsGalleryServiceGuard : IRelicsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarRelicGalleryAsync(string userId, string relicId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarRelicGalleryAsync(string userId, string relicId)
     {
         return _guard.RunForUserAsync(
             "relics_gallery.update.updateCurrentStarRelicGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class RelicsGalleryServiceGuard : IRelicsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarRelicsGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarRelicsGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "relics_gallery.update.updateBatchCurrentStarRelicsGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class RelicsGalleryServiceGuard : IRelicsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchRelicsGalleryAsync(string userId, List<Relics> relics)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchRelicsGalleryAsync(string userId, List<Relics> relics)
     {
         return _guard.RunForUserAsync(
             "relics_gallery.create.insertBatchRelicsGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class RelicsGalleryServiceGuard : IRelicsGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateRelicGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateRelicGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "relics_gallery.update.updateRelicGalleryPowerAsync",

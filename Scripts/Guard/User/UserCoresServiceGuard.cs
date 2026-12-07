@@ -34,7 +34,7 @@ public sealed class UserCoresServiceGuard : IUserCoresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCoreAsync(string userId, Cores core)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCoreAsync(string userId, Cores core)
     {
         return _guard.RunForUserAsync(
             "user_cores.create.insertOrUpdateUserCoreAsync",
@@ -44,7 +44,7 @@ public sealed class UserCoresServiceGuard : IUserCoresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserCoresBatchAsync(string userId, List<Cores> cores)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCoresBatchAsync(string userId, List<Cores> cores)
     {
         return _guard.RunForUserAsync(
             "user_cores.create.insertOrUpdateUserCoresBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserCoresServiceGuard : IUserCoresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCoreLevelAsync(string userId, Cores core, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCoreLevelAsync(string userId, Cores core, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_cores.update.updateUserCoreLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserCoresServiceGuard : IUserCoresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCoreStarAsync(string userId, Cores core)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCoreStarAsync(string userId, Cores core)
     {
         return _guard.RunForUserAsync(
             "user_cores.update.updateUserCoreStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserCoresServiceGuard : IUserCoresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCoreQuantityAsync(string userId, Cores core, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCoreQuantityAsync(string userId, Cores core, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_cores.update.updateUserCoreQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserCoresServiceGuard : IUserCoresService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserCoreAffinityAsync(string userId, Cores core, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserCoreAffinityAsync(string userId, Cores core, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_cores.update.updateUserCoreAffinityAsync",

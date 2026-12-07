@@ -358,7 +358,7 @@ public class PlantsRepository : IPlantsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<Plants>> InsertPlantAsync(Plants entity)
+    public async Task<DatabaseResponseResultDTO<Plants>> InsertPlantAsync(Plants entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -419,18 +419,18 @@ public class PlantsRepository : IPlantsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Plants>.Inserted(entity);
+                    return DatabaseResponseResultDTO<Plants>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<Plants>.Failure();
+                return DatabaseResponseResultDTO<Plants>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Plants>.Failure($"Failed When Insert Plant: {ex.Message}");
+            return DatabaseResponseResultDTO<Plants>.Failure($"Failed When Insert Plant: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<Plants>> UpdatePlantAsync(Plants entity)
+    public async Task<DatabaseResponseResultDTO<Plants>> UpdatePlantAsync(Plants entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -518,15 +518,15 @@ public class PlantsRepository : IPlantsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<Plants>.Updated(entity);
+                    return DatabaseResponseResultDTO<Plants>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<Plants>.Failure();
+                return DatabaseResponseResultDTO<Plants>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<Plants>.Failure($"Failed When Update Plant: {ex.Message}");
+            return DatabaseResponseResultDTO<Plants>.Failure($"Failed When Update Plant: {ex.Message}");
         }
     }
     public async Task<bool> IsPlantDeletedOrInactiveAsync(string id)

@@ -9,8 +9,8 @@ public interface IMagicFormationCirclesRepository
     Task<List<MagicFormationCircles>> GetMagicFormationCirclesSimpleAsync();
     Task<List<MagicFormationCircles>> GetMagicFormationCirclesWithoutLimitAsync();
     Task<int> GetMagicFormationCirclesCountAsync(string seach, string type, string rare);
-    Task<InsertOrUpdateResult<MagicFormationCircles>> InsertMagicFormationCircleAsync(MagicFormationCircles entity);
-    Task<InsertOrUpdateResult<MagicFormationCircles>> UpdateMagicFormationCircleAsync(MagicFormationCircles entity);
+    Task<DatabaseResponseResultDTO<MagicFormationCircles>> InsertMagicFormationCircleAsync(MagicFormationCircles entity);
+    Task<DatabaseResponseResultDTO<MagicFormationCircles>> UpdateMagicFormationCircleAsync(MagicFormationCircles entity);
     Task<bool> IsMagicFormationCircleDeletedOrInactiveAsync(string id);
     Task<List<MagicFormationCircles>> GetMagicFormationCirclesWithPriceAsync(string type, int pageSize, int offset);
     Task<int> GetMagicFormationCirclesWithPriceCountAsync(string type);

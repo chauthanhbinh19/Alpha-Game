@@ -33,7 +33,7 @@ public sealed class CardHeroesGalleryServiceGuard : ICardHeroesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertCardHeroGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> InsertCardHeroGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "card_heroes_gallery.create.insertCardHeroGalleryAsync",
@@ -43,7 +43,7 @@ public sealed class CardHeroesGalleryServiceGuard : ICardHeroesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateStatusCardHeroGalleryAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateStatusCardHeroGalleryAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "card_heroes_gallery.update.updateStatusCardHeroGalleryAsync",
@@ -53,7 +53,7 @@ public sealed class CardHeroesGalleryServiceGuard : ICardHeroesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchStatusCardHeroesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusCardHeroesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "card_heroes_gallery.update.updateBatchStatusCardHeroesGalleryAsync",
@@ -63,7 +63,7 @@ public sealed class CardHeroesGalleryServiceGuard : ICardHeroesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateTempStarCardHeroGalleryAsync(string userId, string Id, double star)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateTempStarCardHeroGalleryAsync(string userId, string Id, double star)
     {
         return _guard.RunForUserAsync(
             "card_heroes_gallery.update.updateTempStarCardHeroGalleryAsync",
@@ -73,7 +73,7 @@ public sealed class CardHeroesGalleryServiceGuard : ICardHeroesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCurrentStarCardHeroGalleryAsync(string userId, string cardHeroId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCurrentStarCardHeroGalleryAsync(string userId, string cardHeroId)
     {
         return _guard.RunForUserAsync(
             "card_heroes_gallery.update.updateCurrentStarCardHeroGalleryAsync",
@@ -83,7 +83,7 @@ public sealed class CardHeroesGalleryServiceGuard : ICardHeroesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateBatchCurrentStarCardHeroesGalleryAsync(string userId)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarCardHeroesGalleryAsync(string userId)
     {
         return _guard.RunForUserAsync(
             "card_heroes_gallery.update.updateBatchCurrentStarCardHeroesGalleryAsync",
@@ -93,7 +93,7 @@ public sealed class CardHeroesGalleryServiceGuard : ICardHeroesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertBatchCardHeroesGalleryAsync(string userId, List<CardHeroes> cardHeroes)
+    public Task<DatabaseResponseResultDTO<bool>> InsertBatchCardHeroesGalleryAsync(string userId, List<CardHeroes> cardHeroes)
     {
         return _guard.RunForUserAsync(
             "card_heroes_gallery.create.insertBatchCardHeroesGalleryAsync",
@@ -113,7 +113,7 @@ public sealed class CardHeroesGalleryServiceGuard : ICardHeroesGalleryService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateCardHeroGalleryPowerAsync(string userId, string Id)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateCardHeroGalleryPowerAsync(string userId, string Id)
     {
         return _guard.RunForUserAsync(
             "card_heroes_gallery.update.updateCardHeroGalleryPowerAsync",

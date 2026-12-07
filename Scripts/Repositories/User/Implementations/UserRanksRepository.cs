@@ -114,12 +114,12 @@ public class UserRanksRepository : IUserRanksRepository
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserRanks>> InsertOrUpdateUserRanksAsync(string userId, UserRanks userRank, string objectId, string userTable, string objectColumn, List<RecipeItemDetailDTO> totalDeductions = null)
+    public async Task<DatabaseResponseResultDTO<UserRanks>> InsertOrUpdateUserRanksAsync(string userId, UserRanks userRank, string objectId, string userTable, string objectColumn, List<RecipeItemDetailDTO> totalDeductions = null)
     {
         // 1. Guard Clause: Kiểm tra tham số đầu vào an toàn
         if (userRank == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(userRank.Id) || string.IsNullOrWhiteSpace(objectId))
         {
-            return InsertOrUpdateResult<UserRanks>.Failure("Dữ liệu rank hoặc tham số ID truyền vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserRanks>.Failure("Dữ liệu rank hoặc tham số ID truyền vào không hợp lệ.");
         }
 
         // Sanitize tên bảng và tên cột động để phòng chống SQL Injection
@@ -128,7 +128,7 @@ public class UserRanksRepository : IUserRanksRepository
 
         if (string.IsNullOrWhiteSpace(safeUserTable) || string.IsNullOrWhiteSpace(safeObjectColumn))
         {
-            return InsertOrUpdateResult<UserRanks>.Failure("Tên bảng hoặc tên cột truyền vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserRanks>.Failure("Tên bảng hoặc tên cột truyền vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -205,7 +205,7 @@ public class UserRanksRepository : IUserRanksRepository
                         if (ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserRanks>.Failure(
+                            return DatabaseResponseResultDTO<UserRanks>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({rawObjectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {ownedQty}.");
                         }
@@ -245,7 +245,7 @@ public class UserRanksRepository : IUserRanksRepository
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserRanks>.Failure($"Thất bại khi cập nhật số lượng cho loại {rawObjectType}.");
+                            return DatabaseResponseResultDTO<UserRanks>.Failure($"Thất bại khi cập nhật số lượng cho loại {rawObjectType}.");
                         }
                     }
                 }
@@ -344,28 +344,28 @@ public class UserRanksRepository : IUserRanksRepository
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserRanks>.Inserted(userRank);
+                return DatabaseResponseResultDTO<UserRanks>.Inserted(userRank);
             }
             else if (rowsAffected >= 2 || rowsAffected == 0)
             {
-                return InsertOrUpdateResult<UserRanks>.Updated(userRank);
+                return DatabaseResponseResultDTO<UserRanks>.Updated(userRank);
             }
             else
             {
-                return InsertOrUpdateResult<UserRanks>.Failure("Thất bại: Không thể thêm hoặc cập nhật rank.");
+                return DatabaseResponseResultDTO<UserRanks>.Failure("Thất bại: Không thể thêm hoặc cập nhật rank.");
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserRanksAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserRanks>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserRanks>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserRanksAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserRanks>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserRanks>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserRanks> GetSumUserRanksAsync(string userId, string objectId, string userTable, string objectColumn)

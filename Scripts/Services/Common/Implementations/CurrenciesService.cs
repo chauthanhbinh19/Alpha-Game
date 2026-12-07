@@ -23,12 +23,12 @@ public class CurrenciesService : ICurrenciesService
         return await _currenciesRepository.GetCurrencyListAsync();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> InsertCurrencyAsync(CurrencyCreateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> InsertCurrencyAsync(CurrencyCreateDTO dto)
     {
         dto.Id = Guid.NewGuid().ToString("N");
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Inserted(
+            return DatabaseResponseResultDTO<bool>.Inserted(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -40,17 +40,17 @@ public class CurrenciesService : ICurrenciesService
 
         if (result.IsSuccess && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Inserted(true);
+            return DatabaseResponseResultDTO<bool>.Inserted(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 
-    public async Task<InsertOrUpdateResult<bool>> UpdateCurrencyAsync(CurrencyUpdateDTO dto)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateCurrencyAsync(CurrencyUpdateDTO dto)
     {
         if (!ValidationHelper.Validate(dto, out var errors))
         {
-            return InsertOrUpdateResult<bool>.Updated(
+            return DatabaseResponseResultDTO<bool>.Updated(
                 false,
                 ValidationHelper.GetErrorMessage(errors)
             );
@@ -63,9 +63,9 @@ public class CurrenciesService : ICurrenciesService
 
         if (result.IsSuccess && result.OperationType == DatabaseOperationType.Inserted)
         {
-            return InsertOrUpdateResult<bool>.Updated(true);
+            return DatabaseResponseResultDTO<bool>.Updated(true);
         }
 
-        return InsertOrUpdateResult<bool>.Failure();
+        return DatabaseResponseResultDTO<bool>.Failure();
     }
 }

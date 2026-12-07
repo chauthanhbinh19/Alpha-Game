@@ -224,7 +224,7 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<SpiritCards>> InsertSpiritCardGalleryAsync(string userId, string id, SpiritCards spiritCard)
+    public async Task<DatabaseResponseResultDTO<SpiritCards>> InsertSpiritCardGalleryAsync(string userId, string id, SpiritCards spiritCard)
     {
         int percent = QualityEvaluatorHelper.CheckQuality(spiritCard.Rarity);
         string connectionString = DatabaseConfig.ConnectionString;
@@ -251,7 +251,7 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
             // 2. Nếu ĐÃ TỒN TẠI: Bỏ qua, trả về OperationType = None (hoặc custom message)
             if (recordCount > 0)
             {
-                return new InsertOrUpdateResult<SpiritCards>
+                return new DatabaseResponseResultDTO<SpiritCards>
                 {
                     Data = spiritCard,
                     OperationType = DatabaseOperationType.None,
@@ -384,19 +384,19 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
             await insertCommand.ExecuteNonQueryAsync();
 
             // TRẢ VỀ INSERTED THÀNH CÔNG
-            return InsertOrUpdateResult<SpiritCards>.Inserted(spiritCard);
+            return DatabaseResponseResultDTO<SpiritCards>.Inserted(spiritCard);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<SpiritCards>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<SpiritCards>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<SpiritCards>>> InsertBatchSpiritCardsGalleryAsync(string userId, List<SpiritCards> spiritCards)
+    public async Task<DatabaseResponseResultDTO<List<SpiritCards>>> InsertBatchSpiritCardsGalleryAsync(string userId, List<SpiritCards> spiritCards)
     {
         if (spiritCards == null || spiritCards.Count == 0)
         {
-            return InsertOrUpdateResult<List<SpiritCards>>.Inserted(new List<SpiritCards>());
+            return DatabaseResponseResultDTO<List<SpiritCards>>.Inserted(new List<SpiritCards>());
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -569,15 +569,15 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
                 }
             }
 
-            return InsertOrUpdateResult<List<SpiritCards>>.Inserted(insertedList);
+            return DatabaseResponseResultDTO<List<SpiritCards>>.Inserted(insertedList);
         }
         catch (MySqlException ex)
         {
             Debug.LogError("Error Batch Insert: " + ex.Message);
-            return InsertOrUpdateResult<List<SpiritCards>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<SpiritCards>>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateStatusSpiritCardGalleryAsync(string userId, string id, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateStatusSpiritCardGalleryAsync(string userId, string id, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -604,12 +604,12 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công từ status cũ sang status mới
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi hoặc status đã là 'available' từ trước
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -620,10 +620,10 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateStatusSpiritCardGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateBatchStatusSpiritCardsGalleryAsync(string userId, string status = "available")
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateBatchStatusSpiritCardsGalleryAsync(string userId, string status = "available")
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -648,12 +648,12 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Cập nhật thành công các bản ghi đủ điều kiện
-                return InsertOrUpdateResult<bool>.Updated(true);
+                return DatabaseResponseResultDTO<bool>.Updated(true);
             }
             else
             {
                 // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                return new InsertOrUpdateResult<bool>
+                return new DatabaseResponseResultDTO<bool>
                 {
                     Data = false,
                     OperationType = DatabaseOperationType.None,
@@ -664,10 +664,10 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error UpdateBatchStatusSpiritCardsGallery: " + ex.Message);
-            return InsertOrUpdateResult<bool>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateTempStarSpiritCardGalleryAsync(string userId, string spiritCardId, double star)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateTempStarSpiritCardGalleryAsync(string userId, string spiritCardId, double star)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -694,12 +694,12 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
             if (rowsAffected > 0)
             {
                 // Trả về UPDATED nếu số sao mới thực sự cập nhật thành công
-                return InsertOrUpdateResult<double>.Updated(star);
+                return DatabaseResponseResultDTO<double>.Updated(star);
             }
             else
             {
                 // Trả về NONE nếu sao mới <= sao cũ hoặc không tìm thấy bản ghi
-                return new InsertOrUpdateResult<double>
+                return new DatabaseResponseResultDTO<double>
                 {
                     Data = star,
                     OperationType = DatabaseOperationType.None,
@@ -710,10 +710,10 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<double>> UpdateCurrentStarSpiritCardGalleryAsync(string userId, string spiritCardId)
+    public async Task<DatabaseResponseResultDTO<double>> UpdateCurrentStarSpiritCardGalleryAsync(string userId, string spiritCardId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -751,10 +751,10 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
 
                 double newCurrentStar = Convert.ToDouble(await selectCommand.ExecuteScalarAsync());
 
-                return InsertOrUpdateResult<double>.Updated(newCurrentStar);
+                return DatabaseResponseResultDTO<double>.Updated(newCurrentStar);
             }
 
-            return new InsertOrUpdateResult<double>
+            return new DatabaseResponseResultDTO<double>
             {
                 Data = 0,
                 OperationType = DatabaseOperationType.None,
@@ -764,10 +764,10 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<double>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<double>.Failure(ex.Message);
         }
     }
-    public async Task<InsertOrUpdateResult<List<(string SpiritCardId, double CurrentStar)>>> UpdateBatchCurrentStarSpiritCardsGalleryAsync(string userId)
+    public async Task<DatabaseResponseResultDTO<List<(string SpiritCardId, double CurrentStar)>>> UpdateBatchCurrentStarSpiritCardsGalleryAsync(string userId)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -811,10 +811,10 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
                     updatedList.Add((id, star));
                 }
 
-                return InsertOrUpdateResult<List<(string SpiritCardId, double CurrentStar)>>.Updated(updatedList);
+                return DatabaseResponseResultDTO<List<(string SpiritCardId, double CurrentStar)>>.Updated(updatedList);
             }
 
-            return new InsertOrUpdateResult<List<(string SpiritCardId, double CurrentStar)>>
+            return new DatabaseResponseResultDTO<List<(string SpiritCardId, double CurrentStar)>>
             {
                 Data = new List<(string SpiritCardId, double CurrentStar)>(),
                 OperationType = DatabaseOperationType.None,
@@ -824,7 +824,7 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
         catch (MySqlException ex)
         {
             Debug.LogError("Error: " + ex.Message);
-            return InsertOrUpdateResult<List<(string SpiritCardId, double CurrentStar)>>.Failure(ex.Message);
+            return DatabaseResponseResultDTO<List<(string SpiritCardId, double CurrentStar)>>.Failure(ex.Message);
         }
     }
     public async Task<SpiritCards> GetSpiritCardCollectionByIdAsync(string userId, string objectId)
@@ -934,7 +934,7 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
             throw; // Throw lại exception để phía Gọi hàm biết có lỗi DB
         }
     }
-    public async Task<InsertOrUpdateResult<bool>> UpdateSpiritCardGalleryPowerAsync(string userId, string Id, SpiritCards spiritCard)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateSpiritCardGalleryPowerAsync(string userId, string Id, SpiritCards spiritCard)
     {
         string connectionString = DatabaseConfig.ConnectionString;
 
@@ -1085,12 +1085,12 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
                 if (rowsAffected > 0)
                 {
                     // Cập nhật thành công các bản ghi đủ điều kiện
-                    return InsertOrUpdateResult<bool>.Updated(true);
+                    return DatabaseResponseResultDTO<bool>.Updated(true);
                 }
                 else
                 {
                     // Không tìm thấy bản ghi nào cần cập nhật (hoặc tất cả đã ở status này rồi)
-                    return new InsertOrUpdateResult<bool>
+                    return new DatabaseResponseResultDTO<bool>
                     {
                         Data = false,
                         OperationType = DatabaseOperationType.None,
@@ -1101,7 +1101,7 @@ public class SpiritCardsGalleryRepository : ISpiritCardsGalleryRepository
             catch (MySqlException ex)
             {
                 Debug.LogError("Error: " + ex.Message);
-                return InsertOrUpdateResult<bool>.Failure(ex.Message);
+                return DatabaseResponseResultDTO<bool>.Failure(ex.Message);
             }
         }
     }

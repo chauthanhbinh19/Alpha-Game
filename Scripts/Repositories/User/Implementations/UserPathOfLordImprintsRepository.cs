@@ -109,12 +109,12 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
 
         return null;
     }
-    public async Task<InsertOrUpdateResult<UserPathOfLordImprints>> InsertOrUpdateUserPathOfLordImprintsAsync(string userId, UserPathOfLordImprints userPathOfLordImprint, string type, List<RecipeItemDetailDTO> totalDeductions)
+    public async Task<DatabaseResponseResultDTO<UserPathOfLordImprints>> InsertOrUpdateUserPathOfLordImprintsAsync(string userId, UserPathOfLordImprints userPathOfLordImprint, string type, List<RecipeItemDetailDTO> totalDeductions)
     {
         // 1. Guard Clauses
         if (userPathOfLordImprint == null || string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(type))
         {
-            return InsertOrUpdateResult<UserPathOfLordImprints>.Failure("Dữ liệu đầu vào không hợp lệ.");
+            return DatabaseResponseResultDTO<UserPathOfLordImprints>.Failure("Dữ liệu đầu vào không hợp lệ.");
         }
 
         string connectionString = DatabaseConfig.ConnectionString;
@@ -180,7 +180,7 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                         if (!currentStockMap.TryGetValue(item.ObjectId, out double ownedQty) || ownedQty < item.RequiredQuantity)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserPathOfLordImprints>.Failure(
+                            return DatabaseResponseResultDTO<UserPathOfLordImprints>.Failure(
                                 $"Thất bại: Không đủ nguyên liệu '{item.ObjectId}' ({objectType}). " +
                                 $"Cần: {item.RequiredQuantity}, Hiện có: {(currentStockMap.ContainsKey(item.ObjectId) ? currentStockMap[item.ObjectId] : 0)}.");
                         }
@@ -220,7 +220,7 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                         if (affectedRows == 0)
                         {
                             await transaction.RollbackAsync();
-                            return InsertOrUpdateResult<UserPathOfLordImprints>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
+                            return DatabaseResponseResultDTO<UserPathOfLordImprints>.Failure($"Thất bại khi cập nhật số lượng cho loại {objectType}.");
                         }
                     }
                 }
@@ -314,31 +314,31 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
             if (rowsAffected == 0)
             {
                 await transaction.RollbackAsync();
-                return InsertOrUpdateResult<UserPathOfLordImprints>.Failure("Thất bại: PathOfLordImprint không tồn tại hoặc đã bị khóa/xóa.");
+                return DatabaseResponseResultDTO<UserPathOfLordImprints>.Failure("Thất bại: PathOfLordImprint không tồn tại hoặc đã bị khóa/xóa.");
             }
 
             await transaction.CommitAsync();
 
             if (rowsAffected == 1)
             {
-                return InsertOrUpdateResult<UserPathOfLordImprints>.Inserted(userPathOfLordImprint);
+                return DatabaseResponseResultDTO<UserPathOfLordImprints>.Inserted(userPathOfLordImprint);
             }
             else
             {
-                return InsertOrUpdateResult<UserPathOfLordImprints>.Updated(userPathOfLordImprint);
+                return DatabaseResponseResultDTO<UserPathOfLordImprints>.Updated(userPathOfLordImprint);
             }
         }
         catch (MySqlException ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserPathOfLordImprintsAsync MySqlException]: {ex.Message}");
-            return InsertOrUpdateResult<UserPathOfLordImprints>.Failure($"Lỗi Database: {ex.Message}");
+            return DatabaseResponseResultDTO<UserPathOfLordImprints>.Failure($"Lỗi Database: {ex.Message}");
         }
         catch (System.Exception ex)
         {
             await transaction.RollbackAsync();
             Debug.LogError($"[InsertOrUpdateUserPathOfLordImprintsAsync Exception]: {ex.Message}");
-            return InsertOrUpdateResult<UserPathOfLordImprints>.Failure($"Lỗi hệ thống: {ex.Message}");
+            return DatabaseResponseResultDTO<UserPathOfLordImprints>.Failure($"Lỗi hệ thống: {ex.Message}");
         }
     }
     public async Task<UserPathOfLordImprints> GetSumUserPathOfLordImprintsAsync(string userId)

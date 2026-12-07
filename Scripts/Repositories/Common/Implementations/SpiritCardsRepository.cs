@@ -394,7 +394,7 @@ public class SpiritCardsRepository : ISpiritCardsRepository
 
         return count;
     }
-    public async Task<InsertOrUpdateResult<SpiritCards>> InsertSpiritCardAsync(SpiritCards entity)
+    public async Task<DatabaseResponseResultDTO<SpiritCards>> InsertSpiritCardAsync(SpiritCards entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -455,18 +455,18 @@ public class SpiritCardsRepository : ISpiritCardsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<SpiritCards>.Inserted(entity);
+                    return DatabaseResponseResultDTO<SpiritCards>.Inserted(entity);
                 }
 
-                return InsertOrUpdateResult<SpiritCards>.Failure();
+                return DatabaseResponseResultDTO<SpiritCards>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<SpiritCards>.Failure($"Failed When Insert Spirit Card: {ex.Message}");
+            return DatabaseResponseResultDTO<SpiritCards>.Failure($"Failed When Insert Spirit Card: {ex.Message}");
         }
     }
-    public async Task<InsertOrUpdateResult<SpiritCards>> UpdateSpiritCardAsync(SpiritCards entity)
+    public async Task<DatabaseResponseResultDTO<SpiritCards>> UpdateSpiritCardAsync(SpiritCards entity)
     {
         string connectionString = DatabaseConfig.ConnectionString;
         const string sql = @"
@@ -555,15 +555,15 @@ public class SpiritCardsRepository : ISpiritCardsRepository
                 int rowsAffected = await cmd.ExecuteNonQueryAsync();
                 if (rowsAffected > 0)
                 {
-                    return InsertOrUpdateResult<SpiritCards>.Updated(entity);
+                    return DatabaseResponseResultDTO<SpiritCards>.Updated(entity);
                 }
 
-                return InsertOrUpdateResult<SpiritCards>.Failure();
+                return DatabaseResponseResultDTO<SpiritCards>.Failure();
             }
         }
         catch (Exception ex)
         {
-            return InsertOrUpdateResult<SpiritCards>.Failure($"Failed When Update Spirit Card: {ex.Message}");
+            return DatabaseResponseResultDTO<SpiritCards>.Failure($"Failed When Update Spirit Card: {ex.Message}");
         }
     }
     public async Task<bool> IsSpiritCardDeletedOrInactiveAsync(string id)

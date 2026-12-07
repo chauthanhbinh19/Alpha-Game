@@ -34,7 +34,7 @@ public sealed class UserVehiclesServiceGuard : IUserVehiclesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserVehicleAsync(string userId, Vehicles vehicle)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserVehicleAsync(string userId, Vehicles vehicle)
     {
         return _guard.RunForUserAsync(
             "user_vehicles.create.insertOrUpdateUserVehicleAsync",
@@ -44,7 +44,7 @@ public sealed class UserVehiclesServiceGuard : IUserVehiclesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> InsertOrUpdateUserVehiclesBatchAsync(string userId, List<Vehicles> vehicles)
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserVehiclesBatchAsync(string userId, List<Vehicles> vehicles)
     {
         return _guard.RunForUserAsync(
             "user_vehicles.create.insertOrUpdateUserVehiclesBatchAsync",
@@ -54,7 +54,7 @@ public sealed class UserVehiclesServiceGuard : IUserVehiclesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserVehicleLevelAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserVehicleLevelAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_vehicles.update.updateUserVehicleLevelAsync",
@@ -64,7 +64,7 @@ public sealed class UserVehiclesServiceGuard : IUserVehiclesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserVehicleStarAsync(string userId, Vehicles vehicle)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserVehicleStarAsync(string userId, Vehicles vehicle)
     {
         return _guard.RunForUserAsync(
             "user_vehicles.update.updateUserVehicleStarAsync",
@@ -74,7 +74,7 @@ public sealed class UserVehiclesServiceGuard : IUserVehiclesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserVehicleQuantityAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserVehicleQuantityAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_vehicles.update.updateUserVehicleQuantityAsync",
@@ -84,7 +84,7 @@ public sealed class UserVehiclesServiceGuard : IUserVehiclesService
             null);
     }
 
-    public Task<InsertOrUpdateResult<bool>> UpdateUserVehicleAffinityAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateUserVehicleAffinityAsync(string userId, Vehicles vehicle, List<RecipeItemDetailDTO> totalDeductions)
     {
         return _guard.RunForUserAsync(
             "user_vehicles.update.updateUserVehicleAffinityAsync",
