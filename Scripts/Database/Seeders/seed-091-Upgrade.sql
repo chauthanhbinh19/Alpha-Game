@@ -1,11171 +1,1483 @@
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR1';
-SET @recipeName = 'Upgrade Breakthrough Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR2';
-SET @recipeName = 'Upgrade Breakthrough Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR3';
-SET @recipeName = 'Upgrade Breakthrough Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR4';
-SET @recipeName = 'Upgrade Breakthrough Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR5';
-SET @recipeName = 'Upgrade Breakthrough Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR6';
-SET @recipeName = 'Upgrade Breakthrough Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR7';
-SET @recipeName = 'Upgrade Breakthrough Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR8';
-SET @recipeName = 'Upgrade Breakthrough Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR9';
-SET @recipeName = 'Upgrade Breakthrough Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR10';
-SET @recipeName = 'Upgrade Breakthrough Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR11';
-SET @recipeName = 'Upgrade Breakthrough Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR12';
-SET @recipeName = 'Upgrade Breakthrough Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR13';
-SET @recipeName = 'Upgrade Breakthrough Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR14';
-SET @recipeName = 'Upgrade Breakthrough Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR15';
-SET @recipeName = 'Upgrade Breakthrough Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR16';
-SET @recipeName = 'Upgrade Breakthrough Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR17';
-SET @recipeName = 'Upgrade Breakthrough Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR18';
-SET @recipeName = 'Upgrade Breakthrough Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR19';
-SET @recipeName = 'Upgrade Breakthrough Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR20';
-SET @recipeName = 'Upgrade Breakthrough Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR21';
-SET @recipeName = 'Upgrade Breakthrough Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR22';
-SET @recipeName = 'Upgrade Breakthrough Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR23';
-SET @recipeName = 'Upgrade Breakthrough Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR24';
-SET @recipeName = 'Upgrade Breakthrough Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR25';
-SET @recipeName = 'Upgrade Breakthrough Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR26';
-SET @recipeName = 'Upgrade Breakthrough Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR27';
-SET @recipeName = 'Upgrade Breakthrough Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR28';
-SET @recipeName = 'Upgrade Breakthrough Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR29';
-SET @recipeName = 'Upgrade Breakthrough Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR30';
-SET @recipeName = 'Upgrade Breakthrough Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR31';
-SET @recipeName = 'Upgrade Breakthrough Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR32';
-SET @recipeName = 'Upgrade Breakthrough Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR33';
-SET @recipeName = 'Upgrade Breakthrough Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR34';
-SET @recipeName = 'Upgrade Breakthrough Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR35';
-SET @recipeName = 'Upgrade Breakthrough Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR36';
-SET @recipeName = 'Upgrade Breakthrough Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR37';
-SET @recipeName = 'Upgrade Breakthrough Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR38';
-SET @recipeName = 'Upgrade Breakthrough Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR39';
-SET @recipeName = 'Upgrade Breakthrough Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR40';
-SET @recipeName = 'Upgrade Breakthrough Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR41';
-SET @recipeName = 'Upgrade Breakthrough Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR42';
-SET @recipeName = 'Upgrade Breakthrough Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR43';
-SET @recipeName = 'Upgrade Breakthrough Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR44';
-SET @recipeName = 'Upgrade Breakthrough Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR45';
-SET @recipeName = 'Upgrade Breakthrough Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR46';
-SET @recipeName = 'Upgrade Breakthrough Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR47';
-SET @recipeName = 'Upgrade Breakthrough Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR48';
-SET @recipeName = 'Upgrade Breakthrough Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Breakthrough Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'UBRTHR49';
-SET @recipeName = 'Upgrade Breakthrough Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Limit Break Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR1';
-SET @recipeName = 'Upgrade Awakening Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR2';
-SET @recipeName = 'Upgrade Awakening Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR3';
-SET @recipeName = 'Upgrade Awakening Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR4';
-SET @recipeName = 'Upgrade Awakening Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR5';
-SET @recipeName = 'Upgrade Awakening Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR6';
-SET @recipeName = 'Upgrade Awakening Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR7';
-SET @recipeName = 'Upgrade Awakening Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR8';
-SET @recipeName = 'Upgrade Awakening Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR9';
-SET @recipeName = 'Upgrade Awakening Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR10';
-SET @recipeName = 'Upgrade Awakening Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR11';
-SET @recipeName = 'Upgrade Awakening Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR12';
-SET @recipeName = 'Upgrade Awakening Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR13';
-SET @recipeName = 'Upgrade Awakening Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR14';
-SET @recipeName = 'Upgrade Awakening Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR15';
-SET @recipeName = 'Upgrade Awakening Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR16';
-SET @recipeName = 'Upgrade Awakening Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR17';
-SET @recipeName = 'Upgrade Awakening Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR18';
-SET @recipeName = 'Upgrade Awakening Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR19';
-SET @recipeName = 'Upgrade Awakening Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR20';
-SET @recipeName = 'Upgrade Awakening Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR21';
-SET @recipeName = 'Upgrade Awakening Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR22';
-SET @recipeName = 'Upgrade Awakening Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR23';
-SET @recipeName = 'Upgrade Awakening Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR24';
-SET @recipeName = 'Upgrade Awakening Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR25';
-SET @recipeName = 'Upgrade Awakening Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR26';
-SET @recipeName = 'Upgrade Awakening Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR27';
-SET @recipeName = 'Upgrade Awakening Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR28';
-SET @recipeName = 'Upgrade Awakening Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR29';
-SET @recipeName = 'Upgrade Awakening Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR30';
-SET @recipeName = 'Upgrade Awakening Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR31';
-SET @recipeName = 'Upgrade Awakening Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR32';
-SET @recipeName = 'Upgrade Awakening Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR33';
-SET @recipeName = 'Upgrade Awakening Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR34';
-SET @recipeName = 'Upgrade Awakening Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR35';
-SET @recipeName = 'Upgrade Awakening Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR36';
-SET @recipeName = 'Upgrade Awakening Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR37';
-SET @recipeName = 'Upgrade Awakening Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR38';
-SET @recipeName = 'Upgrade Awakening Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR39';
-SET @recipeName = 'Upgrade Awakening Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR40';
-SET @recipeName = 'Upgrade Awakening Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR41';
-SET @recipeName = 'Upgrade Awakening Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR42';
-SET @recipeName = 'Upgrade Awakening Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR43';
-SET @recipeName = 'Upgrade Awakening Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR44';
-SET @recipeName = 'Upgrade Awakening Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR45';
-SET @recipeName = 'Upgrade Awakening Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR46';
-SET @recipeName = 'Upgrade Awakening Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR47';
-SET @recipeName = 'Upgrade Awakening Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR48';
-SET @recipeName = 'Upgrade Awakening Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Awakening Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'UAWKNR49';
-SET @recipeName = 'Upgrade Awakening Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Awakening Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'UASCNR1';
-SET @recipeName = 'Upgrade Ascension Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'UASCNR2';
-SET @recipeName = 'Upgrade Ascension Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'UASCNR3';
-SET @recipeName = 'Upgrade Ascension Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'UASCNR4';
-SET @recipeName = 'Upgrade Ascension Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'UASCNR5';
-SET @recipeName = 'Upgrade Ascension Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'UASCNR6';
-SET @recipeName = 'Upgrade Ascension Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'UASCNR7';
-SET @recipeName = 'Upgrade Ascension Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'UASCNR8';
-SET @recipeName = 'Upgrade Ascension Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'UASCNR9';
-SET @recipeName = 'Upgrade Ascension Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'UASCNR10';
-SET @recipeName = 'Upgrade Ascension Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'UASCNR11';
-SET @recipeName = 'Upgrade Ascension Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'UASCNR12';
-SET @recipeName = 'Upgrade Ascension Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'UASCNR13';
-SET @recipeName = 'Upgrade Ascension Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'UASCNR14';
-SET @recipeName = 'Upgrade Ascension Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'UASCNR15';
-SET @recipeName = 'Upgrade Ascension Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'UASCNR16';
-SET @recipeName = 'Upgrade Ascension Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'UASCNR17';
-SET @recipeName = 'Upgrade Ascension Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'UASCNR18';
-SET @recipeName = 'Upgrade Ascension Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'UASCNR19';
-SET @recipeName = 'Upgrade Ascension Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'UASCNR20';
-SET @recipeName = 'Upgrade Ascension Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'UASCNR21';
-SET @recipeName = 'Upgrade Ascension Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'UASCNR22';
-SET @recipeName = 'Upgrade Ascension Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'UASCNR23';
-SET @recipeName = 'Upgrade Ascension Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'UASCNR24';
-SET @recipeName = 'Upgrade Ascension Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'UASCNR25';
-SET @recipeName = 'Upgrade Ascension Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'UASCNR26';
-SET @recipeName = 'Upgrade Ascension Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'UASCNR27';
-SET @recipeName = 'Upgrade Ascension Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'UASCNR28';
-SET @recipeName = 'Upgrade Ascension Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'UASCNR29';
-SET @recipeName = 'Upgrade Ascension Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'UASCNR30';
-SET @recipeName = 'Upgrade Ascension Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'UASCNR31';
-SET @recipeName = 'Upgrade Ascension Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'UASCNR32';
-SET @recipeName = 'Upgrade Ascension Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'UASCNR33';
-SET @recipeName = 'Upgrade Ascension Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'UASCNR34';
-SET @recipeName = 'Upgrade Ascension Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'UASCNR35';
-SET @recipeName = 'Upgrade Ascension Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'UASCNR36';
-SET @recipeName = 'Upgrade Ascension Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'UASCNR37';
-SET @recipeName = 'Upgrade Ascension Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'UASCNR38';
-SET @recipeName = 'Upgrade Ascension Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'UASCNR39';
-SET @recipeName = 'Upgrade Ascension Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'UASCNR40';
-SET @recipeName = 'Upgrade Ascension Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'UASCNR41';
-SET @recipeName = 'Upgrade Ascension Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'UASCNR42';
-SET @recipeName = 'Upgrade Ascension Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'UASCNR43';
-SET @recipeName = 'Upgrade Ascension Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'UASCNR44';
-SET @recipeName = 'Upgrade Ascension Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'UASCNR45';
-SET @recipeName = 'Upgrade Ascension Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'UASCNR46';
-SET @recipeName = 'Upgrade Ascension Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'UASCNR47';
-SET @recipeName = 'Upgrade Ascension Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'UASCNR48';
-SET @recipeName = 'Upgrade Ascension Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Ascension Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'UASCNR49';
-SET @recipeName = 'Upgrade Ascension Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Ascension Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'URESNR1';
-SET @recipeName = 'Upgrade Resonance Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'URESNR2';
-SET @recipeName = 'Upgrade Resonance Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'URESNR3';
-SET @recipeName = 'Upgrade Resonance Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'URESNR4';
-SET @recipeName = 'Upgrade Resonance Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'URESNR5';
-SET @recipeName = 'Upgrade Resonance Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'URESNR6';
-SET @recipeName = 'Upgrade Resonance Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'URESNR7';
-SET @recipeName = 'Upgrade Resonance Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'URESNR8';
-SET @recipeName = 'Upgrade Resonance Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'URESNR9';
-SET @recipeName = 'Upgrade Resonance Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'URESNR10';
-SET @recipeName = 'Upgrade Resonance Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'URESNR11';
-SET @recipeName = 'Upgrade Resonance Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'URESNR12';
-SET @recipeName = 'Upgrade Resonance Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'URESNR13';
-SET @recipeName = 'Upgrade Resonance Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'URESNR14';
-SET @recipeName = 'Upgrade Resonance Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'URESNR15';
-SET @recipeName = 'Upgrade Resonance Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'URESNR16';
-SET @recipeName = 'Upgrade Resonance Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'URESNR17';
-SET @recipeName = 'Upgrade Resonance Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'URESNR18';
-SET @recipeName = 'Upgrade Resonance Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'URESNR19';
-SET @recipeName = 'Upgrade Resonance Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'URESNR20';
-SET @recipeName = 'Upgrade Resonance Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'URESNR21';
-SET @recipeName = 'Upgrade Resonance Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'URESNR22';
-SET @recipeName = 'Upgrade Resonance Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'URESNR23';
-SET @recipeName = 'Upgrade Resonance Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'URESNR24';
-SET @recipeName = 'Upgrade Resonance Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'URESNR25';
-SET @recipeName = 'Upgrade Resonance Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'URESNR26';
-SET @recipeName = 'Upgrade Resonance Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'URESNR27';
-SET @recipeName = 'Upgrade Resonance Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'URESNR28';
-SET @recipeName = 'Upgrade Resonance Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'URESNR29';
-SET @recipeName = 'Upgrade Resonance Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'URESNR30';
-SET @recipeName = 'Upgrade Resonance Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'URESNR31';
-SET @recipeName = 'Upgrade Resonance Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'URESNR32';
-SET @recipeName = 'Upgrade Resonance Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'URESNR33';
-SET @recipeName = 'Upgrade Resonance Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'URESNR34';
-SET @recipeName = 'Upgrade Resonance Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'URESNR35';
-SET @recipeName = 'Upgrade Resonance Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'URESNR36';
-SET @recipeName = 'Upgrade Resonance Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'URESNR37';
-SET @recipeName = 'Upgrade Resonance Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'URESNR38';
-SET @recipeName = 'Upgrade Resonance Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'URESNR39';
-SET @recipeName = 'Upgrade Resonance Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'URESNR40';
-SET @recipeName = 'Upgrade Resonance Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'URESNR41';
-SET @recipeName = 'Upgrade Resonance Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'URESNR42';
-SET @recipeName = 'Upgrade Resonance Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'URESNR43';
-SET @recipeName = 'Upgrade Resonance Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'URESNR44';
-SET @recipeName = 'Upgrade Resonance Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'URESNR45';
-SET @recipeName = 'Upgrade Resonance Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'URESNR46';
-SET @recipeName = 'Upgrade Resonance Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'URESNR47';
-SET @recipeName = 'Upgrade Resonance Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'URESNR48';
-SET @recipeName = 'Upgrade Resonance Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Resonance Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'URESNR49';
-SET @recipeName = 'Upgrade Resonance Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Resonance Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'UENHMR1';
-SET @recipeName = 'Upgrade Enhancement Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'UENHMR2';
-SET @recipeName = 'Upgrade Enhancement Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'UENHMR3';
-SET @recipeName = 'Upgrade Enhancement Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'UENHMR4';
-SET @recipeName = 'Upgrade Enhancement Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'UENHMR5';
-SET @recipeName = 'Upgrade Enhancement Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'UENHMR6';
-SET @recipeName = 'Upgrade Enhancement Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'UENHMR7';
-SET @recipeName = 'Upgrade Enhancement Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'UENHMR8';
-SET @recipeName = 'Upgrade Enhancement Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'UENHMR9';
-SET @recipeName = 'Upgrade Enhancement Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'UENHMR10';
-SET @recipeName = 'Upgrade Enhancement Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'UENHMR11';
-SET @recipeName = 'Upgrade Enhancement Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'UENHMR12';
-SET @recipeName = 'Upgrade Enhancement Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'UENHMR13';
-SET @recipeName = 'Upgrade Enhancement Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'UENHMR14';
-SET @recipeName = 'Upgrade Enhancement Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'UENHMR15';
-SET @recipeName = 'Upgrade Enhancement Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'UENHMR16';
-SET @recipeName = 'Upgrade Enhancement Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'UENHMR17';
-SET @recipeName = 'Upgrade Enhancement Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'UENHMR18';
-SET @recipeName = 'Upgrade Enhancement Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'UENHMR19';
-SET @recipeName = 'Upgrade Enhancement Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'UENHMR20';
-SET @recipeName = 'Upgrade Enhancement Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'UENHMR21';
-SET @recipeName = 'Upgrade Enhancement Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'UENHMR22';
-SET @recipeName = 'Upgrade Enhancement Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'UENHMR23';
-SET @recipeName = 'Upgrade Enhancement Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'UENHMR24';
-SET @recipeName = 'Upgrade Enhancement Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'UENHMR25';
-SET @recipeName = 'Upgrade Enhancement Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'UENHMR26';
-SET @recipeName = 'Upgrade Enhancement Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'UENHMR27';
-SET @recipeName = 'Upgrade Enhancement Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'UENHMR28';
-SET @recipeName = 'Upgrade Enhancement Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'UENHMR29';
-SET @recipeName = 'Upgrade Enhancement Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'UENHMR30';
-SET @recipeName = 'Upgrade Enhancement Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'UENHMR31';
-SET @recipeName = 'Upgrade Enhancement Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'UENHMR32';
-SET @recipeName = 'Upgrade Enhancement Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'UENHMR33';
-SET @recipeName = 'Upgrade Enhancement Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'UENHMR34';
-SET @recipeName = 'Upgrade Enhancement Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'UENHMR35';
-SET @recipeName = 'Upgrade Enhancement Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'UENHMR36';
-SET @recipeName = 'Upgrade Enhancement Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'UENHMR37';
-SET @recipeName = 'Upgrade Enhancement Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'UENHMR38';
-SET @recipeName = 'Upgrade Enhancement Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'UENHMR39';
-SET @recipeName = 'Upgrade Enhancement Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'UENHMR40';
-SET @recipeName = 'Upgrade Enhancement Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'UENHMR41';
-SET @recipeName = 'Upgrade Enhancement Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'UENHMR42';
-SET @recipeName = 'Upgrade Enhancement Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'UENHMR43';
-SET @recipeName = 'Upgrade Enhancement Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'UENHMR44';
-SET @recipeName = 'Upgrade Enhancement Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'UENHMR45';
-SET @recipeName = 'Upgrade Enhancement Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'UENHMR46';
-SET @recipeName = 'Upgrade Enhancement Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'UENHMR47';
-SET @recipeName = 'Upgrade Enhancement Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'UENHMR48';
-SET @recipeName = 'Upgrade Enhancement Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Enhancement Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'UENHMR49';
-SET @recipeName = 'Upgrade Enhancement Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Enhancement Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'UREFMR1';
-SET @recipeName = 'Upgrade Refinement Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'UREFMR2';
-SET @recipeName = 'Upgrade Refinement Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'UREFMR3';
-SET @recipeName = 'Upgrade Refinement Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'UREFMR4';
-SET @recipeName = 'Upgrade Refinement Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'UREFMR5';
-SET @recipeName = 'Upgrade Refinement Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'UREFMR6';
-SET @recipeName = 'Upgrade Refinement Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'UREFMR7';
-SET @recipeName = 'Upgrade Refinement Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'UREFMR8';
-SET @recipeName = 'Upgrade Refinement Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'UREFMR9';
-SET @recipeName = 'Upgrade Refinement Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'UREFMR10';
-SET @recipeName = 'Upgrade Refinement Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'UREFMR11';
-SET @recipeName = 'Upgrade Refinement Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'UREFMR12';
-SET @recipeName = 'Upgrade Refinement Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'UREFMR13';
-SET @recipeName = 'Upgrade Refinement Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'UREFMR14';
-SET @recipeName = 'Upgrade Refinement Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'UREFMR15';
-SET @recipeName = 'Upgrade Refinement Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'UREFMR16';
-SET @recipeName = 'Upgrade Refinement Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'UREFMR17';
-SET @recipeName = 'Upgrade Refinement Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'UREFMR18';
-SET @recipeName = 'Upgrade Refinement Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'UREFMR19';
-SET @recipeName = 'Upgrade Refinement Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'UREFMR20';
-SET @recipeName = 'Upgrade Refinement Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'UREFMR21';
-SET @recipeName = 'Upgrade Refinement Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'UREFMR22';
-SET @recipeName = 'Upgrade Refinement Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'UREFMR23';
-SET @recipeName = 'Upgrade Refinement Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'UREFMR24';
-SET @recipeName = 'Upgrade Refinement Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'UREFMR25';
-SET @recipeName = 'Upgrade Refinement Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'UREFMR26';
-SET @recipeName = 'Upgrade Refinement Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'UREFMR27';
-SET @recipeName = 'Upgrade Refinement Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'UREFMR28';
-SET @recipeName = 'Upgrade Refinement Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'UREFMR29';
-SET @recipeName = 'Upgrade Refinement Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'UREFMR30';
-SET @recipeName = 'Upgrade Refinement Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'UREFMR31';
-SET @recipeName = 'Upgrade Refinement Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'UREFMR32';
-SET @recipeName = 'Upgrade Refinement Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'UREFMR33';
-SET @recipeName = 'Upgrade Refinement Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'UREFMR34';
-SET @recipeName = 'Upgrade Refinement Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'UREFMR35';
-SET @recipeName = 'Upgrade Refinement Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'UREFMR36';
-SET @recipeName = 'Upgrade Refinement Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'UREFMR37';
-SET @recipeName = 'Upgrade Refinement Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'UREFMR38';
-SET @recipeName = 'Upgrade Refinement Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'UREFMR39';
-SET @recipeName = 'Upgrade Refinement Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'UREFMR40';
-SET @recipeName = 'Upgrade Refinement Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'UREFMR41';
-SET @recipeName = 'Upgrade Refinement Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'UREFMR42';
-SET @recipeName = 'Upgrade Refinement Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'UREFMR43';
-SET @recipeName = 'Upgrade Refinement Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'UREFMR44';
-SET @recipeName = 'Upgrade Refinement Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'UREFMR45';
-SET @recipeName = 'Upgrade Refinement Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'UREFMR46';
-SET @recipeName = 'Upgrade Refinement Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'UREFMR47';
-SET @recipeName = 'Upgrade Refinement Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'UREFMR48';
-SET @recipeName = 'Upgrade Refinement Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Refinement Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'UREFMR49';
-SET @recipeName = 'Upgrade Refinement Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Refinement Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR1';
-SET @recipeName = 'Upgrade Evolution Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR2';
-SET @recipeName = 'Upgrade Evolution Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR3';
-SET @recipeName = 'Upgrade Evolution Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR4';
-SET @recipeName = 'Upgrade Evolution Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR5';
-SET @recipeName = 'Upgrade Evolution Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR6';
-SET @recipeName = 'Upgrade Evolution Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR7';
-SET @recipeName = 'Upgrade Evolution Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR8';
-SET @recipeName = 'Upgrade Evolution Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR9';
-SET @recipeName = 'Upgrade Evolution Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR10';
-SET @recipeName = 'Upgrade Evolution Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR11';
-SET @recipeName = 'Upgrade Evolution Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR12';
-SET @recipeName = 'Upgrade Evolution Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR13';
-SET @recipeName = 'Upgrade Evolution Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR14';
-SET @recipeName = 'Upgrade Evolution Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR15';
-SET @recipeName = 'Upgrade Evolution Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR16';
-SET @recipeName = 'Upgrade Evolution Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR17';
-SET @recipeName = 'Upgrade Evolution Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR18';
-SET @recipeName = 'Upgrade Evolution Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR19';
-SET @recipeName = 'Upgrade Evolution Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR20';
-SET @recipeName = 'Upgrade Evolution Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR21';
-SET @recipeName = 'Upgrade Evolution Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR22';
-SET @recipeName = 'Upgrade Evolution Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR23';
-SET @recipeName = 'Upgrade Evolution Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR24';
-SET @recipeName = 'Upgrade Evolution Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR25';
-SET @recipeName = 'Upgrade Evolution Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR26';
-SET @recipeName = 'Upgrade Evolution Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR27';
-SET @recipeName = 'Upgrade Evolution Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR28';
-SET @recipeName = 'Upgrade Evolution Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR29';
-SET @recipeName = 'Upgrade Evolution Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR30';
-SET @recipeName = 'Upgrade Evolution Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR31';
-SET @recipeName = 'Upgrade Evolution Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR32';
-SET @recipeName = 'Upgrade Evolution Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR33';
-SET @recipeName = 'Upgrade Evolution Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR34';
-SET @recipeName = 'Upgrade Evolution Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR35';
-SET @recipeName = 'Upgrade Evolution Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR36';
-SET @recipeName = 'Upgrade Evolution Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR37';
-SET @recipeName = 'Upgrade Evolution Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR38';
-SET @recipeName = 'Upgrade Evolution Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR39';
-SET @recipeName = 'Upgrade Evolution Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR40';
-SET @recipeName = 'Upgrade Evolution Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR41';
-SET @recipeName = 'Upgrade Evolution Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR42';
-SET @recipeName = 'Upgrade Evolution Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR43';
-SET @recipeName = 'Upgrade Evolution Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR44';
-SET @recipeName = 'Upgrade Evolution Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR45';
-SET @recipeName = 'Upgrade Evolution Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR46';
-SET @recipeName = 'Upgrade Evolution Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR47';
-SET @recipeName = 'Upgrade Evolution Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR48';
-SET @recipeName = 'Upgrade Evolution Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Evolution Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'UEVLUR49';
-SET @recipeName = 'Upgrade Evolution Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Evolution Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR1';
-SET @recipeName = 'Upgrade Apotheosis Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR2';
-SET @recipeName = 'Upgrade Apotheosis Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR3';
-SET @recipeName = 'Upgrade Apotheosis Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR4';
-SET @recipeName = 'Upgrade Apotheosis Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR5';
-SET @recipeName = 'Upgrade Apotheosis Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR6';
-SET @recipeName = 'Upgrade Apotheosis Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR7';
-SET @recipeName = 'Upgrade Apotheosis Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR8';
-SET @recipeName = 'Upgrade Apotheosis Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR9';
-SET @recipeName = 'Upgrade Apotheosis Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR10';
-SET @recipeName = 'Upgrade Apotheosis Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR11';
-SET @recipeName = 'Upgrade Apotheosis Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR12';
-SET @recipeName = 'Upgrade Apotheosis Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR13';
-SET @recipeName = 'Upgrade Apotheosis Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR14';
-SET @recipeName = 'Upgrade Apotheosis Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR15';
-SET @recipeName = 'Upgrade Apotheosis Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR16';
-SET @recipeName = 'Upgrade Apotheosis Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR17';
-SET @recipeName = 'Upgrade Apotheosis Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR18';
-SET @recipeName = 'Upgrade Apotheosis Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR19';
-SET @recipeName = 'Upgrade Apotheosis Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR20';
-SET @recipeName = 'Upgrade Apotheosis Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR21';
-SET @recipeName = 'Upgrade Apotheosis Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR22';
-SET @recipeName = 'Upgrade Apotheosis Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR23';
-SET @recipeName = 'Upgrade Apotheosis Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR24';
-SET @recipeName = 'Upgrade Apotheosis Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR25';
-SET @recipeName = 'Upgrade Apotheosis Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR26';
-SET @recipeName = 'Upgrade Apotheosis Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR27';
-SET @recipeName = 'Upgrade Apotheosis Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR28';
-SET @recipeName = 'Upgrade Apotheosis Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR29';
-SET @recipeName = 'Upgrade Apotheosis Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR30';
-SET @recipeName = 'Upgrade Apotheosis Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR31';
-SET @recipeName = 'Upgrade Apotheosis Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR32';
-SET @recipeName = 'Upgrade Apotheosis Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR33';
-SET @recipeName = 'Upgrade Apotheosis Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR34';
-SET @recipeName = 'Upgrade Apotheosis Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR35';
-SET @recipeName = 'Upgrade Apotheosis Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR36';
-SET @recipeName = 'Upgrade Apotheosis Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR37';
-SET @recipeName = 'Upgrade Apotheosis Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR38';
-SET @recipeName = 'Upgrade Apotheosis Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR39';
-SET @recipeName = 'Upgrade Apotheosis Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR40';
-SET @recipeName = 'Upgrade Apotheosis Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR41';
-SET @recipeName = 'Upgrade Apotheosis Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR42';
-SET @recipeName = 'Upgrade Apotheosis Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR43';
-SET @recipeName = 'Upgrade Apotheosis Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR44';
-SET @recipeName = 'Upgrade Apotheosis Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR45';
-SET @recipeName = 'Upgrade Apotheosis Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR46';
-SET @recipeName = 'Upgrade Apotheosis Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR47';
-SET @recipeName = 'Upgrade Apotheosis Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR48';
-SET @recipeName = 'Upgrade Apotheosis Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Apotheosis Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'UAPTHR49';
-SET @recipeName = 'Upgrade Apotheosis Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Apotheosis Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'UENGVR1';
-SET @recipeName = 'Upgrade Engraving Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'UENGVR2';
-SET @recipeName = 'Upgrade Engraving Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'UENGVR3';
-SET @recipeName = 'Upgrade Engraving Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'UENGVR4';
-SET @recipeName = 'Upgrade Engraving Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'UENGVR5';
-SET @recipeName = 'Upgrade Engraving Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'UENGVR6';
-SET @recipeName = 'Upgrade Engraving Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'UENGVR7';
-SET @recipeName = 'Upgrade Engraving Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'UENGVR8';
-SET @recipeName = 'Upgrade Engraving Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'UENGVR9';
-SET @recipeName = 'Upgrade Engraving Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'UENGVR10';
-SET @recipeName = 'Upgrade Engraving Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'UENGVR11';
-SET @recipeName = 'Upgrade Engraving Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'UENGVR12';
-SET @recipeName = 'Upgrade Engraving Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'UENGVR13';
-SET @recipeName = 'Upgrade Engraving Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'UENGVR14';
-SET @recipeName = 'Upgrade Engraving Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'UENGVR15';
-SET @recipeName = 'Upgrade Engraving Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'UENGVR16';
-SET @recipeName = 'Upgrade Engraving Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'UENGVR17';
-SET @recipeName = 'Upgrade Engraving Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'UENGVR18';
-SET @recipeName = 'Upgrade Engraving Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'UENGVR19';
-SET @recipeName = 'Upgrade Engraving Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'UENGVR20';
-SET @recipeName = 'Upgrade Engraving Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'UENGVR21';
-SET @recipeName = 'Upgrade Engraving Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'UENGVR22';
-SET @recipeName = 'Upgrade Engraving Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'UENGVR23';
-SET @recipeName = 'Upgrade Engraving Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'UENGVR24';
-SET @recipeName = 'Upgrade Engraving Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'UENGVR25';
-SET @recipeName = 'Upgrade Engraving Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'UENGVR26';
-SET @recipeName = 'Upgrade Engraving Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'UENGVR27';
-SET @recipeName = 'Upgrade Engraving Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'UENGVR28';
-SET @recipeName = 'Upgrade Engraving Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'UENGVR29';
-SET @recipeName = 'Upgrade Engraving Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'UENGVR30';
-SET @recipeName = 'Upgrade Engraving Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'UENGVR31';
-SET @recipeName = 'Upgrade Engraving Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'UENGVR32';
-SET @recipeName = 'Upgrade Engraving Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'UENGVR33';
-SET @recipeName = 'Upgrade Engraving Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'UENGVR34';
-SET @recipeName = 'Upgrade Engraving Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'UENGVR35';
-SET @recipeName = 'Upgrade Engraving Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'UENGVR36';
-SET @recipeName = 'Upgrade Engraving Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'UENGVR37';
-SET @recipeName = 'Upgrade Engraving Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'UENGVR38';
-SET @recipeName = 'Upgrade Engraving Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'UENGVR39';
-SET @recipeName = 'Upgrade Engraving Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'UENGVR40';
-SET @recipeName = 'Upgrade Engraving Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'UENGVR41';
-SET @recipeName = 'Upgrade Engraving Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'UENGVR42';
-SET @recipeName = 'Upgrade Engraving Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'UENGVR43';
-SET @recipeName = 'Upgrade Engraving Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'UENGVR44';
-SET @recipeName = 'Upgrade Engraving Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'UENGVR45';
-SET @recipeName = 'Upgrade Engraving Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'UENGVR46';
-SET @recipeName = 'Upgrade Engraving Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'UENGVR47';
-SET @recipeName = 'Upgrade Engraving Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'UENGVR48';
-SET @recipeName = 'Upgrade Engraving Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Engraving Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'UENGVR49';
-SET @recipeName = 'Upgrade Engraving Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Engraving Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'USANTR1';
-SET @recipeName = 'Upgrade Sanctification Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'USANTR2';
-SET @recipeName = 'Upgrade Sanctification Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'USANTR3';
-SET @recipeName = 'Upgrade Sanctification Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'USANTR4';
-SET @recipeName = 'Upgrade Sanctification Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'USANTR5';
-SET @recipeName = 'Upgrade Sanctification Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'USANTR6';
-SET @recipeName = 'Upgrade Sanctification Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'USANTR7';
-SET @recipeName = 'Upgrade Sanctification Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'USANTR8';
-SET @recipeName = 'Upgrade Sanctification Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'USANTR9';
-SET @recipeName = 'Upgrade Sanctification Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'USANTR10';
-SET @recipeName = 'Upgrade Sanctification Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'USANTR11';
-SET @recipeName = 'Upgrade Sanctification Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'USANTR12';
-SET @recipeName = 'Upgrade Sanctification Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'USANTR13';
-SET @recipeName = 'Upgrade Sanctification Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'USANTR14';
-SET @recipeName = 'Upgrade Sanctification Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'USANTR15';
-SET @recipeName = 'Upgrade Sanctification Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'USANTR16';
-SET @recipeName = 'Upgrade Sanctification Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'USANTR17';
-SET @recipeName = 'Upgrade Sanctification Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'USANTR18';
-SET @recipeName = 'Upgrade Sanctification Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'USANTR19';
-SET @recipeName = 'Upgrade Sanctification Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'USANTR20';
-SET @recipeName = 'Upgrade Sanctification Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'USANTR21';
-SET @recipeName = 'Upgrade Sanctification Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'USANTR22';
-SET @recipeName = 'Upgrade Sanctification Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'USANTR23';
-SET @recipeName = 'Upgrade Sanctification Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'USANTR24';
-SET @recipeName = 'Upgrade Sanctification Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'USANTR25';
-SET @recipeName = 'Upgrade Sanctification Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'USANTR26';
-SET @recipeName = 'Upgrade Sanctification Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'USANTR27';
-SET @recipeName = 'Upgrade Sanctification Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'USANTR28';
-SET @recipeName = 'Upgrade Sanctification Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'USANTR29';
-SET @recipeName = 'Upgrade Sanctification Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'USANTR30';
-SET @recipeName = 'Upgrade Sanctification Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'USANTR31';
-SET @recipeName = 'Upgrade Sanctification Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'USANTR32';
-SET @recipeName = 'Upgrade Sanctification Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'USANTR33';
-SET @recipeName = 'Upgrade Sanctification Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'USANTR34';
-SET @recipeName = 'Upgrade Sanctification Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'USANTR35';
-SET @recipeName = 'Upgrade Sanctification Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'USANTR36';
-SET @recipeName = 'Upgrade Sanctification Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'USANTR37';
-SET @recipeName = 'Upgrade Sanctification Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'USANTR38';
-SET @recipeName = 'Upgrade Sanctification Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'USANTR39';
-SET @recipeName = 'Upgrade Sanctification Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'USANTR40';
-SET @recipeName = 'Upgrade Sanctification Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'USANTR41';
-SET @recipeName = 'Upgrade Sanctification Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'USANTR42';
-SET @recipeName = 'Upgrade Sanctification Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'USANTR43';
-SET @recipeName = 'Upgrade Sanctification Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'USANTR44';
-SET @recipeName = 'Upgrade Sanctification Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'USANTR45';
-SET @recipeName = 'Upgrade Sanctification Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'USANTR46';
-SET @recipeName = 'Upgrade Sanctification Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'USANTR47';
-SET @recipeName = 'Upgrade Sanctification Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'USANTR48';
-SET @recipeName = 'Upgrade Sanctification Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Sanctification Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'USANTR49';
-SET @recipeName = 'Upgrade Sanctification Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Sanctification Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'USYNCR1';
-SET @recipeName = 'Upgrade Synchronization Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'USYNCR2';
-SET @recipeName = 'Upgrade Synchronization Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'USYNCR3';
-SET @recipeName = 'Upgrade Synchronization Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'USYNCR4';
-SET @recipeName = 'Upgrade Synchronization Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'USYNCR5';
-SET @recipeName = 'Upgrade Synchronization Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'USYNCR6';
-SET @recipeName = 'Upgrade Synchronization Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'USYNCR7';
-SET @recipeName = 'Upgrade Synchronization Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'USYNCR8';
-SET @recipeName = 'Upgrade Synchronization Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'USYNCR9';
-SET @recipeName = 'Upgrade Synchronization Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'USYNCR10';
-SET @recipeName = 'Upgrade Synchronization Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'USYNCR11';
-SET @recipeName = 'Upgrade Synchronization Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'USYNCR12';
-SET @recipeName = 'Upgrade Synchronization Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'USYNCR13';
-SET @recipeName = 'Upgrade Synchronization Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'USYNCR14';
-SET @recipeName = 'Upgrade Synchronization Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'USYNCR15';
-SET @recipeName = 'Upgrade Synchronization Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'USYNCR16';
-SET @recipeName = 'Upgrade Synchronization Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'USYNCR17';
-SET @recipeName = 'Upgrade Synchronization Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'USYNCR18';
-SET @recipeName = 'Upgrade Synchronization Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'USYNCR19';
-SET @recipeName = 'Upgrade Synchronization Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'USYNCR20';
-SET @recipeName = 'Upgrade Synchronization Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'USYNCR21';
-SET @recipeName = 'Upgrade Synchronization Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'USYNCR22';
-SET @recipeName = 'Upgrade Synchronization Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'USYNCR23';
-SET @recipeName = 'Upgrade Synchronization Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'USYNCR24';
-SET @recipeName = 'Upgrade Synchronization Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'USYNCR25';
-SET @recipeName = 'Upgrade Synchronization Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'USYNCR26';
-SET @recipeName = 'Upgrade Synchronization Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'USYNCR27';
-SET @recipeName = 'Upgrade Synchronization Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'USYNCR28';
-SET @recipeName = 'Upgrade Synchronization Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'USYNCR29';
-SET @recipeName = 'Upgrade Synchronization Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'USYNCR30';
-SET @recipeName = 'Upgrade Synchronization Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'USYNCR31';
-SET @recipeName = 'Upgrade Synchronization Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'USYNCR32';
-SET @recipeName = 'Upgrade Synchronization Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'USYNCR33';
-SET @recipeName = 'Upgrade Synchronization Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'USYNCR34';
-SET @recipeName = 'Upgrade Synchronization Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'USYNCR35';
-SET @recipeName = 'Upgrade Synchronization Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'USYNCR36';
-SET @recipeName = 'Upgrade Synchronization Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'USYNCR37';
-SET @recipeName = 'Upgrade Synchronization Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'USYNCR38';
-SET @recipeName = 'Upgrade Synchronization Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'USYNCR39';
-SET @recipeName = 'Upgrade Synchronization Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'USYNCR40';
-SET @recipeName = 'Upgrade Synchronization Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'USYNCR41';
-SET @recipeName = 'Upgrade Synchronization Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'USYNCR42';
-SET @recipeName = 'Upgrade Synchronization Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'USYNCR43';
-SET @recipeName = 'Upgrade Synchronization Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'USYNCR44';
-SET @recipeName = 'Upgrade Synchronization Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'USYNCR45';
-SET @recipeName = 'Upgrade Synchronization Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'USYNCR46';
-SET @recipeName = 'Upgrade Synchronization Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'USYNCR47';
-SET @recipeName = 'Upgrade Synchronization Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'USYNCR48';
-SET @recipeName = 'Upgrade Synchronization Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Synchronization Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'USYNCR49';
-SET @recipeName = 'Upgrade Synchronization Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Synchronization Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 1
--------------------------------------------------------
-SET @recipeId   = 'UINTER1';
-SET @recipeName = 'Upgrade Integration Achievements Recipe 1';
-
-SET @items = JSON_ARRAY('Upgrade Integration Achievements');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 2
--------------------------------------------------------
-SET @recipeId   = 'UINTER2';
-SET @recipeName = 'Upgrade Integration Alchemies Recipe 2';
-
-SET @items = JSON_ARRAY('Upgrade Integration Alchemies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 3
--------------------------------------------------------
-SET @recipeId   = 'UINTER3';
-SET @recipeName = 'Upgrade Integration Architectures Recipe 3';
-
-SET @items = JSON_ARRAY('Upgrade Integration Architectures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 4
--------------------------------------------------------
-SET @recipeId   = 'UINTER4';
-SET @recipeName = 'Upgrade Integration Artifacts Recipe 4';
-
-SET @items = JSON_ARRAY('Upgrade Integration Artifacts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 5
--------------------------------------------------------
-SET @recipeId   = 'UINTER5';
-SET @recipeName = 'Upgrade Integration Artworks Recipe 5';
-
-SET @items = JSON_ARRAY('Upgrade Integration Artworks');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 6
--------------------------------------------------------
-SET @recipeId   = 'UINTER6';
-SET @recipeName = 'Upgrade Integration Avatars Recipe 6';
-
-SET @items = JSON_ARRAY('Upgrade Integration Avatars');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 7
--------------------------------------------------------
-SET @recipeId   = 'UINTER7';
-SET @recipeName = 'Upgrade Integration Badges Recipe 7';
-
-SET @items = JSON_ARRAY('Upgrade Integration Badges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 8
--------------------------------------------------------
-SET @recipeId   = 'UINTER8';
-SET @recipeName = 'Upgrade Integration Beverages Recipe 8';
-
-SET @items = JSON_ARRAY('Upgrade Integration Beverages');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 9
--------------------------------------------------------
-SET @recipeId   = 'UINTER9';
-SET @recipeName = 'Upgrade Integration Books Recipe 9';
-
-SET @items = JSON_ARRAY('Upgrade Integration Books');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 10
--------------------------------------------------------
-SET @recipeId   = 'UINTER10';
-SET @recipeName = 'Upgrade Integration Borders Recipe 10';
-
-SET @items = JSON_ARRAY('Upgrade Integration Borders');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 11
--------------------------------------------------------
-SET @recipeId   = 'UINTER11';
-SET @recipeName = 'Upgrade Integration Buildings Recipe 11';
-
-SET @items = JSON_ARRAY('Upgrade Integration Buildings');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 12
--------------------------------------------------------
-SET @recipeId   = 'UINTER12';
-SET @recipeName = 'Upgrade Integration Card Admirals Recipe 12';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Admirals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 13
--------------------------------------------------------
-SET @recipeId   = 'UINTER13';
-SET @recipeName = 'Upgrade Integration Card Captains Recipe 13';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Captains');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 14
--------------------------------------------------------
-SET @recipeId   = 'UINTER14';
-SET @recipeName = 'Upgrade Integration Card Colonels Recipe 14';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Colonels');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 15
--------------------------------------------------------
-SET @recipeId   = 'UINTER15';
-SET @recipeName = 'Upgrade Integration Card Generals Recipe 15';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Generals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 16
--------------------------------------------------------
-SET @recipeId   = 'UINTER16';
-SET @recipeName = 'Upgrade Integration Card Heroes Recipe 16';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Heroes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 17
--------------------------------------------------------
-SET @recipeId   = 'UINTER17';
-SET @recipeName = 'Upgrade Integration Card Lives Recipe 17';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Lives');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 18
--------------------------------------------------------
-SET @recipeId   = 'UINTER18';
-SET @recipeName = 'Upgrade Integration Card Militaries Recipe 18';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Militaries');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 19
--------------------------------------------------------
-SET @recipeId   = 'UINTER19';
-SET @recipeName = 'Upgrade Integration Card Monsters Recipe 19';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Monsters');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 20
--------------------------------------------------------
-SET @recipeId   = 'UINTER20';
-SET @recipeName = 'Upgrade Integration Card Soldiers Recipe 20';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Soldiers');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 21
--------------------------------------------------------
-SET @recipeId   = 'UINTER21';
-SET @recipeName = 'Upgrade Integration Card Spells Recipe 21';
-
-SET @items = JSON_ARRAY('Upgrade Integration Card Spells');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 22
--------------------------------------------------------
-SET @recipeId   = 'UINTER22';
-SET @recipeName = 'Upgrade Integration Collaboration Equipments Recipe 22';
-
-SET @items = JSON_ARRAY('Upgrade Integration Collaboration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 23
--------------------------------------------------------
-SET @recipeId   = 'UINTER23';
-SET @recipeName = 'Upgrade Integration Collaborations Recipe 23';
-
-SET @items = JSON_ARRAY('Upgrade Integration Collaborations');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 24
--------------------------------------------------------
-SET @recipeId   = 'UINTER24';
-SET @recipeName = 'Upgrade Integration Cores Recipe 24';
-
-SET @items = JSON_ARRAY('Upgrade Integration Cores');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 25
--------------------------------------------------------
-SET @recipeId   = 'UINTER25';
-SET @recipeName = 'Upgrade Integration Emojis Recipe 25';
-
-SET @items = JSON_ARRAY('Upgrade Integration Emojis');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 26
--------------------------------------------------------
-SET @recipeId   = 'UINTER26';
-SET @recipeName = 'Upgrade Integration Equipments Recipe 26';
-
-SET @items = JSON_ARRAY('Upgrade Integration Equipments');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 27
--------------------------------------------------------
-SET @recipeId   = 'UINTER27';
-SET @recipeName = 'Upgrade Integration Fashions Recipe 27';
-
-SET @items = JSON_ARRAY('Upgrade Integration Fashions');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 28
--------------------------------------------------------
-SET @recipeId   = 'UINTER28';
-SET @recipeName = 'Upgrade Integration Foods Recipe 28';
-
-SET @items = JSON_ARRAY('Upgrade Integration Foods');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 29
--------------------------------------------------------
-SET @recipeId   = 'UINTER29';
-SET @recipeName = 'Upgrade Integration Forges Recipe 29';
-
-SET @items = JSON_ARRAY('Upgrade Integration Forges');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 30
--------------------------------------------------------
-SET @recipeId   = 'UINTER30';
-SET @recipeName = 'Upgrade Integration Furnitures Recipe 30';
-
-SET @items = JSON_ARRAY('Upgrade Integration Furnitures');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 31
--------------------------------------------------------
-SET @recipeId   = 'UINTER31';
-SET @recipeName = 'Upgrade Integration Magic Formation Circles Recipe 31';
-
-SET @items = JSON_ARRAY('Upgrade Integration Magic Formation Circles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 32
--------------------------------------------------------
-SET @recipeId   = 'UINTER32';
-SET @recipeName = 'Upgrade Integration Mecha Beasts Recipe 32';
-
-SET @items = JSON_ARRAY('Upgrade Integration Mecha Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 33
--------------------------------------------------------
-SET @recipeId   = 'UINTER33';
-SET @recipeName = 'Upgrade Integration Medals Recipe 33';
-
-SET @items = JSON_ARRAY('Upgrade Integration Medals');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 34
--------------------------------------------------------
-SET @recipeId   = 'UINTER34';
-SET @recipeName = 'Upgrade Integration Pets Recipe 34';
-
-SET @items = JSON_ARRAY('Upgrade Integration Pets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 35
--------------------------------------------------------
-SET @recipeId   = 'UINTER35';
-SET @recipeName = 'Upgrade Integration Plants Recipe 35';
-
-SET @items = JSON_ARRAY('Upgrade Integration Plants');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 36
--------------------------------------------------------
-SET @recipeId   = 'UINTER36';
-SET @recipeName = 'Upgrade Integration Puppets Recipe 36';
-
-SET @items = JSON_ARRAY('Upgrade Integration Puppets');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 37
--------------------------------------------------------
-SET @recipeId   = 'UINTER37';
-SET @recipeName = 'Upgrade Integration Relics Recipe 37';
-
-SET @items = JSON_ARRAY('Upgrade Integration Relics');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 38
--------------------------------------------------------
-SET @recipeId   = 'UINTER38';
-SET @recipeName = 'Upgrade Integration Robots Recipe 38';
-
-SET @items = JSON_ARRAY('Upgrade Integration Robots');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 39
--------------------------------------------------------
-SET @recipeId   = 'UINTER39';
-SET @recipeName = 'Upgrade Integration Runes Recipe 39';
-
-SET @items = JSON_ARRAY('Upgrade Integration Runes');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 40
--------------------------------------------------------
-SET @recipeId   = 'UINTER40';
-SET @recipeName = 'Upgrade Integration Skills Recipe 40';
-
-SET @items = JSON_ARRAY('Upgrade Integration Skills');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 41
--------------------------------------------------------
-SET @recipeId   = 'UINTER41';
-SET @recipeName = 'Upgrade Integration Spirit Beasts Recipe 41';
-
-SET @items = JSON_ARRAY('Upgrade Integration Spirit Beasts');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 42
--------------------------------------------------------
-SET @recipeId   = 'UINTER42';
-SET @recipeName = 'Upgrade Integration Spirit Cards Recipe 42';
-
-SET @items = JSON_ARRAY('Upgrade Integration Spirit Cards');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 43
--------------------------------------------------------
-SET @recipeId   = 'UINTER43';
-SET @recipeName = 'Upgrade Integration Symbols Recipe 43';
-
-SET @items = JSON_ARRAY('Upgrade Integration Symbols');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 44
--------------------------------------------------------
-SET @recipeId   = 'UINTER44';
-SET @recipeName = 'Upgrade Integration Talismans Recipe 44';
-
-SET @items = JSON_ARRAY('Upgrade Integration Talismans');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 45
--------------------------------------------------------
-SET @recipeId   = 'UINTER45';
-SET @recipeName = 'Upgrade Integration Technologies Recipe 45';
-
-SET @items = JSON_ARRAY('Upgrade Integration Technologies');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 46
--------------------------------------------------------
-SET @recipeId   = 'UINTER46';
-SET @recipeName = 'Upgrade Integration Titles Recipe 46';
-
-SET @items = JSON_ARRAY('Upgrade Integration Titles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 47
--------------------------------------------------------
-SET @recipeId   = 'UINTER47';
-SET @recipeName = 'Upgrade Integration Vehicles Recipe 47';
-
-SET @items = JSON_ARRAY('Upgrade Integration Vehicles');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 48
--------------------------------------------------------
-SET @recipeId   = 'UINTER48';
-SET @recipeName = 'Upgrade Integration Weapons Recipe 48';
-
-SET @items = JSON_ARRAY('Upgrade Integration Weapons');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
-
--------------------------------------------------------
--- Upgrade Integration Recipe 49
--------------------------------------------------------
-SET @recipeId   = 'UINTER49';
-SET @recipeName = 'Upgrade Integration Outfits Recipe 49';
-
-SET @items = JSON_ARRAY('Upgrade Integration Outfits');
-
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS1', @items, 1000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS2', @items, 2000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS3', @items, 3000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS4', @items, 4000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS5', @items, 5000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS6', @items, 6000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS7', @items, 7000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS8', @items, 8000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS9', @items, 9000, 0);
-CALL SeedRecipeLevelItems(@recipeId, @recipeName, 'RLS10', @items, 10000, 0);
+-- Bulk seed converted from seed-091-Upgrade.sql.
+-- Each batch stages at most 100 recipes and inserts their recipe data before continuing.
+-- Recipe IDs, names, items, levels, quantities, and item values match the original procedure calls.
+
+DROP TEMPORARY TABLE IF EXISTS `_seed_091_upgrade_recipe_batch`;
+DROP TEMPORARY TABLE IF EXISTS `_seed_091_upgrade_item_batch`;
+DROP TEMPORARY TABLE IF EXISTS `_seed_091_upgrade_levels`;
+
+CREATE TEMPORARY TABLE `_seed_091_upgrade_recipe_batch` (
+    `batch_no` SMALLINT NOT NULL,
+    `recipe_id` VARCHAR(32) NOT NULL PRIMARY KEY,
+    `recipe_name` VARCHAR(100) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TEMPORARY TABLE `_seed_091_upgrade_item_batch` (
+    `batch_no` SMALLINT NOT NULL,
+    `recipe_id` VARCHAR(32) NOT NULL,
+    `item_name` VARCHAR(100) NOT NULL
+) ENGINE=InnoDB;
+
+CREATE TEMPORARY TABLE `_seed_091_upgrade_levels` (
+    `recipe_level_id` VARCHAR(32) NOT NULL PRIMARY KEY,
+    `quantity` DOUBLE NOT NULL,
+    `item_value` DOUBLE NOT NULL
+) ENGINE=InnoDB;
+
+INSERT INTO `_seed_091_upgrade_levels` (`recipe_level_id`, `quantity`, `item_value`) VALUES
+    ('RLS1', 1000, 0),
+    ('RLS2', 2000, 0),
+    ('RLS3', 3000, 0),
+    ('RLS4', 4000, 0),
+    ('RLS5', 5000, 0),
+    ('RLS6', 6000, 0),
+    ('RLS7', 7000, 0),
+    ('RLS8', 8000, 0),
+    ('RLS9', 9000, 0),
+    ('RLS10', 10000, 0);
+
+-- Batch 1 of 6: recipes 1-100.
+INSERT INTO `_seed_091_upgrade_recipe_batch` (`batch_no`, `recipe_id`, `recipe_name`) VALUES
+    (1, 'UBRTHR1', 'Upgrade Breakthrough Achievements Recipe 1'),
+    (1, 'UBRTHR2', 'Upgrade Breakthrough Alchemies Recipe 2'),
+    (1, 'UBRTHR3', 'Upgrade Breakthrough Architectures Recipe 3'),
+    (1, 'UBRTHR4', 'Upgrade Breakthrough Artifacts Recipe 4'),
+    (1, 'UBRTHR5', 'Upgrade Breakthrough Artworks Recipe 5'),
+    (1, 'UBRTHR6', 'Upgrade Breakthrough Avatars Recipe 6'),
+    (1, 'UBRTHR7', 'Upgrade Breakthrough Badges Recipe 7'),
+    (1, 'UBRTHR8', 'Upgrade Breakthrough Beverages Recipe 8'),
+    (1, 'UBRTHR9', 'Upgrade Breakthrough Books Recipe 9'),
+    (1, 'UBRTHR10', 'Upgrade Breakthrough Borders Recipe 10'),
+    (1, 'UBRTHR11', 'Upgrade Breakthrough Buildings Recipe 11'),
+    (1, 'UBRTHR12', 'Upgrade Breakthrough Card Admirals Recipe 12'),
+    (1, 'UBRTHR13', 'Upgrade Breakthrough Card Captains Recipe 13'),
+    (1, 'UBRTHR14', 'Upgrade Breakthrough Card Colonels Recipe 14'),
+    (1, 'UBRTHR15', 'Upgrade Breakthrough Card Generals Recipe 15'),
+    (1, 'UBRTHR16', 'Upgrade Breakthrough Card Heroes Recipe 16'),
+    (1, 'UBRTHR17', 'Upgrade Breakthrough Card Lives Recipe 17'),
+    (1, 'UBRTHR18', 'Upgrade Breakthrough Card Militaries Recipe 18'),
+    (1, 'UBRTHR19', 'Upgrade Breakthrough Card Monsters Recipe 19'),
+    (1, 'UBRTHR20', 'Upgrade Breakthrough Card Soldiers Recipe 20'),
+    (1, 'UBRTHR21', 'Upgrade Breakthrough Card Spells Recipe 21'),
+    (1, 'UBRTHR22', 'Upgrade Breakthrough Collaboration Equipments Recipe 22'),
+    (1, 'UBRTHR23', 'Upgrade Breakthrough Collaborations Recipe 23'),
+    (1, 'UBRTHR24', 'Upgrade Breakthrough Cores Recipe 24'),
+    (1, 'UBRTHR25', 'Upgrade Breakthrough Emojis Recipe 25'),
+    (1, 'UBRTHR26', 'Upgrade Breakthrough Equipments Recipe 26'),
+    (1, 'UBRTHR27', 'Upgrade Breakthrough Fashions Recipe 27'),
+    (1, 'UBRTHR28', 'Upgrade Breakthrough Foods Recipe 28'),
+    (1, 'UBRTHR29', 'Upgrade Breakthrough Forges Recipe 29'),
+    (1, 'UBRTHR30', 'Upgrade Breakthrough Furnitures Recipe 30'),
+    (1, 'UBRTHR31', 'Upgrade Breakthrough Magic Formation Circles Recipe 31'),
+    (1, 'UBRTHR32', 'Upgrade Breakthrough Mecha Beasts Recipe 32'),
+    (1, 'UBRTHR33', 'Upgrade Breakthrough Medals Recipe 33'),
+    (1, 'UBRTHR34', 'Upgrade Breakthrough Pets Recipe 34'),
+    (1, 'UBRTHR35', 'Upgrade Breakthrough Plants Recipe 35'),
+    (1, 'UBRTHR36', 'Upgrade Breakthrough Puppets Recipe 36'),
+    (1, 'UBRTHR37', 'Upgrade Breakthrough Relics Recipe 37'),
+    (1, 'UBRTHR38', 'Upgrade Breakthrough Robots Recipe 38'),
+    (1, 'UBRTHR39', 'Upgrade Breakthrough Runes Recipe 39'),
+    (1, 'UBRTHR40', 'Upgrade Breakthrough Skills Recipe 40'),
+    (1, 'UBRTHR41', 'Upgrade Breakthrough Spirit Beasts Recipe 41'),
+    (1, 'UBRTHR42', 'Upgrade Breakthrough Spirit Cards Recipe 42'),
+    (1, 'UBRTHR43', 'Upgrade Breakthrough Symbols Recipe 43'),
+    (1, 'UBRTHR44', 'Upgrade Breakthrough Talismans Recipe 44'),
+    (1, 'UBRTHR45', 'Upgrade Breakthrough Technologies Recipe 45'),
+    (1, 'UBRTHR46', 'Upgrade Breakthrough Titles Recipe 46'),
+    (1, 'UBRTHR47', 'Upgrade Breakthrough Vehicles Recipe 47'),
+    (1, 'UBRTHR48', 'Upgrade Breakthrough Weapons Recipe 48'),
+    (1, 'UBRTHR49', 'Upgrade Breakthrough Outfits Recipe 49'),
+    (1, 'UAWKNR1', 'Upgrade Awakening Achievements Recipe 1'),
+    (1, 'UAWKNR2', 'Upgrade Awakening Alchemies Recipe 2'),
+    (1, 'UAWKNR3', 'Upgrade Awakening Architectures Recipe 3'),
+    (1, 'UAWKNR4', 'Upgrade Awakening Artifacts Recipe 4'),
+    (1, 'UAWKNR5', 'Upgrade Awakening Artworks Recipe 5'),
+    (1, 'UAWKNR6', 'Upgrade Awakening Avatars Recipe 6'),
+    (1, 'UAWKNR7', 'Upgrade Awakening Badges Recipe 7'),
+    (1, 'UAWKNR8', 'Upgrade Awakening Beverages Recipe 8'),
+    (1, 'UAWKNR9', 'Upgrade Awakening Books Recipe 9'),
+    (1, 'UAWKNR10', 'Upgrade Awakening Borders Recipe 10'),
+    (1, 'UAWKNR11', 'Upgrade Awakening Buildings Recipe 11'),
+    (1, 'UAWKNR12', 'Upgrade Awakening Card Admirals Recipe 12'),
+    (1, 'UAWKNR13', 'Upgrade Awakening Card Captains Recipe 13'),
+    (1, 'UAWKNR14', 'Upgrade Awakening Card Colonels Recipe 14'),
+    (1, 'UAWKNR15', 'Upgrade Awakening Card Generals Recipe 15'),
+    (1, 'UAWKNR16', 'Upgrade Awakening Card Heroes Recipe 16'),
+    (1, 'UAWKNR17', 'Upgrade Awakening Card Lives Recipe 17'),
+    (1, 'UAWKNR18', 'Upgrade Awakening Card Militaries Recipe 18'),
+    (1, 'UAWKNR19', 'Upgrade Awakening Card Monsters Recipe 19'),
+    (1, 'UAWKNR20', 'Upgrade Awakening Card Soldiers Recipe 20'),
+    (1, 'UAWKNR21', 'Upgrade Awakening Card Spells Recipe 21'),
+    (1, 'UAWKNR22', 'Upgrade Awakening Collaboration Equipments Recipe 22'),
+    (1, 'UAWKNR23', 'Upgrade Awakening Collaborations Recipe 23'),
+    (1, 'UAWKNR24', 'Upgrade Awakening Cores Recipe 24'),
+    (1, 'UAWKNR25', 'Upgrade Awakening Emojis Recipe 25'),
+    (1, 'UAWKNR26', 'Upgrade Awakening Equipments Recipe 26'),
+    (1, 'UAWKNR27', 'Upgrade Awakening Fashions Recipe 27'),
+    (1, 'UAWKNR28', 'Upgrade Awakening Foods Recipe 28'),
+    (1, 'UAWKNR29', 'Upgrade Awakening Forges Recipe 29'),
+    (1, 'UAWKNR30', 'Upgrade Awakening Furnitures Recipe 30'),
+    (1, 'UAWKNR31', 'Upgrade Awakening Magic Formation Circles Recipe 31'),
+    (1, 'UAWKNR32', 'Upgrade Awakening Mecha Beasts Recipe 32'),
+    (1, 'UAWKNR33', 'Upgrade Awakening Medals Recipe 33'),
+    (1, 'UAWKNR34', 'Upgrade Awakening Pets Recipe 34'),
+    (1, 'UAWKNR35', 'Upgrade Awakening Plants Recipe 35'),
+    (1, 'UAWKNR36', 'Upgrade Awakening Puppets Recipe 36'),
+    (1, 'UAWKNR37', 'Upgrade Awakening Relics Recipe 37'),
+    (1, 'UAWKNR38', 'Upgrade Awakening Robots Recipe 38'),
+    (1, 'UAWKNR39', 'Upgrade Awakening Runes Recipe 39'),
+    (1, 'UAWKNR40', 'Upgrade Awakening Skills Recipe 40'),
+    (1, 'UAWKNR41', 'Upgrade Awakening Spirit Beasts Recipe 41'),
+    (1, 'UAWKNR42', 'Upgrade Awakening Spirit Cards Recipe 42'),
+    (1, 'UAWKNR43', 'Upgrade Awakening Symbols Recipe 43'),
+    (1, 'UAWKNR44', 'Upgrade Awakening Talismans Recipe 44'),
+    (1, 'UAWKNR45', 'Upgrade Awakening Technologies Recipe 45'),
+    (1, 'UAWKNR46', 'Upgrade Awakening Titles Recipe 46'),
+    (1, 'UAWKNR47', 'Upgrade Awakening Vehicles Recipe 47'),
+    (1, 'UAWKNR48', 'Upgrade Awakening Weapons Recipe 48'),
+    (1, 'UAWKNR49', 'Upgrade Awakening Outfits Recipe 49'),
+    (1, 'UASCNR1', 'Upgrade Ascension Achievements Recipe 1'),
+    (1, 'UASCNR2', 'Upgrade Ascension Alchemies Recipe 2');
+
+INSERT INTO `_seed_091_upgrade_item_batch` (`batch_no`, `recipe_id`, `item_name`) VALUES
+    (1, 'UBRTHR1', 'Upgrade Limit Break Achievements'),
+    (1, 'UBRTHR2', 'Upgrade Limit Break Alchemies'),
+    (1, 'UBRTHR3', 'Upgrade Limit Break Architectures'),
+    (1, 'UBRTHR4', 'Upgrade Limit Break Artifacts'),
+    (1, 'UBRTHR5', 'Upgrade Limit Break Artworks'),
+    (1, 'UBRTHR6', 'Upgrade Limit Break Avatars'),
+    (1, 'UBRTHR7', 'Upgrade Limit Break Badges'),
+    (1, 'UBRTHR8', 'Upgrade Limit Break Beverages'),
+    (1, 'UBRTHR9', 'Upgrade Limit Break Books'),
+    (1, 'UBRTHR10', 'Upgrade Limit Break Borders'),
+    (1, 'UBRTHR11', 'Upgrade Limit Break Buildings'),
+    (1, 'UBRTHR12', 'Upgrade Limit Break Card Admirals'),
+    (1, 'UBRTHR13', 'Upgrade Limit Break Card Captains'),
+    (1, 'UBRTHR14', 'Upgrade Limit Break Card Colonels'),
+    (1, 'UBRTHR15', 'Upgrade Limit Break Card Generals'),
+    (1, 'UBRTHR16', 'Upgrade Limit Break Card Heroes'),
+    (1, 'UBRTHR17', 'Upgrade Limit Break Card Lives'),
+    (1, 'UBRTHR18', 'Upgrade Limit Break Card Militaries'),
+    (1, 'UBRTHR19', 'Upgrade Limit Break Card Monsters'),
+    (1, 'UBRTHR20', 'Upgrade Limit Break Card Soldiers'),
+    (1, 'UBRTHR21', 'Upgrade Limit Break Card Spells'),
+    (1, 'UBRTHR22', 'Upgrade Limit Break Collaboration Equipments'),
+    (1, 'UBRTHR23', 'Upgrade Limit Break Collaborations'),
+    (1, 'UBRTHR24', 'Upgrade Limit Break Cores'),
+    (1, 'UBRTHR25', 'Upgrade Limit Break Emojis'),
+    (1, 'UBRTHR26', 'Upgrade Limit Break Equipments'),
+    (1, 'UBRTHR27', 'Upgrade Limit Break Fashions'),
+    (1, 'UBRTHR28', 'Upgrade Limit Break Foods'),
+    (1, 'UBRTHR29', 'Upgrade Limit Break Forges'),
+    (1, 'UBRTHR30', 'Upgrade Limit Break Furnitures'),
+    (1, 'UBRTHR31', 'Upgrade Limit Break Magic Formation Circles'),
+    (1, 'UBRTHR32', 'Upgrade Limit Break Mecha Beasts'),
+    (1, 'UBRTHR33', 'Upgrade Limit Break Medals'),
+    (1, 'UBRTHR34', 'Upgrade Limit Break Pets'),
+    (1, 'UBRTHR35', 'Upgrade Limit Break Plants'),
+    (1, 'UBRTHR36', 'Upgrade Limit Break Puppets'),
+    (1, 'UBRTHR37', 'Upgrade Limit Break Relics'),
+    (1, 'UBRTHR38', 'Upgrade Limit Break Robots'),
+    (1, 'UBRTHR39', 'Upgrade Limit Break Runes'),
+    (1, 'UBRTHR40', 'Upgrade Limit Break Skills'),
+    (1, 'UBRTHR41', 'Upgrade Limit Break Spirit Beasts'),
+    (1, 'UBRTHR42', 'Upgrade Limit Break Spirit Cards'),
+    (1, 'UBRTHR43', 'Upgrade Limit Break Symbols'),
+    (1, 'UBRTHR44', 'Upgrade Limit Break Talismans'),
+    (1, 'UBRTHR45', 'Upgrade Limit Break Technologies'),
+    (1, 'UBRTHR46', 'Upgrade Limit Break Titles'),
+    (1, 'UBRTHR47', 'Upgrade Limit Break Vehicles'),
+    (1, 'UBRTHR48', 'Upgrade Limit Break Weapons'),
+    (1, 'UBRTHR49', 'Upgrade Limit Break Outfits'),
+    (1, 'UAWKNR1', 'Upgrade Awakening Achievements'),
+    (1, 'UAWKNR2', 'Upgrade Awakening Alchemies'),
+    (1, 'UAWKNR3', 'Upgrade Awakening Architectures'),
+    (1, 'UAWKNR4', 'Upgrade Awakening Artifacts'),
+    (1, 'UAWKNR5', 'Upgrade Awakening Artworks'),
+    (1, 'UAWKNR6', 'Upgrade Awakening Avatars'),
+    (1, 'UAWKNR7', 'Upgrade Awakening Badges'),
+    (1, 'UAWKNR8', 'Upgrade Awakening Beverages'),
+    (1, 'UAWKNR9', 'Upgrade Awakening Books'),
+    (1, 'UAWKNR10', 'Upgrade Awakening Borders'),
+    (1, 'UAWKNR11', 'Upgrade Awakening Buildings'),
+    (1, 'UAWKNR12', 'Upgrade Awakening Card Admirals'),
+    (1, 'UAWKNR13', 'Upgrade Awakening Card Captains'),
+    (1, 'UAWKNR14', 'Upgrade Awakening Card Colonels'),
+    (1, 'UAWKNR15', 'Upgrade Awakening Card Generals'),
+    (1, 'UAWKNR16', 'Upgrade Awakening Card Heroes'),
+    (1, 'UAWKNR17', 'Upgrade Awakening Card Lives'),
+    (1, 'UAWKNR18', 'Upgrade Awakening Card Militaries'),
+    (1, 'UAWKNR19', 'Upgrade Awakening Card Monsters'),
+    (1, 'UAWKNR20', 'Upgrade Awakening Card Soldiers'),
+    (1, 'UAWKNR21', 'Upgrade Awakening Card Spells'),
+    (1, 'UAWKNR22', 'Upgrade Awakening Collaboration Equipments'),
+    (1, 'UAWKNR23', 'Upgrade Awakening Collaborations'),
+    (1, 'UAWKNR24', 'Upgrade Awakening Cores'),
+    (1, 'UAWKNR25', 'Upgrade Awakening Emojis'),
+    (1, 'UAWKNR26', 'Upgrade Awakening Equipments'),
+    (1, 'UAWKNR27', 'Upgrade Awakening Fashions'),
+    (1, 'UAWKNR28', 'Upgrade Awakening Foods'),
+    (1, 'UAWKNR29', 'Upgrade Awakening Forges'),
+    (1, 'UAWKNR30', 'Upgrade Awakening Furnitures'),
+    (1, 'UAWKNR31', 'Upgrade Awakening Magic Formation Circles'),
+    (1, 'UAWKNR32', 'Upgrade Awakening Mecha Beasts'),
+    (1, 'UAWKNR33', 'Upgrade Awakening Medals'),
+    (1, 'UAWKNR34', 'Upgrade Awakening Pets'),
+    (1, 'UAWKNR35', 'Upgrade Awakening Plants'),
+    (1, 'UAWKNR36', 'Upgrade Awakening Puppets'),
+    (1, 'UAWKNR37', 'Upgrade Awakening Relics'),
+    (1, 'UAWKNR38', 'Upgrade Awakening Robots'),
+    (1, 'UAWKNR39', 'Upgrade Awakening Runes'),
+    (1, 'UAWKNR40', 'Upgrade Awakening Skills'),
+    (1, 'UAWKNR41', 'Upgrade Awakening Spirit Beasts'),
+    (1, 'UAWKNR42', 'Upgrade Awakening Spirit Cards'),
+    (1, 'UAWKNR43', 'Upgrade Awakening Symbols'),
+    (1, 'UAWKNR44', 'Upgrade Awakening Talismans'),
+    (1, 'UAWKNR45', 'Upgrade Awakening Technologies'),
+    (1, 'UAWKNR46', 'Upgrade Awakening Titles'),
+    (1, 'UAWKNR47', 'Upgrade Awakening Vehicles'),
+    (1, 'UAWKNR48', 'Upgrade Awakening Weapons'),
+    (1, 'UAWKNR49', 'Upgrade Awakening Outfits'),
+    (1, 'UASCNR1', 'Upgrade Ascension Achievements'),
+    (1, 'UASCNR2', 'Upgrade Ascension Alchemies');
+
+INSERT INTO `recipes` (`id`, `name`)
+SELECT `recipe_id`, `recipe_name`
+FROM `_seed_091_upgrade_recipe_batch`
+WHERE `batch_no` = 1
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+
+INSERT INTO `recipe_details` (`id`, `recipe_id`, `recipe_level_id`)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+WHERE recipe_batch.`batch_no` = 1
+ON DUPLICATE KEY UPDATE
+    `recipe_id` = VALUES(`recipe_id`),
+    `recipe_level_id` = VALUES(`recipe_level_id`);
+
+INSERT INTO `recipe_level_items` (
+    `id`, `recipe_id`, `recipe_level_id`, `item_id`, `object_type`, `quantity`, `item_value`
+)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`, ':', item_catalog.`id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`,
+    item_catalog.`id`,
+    'ITEMS',
+    levels.`quantity`,
+    levels.`item_value`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+JOIN `_seed_091_upgrade_item_batch` AS recipe_items
+    ON recipe_items.`batch_no` = recipe_batch.`batch_no`
+   AND recipe_items.`recipe_id` = recipe_batch.`recipe_id`
+JOIN `items` AS item_catalog ON item_catalog.`name` = recipe_items.`item_name`
+WHERE recipe_batch.`batch_no` = 1
+ON DUPLICATE KEY UPDATE
+    `quantity` = VALUES(`quantity`),
+    `item_value` = VALUES(`item_value`);
+
+-- Batch 2 of 6: recipes 101-200.
+INSERT INTO `_seed_091_upgrade_recipe_batch` (`batch_no`, `recipe_id`, `recipe_name`) VALUES
+    (2, 'UASCNR3', 'Upgrade Ascension Architectures Recipe 3'),
+    (2, 'UASCNR4', 'Upgrade Ascension Artifacts Recipe 4'),
+    (2, 'UASCNR5', 'Upgrade Ascension Artworks Recipe 5'),
+    (2, 'UASCNR6', 'Upgrade Ascension Avatars Recipe 6'),
+    (2, 'UASCNR7', 'Upgrade Ascension Badges Recipe 7'),
+    (2, 'UASCNR8', 'Upgrade Ascension Beverages Recipe 8'),
+    (2, 'UASCNR9', 'Upgrade Ascension Books Recipe 9'),
+    (2, 'UASCNR10', 'Upgrade Ascension Borders Recipe 10'),
+    (2, 'UASCNR11', 'Upgrade Ascension Buildings Recipe 11'),
+    (2, 'UASCNR12', 'Upgrade Ascension Card Admirals Recipe 12'),
+    (2, 'UASCNR13', 'Upgrade Ascension Card Captains Recipe 13'),
+    (2, 'UASCNR14', 'Upgrade Ascension Card Colonels Recipe 14'),
+    (2, 'UASCNR15', 'Upgrade Ascension Card Generals Recipe 15'),
+    (2, 'UASCNR16', 'Upgrade Ascension Card Heroes Recipe 16'),
+    (2, 'UASCNR17', 'Upgrade Ascension Card Lives Recipe 17'),
+    (2, 'UASCNR18', 'Upgrade Ascension Card Militaries Recipe 18'),
+    (2, 'UASCNR19', 'Upgrade Ascension Card Monsters Recipe 19'),
+    (2, 'UASCNR20', 'Upgrade Ascension Card Soldiers Recipe 20'),
+    (2, 'UASCNR21', 'Upgrade Ascension Card Spells Recipe 21'),
+    (2, 'UASCNR22', 'Upgrade Ascension Collaboration Equipments Recipe 22'),
+    (2, 'UASCNR23', 'Upgrade Ascension Collaborations Recipe 23'),
+    (2, 'UASCNR24', 'Upgrade Ascension Cores Recipe 24'),
+    (2, 'UASCNR25', 'Upgrade Ascension Emojis Recipe 25'),
+    (2, 'UASCNR26', 'Upgrade Ascension Equipments Recipe 26'),
+    (2, 'UASCNR27', 'Upgrade Ascension Fashions Recipe 27'),
+    (2, 'UASCNR28', 'Upgrade Ascension Foods Recipe 28'),
+    (2, 'UASCNR29', 'Upgrade Ascension Forges Recipe 29'),
+    (2, 'UASCNR30', 'Upgrade Ascension Furnitures Recipe 30'),
+    (2, 'UASCNR31', 'Upgrade Ascension Magic Formation Circles Recipe 31'),
+    (2, 'UASCNR32', 'Upgrade Ascension Mecha Beasts Recipe 32'),
+    (2, 'UASCNR33', 'Upgrade Ascension Medals Recipe 33'),
+    (2, 'UASCNR34', 'Upgrade Ascension Pets Recipe 34'),
+    (2, 'UASCNR35', 'Upgrade Ascension Plants Recipe 35'),
+    (2, 'UASCNR36', 'Upgrade Ascension Puppets Recipe 36'),
+    (2, 'UASCNR37', 'Upgrade Ascension Relics Recipe 37'),
+    (2, 'UASCNR38', 'Upgrade Ascension Robots Recipe 38'),
+    (2, 'UASCNR39', 'Upgrade Ascension Runes Recipe 39'),
+    (2, 'UASCNR40', 'Upgrade Ascension Skills Recipe 40'),
+    (2, 'UASCNR41', 'Upgrade Ascension Spirit Beasts Recipe 41'),
+    (2, 'UASCNR42', 'Upgrade Ascension Spirit Cards Recipe 42'),
+    (2, 'UASCNR43', 'Upgrade Ascension Symbols Recipe 43'),
+    (2, 'UASCNR44', 'Upgrade Ascension Talismans Recipe 44'),
+    (2, 'UASCNR45', 'Upgrade Ascension Technologies Recipe 45'),
+    (2, 'UASCNR46', 'Upgrade Ascension Titles Recipe 46'),
+    (2, 'UASCNR47', 'Upgrade Ascension Vehicles Recipe 47'),
+    (2, 'UASCNR48', 'Upgrade Ascension Weapons Recipe 48'),
+    (2, 'UASCNR49', 'Upgrade Ascension Outfits Recipe 49'),
+    (2, 'URESNR1', 'Upgrade Resonance Achievements Recipe 1'),
+    (2, 'URESNR2', 'Upgrade Resonance Alchemies Recipe 2'),
+    (2, 'URESNR3', 'Upgrade Resonance Architectures Recipe 3'),
+    (2, 'URESNR4', 'Upgrade Resonance Artifacts Recipe 4'),
+    (2, 'URESNR5', 'Upgrade Resonance Artworks Recipe 5'),
+    (2, 'URESNR6', 'Upgrade Resonance Avatars Recipe 6'),
+    (2, 'URESNR7', 'Upgrade Resonance Badges Recipe 7'),
+    (2, 'URESNR8', 'Upgrade Resonance Beverages Recipe 8'),
+    (2, 'URESNR9', 'Upgrade Resonance Books Recipe 9'),
+    (2, 'URESNR10', 'Upgrade Resonance Borders Recipe 10'),
+    (2, 'URESNR11', 'Upgrade Resonance Buildings Recipe 11'),
+    (2, 'URESNR12', 'Upgrade Resonance Card Admirals Recipe 12'),
+    (2, 'URESNR13', 'Upgrade Resonance Card Captains Recipe 13'),
+    (2, 'URESNR14', 'Upgrade Resonance Card Colonels Recipe 14'),
+    (2, 'URESNR15', 'Upgrade Resonance Card Generals Recipe 15'),
+    (2, 'URESNR16', 'Upgrade Resonance Card Heroes Recipe 16'),
+    (2, 'URESNR17', 'Upgrade Resonance Card Lives Recipe 17'),
+    (2, 'URESNR18', 'Upgrade Resonance Card Militaries Recipe 18'),
+    (2, 'URESNR19', 'Upgrade Resonance Card Monsters Recipe 19'),
+    (2, 'URESNR20', 'Upgrade Resonance Card Soldiers Recipe 20'),
+    (2, 'URESNR21', 'Upgrade Resonance Card Spells Recipe 21'),
+    (2, 'URESNR22', 'Upgrade Resonance Collaboration Equipments Recipe 22'),
+    (2, 'URESNR23', 'Upgrade Resonance Collaborations Recipe 23'),
+    (2, 'URESNR24', 'Upgrade Resonance Cores Recipe 24'),
+    (2, 'URESNR25', 'Upgrade Resonance Emojis Recipe 25'),
+    (2, 'URESNR26', 'Upgrade Resonance Equipments Recipe 26'),
+    (2, 'URESNR27', 'Upgrade Resonance Fashions Recipe 27'),
+    (2, 'URESNR28', 'Upgrade Resonance Foods Recipe 28'),
+    (2, 'URESNR29', 'Upgrade Resonance Forges Recipe 29'),
+    (2, 'URESNR30', 'Upgrade Resonance Furnitures Recipe 30'),
+    (2, 'URESNR31', 'Upgrade Resonance Magic Formation Circles Recipe 31'),
+    (2, 'URESNR32', 'Upgrade Resonance Mecha Beasts Recipe 32'),
+    (2, 'URESNR33', 'Upgrade Resonance Medals Recipe 33'),
+    (2, 'URESNR34', 'Upgrade Resonance Pets Recipe 34'),
+    (2, 'URESNR35', 'Upgrade Resonance Plants Recipe 35'),
+    (2, 'URESNR36', 'Upgrade Resonance Puppets Recipe 36'),
+    (2, 'URESNR37', 'Upgrade Resonance Relics Recipe 37'),
+    (2, 'URESNR38', 'Upgrade Resonance Robots Recipe 38'),
+    (2, 'URESNR39', 'Upgrade Resonance Runes Recipe 39'),
+    (2, 'URESNR40', 'Upgrade Resonance Skills Recipe 40'),
+    (2, 'URESNR41', 'Upgrade Resonance Spirit Beasts Recipe 41'),
+    (2, 'URESNR42', 'Upgrade Resonance Spirit Cards Recipe 42'),
+    (2, 'URESNR43', 'Upgrade Resonance Symbols Recipe 43'),
+    (2, 'URESNR44', 'Upgrade Resonance Talismans Recipe 44'),
+    (2, 'URESNR45', 'Upgrade Resonance Technologies Recipe 45'),
+    (2, 'URESNR46', 'Upgrade Resonance Titles Recipe 46'),
+    (2, 'URESNR47', 'Upgrade Resonance Vehicles Recipe 47'),
+    (2, 'URESNR48', 'Upgrade Resonance Weapons Recipe 48'),
+    (2, 'URESNR49', 'Upgrade Resonance Outfits Recipe 49'),
+    (2, 'UENHMR1', 'Upgrade Enhancement Achievements Recipe 1'),
+    (2, 'UENHMR2', 'Upgrade Enhancement Alchemies Recipe 2'),
+    (2, 'UENHMR3', 'Upgrade Enhancement Architectures Recipe 3'),
+    (2, 'UENHMR4', 'Upgrade Enhancement Artifacts Recipe 4');
+
+INSERT INTO `_seed_091_upgrade_item_batch` (`batch_no`, `recipe_id`, `item_name`) VALUES
+    (2, 'UASCNR3', 'Upgrade Ascension Architectures'),
+    (2, 'UASCNR4', 'Upgrade Ascension Artifacts'),
+    (2, 'UASCNR5', 'Upgrade Ascension Artworks'),
+    (2, 'UASCNR6', 'Upgrade Ascension Avatars'),
+    (2, 'UASCNR7', 'Upgrade Ascension Badges'),
+    (2, 'UASCNR8', 'Upgrade Ascension Beverages'),
+    (2, 'UASCNR9', 'Upgrade Ascension Books'),
+    (2, 'UASCNR10', 'Upgrade Ascension Borders'),
+    (2, 'UASCNR11', 'Upgrade Ascension Buildings'),
+    (2, 'UASCNR12', 'Upgrade Ascension Card Admirals'),
+    (2, 'UASCNR13', 'Upgrade Ascension Card Captains'),
+    (2, 'UASCNR14', 'Upgrade Ascension Card Colonels'),
+    (2, 'UASCNR15', 'Upgrade Ascension Card Generals'),
+    (2, 'UASCNR16', 'Upgrade Ascension Card Heroes'),
+    (2, 'UASCNR17', 'Upgrade Ascension Card Lives'),
+    (2, 'UASCNR18', 'Upgrade Ascension Card Militaries'),
+    (2, 'UASCNR19', 'Upgrade Ascension Card Monsters'),
+    (2, 'UASCNR20', 'Upgrade Ascension Card Soldiers'),
+    (2, 'UASCNR21', 'Upgrade Ascension Card Spells'),
+    (2, 'UASCNR22', 'Upgrade Ascension Collaboration Equipments'),
+    (2, 'UASCNR23', 'Upgrade Ascension Collaborations'),
+    (2, 'UASCNR24', 'Upgrade Ascension Cores'),
+    (2, 'UASCNR25', 'Upgrade Ascension Emojis'),
+    (2, 'UASCNR26', 'Upgrade Ascension Equipments'),
+    (2, 'UASCNR27', 'Upgrade Ascension Fashions'),
+    (2, 'UASCNR28', 'Upgrade Ascension Foods'),
+    (2, 'UASCNR29', 'Upgrade Ascension Forges'),
+    (2, 'UASCNR30', 'Upgrade Ascension Furnitures'),
+    (2, 'UASCNR31', 'Upgrade Ascension Magic Formation Circles'),
+    (2, 'UASCNR32', 'Upgrade Ascension Mecha Beasts'),
+    (2, 'UASCNR33', 'Upgrade Ascension Medals'),
+    (2, 'UASCNR34', 'Upgrade Ascension Pets'),
+    (2, 'UASCNR35', 'Upgrade Ascension Plants'),
+    (2, 'UASCNR36', 'Upgrade Ascension Puppets'),
+    (2, 'UASCNR37', 'Upgrade Ascension Relics'),
+    (2, 'UASCNR38', 'Upgrade Ascension Robots'),
+    (2, 'UASCNR39', 'Upgrade Ascension Runes'),
+    (2, 'UASCNR40', 'Upgrade Ascension Skills'),
+    (2, 'UASCNR41', 'Upgrade Ascension Spirit Beasts'),
+    (2, 'UASCNR42', 'Upgrade Ascension Spirit Cards'),
+    (2, 'UASCNR43', 'Upgrade Ascension Symbols'),
+    (2, 'UASCNR44', 'Upgrade Ascension Talismans'),
+    (2, 'UASCNR45', 'Upgrade Ascension Technologies'),
+    (2, 'UASCNR46', 'Upgrade Ascension Titles'),
+    (2, 'UASCNR47', 'Upgrade Ascension Vehicles'),
+    (2, 'UASCNR48', 'Upgrade Ascension Weapons'),
+    (2, 'UASCNR49', 'Upgrade Ascension Outfits'),
+    (2, 'URESNR1', 'Upgrade Resonance Achievements'),
+    (2, 'URESNR2', 'Upgrade Resonance Alchemies'),
+    (2, 'URESNR3', 'Upgrade Resonance Architectures'),
+    (2, 'URESNR4', 'Upgrade Resonance Artifacts'),
+    (2, 'URESNR5', 'Upgrade Resonance Artworks'),
+    (2, 'URESNR6', 'Upgrade Resonance Avatars'),
+    (2, 'URESNR7', 'Upgrade Resonance Badges'),
+    (2, 'URESNR8', 'Upgrade Resonance Beverages'),
+    (2, 'URESNR9', 'Upgrade Resonance Books'),
+    (2, 'URESNR10', 'Upgrade Resonance Borders'),
+    (2, 'URESNR11', 'Upgrade Resonance Buildings'),
+    (2, 'URESNR12', 'Upgrade Resonance Card Admirals'),
+    (2, 'URESNR13', 'Upgrade Resonance Card Captains'),
+    (2, 'URESNR14', 'Upgrade Resonance Card Colonels'),
+    (2, 'URESNR15', 'Upgrade Resonance Card Generals'),
+    (2, 'URESNR16', 'Upgrade Resonance Card Heroes'),
+    (2, 'URESNR17', 'Upgrade Resonance Card Lives'),
+    (2, 'URESNR18', 'Upgrade Resonance Card Militaries'),
+    (2, 'URESNR19', 'Upgrade Resonance Card Monsters'),
+    (2, 'URESNR20', 'Upgrade Resonance Card Soldiers'),
+    (2, 'URESNR21', 'Upgrade Resonance Card Spells'),
+    (2, 'URESNR22', 'Upgrade Resonance Collaboration Equipments'),
+    (2, 'URESNR23', 'Upgrade Resonance Collaborations'),
+    (2, 'URESNR24', 'Upgrade Resonance Cores'),
+    (2, 'URESNR25', 'Upgrade Resonance Emojis'),
+    (2, 'URESNR26', 'Upgrade Resonance Equipments'),
+    (2, 'URESNR27', 'Upgrade Resonance Fashions'),
+    (2, 'URESNR28', 'Upgrade Resonance Foods'),
+    (2, 'URESNR29', 'Upgrade Resonance Forges'),
+    (2, 'URESNR30', 'Upgrade Resonance Furnitures'),
+    (2, 'URESNR31', 'Upgrade Resonance Magic Formation Circles'),
+    (2, 'URESNR32', 'Upgrade Resonance Mecha Beasts'),
+    (2, 'URESNR33', 'Upgrade Resonance Medals'),
+    (2, 'URESNR34', 'Upgrade Resonance Pets'),
+    (2, 'URESNR35', 'Upgrade Resonance Plants'),
+    (2, 'URESNR36', 'Upgrade Resonance Puppets'),
+    (2, 'URESNR37', 'Upgrade Resonance Relics'),
+    (2, 'URESNR38', 'Upgrade Resonance Robots'),
+    (2, 'URESNR39', 'Upgrade Resonance Runes'),
+    (2, 'URESNR40', 'Upgrade Resonance Skills'),
+    (2, 'URESNR41', 'Upgrade Resonance Spirit Beasts'),
+    (2, 'URESNR42', 'Upgrade Resonance Spirit Cards'),
+    (2, 'URESNR43', 'Upgrade Resonance Symbols'),
+    (2, 'URESNR44', 'Upgrade Resonance Talismans'),
+    (2, 'URESNR45', 'Upgrade Resonance Technologies'),
+    (2, 'URESNR46', 'Upgrade Resonance Titles'),
+    (2, 'URESNR47', 'Upgrade Resonance Vehicles'),
+    (2, 'URESNR48', 'Upgrade Resonance Weapons'),
+    (2, 'URESNR49', 'Upgrade Resonance Outfits'),
+    (2, 'UENHMR1', 'Upgrade Enhancement Achievements'),
+    (2, 'UENHMR2', 'Upgrade Enhancement Alchemies'),
+    (2, 'UENHMR3', 'Upgrade Enhancement Architectures'),
+    (2, 'UENHMR4', 'Upgrade Enhancement Artifacts');
+
+INSERT INTO `recipes` (`id`, `name`)
+SELECT `recipe_id`, `recipe_name`
+FROM `_seed_091_upgrade_recipe_batch`
+WHERE `batch_no` = 2
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+
+INSERT INTO `recipe_details` (`id`, `recipe_id`, `recipe_level_id`)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+WHERE recipe_batch.`batch_no` = 2
+ON DUPLICATE KEY UPDATE
+    `recipe_id` = VALUES(`recipe_id`),
+    `recipe_level_id` = VALUES(`recipe_level_id`);
+
+INSERT INTO `recipe_level_items` (
+    `id`, `recipe_id`, `recipe_level_id`, `item_id`, `object_type`, `quantity`, `item_value`
+)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`, ':', item_catalog.`id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`,
+    item_catalog.`id`,
+    'ITEMS',
+    levels.`quantity`,
+    levels.`item_value`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+JOIN `_seed_091_upgrade_item_batch` AS recipe_items
+    ON recipe_items.`batch_no` = recipe_batch.`batch_no`
+   AND recipe_items.`recipe_id` = recipe_batch.`recipe_id`
+JOIN `items` AS item_catalog ON item_catalog.`name` = recipe_items.`item_name`
+WHERE recipe_batch.`batch_no` = 2
+ON DUPLICATE KEY UPDATE
+    `quantity` = VALUES(`quantity`),
+    `item_value` = VALUES(`item_value`);
+
+-- Batch 3 of 6: recipes 201-300.
+INSERT INTO `_seed_091_upgrade_recipe_batch` (`batch_no`, `recipe_id`, `recipe_name`) VALUES
+    (3, 'UENHMR5', 'Upgrade Enhancement Artworks Recipe 5'),
+    (3, 'UENHMR6', 'Upgrade Enhancement Avatars Recipe 6'),
+    (3, 'UENHMR7', 'Upgrade Enhancement Badges Recipe 7'),
+    (3, 'UENHMR8', 'Upgrade Enhancement Beverages Recipe 8'),
+    (3, 'UENHMR9', 'Upgrade Enhancement Books Recipe 9'),
+    (3, 'UENHMR10', 'Upgrade Enhancement Borders Recipe 10'),
+    (3, 'UENHMR11', 'Upgrade Enhancement Buildings Recipe 11'),
+    (3, 'UENHMR12', 'Upgrade Enhancement Card Admirals Recipe 12'),
+    (3, 'UENHMR13', 'Upgrade Enhancement Card Captains Recipe 13'),
+    (3, 'UENHMR14', 'Upgrade Enhancement Card Colonels Recipe 14'),
+    (3, 'UENHMR15', 'Upgrade Enhancement Card Generals Recipe 15'),
+    (3, 'UENHMR16', 'Upgrade Enhancement Card Heroes Recipe 16'),
+    (3, 'UENHMR17', 'Upgrade Enhancement Card Lives Recipe 17'),
+    (3, 'UENHMR18', 'Upgrade Enhancement Card Militaries Recipe 18'),
+    (3, 'UENHMR19', 'Upgrade Enhancement Card Monsters Recipe 19'),
+    (3, 'UENHMR20', 'Upgrade Enhancement Card Soldiers Recipe 20'),
+    (3, 'UENHMR21', 'Upgrade Enhancement Card Spells Recipe 21'),
+    (3, 'UENHMR22', 'Upgrade Enhancement Collaboration Equipments Recipe 22'),
+    (3, 'UENHMR23', 'Upgrade Enhancement Collaborations Recipe 23'),
+    (3, 'UENHMR24', 'Upgrade Enhancement Cores Recipe 24'),
+    (3, 'UENHMR25', 'Upgrade Enhancement Emojis Recipe 25'),
+    (3, 'UENHMR26', 'Upgrade Enhancement Equipments Recipe 26'),
+    (3, 'UENHMR27', 'Upgrade Enhancement Fashions Recipe 27'),
+    (3, 'UENHMR28', 'Upgrade Enhancement Foods Recipe 28'),
+    (3, 'UENHMR29', 'Upgrade Enhancement Forges Recipe 29'),
+    (3, 'UENHMR30', 'Upgrade Enhancement Furnitures Recipe 30'),
+    (3, 'UENHMR31', 'Upgrade Enhancement Magic Formation Circles Recipe 31'),
+    (3, 'UENHMR32', 'Upgrade Enhancement Mecha Beasts Recipe 32'),
+    (3, 'UENHMR33', 'Upgrade Enhancement Medals Recipe 33'),
+    (3, 'UENHMR34', 'Upgrade Enhancement Pets Recipe 34'),
+    (3, 'UENHMR35', 'Upgrade Enhancement Plants Recipe 35'),
+    (3, 'UENHMR36', 'Upgrade Enhancement Puppets Recipe 36'),
+    (3, 'UENHMR37', 'Upgrade Enhancement Relics Recipe 37'),
+    (3, 'UENHMR38', 'Upgrade Enhancement Robots Recipe 38'),
+    (3, 'UENHMR39', 'Upgrade Enhancement Runes Recipe 39'),
+    (3, 'UENHMR40', 'Upgrade Enhancement Skills Recipe 40'),
+    (3, 'UENHMR41', 'Upgrade Enhancement Spirit Beasts Recipe 41'),
+    (3, 'UENHMR42', 'Upgrade Enhancement Spirit Cards Recipe 42'),
+    (3, 'UENHMR43', 'Upgrade Enhancement Symbols Recipe 43'),
+    (3, 'UENHMR44', 'Upgrade Enhancement Talismans Recipe 44'),
+    (3, 'UENHMR45', 'Upgrade Enhancement Technologies Recipe 45'),
+    (3, 'UENHMR46', 'Upgrade Enhancement Titles Recipe 46'),
+    (3, 'UENHMR47', 'Upgrade Enhancement Vehicles Recipe 47'),
+    (3, 'UENHMR48', 'Upgrade Enhancement Weapons Recipe 48'),
+    (3, 'UENHMR49', 'Upgrade Enhancement Outfits Recipe 49'),
+    (3, 'UREFMR1', 'Upgrade Refinement Achievements Recipe 1'),
+    (3, 'UREFMR2', 'Upgrade Refinement Alchemies Recipe 2'),
+    (3, 'UREFMR3', 'Upgrade Refinement Architectures Recipe 3'),
+    (3, 'UREFMR4', 'Upgrade Refinement Artifacts Recipe 4'),
+    (3, 'UREFMR5', 'Upgrade Refinement Artworks Recipe 5'),
+    (3, 'UREFMR6', 'Upgrade Refinement Avatars Recipe 6'),
+    (3, 'UREFMR7', 'Upgrade Refinement Badges Recipe 7'),
+    (3, 'UREFMR8', 'Upgrade Refinement Beverages Recipe 8'),
+    (3, 'UREFMR9', 'Upgrade Refinement Books Recipe 9'),
+    (3, 'UREFMR10', 'Upgrade Refinement Borders Recipe 10'),
+    (3, 'UREFMR11', 'Upgrade Refinement Buildings Recipe 11'),
+    (3, 'UREFMR12', 'Upgrade Refinement Card Admirals Recipe 12'),
+    (3, 'UREFMR13', 'Upgrade Refinement Card Captains Recipe 13'),
+    (3, 'UREFMR14', 'Upgrade Refinement Card Colonels Recipe 14'),
+    (3, 'UREFMR15', 'Upgrade Refinement Card Generals Recipe 15'),
+    (3, 'UREFMR16', 'Upgrade Refinement Card Heroes Recipe 16'),
+    (3, 'UREFMR17', 'Upgrade Refinement Card Lives Recipe 17'),
+    (3, 'UREFMR18', 'Upgrade Refinement Card Militaries Recipe 18'),
+    (3, 'UREFMR19', 'Upgrade Refinement Card Monsters Recipe 19'),
+    (3, 'UREFMR20', 'Upgrade Refinement Card Soldiers Recipe 20'),
+    (3, 'UREFMR21', 'Upgrade Refinement Card Spells Recipe 21'),
+    (3, 'UREFMR22', 'Upgrade Refinement Collaboration Equipments Recipe 22'),
+    (3, 'UREFMR23', 'Upgrade Refinement Collaborations Recipe 23'),
+    (3, 'UREFMR24', 'Upgrade Refinement Cores Recipe 24'),
+    (3, 'UREFMR25', 'Upgrade Refinement Emojis Recipe 25'),
+    (3, 'UREFMR26', 'Upgrade Refinement Equipments Recipe 26'),
+    (3, 'UREFMR27', 'Upgrade Refinement Fashions Recipe 27'),
+    (3, 'UREFMR28', 'Upgrade Refinement Foods Recipe 28'),
+    (3, 'UREFMR29', 'Upgrade Refinement Forges Recipe 29'),
+    (3, 'UREFMR30', 'Upgrade Refinement Furnitures Recipe 30'),
+    (3, 'UREFMR31', 'Upgrade Refinement Magic Formation Circles Recipe 31'),
+    (3, 'UREFMR32', 'Upgrade Refinement Mecha Beasts Recipe 32'),
+    (3, 'UREFMR33', 'Upgrade Refinement Medals Recipe 33'),
+    (3, 'UREFMR34', 'Upgrade Refinement Pets Recipe 34'),
+    (3, 'UREFMR35', 'Upgrade Refinement Plants Recipe 35'),
+    (3, 'UREFMR36', 'Upgrade Refinement Puppets Recipe 36'),
+    (3, 'UREFMR37', 'Upgrade Refinement Relics Recipe 37'),
+    (3, 'UREFMR38', 'Upgrade Refinement Robots Recipe 38'),
+    (3, 'UREFMR39', 'Upgrade Refinement Runes Recipe 39'),
+    (3, 'UREFMR40', 'Upgrade Refinement Skills Recipe 40'),
+    (3, 'UREFMR41', 'Upgrade Refinement Spirit Beasts Recipe 41'),
+    (3, 'UREFMR42', 'Upgrade Refinement Spirit Cards Recipe 42'),
+    (3, 'UREFMR43', 'Upgrade Refinement Symbols Recipe 43'),
+    (3, 'UREFMR44', 'Upgrade Refinement Talismans Recipe 44'),
+    (3, 'UREFMR45', 'Upgrade Refinement Technologies Recipe 45'),
+    (3, 'UREFMR46', 'Upgrade Refinement Titles Recipe 46'),
+    (3, 'UREFMR47', 'Upgrade Refinement Vehicles Recipe 47'),
+    (3, 'UREFMR48', 'Upgrade Refinement Weapons Recipe 48'),
+    (3, 'UREFMR49', 'Upgrade Refinement Outfits Recipe 49'),
+    (3, 'UEVLUR1', 'Upgrade Evolution Achievements Recipe 1'),
+    (3, 'UEVLUR2', 'Upgrade Evolution Alchemies Recipe 2'),
+    (3, 'UEVLUR3', 'Upgrade Evolution Architectures Recipe 3'),
+    (3, 'UEVLUR4', 'Upgrade Evolution Artifacts Recipe 4'),
+    (3, 'UEVLUR5', 'Upgrade Evolution Artworks Recipe 5'),
+    (3, 'UEVLUR6', 'Upgrade Evolution Avatars Recipe 6');
+
+INSERT INTO `_seed_091_upgrade_item_batch` (`batch_no`, `recipe_id`, `item_name`) VALUES
+    (3, 'UENHMR5', 'Upgrade Enhancement Artworks'),
+    (3, 'UENHMR6', 'Upgrade Enhancement Avatars'),
+    (3, 'UENHMR7', 'Upgrade Enhancement Badges'),
+    (3, 'UENHMR8', 'Upgrade Enhancement Beverages'),
+    (3, 'UENHMR9', 'Upgrade Enhancement Books'),
+    (3, 'UENHMR10', 'Upgrade Enhancement Borders'),
+    (3, 'UENHMR11', 'Upgrade Enhancement Buildings'),
+    (3, 'UENHMR12', 'Upgrade Enhancement Card Admirals'),
+    (3, 'UENHMR13', 'Upgrade Enhancement Card Captains'),
+    (3, 'UENHMR14', 'Upgrade Enhancement Card Colonels'),
+    (3, 'UENHMR15', 'Upgrade Enhancement Card Generals'),
+    (3, 'UENHMR16', 'Upgrade Enhancement Card Heroes'),
+    (3, 'UENHMR17', 'Upgrade Enhancement Card Lives'),
+    (3, 'UENHMR18', 'Upgrade Enhancement Card Militaries'),
+    (3, 'UENHMR19', 'Upgrade Enhancement Card Monsters'),
+    (3, 'UENHMR20', 'Upgrade Enhancement Card Soldiers'),
+    (3, 'UENHMR21', 'Upgrade Enhancement Card Spells'),
+    (3, 'UENHMR22', 'Upgrade Enhancement Collaboration Equipments'),
+    (3, 'UENHMR23', 'Upgrade Enhancement Collaborations'),
+    (3, 'UENHMR24', 'Upgrade Enhancement Cores'),
+    (3, 'UENHMR25', 'Upgrade Enhancement Emojis'),
+    (3, 'UENHMR26', 'Upgrade Enhancement Equipments'),
+    (3, 'UENHMR27', 'Upgrade Enhancement Fashions'),
+    (3, 'UENHMR28', 'Upgrade Enhancement Foods'),
+    (3, 'UENHMR29', 'Upgrade Enhancement Forges'),
+    (3, 'UENHMR30', 'Upgrade Enhancement Furnitures'),
+    (3, 'UENHMR31', 'Upgrade Enhancement Magic Formation Circles'),
+    (3, 'UENHMR32', 'Upgrade Enhancement Mecha Beasts'),
+    (3, 'UENHMR33', 'Upgrade Enhancement Medals'),
+    (3, 'UENHMR34', 'Upgrade Enhancement Pets'),
+    (3, 'UENHMR35', 'Upgrade Enhancement Plants'),
+    (3, 'UENHMR36', 'Upgrade Enhancement Puppets'),
+    (3, 'UENHMR37', 'Upgrade Enhancement Relics'),
+    (3, 'UENHMR38', 'Upgrade Enhancement Robots'),
+    (3, 'UENHMR39', 'Upgrade Enhancement Runes'),
+    (3, 'UENHMR40', 'Upgrade Enhancement Skills'),
+    (3, 'UENHMR41', 'Upgrade Enhancement Spirit Beasts'),
+    (3, 'UENHMR42', 'Upgrade Enhancement Spirit Cards'),
+    (3, 'UENHMR43', 'Upgrade Enhancement Symbols'),
+    (3, 'UENHMR44', 'Upgrade Enhancement Talismans'),
+    (3, 'UENHMR45', 'Upgrade Enhancement Technologies'),
+    (3, 'UENHMR46', 'Upgrade Enhancement Titles'),
+    (3, 'UENHMR47', 'Upgrade Enhancement Vehicles'),
+    (3, 'UENHMR48', 'Upgrade Enhancement Weapons'),
+    (3, 'UENHMR49', 'Upgrade Enhancement Outfits'),
+    (3, 'UREFMR1', 'Upgrade Refinement Achievements'),
+    (3, 'UREFMR2', 'Upgrade Refinement Alchemies'),
+    (3, 'UREFMR3', 'Upgrade Refinement Architectures'),
+    (3, 'UREFMR4', 'Upgrade Refinement Artifacts'),
+    (3, 'UREFMR5', 'Upgrade Refinement Artworks'),
+    (3, 'UREFMR6', 'Upgrade Refinement Avatars'),
+    (3, 'UREFMR7', 'Upgrade Refinement Badges'),
+    (3, 'UREFMR8', 'Upgrade Refinement Beverages'),
+    (3, 'UREFMR9', 'Upgrade Refinement Books'),
+    (3, 'UREFMR10', 'Upgrade Refinement Borders'),
+    (3, 'UREFMR11', 'Upgrade Refinement Buildings'),
+    (3, 'UREFMR12', 'Upgrade Refinement Card Admirals'),
+    (3, 'UREFMR13', 'Upgrade Refinement Card Captains'),
+    (3, 'UREFMR14', 'Upgrade Refinement Card Colonels'),
+    (3, 'UREFMR15', 'Upgrade Refinement Card Generals'),
+    (3, 'UREFMR16', 'Upgrade Refinement Card Heroes'),
+    (3, 'UREFMR17', 'Upgrade Refinement Card Lives'),
+    (3, 'UREFMR18', 'Upgrade Refinement Card Militaries'),
+    (3, 'UREFMR19', 'Upgrade Refinement Card Monsters'),
+    (3, 'UREFMR20', 'Upgrade Refinement Card Soldiers'),
+    (3, 'UREFMR21', 'Upgrade Refinement Card Spells'),
+    (3, 'UREFMR22', 'Upgrade Refinement Collaboration Equipments'),
+    (3, 'UREFMR23', 'Upgrade Refinement Collaborations'),
+    (3, 'UREFMR24', 'Upgrade Refinement Cores'),
+    (3, 'UREFMR25', 'Upgrade Refinement Emojis'),
+    (3, 'UREFMR26', 'Upgrade Refinement Equipments'),
+    (3, 'UREFMR27', 'Upgrade Refinement Fashions'),
+    (3, 'UREFMR28', 'Upgrade Refinement Foods'),
+    (3, 'UREFMR29', 'Upgrade Refinement Forges'),
+    (3, 'UREFMR30', 'Upgrade Refinement Furnitures'),
+    (3, 'UREFMR31', 'Upgrade Refinement Magic Formation Circles'),
+    (3, 'UREFMR32', 'Upgrade Refinement Mecha Beasts'),
+    (3, 'UREFMR33', 'Upgrade Refinement Medals'),
+    (3, 'UREFMR34', 'Upgrade Refinement Pets'),
+    (3, 'UREFMR35', 'Upgrade Refinement Plants'),
+    (3, 'UREFMR36', 'Upgrade Refinement Puppets'),
+    (3, 'UREFMR37', 'Upgrade Refinement Relics'),
+    (3, 'UREFMR38', 'Upgrade Refinement Robots'),
+    (3, 'UREFMR39', 'Upgrade Refinement Runes'),
+    (3, 'UREFMR40', 'Upgrade Refinement Skills'),
+    (3, 'UREFMR41', 'Upgrade Refinement Spirit Beasts'),
+    (3, 'UREFMR42', 'Upgrade Refinement Spirit Cards'),
+    (3, 'UREFMR43', 'Upgrade Refinement Symbols'),
+    (3, 'UREFMR44', 'Upgrade Refinement Talismans'),
+    (3, 'UREFMR45', 'Upgrade Refinement Technologies'),
+    (3, 'UREFMR46', 'Upgrade Refinement Titles'),
+    (3, 'UREFMR47', 'Upgrade Refinement Vehicles'),
+    (3, 'UREFMR48', 'Upgrade Refinement Weapons'),
+    (3, 'UREFMR49', 'Upgrade Refinement Outfits'),
+    (3, 'UEVLUR1', 'Upgrade Evolution Achievements'),
+    (3, 'UEVLUR2', 'Upgrade Evolution Alchemies'),
+    (3, 'UEVLUR3', 'Upgrade Evolution Architectures'),
+    (3, 'UEVLUR4', 'Upgrade Evolution Artifacts'),
+    (3, 'UEVLUR5', 'Upgrade Evolution Artworks'),
+    (3, 'UEVLUR6', 'Upgrade Evolution Avatars');
+
+INSERT INTO `recipes` (`id`, `name`)
+SELECT `recipe_id`, `recipe_name`
+FROM `_seed_091_upgrade_recipe_batch`
+WHERE `batch_no` = 3
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+
+INSERT INTO `recipe_details` (`id`, `recipe_id`, `recipe_level_id`)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+WHERE recipe_batch.`batch_no` = 3
+ON DUPLICATE KEY UPDATE
+    `recipe_id` = VALUES(`recipe_id`),
+    `recipe_level_id` = VALUES(`recipe_level_id`);
+
+INSERT INTO `recipe_level_items` (
+    `id`, `recipe_id`, `recipe_level_id`, `item_id`, `object_type`, `quantity`, `item_value`
+)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`, ':', item_catalog.`id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`,
+    item_catalog.`id`,
+    'ITEMS',
+    levels.`quantity`,
+    levels.`item_value`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+JOIN `_seed_091_upgrade_item_batch` AS recipe_items
+    ON recipe_items.`batch_no` = recipe_batch.`batch_no`
+   AND recipe_items.`recipe_id` = recipe_batch.`recipe_id`
+JOIN `items` AS item_catalog ON item_catalog.`name` = recipe_items.`item_name`
+WHERE recipe_batch.`batch_no` = 3
+ON DUPLICATE KEY UPDATE
+    `quantity` = VALUES(`quantity`),
+    `item_value` = VALUES(`item_value`);
+
+-- Batch 4 of 6: recipes 301-400.
+INSERT INTO `_seed_091_upgrade_recipe_batch` (`batch_no`, `recipe_id`, `recipe_name`) VALUES
+    (4, 'UEVLUR7', 'Upgrade Evolution Badges Recipe 7'),
+    (4, 'UEVLUR8', 'Upgrade Evolution Beverages Recipe 8'),
+    (4, 'UEVLUR9', 'Upgrade Evolution Books Recipe 9'),
+    (4, 'UEVLUR10', 'Upgrade Evolution Borders Recipe 10'),
+    (4, 'UEVLUR11', 'Upgrade Evolution Buildings Recipe 11'),
+    (4, 'UEVLUR12', 'Upgrade Evolution Card Admirals Recipe 12'),
+    (4, 'UEVLUR13', 'Upgrade Evolution Card Captains Recipe 13'),
+    (4, 'UEVLUR14', 'Upgrade Evolution Card Colonels Recipe 14'),
+    (4, 'UEVLUR15', 'Upgrade Evolution Card Generals Recipe 15'),
+    (4, 'UEVLUR16', 'Upgrade Evolution Card Heroes Recipe 16'),
+    (4, 'UEVLUR17', 'Upgrade Evolution Card Lives Recipe 17'),
+    (4, 'UEVLUR18', 'Upgrade Evolution Card Militaries Recipe 18'),
+    (4, 'UEVLUR19', 'Upgrade Evolution Card Monsters Recipe 19'),
+    (4, 'UEVLUR20', 'Upgrade Evolution Card Soldiers Recipe 20'),
+    (4, 'UEVLUR21', 'Upgrade Evolution Card Spells Recipe 21'),
+    (4, 'UEVLUR22', 'Upgrade Evolution Collaboration Equipments Recipe 22'),
+    (4, 'UEVLUR23', 'Upgrade Evolution Collaborations Recipe 23'),
+    (4, 'UEVLUR24', 'Upgrade Evolution Cores Recipe 24'),
+    (4, 'UEVLUR25', 'Upgrade Evolution Emojis Recipe 25'),
+    (4, 'UEVLUR26', 'Upgrade Evolution Equipments Recipe 26'),
+    (4, 'UEVLUR27', 'Upgrade Evolution Fashions Recipe 27'),
+    (4, 'UEVLUR28', 'Upgrade Evolution Foods Recipe 28'),
+    (4, 'UEVLUR29', 'Upgrade Evolution Forges Recipe 29'),
+    (4, 'UEVLUR30', 'Upgrade Evolution Furnitures Recipe 30'),
+    (4, 'UEVLUR31', 'Upgrade Evolution Magic Formation Circles Recipe 31'),
+    (4, 'UEVLUR32', 'Upgrade Evolution Mecha Beasts Recipe 32'),
+    (4, 'UEVLUR33', 'Upgrade Evolution Medals Recipe 33'),
+    (4, 'UEVLUR34', 'Upgrade Evolution Pets Recipe 34'),
+    (4, 'UEVLUR35', 'Upgrade Evolution Plants Recipe 35'),
+    (4, 'UEVLUR36', 'Upgrade Evolution Puppets Recipe 36'),
+    (4, 'UEVLUR37', 'Upgrade Evolution Relics Recipe 37'),
+    (4, 'UEVLUR38', 'Upgrade Evolution Robots Recipe 38'),
+    (4, 'UEVLUR39', 'Upgrade Evolution Runes Recipe 39'),
+    (4, 'UEVLUR40', 'Upgrade Evolution Skills Recipe 40'),
+    (4, 'UEVLUR41', 'Upgrade Evolution Spirit Beasts Recipe 41'),
+    (4, 'UEVLUR42', 'Upgrade Evolution Spirit Cards Recipe 42'),
+    (4, 'UEVLUR43', 'Upgrade Evolution Symbols Recipe 43'),
+    (4, 'UEVLUR44', 'Upgrade Evolution Talismans Recipe 44'),
+    (4, 'UEVLUR45', 'Upgrade Evolution Technologies Recipe 45'),
+    (4, 'UEVLUR46', 'Upgrade Evolution Titles Recipe 46'),
+    (4, 'UEVLUR47', 'Upgrade Evolution Vehicles Recipe 47'),
+    (4, 'UEVLUR48', 'Upgrade Evolution Weapons Recipe 48'),
+    (4, 'UEVLUR49', 'Upgrade Evolution Outfits Recipe 49'),
+    (4, 'UAPTHR1', 'Upgrade Apotheosis Achievements Recipe 1'),
+    (4, 'UAPTHR2', 'Upgrade Apotheosis Alchemies Recipe 2'),
+    (4, 'UAPTHR3', 'Upgrade Apotheosis Architectures Recipe 3'),
+    (4, 'UAPTHR4', 'Upgrade Apotheosis Artifacts Recipe 4'),
+    (4, 'UAPTHR5', 'Upgrade Apotheosis Artworks Recipe 5'),
+    (4, 'UAPTHR6', 'Upgrade Apotheosis Avatars Recipe 6'),
+    (4, 'UAPTHR7', 'Upgrade Apotheosis Badges Recipe 7'),
+    (4, 'UAPTHR8', 'Upgrade Apotheosis Beverages Recipe 8'),
+    (4, 'UAPTHR9', 'Upgrade Apotheosis Books Recipe 9'),
+    (4, 'UAPTHR10', 'Upgrade Apotheosis Borders Recipe 10'),
+    (4, 'UAPTHR11', 'Upgrade Apotheosis Buildings Recipe 11'),
+    (4, 'UAPTHR12', 'Upgrade Apotheosis Card Admirals Recipe 12'),
+    (4, 'UAPTHR13', 'Upgrade Apotheosis Card Captains Recipe 13'),
+    (4, 'UAPTHR14', 'Upgrade Apotheosis Card Colonels Recipe 14'),
+    (4, 'UAPTHR15', 'Upgrade Apotheosis Card Generals Recipe 15'),
+    (4, 'UAPTHR16', 'Upgrade Apotheosis Card Heroes Recipe 16'),
+    (4, 'UAPTHR17', 'Upgrade Apotheosis Card Lives Recipe 17'),
+    (4, 'UAPTHR18', 'Upgrade Apotheosis Card Militaries Recipe 18'),
+    (4, 'UAPTHR19', 'Upgrade Apotheosis Card Monsters Recipe 19'),
+    (4, 'UAPTHR20', 'Upgrade Apotheosis Card Soldiers Recipe 20'),
+    (4, 'UAPTHR21', 'Upgrade Apotheosis Card Spells Recipe 21'),
+    (4, 'UAPTHR22', 'Upgrade Apotheosis Collaboration Equipments Recipe 22'),
+    (4, 'UAPTHR23', 'Upgrade Apotheosis Collaborations Recipe 23'),
+    (4, 'UAPTHR24', 'Upgrade Apotheosis Cores Recipe 24'),
+    (4, 'UAPTHR25', 'Upgrade Apotheosis Emojis Recipe 25'),
+    (4, 'UAPTHR26', 'Upgrade Apotheosis Equipments Recipe 26'),
+    (4, 'UAPTHR27', 'Upgrade Apotheosis Fashions Recipe 27'),
+    (4, 'UAPTHR28', 'Upgrade Apotheosis Foods Recipe 28'),
+    (4, 'UAPTHR29', 'Upgrade Apotheosis Forges Recipe 29'),
+    (4, 'UAPTHR30', 'Upgrade Apotheosis Furnitures Recipe 30'),
+    (4, 'UAPTHR31', 'Upgrade Apotheosis Magic Formation Circles Recipe 31'),
+    (4, 'UAPTHR32', 'Upgrade Apotheosis Mecha Beasts Recipe 32'),
+    (4, 'UAPTHR33', 'Upgrade Apotheosis Medals Recipe 33'),
+    (4, 'UAPTHR34', 'Upgrade Apotheosis Pets Recipe 34'),
+    (4, 'UAPTHR35', 'Upgrade Apotheosis Plants Recipe 35'),
+    (4, 'UAPTHR36', 'Upgrade Apotheosis Puppets Recipe 36'),
+    (4, 'UAPTHR37', 'Upgrade Apotheosis Relics Recipe 37'),
+    (4, 'UAPTHR38', 'Upgrade Apotheosis Robots Recipe 38'),
+    (4, 'UAPTHR39', 'Upgrade Apotheosis Runes Recipe 39'),
+    (4, 'UAPTHR40', 'Upgrade Apotheosis Skills Recipe 40'),
+    (4, 'UAPTHR41', 'Upgrade Apotheosis Spirit Beasts Recipe 41'),
+    (4, 'UAPTHR42', 'Upgrade Apotheosis Spirit Cards Recipe 42'),
+    (4, 'UAPTHR43', 'Upgrade Apotheosis Symbols Recipe 43'),
+    (4, 'UAPTHR44', 'Upgrade Apotheosis Talismans Recipe 44'),
+    (4, 'UAPTHR45', 'Upgrade Apotheosis Technologies Recipe 45'),
+    (4, 'UAPTHR46', 'Upgrade Apotheosis Titles Recipe 46'),
+    (4, 'UAPTHR47', 'Upgrade Apotheosis Vehicles Recipe 47'),
+    (4, 'UAPTHR48', 'Upgrade Apotheosis Weapons Recipe 48'),
+    (4, 'UAPTHR49', 'Upgrade Apotheosis Outfits Recipe 49'),
+    (4, 'UENGVR1', 'Upgrade Engraving Achievements Recipe 1'),
+    (4, 'UENGVR2', 'Upgrade Engraving Alchemies Recipe 2'),
+    (4, 'UENGVR3', 'Upgrade Engraving Architectures Recipe 3'),
+    (4, 'UENGVR4', 'Upgrade Engraving Artifacts Recipe 4'),
+    (4, 'UENGVR5', 'Upgrade Engraving Artworks Recipe 5'),
+    (4, 'UENGVR6', 'Upgrade Engraving Avatars Recipe 6'),
+    (4, 'UENGVR7', 'Upgrade Engraving Badges Recipe 7'),
+    (4, 'UENGVR8', 'Upgrade Engraving Beverages Recipe 8');
+
+INSERT INTO `_seed_091_upgrade_item_batch` (`batch_no`, `recipe_id`, `item_name`) VALUES
+    (4, 'UEVLUR7', 'Upgrade Evolution Badges'),
+    (4, 'UEVLUR8', 'Upgrade Evolution Beverages'),
+    (4, 'UEVLUR9', 'Upgrade Evolution Books'),
+    (4, 'UEVLUR10', 'Upgrade Evolution Borders'),
+    (4, 'UEVLUR11', 'Upgrade Evolution Buildings'),
+    (4, 'UEVLUR12', 'Upgrade Evolution Card Admirals'),
+    (4, 'UEVLUR13', 'Upgrade Evolution Card Captains'),
+    (4, 'UEVLUR14', 'Upgrade Evolution Card Colonels'),
+    (4, 'UEVLUR15', 'Upgrade Evolution Card Generals'),
+    (4, 'UEVLUR16', 'Upgrade Evolution Card Heroes'),
+    (4, 'UEVLUR17', 'Upgrade Evolution Card Lives'),
+    (4, 'UEVLUR18', 'Upgrade Evolution Card Militaries'),
+    (4, 'UEVLUR19', 'Upgrade Evolution Card Monsters'),
+    (4, 'UEVLUR20', 'Upgrade Evolution Card Soldiers'),
+    (4, 'UEVLUR21', 'Upgrade Evolution Card Spells'),
+    (4, 'UEVLUR22', 'Upgrade Evolution Collaboration Equipments'),
+    (4, 'UEVLUR23', 'Upgrade Evolution Collaborations'),
+    (4, 'UEVLUR24', 'Upgrade Evolution Cores'),
+    (4, 'UEVLUR25', 'Upgrade Evolution Emojis'),
+    (4, 'UEVLUR26', 'Upgrade Evolution Equipments'),
+    (4, 'UEVLUR27', 'Upgrade Evolution Fashions'),
+    (4, 'UEVLUR28', 'Upgrade Evolution Foods'),
+    (4, 'UEVLUR29', 'Upgrade Evolution Forges'),
+    (4, 'UEVLUR30', 'Upgrade Evolution Furnitures'),
+    (4, 'UEVLUR31', 'Upgrade Evolution Magic Formation Circles'),
+    (4, 'UEVLUR32', 'Upgrade Evolution Mecha Beasts'),
+    (4, 'UEVLUR33', 'Upgrade Evolution Medals'),
+    (4, 'UEVLUR34', 'Upgrade Evolution Pets'),
+    (4, 'UEVLUR35', 'Upgrade Evolution Plants'),
+    (4, 'UEVLUR36', 'Upgrade Evolution Puppets'),
+    (4, 'UEVLUR37', 'Upgrade Evolution Relics'),
+    (4, 'UEVLUR38', 'Upgrade Evolution Robots'),
+    (4, 'UEVLUR39', 'Upgrade Evolution Runes'),
+    (4, 'UEVLUR40', 'Upgrade Evolution Skills'),
+    (4, 'UEVLUR41', 'Upgrade Evolution Spirit Beasts'),
+    (4, 'UEVLUR42', 'Upgrade Evolution Spirit Cards'),
+    (4, 'UEVLUR43', 'Upgrade Evolution Symbols'),
+    (4, 'UEVLUR44', 'Upgrade Evolution Talismans'),
+    (4, 'UEVLUR45', 'Upgrade Evolution Technologies'),
+    (4, 'UEVLUR46', 'Upgrade Evolution Titles'),
+    (4, 'UEVLUR47', 'Upgrade Evolution Vehicles'),
+    (4, 'UEVLUR48', 'Upgrade Evolution Weapons'),
+    (4, 'UEVLUR49', 'Upgrade Evolution Outfits'),
+    (4, 'UAPTHR1', 'Upgrade Apotheosis Achievements'),
+    (4, 'UAPTHR2', 'Upgrade Apotheosis Alchemies'),
+    (4, 'UAPTHR3', 'Upgrade Apotheosis Architectures'),
+    (4, 'UAPTHR4', 'Upgrade Apotheosis Artifacts'),
+    (4, 'UAPTHR5', 'Upgrade Apotheosis Artworks'),
+    (4, 'UAPTHR6', 'Upgrade Apotheosis Avatars'),
+    (4, 'UAPTHR7', 'Upgrade Apotheosis Badges'),
+    (4, 'UAPTHR8', 'Upgrade Apotheosis Beverages'),
+    (4, 'UAPTHR9', 'Upgrade Apotheosis Books'),
+    (4, 'UAPTHR10', 'Upgrade Apotheosis Borders'),
+    (4, 'UAPTHR11', 'Upgrade Apotheosis Buildings'),
+    (4, 'UAPTHR12', 'Upgrade Apotheosis Card Admirals'),
+    (4, 'UAPTHR13', 'Upgrade Apotheosis Card Captains'),
+    (4, 'UAPTHR14', 'Upgrade Apotheosis Card Colonels'),
+    (4, 'UAPTHR15', 'Upgrade Apotheosis Card Generals'),
+    (4, 'UAPTHR16', 'Upgrade Apotheosis Card Heroes'),
+    (4, 'UAPTHR17', 'Upgrade Apotheosis Card Lives'),
+    (4, 'UAPTHR18', 'Upgrade Apotheosis Card Militaries'),
+    (4, 'UAPTHR19', 'Upgrade Apotheosis Card Monsters'),
+    (4, 'UAPTHR20', 'Upgrade Apotheosis Card Soldiers'),
+    (4, 'UAPTHR21', 'Upgrade Apotheosis Card Spells'),
+    (4, 'UAPTHR22', 'Upgrade Apotheosis Collaboration Equipments'),
+    (4, 'UAPTHR23', 'Upgrade Apotheosis Collaborations'),
+    (4, 'UAPTHR24', 'Upgrade Apotheosis Cores'),
+    (4, 'UAPTHR25', 'Upgrade Apotheosis Emojis'),
+    (4, 'UAPTHR26', 'Upgrade Apotheosis Equipments'),
+    (4, 'UAPTHR27', 'Upgrade Apotheosis Fashions'),
+    (4, 'UAPTHR28', 'Upgrade Apotheosis Foods'),
+    (4, 'UAPTHR29', 'Upgrade Apotheosis Forges'),
+    (4, 'UAPTHR30', 'Upgrade Apotheosis Furnitures'),
+    (4, 'UAPTHR31', 'Upgrade Apotheosis Magic Formation Circles'),
+    (4, 'UAPTHR32', 'Upgrade Apotheosis Mecha Beasts'),
+    (4, 'UAPTHR33', 'Upgrade Apotheosis Medals'),
+    (4, 'UAPTHR34', 'Upgrade Apotheosis Pets'),
+    (4, 'UAPTHR35', 'Upgrade Apotheosis Plants'),
+    (4, 'UAPTHR36', 'Upgrade Apotheosis Puppets'),
+    (4, 'UAPTHR37', 'Upgrade Apotheosis Relics'),
+    (4, 'UAPTHR38', 'Upgrade Apotheosis Robots'),
+    (4, 'UAPTHR39', 'Upgrade Apotheosis Runes'),
+    (4, 'UAPTHR40', 'Upgrade Apotheosis Skills'),
+    (4, 'UAPTHR41', 'Upgrade Apotheosis Spirit Beasts'),
+    (4, 'UAPTHR42', 'Upgrade Apotheosis Spirit Cards'),
+    (4, 'UAPTHR43', 'Upgrade Apotheosis Symbols'),
+    (4, 'UAPTHR44', 'Upgrade Apotheosis Talismans'),
+    (4, 'UAPTHR45', 'Upgrade Apotheosis Technologies'),
+    (4, 'UAPTHR46', 'Upgrade Apotheosis Titles'),
+    (4, 'UAPTHR47', 'Upgrade Apotheosis Vehicles'),
+    (4, 'UAPTHR48', 'Upgrade Apotheosis Weapons'),
+    (4, 'UAPTHR49', 'Upgrade Apotheosis Outfits'),
+    (4, 'UENGVR1', 'Upgrade Engraving Achievements'),
+    (4, 'UENGVR2', 'Upgrade Engraving Alchemies'),
+    (4, 'UENGVR3', 'Upgrade Engraving Architectures'),
+    (4, 'UENGVR4', 'Upgrade Engraving Artifacts'),
+    (4, 'UENGVR5', 'Upgrade Engraving Artworks'),
+    (4, 'UENGVR6', 'Upgrade Engraving Avatars'),
+    (4, 'UENGVR7', 'Upgrade Engraving Badges'),
+    (4, 'UENGVR8', 'Upgrade Engraving Beverages');
+
+INSERT INTO `recipes` (`id`, `name`)
+SELECT `recipe_id`, `recipe_name`
+FROM `_seed_091_upgrade_recipe_batch`
+WHERE `batch_no` = 4
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+
+INSERT INTO `recipe_details` (`id`, `recipe_id`, `recipe_level_id`)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+WHERE recipe_batch.`batch_no` = 4
+ON DUPLICATE KEY UPDATE
+    `recipe_id` = VALUES(`recipe_id`),
+    `recipe_level_id` = VALUES(`recipe_level_id`);
+
+INSERT INTO `recipe_level_items` (
+    `id`, `recipe_id`, `recipe_level_id`, `item_id`, `object_type`, `quantity`, `item_value`
+)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`, ':', item_catalog.`id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`,
+    item_catalog.`id`,
+    'ITEMS',
+    levels.`quantity`,
+    levels.`item_value`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+JOIN `_seed_091_upgrade_item_batch` AS recipe_items
+    ON recipe_items.`batch_no` = recipe_batch.`batch_no`
+   AND recipe_items.`recipe_id` = recipe_batch.`recipe_id`
+JOIN `items` AS item_catalog ON item_catalog.`name` = recipe_items.`item_name`
+WHERE recipe_batch.`batch_no` = 4
+ON DUPLICATE KEY UPDATE
+    `quantity` = VALUES(`quantity`),
+    `item_value` = VALUES(`item_value`);
+
+-- Batch 5 of 6: recipes 401-500.
+INSERT INTO `_seed_091_upgrade_recipe_batch` (`batch_no`, `recipe_id`, `recipe_name`) VALUES
+    (5, 'UENGVR9', 'Upgrade Engraving Books Recipe 9'),
+    (5, 'UENGVR10', 'Upgrade Engraving Borders Recipe 10'),
+    (5, 'UENGVR11', 'Upgrade Engraving Buildings Recipe 11'),
+    (5, 'UENGVR12', 'Upgrade Engraving Card Admirals Recipe 12'),
+    (5, 'UENGVR13', 'Upgrade Engraving Card Captains Recipe 13'),
+    (5, 'UENGVR14', 'Upgrade Engraving Card Colonels Recipe 14'),
+    (5, 'UENGVR15', 'Upgrade Engraving Card Generals Recipe 15'),
+    (5, 'UENGVR16', 'Upgrade Engraving Card Heroes Recipe 16'),
+    (5, 'UENGVR17', 'Upgrade Engraving Card Lives Recipe 17'),
+    (5, 'UENGVR18', 'Upgrade Engraving Card Militaries Recipe 18'),
+    (5, 'UENGVR19', 'Upgrade Engraving Card Monsters Recipe 19'),
+    (5, 'UENGVR20', 'Upgrade Engraving Card Soldiers Recipe 20'),
+    (5, 'UENGVR21', 'Upgrade Engraving Card Spells Recipe 21'),
+    (5, 'UENGVR22', 'Upgrade Engraving Collaboration Equipments Recipe 22'),
+    (5, 'UENGVR23', 'Upgrade Engraving Collaborations Recipe 23'),
+    (5, 'UENGVR24', 'Upgrade Engraving Cores Recipe 24'),
+    (5, 'UENGVR25', 'Upgrade Engraving Emojis Recipe 25'),
+    (5, 'UENGVR26', 'Upgrade Engraving Equipments Recipe 26'),
+    (5, 'UENGVR27', 'Upgrade Engraving Fashions Recipe 27'),
+    (5, 'UENGVR28', 'Upgrade Engraving Foods Recipe 28'),
+    (5, 'UENGVR29', 'Upgrade Engraving Forges Recipe 29'),
+    (5, 'UENGVR30', 'Upgrade Engraving Furnitures Recipe 30'),
+    (5, 'UENGVR31', 'Upgrade Engraving Magic Formation Circles Recipe 31'),
+    (5, 'UENGVR32', 'Upgrade Engraving Mecha Beasts Recipe 32'),
+    (5, 'UENGVR33', 'Upgrade Engraving Medals Recipe 33'),
+    (5, 'UENGVR34', 'Upgrade Engraving Pets Recipe 34'),
+    (5, 'UENGVR35', 'Upgrade Engraving Plants Recipe 35'),
+    (5, 'UENGVR36', 'Upgrade Engraving Puppets Recipe 36'),
+    (5, 'UENGVR37', 'Upgrade Engraving Relics Recipe 37'),
+    (5, 'UENGVR38', 'Upgrade Engraving Robots Recipe 38'),
+    (5, 'UENGVR39', 'Upgrade Engraving Runes Recipe 39'),
+    (5, 'UENGVR40', 'Upgrade Engraving Skills Recipe 40'),
+    (5, 'UENGVR41', 'Upgrade Engraving Spirit Beasts Recipe 41'),
+    (5, 'UENGVR42', 'Upgrade Engraving Spirit Cards Recipe 42'),
+    (5, 'UENGVR43', 'Upgrade Engraving Symbols Recipe 43'),
+    (5, 'UENGVR44', 'Upgrade Engraving Talismans Recipe 44'),
+    (5, 'UENGVR45', 'Upgrade Engraving Technologies Recipe 45'),
+    (5, 'UENGVR46', 'Upgrade Engraving Titles Recipe 46'),
+    (5, 'UENGVR47', 'Upgrade Engraving Vehicles Recipe 47'),
+    (5, 'UENGVR48', 'Upgrade Engraving Weapons Recipe 48'),
+    (5, 'UENGVR49', 'Upgrade Engraving Outfits Recipe 49'),
+    (5, 'USANTR1', 'Upgrade Sanctification Achievements Recipe 1'),
+    (5, 'USANTR2', 'Upgrade Sanctification Alchemies Recipe 2'),
+    (5, 'USANTR3', 'Upgrade Sanctification Architectures Recipe 3'),
+    (5, 'USANTR4', 'Upgrade Sanctification Artifacts Recipe 4'),
+    (5, 'USANTR5', 'Upgrade Sanctification Artworks Recipe 5'),
+    (5, 'USANTR6', 'Upgrade Sanctification Avatars Recipe 6'),
+    (5, 'USANTR7', 'Upgrade Sanctification Badges Recipe 7'),
+    (5, 'USANTR8', 'Upgrade Sanctification Beverages Recipe 8'),
+    (5, 'USANTR9', 'Upgrade Sanctification Books Recipe 9'),
+    (5, 'USANTR10', 'Upgrade Sanctification Borders Recipe 10'),
+    (5, 'USANTR11', 'Upgrade Sanctification Buildings Recipe 11'),
+    (5, 'USANTR12', 'Upgrade Sanctification Card Admirals Recipe 12'),
+    (5, 'USANTR13', 'Upgrade Sanctification Card Captains Recipe 13'),
+    (5, 'USANTR14', 'Upgrade Sanctification Card Colonels Recipe 14'),
+    (5, 'USANTR15', 'Upgrade Sanctification Card Generals Recipe 15'),
+    (5, 'USANTR16', 'Upgrade Sanctification Card Heroes Recipe 16'),
+    (5, 'USANTR17', 'Upgrade Sanctification Card Lives Recipe 17'),
+    (5, 'USANTR18', 'Upgrade Sanctification Card Militaries Recipe 18'),
+    (5, 'USANTR19', 'Upgrade Sanctification Card Monsters Recipe 19'),
+    (5, 'USANTR20', 'Upgrade Sanctification Card Soldiers Recipe 20'),
+    (5, 'USANTR21', 'Upgrade Sanctification Card Spells Recipe 21'),
+    (5, 'USANTR22', 'Upgrade Sanctification Collaboration Equipments Recipe 22'),
+    (5, 'USANTR23', 'Upgrade Sanctification Collaborations Recipe 23'),
+    (5, 'USANTR24', 'Upgrade Sanctification Cores Recipe 24'),
+    (5, 'USANTR25', 'Upgrade Sanctification Emojis Recipe 25'),
+    (5, 'USANTR26', 'Upgrade Sanctification Equipments Recipe 26'),
+    (5, 'USANTR27', 'Upgrade Sanctification Fashions Recipe 27'),
+    (5, 'USANTR28', 'Upgrade Sanctification Foods Recipe 28'),
+    (5, 'USANTR29', 'Upgrade Sanctification Forges Recipe 29'),
+    (5, 'USANTR30', 'Upgrade Sanctification Furnitures Recipe 30'),
+    (5, 'USANTR31', 'Upgrade Sanctification Magic Formation Circles Recipe 31'),
+    (5, 'USANTR32', 'Upgrade Sanctification Mecha Beasts Recipe 32'),
+    (5, 'USANTR33', 'Upgrade Sanctification Medals Recipe 33'),
+    (5, 'USANTR34', 'Upgrade Sanctification Pets Recipe 34'),
+    (5, 'USANTR35', 'Upgrade Sanctification Plants Recipe 35'),
+    (5, 'USANTR36', 'Upgrade Sanctification Puppets Recipe 36'),
+    (5, 'USANTR37', 'Upgrade Sanctification Relics Recipe 37'),
+    (5, 'USANTR38', 'Upgrade Sanctification Robots Recipe 38'),
+    (5, 'USANTR39', 'Upgrade Sanctification Runes Recipe 39'),
+    (5, 'USANTR40', 'Upgrade Sanctification Skills Recipe 40'),
+    (5, 'USANTR41', 'Upgrade Sanctification Spirit Beasts Recipe 41'),
+    (5, 'USANTR42', 'Upgrade Sanctification Spirit Cards Recipe 42'),
+    (5, 'USANTR43', 'Upgrade Sanctification Symbols Recipe 43'),
+    (5, 'USANTR44', 'Upgrade Sanctification Talismans Recipe 44'),
+    (5, 'USANTR45', 'Upgrade Sanctification Technologies Recipe 45'),
+    (5, 'USANTR46', 'Upgrade Sanctification Titles Recipe 46'),
+    (5, 'USANTR47', 'Upgrade Sanctification Vehicles Recipe 47'),
+    (5, 'USANTR48', 'Upgrade Sanctification Weapons Recipe 48'),
+    (5, 'USANTR49', 'Upgrade Sanctification Outfits Recipe 49'),
+    (5, 'USYNCR1', 'Upgrade Synchronization Achievements Recipe 1'),
+    (5, 'USYNCR2', 'Upgrade Synchronization Alchemies Recipe 2'),
+    (5, 'USYNCR3', 'Upgrade Synchronization Architectures Recipe 3'),
+    (5, 'USYNCR4', 'Upgrade Synchronization Artifacts Recipe 4'),
+    (5, 'USYNCR5', 'Upgrade Synchronization Artworks Recipe 5'),
+    (5, 'USYNCR6', 'Upgrade Synchronization Avatars Recipe 6'),
+    (5, 'USYNCR7', 'Upgrade Synchronization Badges Recipe 7'),
+    (5, 'USYNCR8', 'Upgrade Synchronization Beverages Recipe 8'),
+    (5, 'USYNCR9', 'Upgrade Synchronization Books Recipe 9'),
+    (5, 'USYNCR10', 'Upgrade Synchronization Borders Recipe 10');
+
+INSERT INTO `_seed_091_upgrade_item_batch` (`batch_no`, `recipe_id`, `item_name`) VALUES
+    (5, 'UENGVR9', 'Upgrade Engraving Books'),
+    (5, 'UENGVR10', 'Upgrade Engraving Borders'),
+    (5, 'UENGVR11', 'Upgrade Engraving Buildings'),
+    (5, 'UENGVR12', 'Upgrade Engraving Card Admirals'),
+    (5, 'UENGVR13', 'Upgrade Engraving Card Captains'),
+    (5, 'UENGVR14', 'Upgrade Engraving Card Colonels'),
+    (5, 'UENGVR15', 'Upgrade Engraving Card Generals'),
+    (5, 'UENGVR16', 'Upgrade Engraving Card Heroes'),
+    (5, 'UENGVR17', 'Upgrade Engraving Card Lives'),
+    (5, 'UENGVR18', 'Upgrade Engraving Card Militaries'),
+    (5, 'UENGVR19', 'Upgrade Engraving Card Monsters'),
+    (5, 'UENGVR20', 'Upgrade Engraving Card Soldiers'),
+    (5, 'UENGVR21', 'Upgrade Engraving Card Spells'),
+    (5, 'UENGVR22', 'Upgrade Engraving Collaboration Equipments'),
+    (5, 'UENGVR23', 'Upgrade Engraving Collaborations'),
+    (5, 'UENGVR24', 'Upgrade Engraving Cores'),
+    (5, 'UENGVR25', 'Upgrade Engraving Emojis'),
+    (5, 'UENGVR26', 'Upgrade Engraving Equipments'),
+    (5, 'UENGVR27', 'Upgrade Engraving Fashions'),
+    (5, 'UENGVR28', 'Upgrade Engraving Foods'),
+    (5, 'UENGVR29', 'Upgrade Engraving Forges'),
+    (5, 'UENGVR30', 'Upgrade Engraving Furnitures'),
+    (5, 'UENGVR31', 'Upgrade Engraving Magic Formation Circles'),
+    (5, 'UENGVR32', 'Upgrade Engraving Mecha Beasts'),
+    (5, 'UENGVR33', 'Upgrade Engraving Medals'),
+    (5, 'UENGVR34', 'Upgrade Engraving Pets'),
+    (5, 'UENGVR35', 'Upgrade Engraving Plants'),
+    (5, 'UENGVR36', 'Upgrade Engraving Puppets'),
+    (5, 'UENGVR37', 'Upgrade Engraving Relics'),
+    (5, 'UENGVR38', 'Upgrade Engraving Robots'),
+    (5, 'UENGVR39', 'Upgrade Engraving Runes'),
+    (5, 'UENGVR40', 'Upgrade Engraving Skills'),
+    (5, 'UENGVR41', 'Upgrade Engraving Spirit Beasts'),
+    (5, 'UENGVR42', 'Upgrade Engraving Spirit Cards'),
+    (5, 'UENGVR43', 'Upgrade Engraving Symbols'),
+    (5, 'UENGVR44', 'Upgrade Engraving Talismans'),
+    (5, 'UENGVR45', 'Upgrade Engraving Technologies'),
+    (5, 'UENGVR46', 'Upgrade Engraving Titles'),
+    (5, 'UENGVR47', 'Upgrade Engraving Vehicles'),
+    (5, 'UENGVR48', 'Upgrade Engraving Weapons'),
+    (5, 'UENGVR49', 'Upgrade Engraving Outfits'),
+    (5, 'USANTR1', 'Upgrade Sanctification Achievements'),
+    (5, 'USANTR2', 'Upgrade Sanctification Alchemies'),
+    (5, 'USANTR3', 'Upgrade Sanctification Architectures'),
+    (5, 'USANTR4', 'Upgrade Sanctification Artifacts'),
+    (5, 'USANTR5', 'Upgrade Sanctification Artworks'),
+    (5, 'USANTR6', 'Upgrade Sanctification Avatars'),
+    (5, 'USANTR7', 'Upgrade Sanctification Badges'),
+    (5, 'USANTR8', 'Upgrade Sanctification Beverages'),
+    (5, 'USANTR9', 'Upgrade Sanctification Books'),
+    (5, 'USANTR10', 'Upgrade Sanctification Borders'),
+    (5, 'USANTR11', 'Upgrade Sanctification Buildings'),
+    (5, 'USANTR12', 'Upgrade Sanctification Card Admirals'),
+    (5, 'USANTR13', 'Upgrade Sanctification Card Captains'),
+    (5, 'USANTR14', 'Upgrade Sanctification Card Colonels'),
+    (5, 'USANTR15', 'Upgrade Sanctification Card Generals'),
+    (5, 'USANTR16', 'Upgrade Sanctification Card Heroes'),
+    (5, 'USANTR17', 'Upgrade Sanctification Card Lives'),
+    (5, 'USANTR18', 'Upgrade Sanctification Card Militaries'),
+    (5, 'USANTR19', 'Upgrade Sanctification Card Monsters'),
+    (5, 'USANTR20', 'Upgrade Sanctification Card Soldiers'),
+    (5, 'USANTR21', 'Upgrade Sanctification Card Spells'),
+    (5, 'USANTR22', 'Upgrade Sanctification Collaboration Equipments'),
+    (5, 'USANTR23', 'Upgrade Sanctification Collaborations'),
+    (5, 'USANTR24', 'Upgrade Sanctification Cores'),
+    (5, 'USANTR25', 'Upgrade Sanctification Emojis'),
+    (5, 'USANTR26', 'Upgrade Sanctification Equipments'),
+    (5, 'USANTR27', 'Upgrade Sanctification Fashions'),
+    (5, 'USANTR28', 'Upgrade Sanctification Foods'),
+    (5, 'USANTR29', 'Upgrade Sanctification Forges'),
+    (5, 'USANTR30', 'Upgrade Sanctification Furnitures'),
+    (5, 'USANTR31', 'Upgrade Sanctification Magic Formation Circles'),
+    (5, 'USANTR32', 'Upgrade Sanctification Mecha Beasts'),
+    (5, 'USANTR33', 'Upgrade Sanctification Medals'),
+    (5, 'USANTR34', 'Upgrade Sanctification Pets'),
+    (5, 'USANTR35', 'Upgrade Sanctification Plants'),
+    (5, 'USANTR36', 'Upgrade Sanctification Puppets'),
+    (5, 'USANTR37', 'Upgrade Sanctification Relics'),
+    (5, 'USANTR38', 'Upgrade Sanctification Robots'),
+    (5, 'USANTR39', 'Upgrade Sanctification Runes'),
+    (5, 'USANTR40', 'Upgrade Sanctification Skills'),
+    (5, 'USANTR41', 'Upgrade Sanctification Spirit Beasts'),
+    (5, 'USANTR42', 'Upgrade Sanctification Spirit Cards'),
+    (5, 'USANTR43', 'Upgrade Sanctification Symbols'),
+    (5, 'USANTR44', 'Upgrade Sanctification Talismans'),
+    (5, 'USANTR45', 'Upgrade Sanctification Technologies'),
+    (5, 'USANTR46', 'Upgrade Sanctification Titles'),
+    (5, 'USANTR47', 'Upgrade Sanctification Vehicles'),
+    (5, 'USANTR48', 'Upgrade Sanctification Weapons'),
+    (5, 'USANTR49', 'Upgrade Sanctification Outfits'),
+    (5, 'USYNCR1', 'Upgrade Synchronization Achievements'),
+    (5, 'USYNCR2', 'Upgrade Synchronization Alchemies'),
+    (5, 'USYNCR3', 'Upgrade Synchronization Architectures'),
+    (5, 'USYNCR4', 'Upgrade Synchronization Artifacts'),
+    (5, 'USYNCR5', 'Upgrade Synchronization Artworks'),
+    (5, 'USYNCR6', 'Upgrade Synchronization Avatars'),
+    (5, 'USYNCR7', 'Upgrade Synchronization Badges'),
+    (5, 'USYNCR8', 'Upgrade Synchronization Beverages'),
+    (5, 'USYNCR9', 'Upgrade Synchronization Books'),
+    (5, 'USYNCR10', 'Upgrade Synchronization Borders');
+
+INSERT INTO `recipes` (`id`, `name`)
+SELECT `recipe_id`, `recipe_name`
+FROM `_seed_091_upgrade_recipe_batch`
+WHERE `batch_no` = 5
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+
+INSERT INTO `recipe_details` (`id`, `recipe_id`, `recipe_level_id`)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+WHERE recipe_batch.`batch_no` = 5
+ON DUPLICATE KEY UPDATE
+    `recipe_id` = VALUES(`recipe_id`),
+    `recipe_level_id` = VALUES(`recipe_level_id`);
+
+INSERT INTO `recipe_level_items` (
+    `id`, `recipe_id`, `recipe_level_id`, `item_id`, `object_type`, `quantity`, `item_value`
+)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`, ':', item_catalog.`id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`,
+    item_catalog.`id`,
+    'ITEMS',
+    levels.`quantity`,
+    levels.`item_value`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+JOIN `_seed_091_upgrade_item_batch` AS recipe_items
+    ON recipe_items.`batch_no` = recipe_batch.`batch_no`
+   AND recipe_items.`recipe_id` = recipe_batch.`recipe_id`
+JOIN `items` AS item_catalog ON item_catalog.`name` = recipe_items.`item_name`
+WHERE recipe_batch.`batch_no` = 5
+ON DUPLICATE KEY UPDATE
+    `quantity` = VALUES(`quantity`),
+    `item_value` = VALUES(`item_value`);
+
+-- Batch 6 of 6: recipes 501-588.
+INSERT INTO `_seed_091_upgrade_recipe_batch` (`batch_no`, `recipe_id`, `recipe_name`) VALUES
+    (6, 'USYNCR11', 'Upgrade Synchronization Buildings Recipe 11'),
+    (6, 'USYNCR12', 'Upgrade Synchronization Card Admirals Recipe 12'),
+    (6, 'USYNCR13', 'Upgrade Synchronization Card Captains Recipe 13'),
+    (6, 'USYNCR14', 'Upgrade Synchronization Card Colonels Recipe 14'),
+    (6, 'USYNCR15', 'Upgrade Synchronization Card Generals Recipe 15'),
+    (6, 'USYNCR16', 'Upgrade Synchronization Card Heroes Recipe 16'),
+    (6, 'USYNCR17', 'Upgrade Synchronization Card Lives Recipe 17'),
+    (6, 'USYNCR18', 'Upgrade Synchronization Card Militaries Recipe 18'),
+    (6, 'USYNCR19', 'Upgrade Synchronization Card Monsters Recipe 19'),
+    (6, 'USYNCR20', 'Upgrade Synchronization Card Soldiers Recipe 20'),
+    (6, 'USYNCR21', 'Upgrade Synchronization Card Spells Recipe 21'),
+    (6, 'USYNCR22', 'Upgrade Synchronization Collaboration Equipments Recipe 22'),
+    (6, 'USYNCR23', 'Upgrade Synchronization Collaborations Recipe 23'),
+    (6, 'USYNCR24', 'Upgrade Synchronization Cores Recipe 24'),
+    (6, 'USYNCR25', 'Upgrade Synchronization Emojis Recipe 25'),
+    (6, 'USYNCR26', 'Upgrade Synchronization Equipments Recipe 26'),
+    (6, 'USYNCR27', 'Upgrade Synchronization Fashions Recipe 27'),
+    (6, 'USYNCR28', 'Upgrade Synchronization Foods Recipe 28'),
+    (6, 'USYNCR29', 'Upgrade Synchronization Forges Recipe 29'),
+    (6, 'USYNCR30', 'Upgrade Synchronization Furnitures Recipe 30'),
+    (6, 'USYNCR31', 'Upgrade Synchronization Magic Formation Circles Recipe 31'),
+    (6, 'USYNCR32', 'Upgrade Synchronization Mecha Beasts Recipe 32'),
+    (6, 'USYNCR33', 'Upgrade Synchronization Medals Recipe 33'),
+    (6, 'USYNCR34', 'Upgrade Synchronization Pets Recipe 34'),
+    (6, 'USYNCR35', 'Upgrade Synchronization Plants Recipe 35'),
+    (6, 'USYNCR36', 'Upgrade Synchronization Puppets Recipe 36'),
+    (6, 'USYNCR37', 'Upgrade Synchronization Relics Recipe 37'),
+    (6, 'USYNCR38', 'Upgrade Synchronization Robots Recipe 38'),
+    (6, 'USYNCR39', 'Upgrade Synchronization Runes Recipe 39'),
+    (6, 'USYNCR40', 'Upgrade Synchronization Skills Recipe 40'),
+    (6, 'USYNCR41', 'Upgrade Synchronization Spirit Beasts Recipe 41'),
+    (6, 'USYNCR42', 'Upgrade Synchronization Spirit Cards Recipe 42'),
+    (6, 'USYNCR43', 'Upgrade Synchronization Symbols Recipe 43'),
+    (6, 'USYNCR44', 'Upgrade Synchronization Talismans Recipe 44'),
+    (6, 'USYNCR45', 'Upgrade Synchronization Technologies Recipe 45'),
+    (6, 'USYNCR46', 'Upgrade Synchronization Titles Recipe 46'),
+    (6, 'USYNCR47', 'Upgrade Synchronization Vehicles Recipe 47'),
+    (6, 'USYNCR48', 'Upgrade Synchronization Weapons Recipe 48'),
+    (6, 'USYNCR49', 'Upgrade Synchronization Outfits Recipe 49'),
+    (6, 'UINTER1', 'Upgrade Integration Achievements Recipe 1'),
+    (6, 'UINTER2', 'Upgrade Integration Alchemies Recipe 2'),
+    (6, 'UINTER3', 'Upgrade Integration Architectures Recipe 3'),
+    (6, 'UINTER4', 'Upgrade Integration Artifacts Recipe 4'),
+    (6, 'UINTER5', 'Upgrade Integration Artworks Recipe 5'),
+    (6, 'UINTER6', 'Upgrade Integration Avatars Recipe 6'),
+    (6, 'UINTER7', 'Upgrade Integration Badges Recipe 7'),
+    (6, 'UINTER8', 'Upgrade Integration Beverages Recipe 8'),
+    (6, 'UINTER9', 'Upgrade Integration Books Recipe 9'),
+    (6, 'UINTER10', 'Upgrade Integration Borders Recipe 10'),
+    (6, 'UINTER11', 'Upgrade Integration Buildings Recipe 11'),
+    (6, 'UINTER12', 'Upgrade Integration Card Admirals Recipe 12'),
+    (6, 'UINTER13', 'Upgrade Integration Card Captains Recipe 13'),
+    (6, 'UINTER14', 'Upgrade Integration Card Colonels Recipe 14'),
+    (6, 'UINTER15', 'Upgrade Integration Card Generals Recipe 15'),
+    (6, 'UINTER16', 'Upgrade Integration Card Heroes Recipe 16'),
+    (6, 'UINTER17', 'Upgrade Integration Card Lives Recipe 17'),
+    (6, 'UINTER18', 'Upgrade Integration Card Militaries Recipe 18'),
+    (6, 'UINTER19', 'Upgrade Integration Card Monsters Recipe 19'),
+    (6, 'UINTER20', 'Upgrade Integration Card Soldiers Recipe 20'),
+    (6, 'UINTER21', 'Upgrade Integration Card Spells Recipe 21'),
+    (6, 'UINTER22', 'Upgrade Integration Collaboration Equipments Recipe 22'),
+    (6, 'UINTER23', 'Upgrade Integration Collaborations Recipe 23'),
+    (6, 'UINTER24', 'Upgrade Integration Cores Recipe 24'),
+    (6, 'UINTER25', 'Upgrade Integration Emojis Recipe 25'),
+    (6, 'UINTER26', 'Upgrade Integration Equipments Recipe 26'),
+    (6, 'UINTER27', 'Upgrade Integration Fashions Recipe 27'),
+    (6, 'UINTER28', 'Upgrade Integration Foods Recipe 28'),
+    (6, 'UINTER29', 'Upgrade Integration Forges Recipe 29'),
+    (6, 'UINTER30', 'Upgrade Integration Furnitures Recipe 30'),
+    (6, 'UINTER31', 'Upgrade Integration Magic Formation Circles Recipe 31'),
+    (6, 'UINTER32', 'Upgrade Integration Mecha Beasts Recipe 32'),
+    (6, 'UINTER33', 'Upgrade Integration Medals Recipe 33'),
+    (6, 'UINTER34', 'Upgrade Integration Pets Recipe 34'),
+    (6, 'UINTER35', 'Upgrade Integration Plants Recipe 35'),
+    (6, 'UINTER36', 'Upgrade Integration Puppets Recipe 36'),
+    (6, 'UINTER37', 'Upgrade Integration Relics Recipe 37'),
+    (6, 'UINTER38', 'Upgrade Integration Robots Recipe 38'),
+    (6, 'UINTER39', 'Upgrade Integration Runes Recipe 39'),
+    (6, 'UINTER40', 'Upgrade Integration Skills Recipe 40'),
+    (6, 'UINTER41', 'Upgrade Integration Spirit Beasts Recipe 41'),
+    (6, 'UINTER42', 'Upgrade Integration Spirit Cards Recipe 42'),
+    (6, 'UINTER43', 'Upgrade Integration Symbols Recipe 43'),
+    (6, 'UINTER44', 'Upgrade Integration Talismans Recipe 44'),
+    (6, 'UINTER45', 'Upgrade Integration Technologies Recipe 45'),
+    (6, 'UINTER46', 'Upgrade Integration Titles Recipe 46'),
+    (6, 'UINTER47', 'Upgrade Integration Vehicles Recipe 47'),
+    (6, 'UINTER48', 'Upgrade Integration Weapons Recipe 48'),
+    (6, 'UINTER49', 'Upgrade Integration Outfits Recipe 49');
+
+INSERT INTO `_seed_091_upgrade_item_batch` (`batch_no`, `recipe_id`, `item_name`) VALUES
+    (6, 'USYNCR11', 'Upgrade Synchronization Buildings'),
+    (6, 'USYNCR12', 'Upgrade Synchronization Card Admirals'),
+    (6, 'USYNCR13', 'Upgrade Synchronization Card Captains'),
+    (6, 'USYNCR14', 'Upgrade Synchronization Card Colonels'),
+    (6, 'USYNCR15', 'Upgrade Synchronization Card Generals'),
+    (6, 'USYNCR16', 'Upgrade Synchronization Card Heroes'),
+    (6, 'USYNCR17', 'Upgrade Synchronization Card Lives'),
+    (6, 'USYNCR18', 'Upgrade Synchronization Card Militaries'),
+    (6, 'USYNCR19', 'Upgrade Synchronization Card Monsters'),
+    (6, 'USYNCR20', 'Upgrade Synchronization Card Soldiers'),
+    (6, 'USYNCR21', 'Upgrade Synchronization Card Spells'),
+    (6, 'USYNCR22', 'Upgrade Synchronization Collaboration Equipments'),
+    (6, 'USYNCR23', 'Upgrade Synchronization Collaborations'),
+    (6, 'USYNCR24', 'Upgrade Synchronization Cores'),
+    (6, 'USYNCR25', 'Upgrade Synchronization Emojis'),
+    (6, 'USYNCR26', 'Upgrade Synchronization Equipments'),
+    (6, 'USYNCR27', 'Upgrade Synchronization Fashions'),
+    (6, 'USYNCR28', 'Upgrade Synchronization Foods'),
+    (6, 'USYNCR29', 'Upgrade Synchronization Forges'),
+    (6, 'USYNCR30', 'Upgrade Synchronization Furnitures'),
+    (6, 'USYNCR31', 'Upgrade Synchronization Magic Formation Circles'),
+    (6, 'USYNCR32', 'Upgrade Synchronization Mecha Beasts'),
+    (6, 'USYNCR33', 'Upgrade Synchronization Medals'),
+    (6, 'USYNCR34', 'Upgrade Synchronization Pets'),
+    (6, 'USYNCR35', 'Upgrade Synchronization Plants'),
+    (6, 'USYNCR36', 'Upgrade Synchronization Puppets'),
+    (6, 'USYNCR37', 'Upgrade Synchronization Relics'),
+    (6, 'USYNCR38', 'Upgrade Synchronization Robots'),
+    (6, 'USYNCR39', 'Upgrade Synchronization Runes'),
+    (6, 'USYNCR40', 'Upgrade Synchronization Skills'),
+    (6, 'USYNCR41', 'Upgrade Synchronization Spirit Beasts'),
+    (6, 'USYNCR42', 'Upgrade Synchronization Spirit Cards'),
+    (6, 'USYNCR43', 'Upgrade Synchronization Symbols'),
+    (6, 'USYNCR44', 'Upgrade Synchronization Talismans'),
+    (6, 'USYNCR45', 'Upgrade Synchronization Technologies'),
+    (6, 'USYNCR46', 'Upgrade Synchronization Titles'),
+    (6, 'USYNCR47', 'Upgrade Synchronization Vehicles'),
+    (6, 'USYNCR48', 'Upgrade Synchronization Weapons'),
+    (6, 'USYNCR49', 'Upgrade Synchronization Outfits'),
+    (6, 'UINTER1', 'Upgrade Integration Achievements'),
+    (6, 'UINTER2', 'Upgrade Integration Alchemies'),
+    (6, 'UINTER3', 'Upgrade Integration Architectures'),
+    (6, 'UINTER4', 'Upgrade Integration Artifacts'),
+    (6, 'UINTER5', 'Upgrade Integration Artworks'),
+    (6, 'UINTER6', 'Upgrade Integration Avatars'),
+    (6, 'UINTER7', 'Upgrade Integration Badges'),
+    (6, 'UINTER8', 'Upgrade Integration Beverages'),
+    (6, 'UINTER9', 'Upgrade Integration Books'),
+    (6, 'UINTER10', 'Upgrade Integration Borders'),
+    (6, 'UINTER11', 'Upgrade Integration Buildings'),
+    (6, 'UINTER12', 'Upgrade Integration Card Admirals'),
+    (6, 'UINTER13', 'Upgrade Integration Card Captains'),
+    (6, 'UINTER14', 'Upgrade Integration Card Colonels'),
+    (6, 'UINTER15', 'Upgrade Integration Card Generals'),
+    (6, 'UINTER16', 'Upgrade Integration Card Heroes'),
+    (6, 'UINTER17', 'Upgrade Integration Card Lives'),
+    (6, 'UINTER18', 'Upgrade Integration Card Militaries'),
+    (6, 'UINTER19', 'Upgrade Integration Card Monsters'),
+    (6, 'UINTER20', 'Upgrade Integration Card Soldiers'),
+    (6, 'UINTER21', 'Upgrade Integration Card Spells'),
+    (6, 'UINTER22', 'Upgrade Integration Collaboration Equipments'),
+    (6, 'UINTER23', 'Upgrade Integration Collaborations'),
+    (6, 'UINTER24', 'Upgrade Integration Cores'),
+    (6, 'UINTER25', 'Upgrade Integration Emojis'),
+    (6, 'UINTER26', 'Upgrade Integration Equipments'),
+    (6, 'UINTER27', 'Upgrade Integration Fashions'),
+    (6, 'UINTER28', 'Upgrade Integration Foods'),
+    (6, 'UINTER29', 'Upgrade Integration Forges'),
+    (6, 'UINTER30', 'Upgrade Integration Furnitures'),
+    (6, 'UINTER31', 'Upgrade Integration Magic Formation Circles'),
+    (6, 'UINTER32', 'Upgrade Integration Mecha Beasts'),
+    (6, 'UINTER33', 'Upgrade Integration Medals'),
+    (6, 'UINTER34', 'Upgrade Integration Pets'),
+    (6, 'UINTER35', 'Upgrade Integration Plants'),
+    (6, 'UINTER36', 'Upgrade Integration Puppets'),
+    (6, 'UINTER37', 'Upgrade Integration Relics'),
+    (6, 'UINTER38', 'Upgrade Integration Robots'),
+    (6, 'UINTER39', 'Upgrade Integration Runes'),
+    (6, 'UINTER40', 'Upgrade Integration Skills'),
+    (6, 'UINTER41', 'Upgrade Integration Spirit Beasts'),
+    (6, 'UINTER42', 'Upgrade Integration Spirit Cards'),
+    (6, 'UINTER43', 'Upgrade Integration Symbols'),
+    (6, 'UINTER44', 'Upgrade Integration Talismans'),
+    (6, 'UINTER45', 'Upgrade Integration Technologies'),
+    (6, 'UINTER46', 'Upgrade Integration Titles'),
+    (6, 'UINTER47', 'Upgrade Integration Vehicles'),
+    (6, 'UINTER48', 'Upgrade Integration Weapons'),
+    (6, 'UINTER49', 'Upgrade Integration Outfits');
+
+INSERT INTO `recipes` (`id`, `name`)
+SELECT `recipe_id`, `recipe_name`
+FROM `_seed_091_upgrade_recipe_batch`
+WHERE `batch_no` = 6
+ON DUPLICATE KEY UPDATE `name` = VALUES(`name`);
+
+INSERT INTO `recipe_details` (`id`, `recipe_id`, `recipe_level_id`)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+WHERE recipe_batch.`batch_no` = 6
+ON DUPLICATE KEY UPDATE
+    `recipe_id` = VALUES(`recipe_id`),
+    `recipe_level_id` = VALUES(`recipe_level_id`);
+
+INSERT INTO `recipe_level_items` (
+    `id`, `recipe_id`, `recipe_level_id`, `item_id`, `object_type`, `quantity`, `item_value`
+)
+SELECT
+    MD5(CONCAT(recipe_batch.`recipe_id`, ':', levels.`recipe_level_id`, ':', item_catalog.`id`)),
+    recipe_batch.`recipe_id`,
+    levels.`recipe_level_id`,
+    item_catalog.`id`,
+    'ITEMS',
+    levels.`quantity`,
+    levels.`item_value`
+FROM `_seed_091_upgrade_recipe_batch` AS recipe_batch
+CROSS JOIN `_seed_091_upgrade_levels` AS levels
+JOIN `_seed_091_upgrade_item_batch` AS recipe_items
+    ON recipe_items.`batch_no` = recipe_batch.`batch_no`
+   AND recipe_items.`recipe_id` = recipe_batch.`recipe_id`
+JOIN `items` AS item_catalog ON item_catalog.`name` = recipe_items.`item_name`
+WHERE recipe_batch.`batch_no` = 6
+ON DUPLICATE KEY UPDATE
+    `quantity` = VALUES(`quantity`),
+    `item_value` = VALUES(`item_value`);

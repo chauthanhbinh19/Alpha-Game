@@ -28,18 +28,25 @@ public static class CombatEffectProcessor
             if (effect.Duration > 0)
             {
                 var existingEffect = target.FriendlyEffects.Concat(target.HostileEffects)
-                    .FirstOrDefault(e => e.SourceEffect.Id == effect.Id && e.IsActive);
+                    .FirstOrDefault(e =>
+                        e.SourceEffect != null
+                        && e.SourceEffect.Id == effect.Id
+                        && string.Equals(e.SourceEffect.EffectAction?.ActionCode, effect.EffectAction?.ActionCode, StringComparison.OrdinalIgnoreCase)
+                        && string.Equals(e.SourceEffect.EffectProperty?.PropertyCode, effect.EffectProperty?.PropertyCode, StringComparison.OrdinalIgnoreCase)
+                        && e.IsActive);
 
-                if (existingEffect != null)
+                if (existingEffect != null && !effect.IsStackable)
                 {
                     existingEffect.RemainingDuration = effect.Duration;
+                    existingEffect.Caster = caster;
+                    existingEffect.HasPassedInitialCleanup = false;
                     Debug.Log($"<color=yellow>[Effect Refreshed]</color> Làm mới thời gian hiệu ứng {effect.Name} lên {effect.Duration} lượt.");
-
+                    continue;
                 }
 
                 RuntimeEffectInstance instance = new RuntimeEffectInstance(effect, effect.Duration, caster);
 
-                if (caster.TeamId == target.TeamId)
+                if (caster != null && caster.TeamId == target.TeamId)
                 {
                     target.FriendlyEffects.Add(instance);
                 }
@@ -115,8 +122,11 @@ public static class CombatEffectProcessor
     /// </summary>
     public static void ExecuteActionLogic(Effects effect, CardBase caster, CardBase target)
     {
+        if (effect == null || target == null) return;
+
         string actionCode = effect.EffectAction?.ActionCode?.ToUpper();
         if (string.IsNullOrEmpty(actionCode)) return;
+        if (IsDamageOverTime(effect)) return;
 
         switch (actionCode)
         {
@@ -3607,6 +3617,11 @@ public static class CombatEffectProcessor
 
     private static void ExecuteDamage(Effects effect, CardBase caster, CardBase target)
     {
+        ExecuteDamage(effect, caster, target, true);
+    }
+
+    private static void ExecuteDamage(Effects effect, CardBase caster, CardBase target, bool triggerCombatEvents)
+    {
         if (effect == null || target == null || caster == null) return;
 
         string propertyCode = effect.EffectProperty != null ? effect.EffectProperty.PropertyCode : null;
@@ -3614,7 +3629,7 @@ public static class CombatEffectProcessor
         double damageMultiplier = GetEffectValueMultiplier(effect);
         DamageCalculator.AttackOutcome outcome;
 
-        if (string.IsNullOrWhiteSpace(propertyCode))
+        if (string.IsNullOrWhiteSpace(propertyCode) || propertyCode == AppConstants.EffectProperty.HEALTH)
         {
             outcome = DamageCalculator.CauseCombinedDamage(caster, target, attackType, damageMultiplier);
         }
@@ -3651,11 +3666,29 @@ public static class CombatEffectProcessor
             GridManager.Instance?.SpawnDamagePopup(target, outcome.Damage, DamageTextType.Default, false, 1f);
         }
 
-        CombatEngagementEngine.Instance?.HandleAttackOutcome(
-            caster,
-            target,
-            outcome,
-            string.IsNullOrWhiteSpace(effect.TriggerPhase) ? "MAIN" : effect.TriggerPhase);
+        if (triggerCombatEvents)
+        {
+            CombatEngagementEngine.Instance?.HandleAttackOutcome(
+                caster,
+                target,
+                outcome,
+                string.IsNullOrWhiteSpace(effect.TriggerPhase) ? "MAIN" : effect.TriggerPhase);
+        }
+    }
+
+    public static void TickPeriodicEffect(RuntimeEffectInstance instance, CardBase target)
+    {
+        if (instance == null || !instance.IsActive || instance.SourceEffect == null || target == null) return;
+        if (!IsDamageOverTime(instance.SourceEffect)) return;
+
+        ExecuteDamage(instance.SourceEffect, instance.Caster, target, false);
+    }
+
+    private static bool IsDamageOverTime(Effects effect)
+    {
+        return effect != null
+            && string.Equals(effect.EffectType, AppConstants.EffectType.DAMAGE_OVER_TIME, StringComparison.OrdinalIgnoreCase)
+            && string.Equals(effect.EffectAction?.ActionCode, AppConstants.EffectAction.DAMAGE, StringComparison.OrdinalIgnoreCase);
     }
 
     private static void ExecuteHeal(Effects effect, CardBase caster, CardBase target)

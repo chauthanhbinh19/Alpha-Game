@@ -521,6 +521,19 @@ public class TurnManager : MonoBehaviour
                 continue;
             }
 
+            if (instance.SourceEffect != null
+                && string.Equals(instance.SourceEffect.EffectType, AppConstants.EffectType.DAMAGE_OVER_TIME, StringComparison.OrdinalIgnoreCase)
+                && string.Equals(instance.SourceEffect.EffectAction?.ActionCode, AppConstants.EffectAction.DAMAGE, StringComparison.OrdinalIgnoreCase))
+            {
+                if (!instance.HasPassedInitialCleanup)
+                {
+                    instance.HasPassedInitialCleanup = true;
+                    continue;
+                }
+
+                CombatEffectProcessor.TickPeriodicEffect(instance, owner);
+            }
+
             instance.RemainingDuration--;
             if (instance.RemainingDuration <= 0)
             {

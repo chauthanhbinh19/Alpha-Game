@@ -44,14 +44,19 @@ namespace Game.Editor.Database
                 .ToList();
         }
 
-        public static List<string> ApplyPendingMigrations()
+        public static List<string> ApplyPendingMigrations(Action<string> onMigrationApplied = null)
         {
             List<MigrationFile> migrations = ReadMigrations();
             if (!migrations.Any(migration => !migration.IsEmpty))
                 return new List<string>();
 
             var appliedMigrations = new List<string>();
-            using (var connection = new MySqlConnection(DatabaseConfig.ConnectionString))
+            var connectionStringBuilder =
+                new MySqlConnectionStringBuilder(DatabaseConfig.ConnectionString)
+                {
+                    AllowUserVariables = true
+                };
+            using (var connection = new MySqlConnection(connectionStringBuilder.ConnectionString))
             {
                 connection.Open();
                 EnsureMigrationTable(connection);
@@ -76,11 +81,23 @@ namespace Game.Editor.Database
                     if (migration.IsEmpty)
                         continue;
 
-                    using (var command = new MySqlCommand(migration.Sql, connection))
-                        command.ExecuteNonQuery();
+                    try
+                    {
+                        using (var command = new MySqlCommand(migration.Sql, connection))
+                            command.ExecuteNonQuery();
 
-                    RecordAppliedMigration(connection, migration.Name, checksum);
+                        RecordAppliedMigration(connection, migration.Name, checksum);
+                    }
+                    catch (Exception exception)
+                    {
+                        throw new InvalidOperationException(
+                            "Failed applying migration: " + migration.Name + ".",
+                            exception);
+                    }
+
                     appliedMigrations.Add(migration.Name);
+                    if (onMigrationApplied != null)
+                        onMigrationApplied(migration.Name);
                 }
             }
 

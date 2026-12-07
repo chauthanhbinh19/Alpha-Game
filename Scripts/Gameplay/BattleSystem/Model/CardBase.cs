@@ -293,6 +293,7 @@ public class RuntimeEffectInstance
     public int RemainingDuration { get; set; } // Số lượt hiệu lực còn lại trên ô cờ
     public CardBase Caster { get; set; } // Người quăng hiệu ứng này (để tính damage DoT theo chỉ số caster nếu cần)
     public bool IsActive { get; set; } // Quản lý trạng thái kích hoạt của hiệu ứng
+    public bool HasPassedInitialCleanup { get; set; }
 
     public RuntimeEffectInstance(Effects effect, int duration, CardBase caster)
     {

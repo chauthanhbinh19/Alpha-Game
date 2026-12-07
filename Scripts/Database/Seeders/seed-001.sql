@@ -1,6 +1,6 @@
--- Seeder 001: initial roles, permission catalog, role grants, and static game data.
+-- Seeder 001: initial admin account, roles, permission catalog, role grants, and static game data.
 
--- Static INSERT statements are copied from alphaDatabase.sql; runtime routine DML and user accounts are excluded.
+-- Static INSERT statements are copied from alphaDatabase.sql; runtime routine DML is excluded.
 
 
 
@@ -15,6 +15,60 @@ INSERT IGNORE INTO `roles` (`name`, `display_name`, `description`, `scope`, `lev
 ('moderator', 'Kiểm duyệt viên', 'Kiểm duyệt trò chuyện và bang hội.', 'admin', 50, TRUE),
 ('support', 'Hỗ trợ người chơi', 'Hỗ trợ và giải đáp thắc mắc cho người chơi.', 'admin', 40, TRUE),
 ('player', 'Người chơi', 'Tài khoản người chơi thông thường.', 'player', 0, TRUE);
+
+-- Bootstrap administrator. Password is stored as a BCrypt hash, never as plaintext.
+INSERT INTO `users` (`email`, `username`, `password`, `name`, `role_id`, `status`, `is_active`, `is_deleted`)
+SELECT
+    'admin@syntheticreverie.local',
+    'admin',
+    '$2b$11$vPQb3RYFVWXkFeZ0nrV1k.0mY4tz1Qm7TVYrhFk2HP2y11PmFQI5y',
+    'Administrator',
+    r.`id`,
+    'active',
+    TRUE,
+    FALSE
+FROM `roles` r
+WHERE r.`name` = 'super_admin'
+  AND r.`scope` = 'admin'
+  AND NOT EXISTS (
+      SELECT 1
+      FROM `users` u
+      WHERE u.`username` = 'admin'
+         OR u.`email` = 'admin@syntheticreverie.local'
+  )
+LIMIT 1;
+
+-- One bootstrap account for each remaining role; each hash uses its own BCrypt salt.
+INSERT INTO `users` (`email`, `username`, `password`, `name`, `role_id`, `status`, `is_active`, `is_deleted`)
+SELECT accounts.`email`, accounts.`username`, accounts.`password`, accounts.`name`,
+       r.`id`, 'active', TRUE, FALSE
+FROM (
+    SELECT 'role-admin@syntheticreverie.local' AS `email`, 'admin_role' AS `username`,
+           '$2b$11$npJmdDH2NM3NDqAD/OAj7ekP2Qc9HnZUFJEgVcw1V8QdGwvfiWcwe' AS `password`,
+           'Admin Role Account' AS `name`, 'admin' AS `role_name`
+    UNION ALL SELECT 'developer@syntheticreverie.local', 'developer',
+           '$2b$11$l644SgySrF3OSSNJtcV0eel/jAF.iLTPyAFEg7mI.cxBxbzEcRLQK',
+           'Developer Account', 'developer'
+    UNION ALL SELECT 'game-master@syntheticreverie.local', 'game_master',
+           '$2b$11$FczxgBqVcluO1frl44r8OuHwgnJhS4YsQ/Ak8CAdfh7tMFSQyH3Iu',
+           'Game Master Account', 'game_master'
+    UNION ALL SELECT 'moderator@syntheticreverie.local', 'moderator',
+           '$2b$11$cblqgL/ZvoH7O4ejKxXf4eEUpERhlZ.jM4lx9pJvt3J433xdLygku',
+           'Moderator Account', 'moderator'
+    UNION ALL SELECT 'support@syntheticreverie.local', 'support',
+           '$2b$11$aMTyqY61roPHoeGwdMcvjOZgJMzASUfv1i5EoVZflzXUR.M37yCiu',
+           'Support Account', 'support'
+    UNION ALL SELECT 'player@syntheticreverie.local', 'player',
+           '$2b$11$.QvR9kiqon4Z16oabYcViOzHNRLiVrxG6cJV373FpBfh3D7oEcw0e',
+           'Player Account', 'player'
+) AS accounts
+INNER JOIN `roles` r ON r.`name` = accounts.`role_name`
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM `users` u
+    WHERE u.`username` = accounts.`username`
+       OR u.`email` = accounts.`email`
+);
 
 
 
@@ -3584,7 +3638,8 @@ INSERT INTO `effect_property` (`property_id`, `property_code`, `property_name`, 
 ('EP51', 'MAGICAL', 'Magical', 'ELEMENT_STATS', 'Thuộc tính phép thuật.'),
 ('EP52', 'CHEMICAL', 'Chemical', 'ELEMENT_STATS', 'Thuộc tính hóa học.'),
 ('EP53', 'ATOMIC', 'Atomic', 'ELEMENT_STATS', 'Thuộc tính nguyên tử.'),
-('EP54', 'MENTAL', 'Mental', 'ELEMENT_STATS', 'Thuộc tính tinh thần.');
+('EP54', 'MENTAL', 'Mental', 'ELEMENT_STATS', 'Thuộc tính tinh thần.'),
+('EP55', 'CONTROL_STATE', 'Control State', 'CONTROL_STATS', 'Trạng thái khống chế hoặc giới hạn hành động của mục tiêu.');
 
 INSERT INTO `effect_action` (`action_id`, `action_code`, `action_name`, `description`) VALUES
 ('EC1', 'INCREASE', 'Increase', 'Tăng giá trị property.'),

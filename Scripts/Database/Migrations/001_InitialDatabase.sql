@@ -1167,7 +1167,7 @@ CREATE TABLE emblem_milestones (
 -- Table: emblem_milestone_stats
 CREATE TABLE emblem_milestone_stats (
     id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    milestone_id INT DEFAULT 0,
+    milestone_id VARCHAR(32) NOT NULL,
     stat_name VARCHAR(32) NOT NULL,  -- ví dụ: attack, hp, crit_rate
     stat_value FLOAT NOT NULL,        -- giá trị
     is_percent BOOLEAN DEFAULT FALSE, -- % hay flat
@@ -22004,7 +22004,7 @@ CREATE TABLE game_architecture_categories (
 -- Table: game_architecture_tools
 CREATE TABLE game_architecture_tools (
     id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL, -- Ví dụ: 'tool_crafting_bench'
-    category_id VARCHAR(255) NOT NULL,
+    category_id VARCHAR(32) NOT NULL,
     name VARCHAR(255) NOT NULL, -- Ví dụ: 'Alchemy Crafting Table'
     description TEXT,
     max_level INT DEFAULT 100,
@@ -22868,8 +22868,8 @@ CREATE TABLE feature_recipe(
 CREATE TABLE effects (
     id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
-    effect_type VARCHAR(100) NOT NULL,
-    duration INT,                   -- số lượt hiệu lực
+    effect_type VARCHAR(100) NOT NULL COMMENT 'Nhóm hành vi hiệu ứng, ví dụ COMBAT hoặc DAMAGE_OVER_TIME',
+    duration INT NOT NULL DEFAULT 0, -- số lượt hiệu lực
     description text,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22911,9 +22911,9 @@ CREATE TABLE effect_property_action (
     effect_id VARCHAR(32) NOT NULL,
     property_id VARCHAR(32) NOT NULL,
     action_id VARCHAR(32) NOT NULL,
-    value_type VARCHAR(20),           -- 'percentage' hoặc 'flat'
-    value INT,                        -- % hoặc số tuyệt đối
-    scaling_factor FLOAT NOT NULL DEFAULT 1.0,
+    value_type VARCHAR(20) NOT NULL DEFAULT 'FLAT', -- 'Percentage' hoặc 'FLAT'
+    value INT NOT NULL DEFAULT 0,                    -- giá trị phần trăm hoặc số tuyệt đối
+    scaling_factor DECIMAL(8,4) NOT NULL DEFAULT 1.0000,
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     is_deleted BOOLEAN DEFAULT FALSE,
@@ -22936,7 +22936,7 @@ CREATE TABLE skill_effect(
 	trigger_condition VARCHAR(255) DEFAULT NULL, -- điều kiện đặc biệt (vd: "on_hit", "on_attack", "on_turn_end", "on_turn_start", "on_death", "on_ally_heal", ...)
     is_stackable BOOLEAN DEFAULT FALSE,
     is_removable BOOLEAN DEFAULT FALSE,
-    target_id VARCHAR(32) NOT NULL,
+    target_id VARCHAR(50) NOT NULL,
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     is_deleted BOOLEAN DEFAULT FALSE,
@@ -22949,8 +22949,8 @@ CREATE TABLE skill_effect(
 
 -- Table: skill_patterns
 CREATE TABLE skill_patterns (
-    skill_id VARCHAR(50) NOT NULL,
-    pattern_id VARCHAR(50) NOT NULL,
+    skill_id VARCHAR(32) NOT NULL,
+    pattern_id VARCHAR(32) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     is_deleted BOOLEAN DEFAULT FALSE,

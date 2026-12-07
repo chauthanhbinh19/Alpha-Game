@@ -1856,6 +1856,7 @@ INSERT INTO `effect_property_action` (`effect_id`, `property_id`, `action_id`, `
 
 -- Damage
 INSERT INTO `effects` (`id`, `name`, `effect_type`, `duration`, `description`) VALUES
+('EC20EP1', 'DAMAGE_HEALTH', 'COMBAT', 0, 'Gây sát thương tổng hợp trực tiếp lên Health.'),
 ('EC20EP50', 'DAMAGE_PHYSICAL', 'COMBAT', 0, 'Hiệu ứng gây sát thương thuộc tính Vật lý (Physical) dựa trên công thức tính.'),
 ('EC20EP51', 'DAMAGE_MAGICAL', 'COMBAT', 0, 'Hiệu ứng gây sát thương thuộc tính Phép thuật (Magical) dựa trên công thức tính.'),
 ('EC20EP52', 'DAMAGE_CHEMICAL', 'COMBAT', 0, 'Hiệu ứng gây sát thương thuộc tính Hóa học (Chemical) dựa trên công thức tính.'),
@@ -1863,11 +1864,12 @@ INSERT INTO `effects` (`id`, `name`, `effect_type`, `duration`, `description`) V
 ('EC20EP54', 'DAMAGE_MENTAL', 'COMBAT', 0, 'Hiệu ứng gây sát thương thuộc tính Tinh thần (Mental) dựa trên công thức tính.');
 
 INSERT INTO `effect_property_action` (`effect_id`, `property_id`, `action_id`, `value_type`, `value`, `scaling_factor`) VALUES
-('EC20EP50', 'EP50', 'EC20', 'Flat', 0, 1.0),
-('EC20EP51', 'EP51', 'EC20', 'Flat', 0, 1.0),
-('EC20EP52', 'EP52', 'EC20', 'Flat', 0, 1.0),
-('EC20EP53', 'EP53', 'EC20', 'Flat', 0, 1.0),
-('EC20EP54', 'EP54', 'EC20', 'Flat', 0, 1.0);
+('EC20EP1', 'EP1', 'EC20', 'FLAT', 0, 1.0),
+('EC20EP50', 'EP50', 'EC20', 'FLAT', 0, 1.0),
+('EC20EP51', 'EP51', 'EC20', 'FLAT', 0, 1.0),
+('EC20EP52', 'EP52', 'EC20', 'FLAT', 0, 1.0),
+('EC20EP53', 'EP53', 'EC20', 'FLAT', 0, 1.0),
+('EC20EP54', 'EP54', 'EC20', 'FLAT', 0, 1.0);
 
 -- Heal
 INSERT INTO `effects` (`id`, `name`, `effect_type`, `duration`, `description`) VALUES
@@ -1878,8 +1880,21 @@ INSERT INTO `effects` (`id`, `name`, `effect_type`, `duration`, `description`) V
 ('EC21EP54', 'HEAL_MENTAL', 'COMBAT', 0, 'Hiệu ứng hồi máu dựa trên thuộc tính Tinh thần (Mental) dựa trên công thức tính.');
 
 INSERT INTO `effect_property_action` (`effect_id`, `property_id`, `action_id`, `value_type`, `value`, `scaling_factor`) VALUES
-('EC21EP50', 'EP50', 'EC21', 'Flat', 0, 1.0),
-('EC21EP51', 'EP51', 'EC21', 'Flat', 0, 1.0),
-('EC21EP52', 'EP52', 'EC21', 'Flat', 0, 1.0),
-('EC21EP53', 'EP53', 'EC21', 'Flat', 0, 1.0),
-('EC21EP54', 'EP54', 'EC21', 'Flat', 0, 1.0);
+('EC21EP50', 'EP50', 'EC21', 'FLAT', 0, 1.0),
+('EC21EP51', 'EP51', 'EC21', 'FLAT', 0, 1.0),
+('EC21EP52', 'EP52', 'EC21', 'FLAT', 0, 1.0),
+('EC21EP53', 'EP53', 'EC21', 'FLAT', 0, 1.0),
+('EC21EP54', 'EP54', 'EC21', 'FLAT', 0, 1.0);
+
+-- Reusable periodic damage effects. Their damage multiplier comes from skill_effect.min_value/max_value.
+INSERT INTO `effects` (`id`, `name`, `effect_type`, `duration`, `description`) VALUES
+('EF_BURNING', 'BURNING', 'DAMAGE_OVER_TIME', 3, 'Gây sát thương Health theo lượt bằng action DAMAGE.'),
+('EF_POISON', 'POISON', 'DAMAGE_OVER_TIME', 3, 'Gây sát thương Health theo lượt bằng action DAMAGE.'),
+('EF_FROST', 'FROST', 'DAMAGE_OVER_TIME', 3, 'Gây sát thương Health theo lượt bằng action DAMAGE.'),
+('EF_FOG', 'FOG', 'DAMAGE_OVER_TIME', 3, 'Gây sát thương Health theo lượt bằng action DAMAGE.');
+
+INSERT INTO `effect_property_action` (`effect_id`, `property_id`, `action_id`, `value_type`, `value`, `scaling_factor`) VALUES
+('EF_BURNING', 'EP1', 'EC20', 'FLAT', 0, 1.0),
+('EF_POISON', 'EP1', 'EC20', 'FLAT', 0, 1.0),
+('EF_FROST', 'EP1', 'EC20', 'FLAT', 0, 1.0),
+('EF_FOG', 'EP1', 'EC20', 'FLAT', 0, 1.0);
