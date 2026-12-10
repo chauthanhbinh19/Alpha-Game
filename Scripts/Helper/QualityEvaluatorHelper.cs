@@ -249,8 +249,11 @@ public static class QualityEvaluatorHelper
             c.VitalityRegenerationResistanceRate *= multiplier;
             c.AccuracyRate *= multiplier;
             c.LifestealRate *= multiplier;
-            c.Mana = (float)(c.Mana * multiplier);
-            c.ManaRegenerationRate *= multiplier;
+            c.VitalEnergy = c.VitalEnergy * multiplier;
+            c.VitalEnergyRegenerationRate *= multiplier;
+            c.SpiritEnergy = c.SpiritEnergy * multiplier;
+            c.SpiritEnergyRegenerationRate *= multiplier;
+            c.ArcaneEnergy = c.ArcaneEnergy * multiplier;
             c.ShieldStrength *= multiplier;
             c.Tenacity *= multiplier;
             c.ResistanceRate *= multiplier;
@@ -290,7 +293,9 @@ public static class QualityEvaluatorHelper
             c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
             c.StunRate, c.IgnoreStunRate,
             c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-            c.Mana, c.ManaRegenerationRate,
+            c.VitalEnergy, c.VitalEnergyRegenerationRate,
+            c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+            c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
             c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
             c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
             c.NormalDamageRate, c.NormalResistanceRate,
@@ -331,8 +336,11 @@ public static class QualityEvaluatorHelper
         entity.VitalityRegenerationResistanceRate *= multiplier;
         entity.AccuracyRate *= multiplier;
         entity.LifestealRate *= multiplier;
-        entity.Mana = (float)(entity.Mana * multiplier);
-        entity.ManaRegenerationRate *= multiplier;
+        entity.VitalEnergy = entity.VitalEnergy * multiplier;
+        entity.VitalEnergyRegenerationRate *= multiplier;
+        entity.SpiritEnergy = entity.SpiritEnergy * multiplier;
+        entity.SpiritEnergyRegenerationRate *= multiplier;
+        entity.ArcaneEnergy = entity.ArcaneEnergy * multiplier;
         entity.ShieldStrength *= multiplier;
         entity.Tenacity *= multiplier;
         entity.ResistanceRate *= multiplier;
@@ -372,7 +380,9 @@ public static class QualityEvaluatorHelper
             entity.ComboRate, entity.IgnoreComboRate, entity.ComboDamageRate, entity.ComboResistanceRate,
             entity.StunRate, entity.IgnoreStunRate,
             entity.ReflectionRate, entity.IgnoreReflectionRate, entity.ReflectionDamageRate, entity.ReflectionResistanceRate,
-            entity.Mana, entity.ManaRegenerationRate,
+            entity.VitalEnergy, entity.VitalEnergyRegenerationRate,
+            entity.SpiritEnergy, entity.SpiritEnergyRegenerationRate,
+            entity.ArcaneEnergy, entity.ArcaneEnergyRegenerationRate,
             entity.DamageToDifferentFactionRate, entity.ResistanceToDifferentFactionRate,
             entity.DamageToSameFactionRate, entity.ResistanceToSameFactionRate,
             entity.NormalDamageRate, entity.NormalResistanceRate,

@@ -65,8 +65,12 @@ public class TotalBuffs
     public double IgnoreReflectionRate { get; set; }
     public double ReflectionDamageRate { get; set; }
     public double ReflectionResistanceRate { get; set; }
-    public double Mana { get; set; }
-    public double ManaRegenerationRate { get; set; }
+    public double VitalEnergy { get; set; }
+    public double VitalEnergyRegenerationRate { get; set; }
+    public double SpiritEnergy { get; set; }
+    public double SpiritEnergyRegenerationRate { get; set; }
+    public double ArcaneEnergy { get; set; }
+    public double ArcaneEnergyRegenerationRate { get; set; }
     public double DamageToDifferentFactionRate { get; set; }
     public double ResistanceToDifferentFactionRate { get; set; }
     public double DamageToSameFactionRate { get; set; }
@@ -138,8 +142,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -204,8 +212,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -257,8 +269,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -310,8 +326,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -363,8 +383,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -416,8 +440,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -469,8 +497,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -522,8 +554,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -575,8 +611,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -628,8 +668,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -681,8 +725,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -734,8 +782,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -787,8 +839,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -840,8 +896,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -893,8 +953,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -946,8 +1010,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -999,8 +1067,12 @@ public static class StatsHelper
         total.IgnoreReflectionRate += source.IgnoreReflectionRate;
         total.ReflectionDamageRate += source.ReflectionDamageRate;
         total.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        total.Mana += source.Mana;
-        total.ManaRegenerationRate += source.ManaRegenerationRate;
+        total.VitalEnergy += source.VitalEnergy;
+        total.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        total.SpiritEnergy += source.SpiritEnergy;
+        total.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        total.ArcaneEnergy += source.ArcaneEnergy;
+        total.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         total.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         total.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         total.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -1030,7 +1102,9 @@ public static class StatsHelper
             totalStats.ComboRate, totalStats.IgnoreComboRate, totalStats.ComboDamageRate, totalStats.ComboResistanceRate,
             totalStats.StunRate, totalStats.IgnoreStunRate,
             totalStats.ReflectionRate, totalStats.IgnoreReflectionRate, totalStats.ReflectionDamageRate, totalStats.ReflectionResistanceRate,
-            totalStats.Mana, totalStats.ManaRegenerationRate,
+            totalStats.VitalEnergy, totalStats.VitalEnergyRegenerationRate,
+            totalStats.SpiritEnergy, totalStats.SpiritEnergyRegenerationRate,
+            totalStats.ArcaneEnergy, totalStats.ArcaneEnergyRegenerationRate,
             totalStats.DamageToDifferentFactionRate, totalStats.ResistanceToDifferentFactionRate,
             totalStats.DamageToSameFactionRate, totalStats.ResistanceToSameFactionRate,
             totalStats.NormalDamageRate, totalStats.NormalResistanceRate,
@@ -1080,8 +1154,12 @@ public static class StatsHelper
         totalStats.IgnoreReflectionRate += total.IgnoreReflectionRate;
         totalStats.ReflectionDamageRate += total.ReflectionDamageRate;
         totalStats.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        totalStats.Mana += total.Mana;
-        totalStats.ManaRegenerationRate += total.ManaRegenerationRate;
+        totalStats.VitalEnergy += total.VitalEnergy;
+        totalStats.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        totalStats.SpiritEnergy += total.SpiritEnergy;
+        totalStats.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        totalStats.ArcaneEnergy += total.ArcaneEnergy;
+        totalStats.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         totalStats.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         totalStats.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         totalStats.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -1147,8 +1225,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -1181,7 +1263,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -1247,8 +1331,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -1281,7 +1369,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -1347,8 +1437,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -1381,7 +1475,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -1447,8 +1543,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -1481,7 +1581,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -1547,8 +1649,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -1581,7 +1687,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -1647,8 +1755,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -1681,7 +1793,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -1747,8 +1861,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -1781,7 +1899,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -1847,8 +1967,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -1881,7 +2005,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -1947,8 +2073,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -1981,7 +2111,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -2047,8 +2179,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -2081,7 +2217,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -2147,8 +2285,12 @@ public static class StatsHelper
                     c.IgnoreReflectionRate += eq.IgnoreReflectionRate;
                     c.ReflectionDamageRate += eq.ReflectionDamageRate;
                     c.ReflectionResistanceRate += eq.ReflectionResistanceRate;
-                    c.Mana += eq.Mana;
-                    c.ManaRegenerationRate += eq.ManaRegenerationRate;
+                    c.VitalEnergy += eq.VitalEnergy;
+                    c.VitalEnergyRegenerationRate += eq.VitalEnergyRegenerationRate;
+                    c.SpiritEnergy += eq.SpiritEnergy;
+                    c.SpiritEnergyRegenerationRate += eq.SpiritEnergyRegenerationRate;
+                    c.ArcaneEnergy += eq.ArcaneEnergy;
+                    c.ArcaneEnergyRegenerationRate += eq.ArcaneEnergyRegenerationRate;
                     c.DamageToDifferentFactionRate += eq.DamageToDifferentFactionRate;
                     c.ResistanceToDifferentFactionRate += eq.ResistanceToDifferentFactionRate;
                     c.DamageToSameFactionRate += eq.DamageToSameFactionRate;
@@ -2181,7 +2323,9 @@ public static class StatsHelper
                 c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
                 c.StunRate, c.IgnoreStunRate,
                 c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-                c.Mana, c.ManaRegenerationRate,
+                c.VitalEnergy, c.VitalEnergyRegenerationRate,
+                c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+                c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
                 c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
                 c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
                 c.NormalDamageRate, c.NormalResistanceRate,
@@ -2234,8 +2378,12 @@ public static class StatsHelper
         card.IgnoreReflectionRate += total.IgnoreReflectionRate;
         card.ReflectionDamageRate += total.ReflectionDamageRate;
         card.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        card.Mana += total.Mana;
-        card.ManaRegenerationRate += total.ManaRegenerationRate;
+        card.VitalEnergy += total.VitalEnergy;
+        card.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        card.SpiritEnergy += total.SpiritEnergy;
+        card.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        card.ArcaneEnergy += total.ArcaneEnergy;
+        card.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         card.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         card.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         card.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2288,8 +2436,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate += total.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate += total.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        cardHero.Mana += total.Mana;
-        cardHero.ManaRegenerationRate += total.ManaRegenerationRate;
+        cardHero.VitalEnergy += total.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy += total.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy += total.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2342,8 +2494,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate += total.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate += total.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        cardCaptain.Mana += total.Mana;
-        cardCaptain.ManaRegenerationRate += total.ManaRegenerationRate;
+        cardCaptain.VitalEnergy += total.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy += total.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy += total.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2396,8 +2552,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate += total.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate += total.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        cardColonel.Mana += total.Mana;
-        cardColonel.ManaRegenerationRate += total.ManaRegenerationRate;
+        cardColonel.VitalEnergy += total.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy += total.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy += total.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2450,8 +2610,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate += total.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate += total.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        cardGeneral.Mana += total.Mana;
-        cardGeneral.ManaRegenerationRate += total.ManaRegenerationRate;
+        cardGeneral.VitalEnergy += total.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy += total.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy += total.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2504,8 +2668,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate += total.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate += total.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        cardAdmiral.Mana += total.Mana;
-        cardAdmiral.ManaRegenerationRate += total.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy += total.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy += total.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy += total.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2558,8 +2726,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate += total.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate += total.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        cardMonster.Mana += total.Mana;
-        cardMonster.ManaRegenerationRate += total.ManaRegenerationRate;
+        cardMonster.VitalEnergy += total.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy += total.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy += total.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2612,8 +2784,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate += total.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate += total.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        cardMilitary.Mana += total.Mana;
-        cardMilitary.ManaRegenerationRate += total.ManaRegenerationRate;
+        cardMilitary.VitalEnergy += total.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy += total.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy += total.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2666,8 +2842,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate += total.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate += total.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        cardSpell.Mana += total.Mana;
-        cardSpell.ManaRegenerationRate += total.ManaRegenerationRate;
+        cardSpell.VitalEnergy += total.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy += total.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy += total.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2720,8 +2900,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate += total.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate += total.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate += total.ReflectionResistanceRate;
-        cardSoldier.Mana += total.Mana;
-        cardSoldier.ManaRegenerationRate += total.ManaRegenerationRate;
+        cardSoldier.VitalEnergy += total.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate += total.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy += total.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate += total.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy += total.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate += total.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate += total.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate += total.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate += total.DamageToSameFactionRate;
@@ -2774,8 +2958,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + powerManager.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + powerManager.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + powerManager.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + powerManager.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -2827,8 +3015,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userScienceFiction.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userScienceFiction.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -2880,8 +3072,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userResearch.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userResearch.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userResearch.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userResearch.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -2933,8 +3129,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userArchive.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userArchive.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userArchive.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userArchive.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -2986,8 +3186,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userUniverse.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userUniverse.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userUniverse.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -3039,8 +3243,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userHIIN.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userHIIN.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userHIIN.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -3092,8 +3300,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userSSWN.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userSSWN.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userSSWN.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -3145,8 +3357,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userHITN.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userHITN.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userHITN.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userHITN.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -3198,8 +3414,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userHIHN.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userHIHN.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userHIHN.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -3251,8 +3471,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userHIEN.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userHIEN.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userHIEN.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -3304,8 +3528,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userHICA.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userHICA.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userHICA.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userHICA.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -3357,8 +3585,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userHIRN.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userHIRN.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userHIRN.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate; 
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -3410,8 +3642,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userHIDC.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userHIDC.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userHIDC.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -3463,8 +3699,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userHICB.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userHICB.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userHICB.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userHICB.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -3516,8 +3756,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userHISN.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userHISN.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userHISN.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userHISN.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -3569,8 +3813,12 @@ public static class StatsHelper
         cardHero.IgnoreReflectionRate = cardHero.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         cardHero.ReflectionDamageRate = cardHero.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         cardHero.ReflectionResistanceRate = cardHero.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        cardHero.Mana = cardHero.Mana + userAnime.Mana;
-        cardHero.ManaRegenerationRate = cardHero.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        cardHero.VitalEnergy = cardHero.VitalEnergy + userAnime.VitalEnergy;
+        cardHero.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        cardHero.SpiritEnergy = cardHero.SpiritEnergy + userAnime.SpiritEnergy;
+        cardHero.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        cardHero.ArcaneEnergy = cardHero.ArcaneEnergy + userAnime.ArcaneEnergy;
+        cardHero.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         cardHero.DamageToDifferentFactionRate = cardHero.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         cardHero.ResistanceToDifferentFactionRate = cardHero.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         cardHero.DamageToSameFactionRate = cardHero.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -3599,7 +3847,9 @@ public static class StatsHelper
             card.ComboRate, card.IgnoreComboRate, card.ComboDamageRate, card.ComboResistanceRate,
             card.StunRate, card.IgnoreStunRate,
             card.ReflectionRate, card.IgnoreReflectionRate, card.ReflectionDamageRate, card.ReflectionResistanceRate,
-            card.Mana, card.ManaRegenerationRate,
+            card.VitalEnergy, card.VitalEnergyRegenerationRate,
+            card.SpiritEnergy, card.SpiritEnergyRegenerationRate,
+            card.ArcaneEnergy, card.ArcaneEnergyRegenerationRate,
             card.DamageToDifferentFactionRate, card.ResistanceToDifferentFactionRate,
             card.DamageToSameFactionRate, card.ResistanceToSameFactionRate,
             card.NormalDamageRate, card.NormalResistanceRate,
@@ -3625,7 +3875,9 @@ public static class StatsHelper
             cardHero.ComboRate, cardHero.IgnoreComboRate, cardHero.ComboDamageRate, cardHero.ComboResistanceRate,
             cardHero.StunRate, cardHero.IgnoreStunRate,
             cardHero.ReflectionRate, cardHero.IgnoreReflectionRate, cardHero.ReflectionDamageRate, cardHero.ReflectionResistanceRate,
-            cardHero.Mana, cardHero.ManaRegenerationRate,
+            cardHero.VitalEnergy, cardHero.VitalEnergyRegenerationRate,
+            cardHero.SpiritEnergy, cardHero.SpiritEnergyRegenerationRate,
+            cardHero.ArcaneEnergy, cardHero.ArcaneEnergyRegenerationRate,
             cardHero.DamageToDifferentFactionRate, cardHero.ResistanceToDifferentFactionRate,
             cardHero.DamageToSameFactionRate, cardHero.ResistanceToSameFactionRate,
             cardHero.NormalDamageRate, cardHero.NormalResistanceRate,
@@ -3675,8 +3927,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + powerManager.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + powerManager.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + powerManager.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + powerManager.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -3728,8 +3984,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userScienceFiction.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userScienceFiction.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -3781,8 +4041,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userResearch.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userResearch.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userResearch.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userResearch.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -3834,8 +4098,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userArchive.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userArchive.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userArchive.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userArchive.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -3887,8 +4155,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userUniverse.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userUniverse.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userUniverse.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -3940,8 +4212,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userHIIN.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userHIIN.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userHIIN.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -3993,8 +4269,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userSSWN.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userSSWN.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userSSWN.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -4046,8 +4326,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userHITN.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userHITN.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userHITN.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userHITN.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -4099,8 +4383,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userHIHN.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userHIHN.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userHIHN.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -4152,8 +4440,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userHIEN.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userHIEN.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userHIEN.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -4205,8 +4497,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userHICA.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userHICA.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userHICA.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userHICA.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -4258,8 +4554,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userHIRN.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userHIRN.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userHIRN.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -4311,8 +4611,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userHIDC.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userHIDC.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userHIDC.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -4364,8 +4668,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userHICB.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userHICB.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userHICB.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userHICB.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -4417,8 +4725,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userHISN.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userHISN.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userHISN.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userHISN.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -4470,8 +4782,12 @@ public static class StatsHelper
         cardCaptain.IgnoreReflectionRate = cardCaptain.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         cardCaptain.ReflectionDamageRate = cardCaptain.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         cardCaptain.ReflectionResistanceRate = cardCaptain.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        cardCaptain.Mana = cardCaptain.Mana + userAnime.Mana;
-        cardCaptain.ManaRegenerationRate = cardCaptain.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        cardCaptain.VitalEnergy = cardCaptain.VitalEnergy + userAnime.VitalEnergy;
+        cardCaptain.VitalEnergyRegenerationRate = cardCaptain.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        cardCaptain.SpiritEnergy = cardCaptain.SpiritEnergy + userAnime.SpiritEnergy;
+        cardCaptain.SpiritEnergyRegenerationRate = cardCaptain.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        cardCaptain.ArcaneEnergy = cardCaptain.ArcaneEnergy + userAnime.ArcaneEnergy;
+        cardCaptain.ArcaneEnergyRegenerationRate = cardCaptain.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         cardCaptain.DamageToDifferentFactionRate = cardCaptain.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         cardCaptain.ResistanceToDifferentFactionRate = cardCaptain.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         cardCaptain.DamageToSameFactionRate = cardCaptain.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -4500,7 +4816,9 @@ public static class StatsHelper
             cardCaptain.ComboRate, cardCaptain.IgnoreComboRate, cardCaptain.ComboDamageRate, cardCaptain.ComboResistanceRate,
             cardCaptain.StunRate, cardCaptain.IgnoreStunRate,
             cardCaptain.ReflectionRate, cardCaptain.IgnoreReflectionRate, cardCaptain.ReflectionDamageRate, cardCaptain.ReflectionResistanceRate,
-            cardCaptain.Mana, cardCaptain.ManaRegenerationRate,
+            cardCaptain.VitalEnergy, cardCaptain.VitalEnergyRegenerationRate,
+            cardCaptain.SpiritEnergy, cardCaptain.SpiritEnergyRegenerationRate,
+            cardCaptain.ArcaneEnergy, cardCaptain.ArcaneEnergyRegenerationRate,
             cardCaptain.DamageToDifferentFactionRate, cardCaptain.ResistanceToDifferentFactionRate,
             cardCaptain.DamageToSameFactionRate, cardCaptain.ResistanceToSameFactionRate,
             cardCaptain.NormalDamageRate, cardCaptain.NormalResistanceRate,
@@ -4550,8 +4868,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + powerManager.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + powerManager.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + powerManager.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + powerManager.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -4603,8 +4925,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userScienceFiction.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userScienceFiction.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -4656,8 +4982,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userResearch.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userResearch.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userResearch.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userResearch.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -4709,8 +5039,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userArchive.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userArchive.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userArchive.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userArchive.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -4762,8 +5096,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userUniverse.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userUniverse.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userUniverse.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -4815,8 +5153,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userHIIN.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userHIIN.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userHIIN.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -4868,8 +5210,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userSSWN.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userSSWN.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userSSWN.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -4921,8 +5267,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userHITN.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userHITN.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userHITN.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userHITN.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -4974,8 +5324,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userHIHN.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userHIHN.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userHIHN.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -5027,8 +5381,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userHIEN.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userHIEN.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userHIEN.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -5080,8 +5438,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userHICA.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userHICA.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userHICA.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userHICA.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -5133,8 +5495,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userHIRN.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userHIRN.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userHIRN.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -5186,8 +5552,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userHIDC.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userHIDC.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userHIDC.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -5239,8 +5609,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userHICB.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userHICB.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userHICB.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userHICB.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -5292,8 +5666,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userHISN.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userHISN.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userHISN.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userHISN.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -5345,8 +5723,12 @@ public static class StatsHelper
         cardColonel.IgnoreReflectionRate = cardColonel.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         cardColonel.ReflectionDamageRate = cardColonel.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         cardColonel.ReflectionResistanceRate = cardColonel.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        cardColonel.Mana = cardColonel.Mana + userAnime.Mana;
-        cardColonel.ManaRegenerationRate = cardColonel.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        cardColonel.VitalEnergy = cardColonel.VitalEnergy + userAnime.VitalEnergy;
+        cardColonel.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        cardColonel.SpiritEnergy = cardColonel.SpiritEnergy + userAnime.SpiritEnergy;
+        cardColonel.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        cardColonel.ArcaneEnergy = cardColonel.ArcaneEnergy + userAnime.ArcaneEnergy;
+        cardColonel.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         cardColonel.DamageToDifferentFactionRate = cardColonel.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         cardColonel.ResistanceToDifferentFactionRate = cardColonel.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         cardColonel.DamageToSameFactionRate = cardColonel.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -5375,7 +5757,9 @@ public static class StatsHelper
             cardColonel.ComboRate, cardColonel.IgnoreComboRate, cardColonel.ComboDamageRate, cardColonel.ComboResistanceRate,
             cardColonel.StunRate, cardColonel.IgnoreStunRate,
             cardColonel.ReflectionRate, cardColonel.IgnoreReflectionRate, cardColonel.ReflectionDamageRate, cardColonel.ReflectionResistanceRate,
-            cardColonel.Mana, cardColonel.ManaRegenerationRate,
+            cardColonel.VitalEnergy, cardColonel.VitalEnergyRegenerationRate,
+            cardColonel.SpiritEnergy, cardColonel.SpiritEnergyRegenerationRate,
+            cardColonel.ArcaneEnergy, cardColonel.ArcaneEnergyRegenerationRate,
             cardColonel.DamageToDifferentFactionRate, cardColonel.ResistanceToDifferentFactionRate,
             cardColonel.DamageToSameFactionRate, cardColonel.ResistanceToSameFactionRate,
             cardColonel.NormalDamageRate, cardColonel.NormalResistanceRate,
@@ -5425,8 +5809,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + powerManager.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + powerManager.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + powerManager.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + powerManager.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -5478,8 +5866,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userScienceFiction.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userScienceFiction.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -5531,8 +5923,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userResearch.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userResearch.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userResearch.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userResearch.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -5584,8 +5980,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userArchive.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userArchive.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userArchive.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userArchive.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -5637,8 +6037,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userUniverse.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userUniverse.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userUniverse.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -5690,8 +6094,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userHIIN.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userHIIN.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userHIIN.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -5743,8 +6151,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userSSWN.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userSSWN.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userSSWN.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -5796,8 +6208,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userHITN.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userHITN.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userHITN.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userHITN.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -5849,8 +6265,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userHIHN.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userHIHN.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userHIHN.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -5902,8 +6322,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userHIEN.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userHIEN.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userHIEN.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -5955,8 +6379,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userHICA.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userHICA.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userHICA.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userHICA.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -6008,8 +6436,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userHIRN.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userHIRN.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userHIRN.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -6061,8 +6493,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userHIDC.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userHIDC.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userHIDC.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -6114,8 +6550,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userHICB.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userHICB.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userHICB.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userHICB.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -6167,8 +6607,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userHISN.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userHISN.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userHISN.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userHISN.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -6220,8 +6664,12 @@ public static class StatsHelper
         cardGeneral.IgnoreReflectionRate = cardGeneral.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         cardGeneral.ReflectionDamageRate = cardGeneral.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         cardGeneral.ReflectionResistanceRate = cardGeneral.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        cardGeneral.Mana = cardGeneral.Mana + userAnime.Mana;
-        cardGeneral.ManaRegenerationRate = cardGeneral.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        cardGeneral.VitalEnergy = cardGeneral.VitalEnergy + userAnime.VitalEnergy;
+        cardGeneral.VitalEnergyRegenerationRate = cardGeneral.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        cardGeneral.SpiritEnergy = cardGeneral.SpiritEnergy + userAnime.SpiritEnergy;
+        cardGeneral.SpiritEnergyRegenerationRate = cardGeneral.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        cardGeneral.ArcaneEnergy = cardGeneral.ArcaneEnergy + userAnime.ArcaneEnergy;
+        cardGeneral.ArcaneEnergyRegenerationRate = cardGeneral.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         cardGeneral.DamageToDifferentFactionRate = cardGeneral.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         cardGeneral.ResistanceToDifferentFactionRate = cardGeneral.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         cardGeneral.DamageToSameFactionRate = cardGeneral.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -6250,7 +6698,9 @@ public static class StatsHelper
             cardGeneral.ComboRate, cardGeneral.IgnoreComboRate, cardGeneral.ComboDamageRate, cardGeneral.ComboResistanceRate,
             cardGeneral.StunRate, cardGeneral.IgnoreStunRate,
             cardGeneral.ReflectionRate, cardGeneral.IgnoreReflectionRate, cardGeneral.ReflectionDamageRate, cardGeneral.ReflectionResistanceRate,
-            cardGeneral.Mana, cardGeneral.ManaRegenerationRate,
+            cardGeneral.VitalEnergy, cardGeneral.VitalEnergyRegenerationRate,
+            cardGeneral.SpiritEnergy, cardGeneral.SpiritEnergyRegenerationRate,
+            cardGeneral.ArcaneEnergy, cardGeneral.ArcaneEnergyRegenerationRate,
             cardGeneral.DamageToDifferentFactionRate, cardGeneral.ResistanceToDifferentFactionRate,
             cardGeneral.DamageToSameFactionRate, cardGeneral.ResistanceToSameFactionRate,
             cardGeneral.NormalDamageRate, cardGeneral.NormalResistanceRate,
@@ -6300,8 +6750,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + powerManager.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + powerManager.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + powerManager.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + powerManager.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -6353,8 +6807,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userScienceFiction.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userScienceFiction.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -6406,8 +6864,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userResearch.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userResearch.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userResearch.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userResearch.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -6459,8 +6921,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userArchive.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userArchive.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userArchive.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userArchive.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -6512,8 +6978,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userUniverse.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userUniverse.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userUniverse.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -6565,8 +7035,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userHIIN.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userHIIN.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userHIIN.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -6618,8 +7092,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userSSWN.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userSSWN.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userSSWN.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -6671,8 +7149,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userHITN.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userHITN.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userHITN.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userHITN.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -6724,8 +7206,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userHIHN.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userHIHN.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userHIHN.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -6777,8 +7263,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userHIEN.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userHIEN.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userHIEN.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -6830,8 +7320,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userHICA.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userHICA.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userHICA.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userHICA.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -6883,8 +7377,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userHIRN.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userHIRN.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userHIRN.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -6936,8 +7434,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userHIDC.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userHIDC.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userHIDC.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -6989,8 +7491,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userHICB.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userHICB.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userHICB.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userHICB.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -7042,8 +7548,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userHISN.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userHISN.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userHISN.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userHISN.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -7095,8 +7605,12 @@ public static class StatsHelper
         cardAdmiral.IgnoreReflectionRate = cardAdmiral.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         cardAdmiral.ReflectionDamageRate = cardAdmiral.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         cardAdmiral.ReflectionResistanceRate = cardAdmiral.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        cardAdmiral.Mana = cardAdmiral.Mana + userAnime.Mana;
-        cardAdmiral.ManaRegenerationRate = cardAdmiral.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        cardAdmiral.VitalEnergy = cardAdmiral.VitalEnergy + userAnime.VitalEnergy;
+        cardAdmiral.VitalEnergyRegenerationRate = cardAdmiral.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        cardAdmiral.SpiritEnergy = cardAdmiral.SpiritEnergy + userAnime.SpiritEnergy;
+        cardAdmiral.SpiritEnergyRegenerationRate = cardAdmiral.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        cardAdmiral.ArcaneEnergy = cardAdmiral.ArcaneEnergy + userAnime.ArcaneEnergy;
+        cardAdmiral.ArcaneEnergyRegenerationRate = cardAdmiral.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         cardAdmiral.DamageToDifferentFactionRate = cardAdmiral.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         cardAdmiral.ResistanceToDifferentFactionRate = cardAdmiral.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         cardAdmiral.DamageToSameFactionRate = cardAdmiral.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -7125,7 +7639,9 @@ public static class StatsHelper
             cardAdmiral.ComboRate, cardAdmiral.IgnoreComboRate, cardAdmiral.ComboDamageRate, cardAdmiral.ComboResistanceRate,
             cardAdmiral.StunRate, cardAdmiral.IgnoreStunRate,
             cardAdmiral.ReflectionRate, cardAdmiral.IgnoreReflectionRate, cardAdmiral.ReflectionDamageRate, cardAdmiral.ReflectionResistanceRate,
-            cardAdmiral.Mana, cardAdmiral.ManaRegenerationRate,
+            cardAdmiral.VitalEnergy, cardAdmiral.VitalEnergyRegenerationRate,
+            cardAdmiral.SpiritEnergy, cardAdmiral.SpiritEnergyRegenerationRate,
+            cardAdmiral.ArcaneEnergy, cardAdmiral.ArcaneEnergyRegenerationRate,
             cardAdmiral.DamageToDifferentFactionRate, cardAdmiral.ResistanceToDifferentFactionRate,
             cardAdmiral.DamageToSameFactionRate, cardAdmiral.ResistanceToSameFactionRate,
             cardAdmiral.NormalDamageRate, cardAdmiral.NormalResistanceRate,
@@ -7175,8 +7691,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + powerManager.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + powerManager.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + powerManager.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + powerManager.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -7228,8 +7748,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userScienceFiction.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userScienceFiction.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -7281,8 +7805,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userResearch.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userResearch.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userResearch.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userResearch.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -7334,8 +7862,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userArchive.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userArchive.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userArchive.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userArchive.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -7387,8 +7919,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userUniverse.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userUniverse.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userUniverse.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -7440,8 +7976,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userHIIN.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userHIIN.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userHIIN.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -7493,8 +8033,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userSSWN.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userSSWN.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userSSWN.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -7546,8 +8090,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userHITN.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userHITN.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userHITN.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userHITN.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -7599,8 +8147,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userHIHN.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userHIHN.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userHIHN.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -7652,8 +8204,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userHIEN.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userHIEN.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userHIEN.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -7705,8 +8261,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userHICA.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userHICA.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userHICA.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userHICA.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -7758,8 +8318,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userHIRN.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userHIRN.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userHIRN.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -7811,8 +8375,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userHIDC.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userHIDC.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userHIDC.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -7864,8 +8432,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userHICB.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userHICB.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userHICB.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userHICB.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -7917,8 +8489,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userHISN.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userHISN.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userHISN.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userHISN.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -7970,8 +8546,12 @@ public static class StatsHelper
         cardMonster.IgnoreReflectionRate = cardMonster.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         cardMonster.ReflectionDamageRate = cardMonster.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         cardMonster.ReflectionResistanceRate = cardMonster.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        cardMonster.Mana = cardMonster.Mana + userAnime.Mana;
-        cardMonster.ManaRegenerationRate = cardMonster.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        cardMonster.VitalEnergy = cardMonster.VitalEnergy + userAnime.VitalEnergy;
+        cardMonster.VitalEnergyRegenerationRate = cardMonster.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        cardMonster.SpiritEnergy = cardMonster.SpiritEnergy + userAnime.SpiritEnergy;
+        cardMonster.SpiritEnergyRegenerationRate = cardMonster.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        cardMonster.ArcaneEnergy = cardMonster.ArcaneEnergy + userAnime.ArcaneEnergy;
+        cardMonster.ArcaneEnergyRegenerationRate = cardMonster.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         cardMonster.DamageToDifferentFactionRate = cardMonster.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         cardMonster.ResistanceToDifferentFactionRate = cardMonster.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         cardMonster.DamageToSameFactionRate = cardMonster.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -8000,7 +8580,9 @@ public static class StatsHelper
             cardMonster.ComboRate, cardMonster.IgnoreComboRate, cardMonster.ComboDamageRate, cardMonster.ComboResistanceRate,
             cardMonster.StunRate, cardMonster.IgnoreStunRate,
             cardMonster.ReflectionRate, cardMonster.IgnoreReflectionRate, cardMonster.ReflectionDamageRate, cardMonster.ReflectionResistanceRate,
-            cardMonster.Mana, cardMonster.ManaRegenerationRate,
+            cardMonster.VitalEnergy, cardMonster.VitalEnergyRegenerationRate,
+            cardMonster.SpiritEnergy, cardMonster.SpiritEnergyRegenerationRate,
+            cardMonster.ArcaneEnergy, cardMonster.ArcaneEnergyRegenerationRate,
             cardMonster.DamageToDifferentFactionRate, cardMonster.ResistanceToDifferentFactionRate,
             cardMonster.DamageToSameFactionRate, cardMonster.ResistanceToSameFactionRate,
             cardMonster.NormalDamageRate, cardMonster.NormalResistanceRate,
@@ -8050,8 +8632,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + powerManager.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + powerManager.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + powerManager.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + powerManager.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -8103,8 +8689,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userScienceFiction.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userScienceFiction.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -8156,8 +8746,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userResearch.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userResearch.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userResearch.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userResearch.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -8209,8 +8803,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userArchive.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userArchive.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userArchive.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userArchive.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -8262,8 +8860,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userUniverse.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userUniverse.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userUniverse.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -8315,8 +8917,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userHIIN.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userHIIN.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userHIIN.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -8368,8 +8974,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userSSWN.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userSSWN.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userSSWN.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -8421,8 +9031,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userHITN.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userHITN.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userHITN.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userHITN.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -8474,8 +9088,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userHIHN.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userHIHN.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userHIHN.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -8527,8 +9145,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userHIEN.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userHIEN.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userHIEN.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -8580,8 +9202,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userHICA.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userHICA.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userHICA.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userHICA.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -8633,8 +9259,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userHIRN.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userHIRN.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userHIRN.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -8686,8 +9316,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userHIDC.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userHIDC.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userHIDC.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -8739,8 +9373,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userHICB.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userHICB.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userHICB.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userHICB.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -8792,8 +9430,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userHISN.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userHISN.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userHISN.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userHISN.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -8845,8 +9487,12 @@ public static class StatsHelper
         cardMilitary.IgnoreReflectionRate = cardMilitary.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         cardMilitary.ReflectionDamageRate = cardMilitary.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         cardMilitary.ReflectionResistanceRate = cardMilitary.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        cardMilitary.Mana = cardMilitary.Mana + userAnime.Mana;
-        cardMilitary.ManaRegenerationRate = cardMilitary.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        cardMilitary.VitalEnergy = cardMilitary.VitalEnergy + userAnime.VitalEnergy;
+        cardMilitary.VitalEnergyRegenerationRate = cardMilitary.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        cardMilitary.SpiritEnergy = cardMilitary.SpiritEnergy + userAnime.SpiritEnergy;
+        cardMilitary.SpiritEnergyRegenerationRate = cardMilitary.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        cardMilitary.ArcaneEnergy = cardMilitary.ArcaneEnergy + userAnime.ArcaneEnergy;
+        cardMilitary.ArcaneEnergyRegenerationRate = cardMilitary.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         cardMilitary.DamageToDifferentFactionRate = cardMilitary.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         cardMilitary.ResistanceToDifferentFactionRate = cardMilitary.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         cardMilitary.DamageToSameFactionRate = cardMilitary.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -8875,7 +9521,9 @@ public static class StatsHelper
             cardMilitary.ComboRate, cardMilitary.IgnoreComboRate, cardMilitary.ComboDamageRate, cardMilitary.ComboResistanceRate,
             cardMilitary.StunRate, cardMilitary.IgnoreStunRate,
             cardMilitary.ReflectionRate, cardMilitary.IgnoreReflectionRate, cardMilitary.ReflectionDamageRate, cardMilitary.ReflectionResistanceRate,
-            cardMilitary.Mana, cardMilitary.ManaRegenerationRate,
+            cardMilitary.VitalEnergy, cardMilitary.VitalEnergyRegenerationRate,
+            cardMilitary.SpiritEnergy, cardMilitary.SpiritEnergyRegenerationRate,
+            cardMilitary.ArcaneEnergy, cardMilitary.ArcaneEnergyRegenerationRate,
             cardMilitary.DamageToDifferentFactionRate, cardMilitary.ResistanceToDifferentFactionRate,
             cardMilitary.DamageToSameFactionRate, cardMilitary.ResistanceToSameFactionRate,
             cardMilitary.NormalDamageRate, cardMilitary.NormalResistanceRate,
@@ -8925,8 +9573,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + powerManager.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + powerManager.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + powerManager.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + powerManager.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -8978,8 +9630,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userScienceFiction.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userScienceFiction.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -9031,8 +9687,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userResearch.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userResearch.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userResearch.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userResearch.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -9084,8 +9744,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userArchive.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userArchive.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userArchive.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userArchive.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -9137,8 +9801,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userUniverse.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userUniverse.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userUniverse.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -9190,8 +9858,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userHIIN.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userHIIN.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userHIIN.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -9243,8 +9915,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userSSWN.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userSSWN.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userSSWN.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -9296,8 +9972,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userHITN.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userHITN.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userHITN.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userHITN.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -9349,8 +10029,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userHIHN.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userHIHN.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userHIHN.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -9402,8 +10086,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userHIEN.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userHIEN.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userHIEN.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -9455,8 +10143,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userHICA.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userHICA.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userHICA.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userHICA.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -9508,8 +10200,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userHIRN.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userHIRN.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userHIRN.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -9561,8 +10257,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userHIDC.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userHIDC.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userHIDC.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -9614,8 +10314,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userHICB.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userHICB.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userHICB.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userHICB.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -9667,8 +10371,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userHISN.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userHISN.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userHISN.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userHISN.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -9720,8 +10428,12 @@ public static class StatsHelper
         cardSpell.IgnoreReflectionRate = cardSpell.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         cardSpell.ReflectionDamageRate = cardSpell.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         cardSpell.ReflectionResistanceRate = cardSpell.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        cardSpell.Mana = cardSpell.Mana + userAnime.Mana;
-        cardSpell.ManaRegenerationRate = cardSpell.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        cardSpell.VitalEnergy = cardSpell.VitalEnergy + userAnime.VitalEnergy;
+        cardSpell.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        cardSpell.SpiritEnergy = cardSpell.SpiritEnergy + userAnime.SpiritEnergy;
+        cardSpell.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        cardSpell.ArcaneEnergy = cardSpell.ArcaneEnergy + userAnime.ArcaneEnergy;
+        cardSpell.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         cardSpell.DamageToDifferentFactionRate = cardSpell.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         cardSpell.ResistanceToDifferentFactionRate = cardSpell.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         cardSpell.DamageToSameFactionRate = cardSpell.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -9750,7 +10462,9 @@ public static class StatsHelper
             cardSpell.ComboRate, cardSpell.IgnoreComboRate, cardSpell.ComboDamageRate, cardSpell.ComboResistanceRate,
             cardSpell.StunRate, cardSpell.IgnoreStunRate,
             cardSpell.ReflectionRate, cardSpell.IgnoreReflectionRate, cardSpell.ReflectionDamageRate, cardSpell.ReflectionResistanceRate,
-            cardSpell.Mana, cardSpell.ManaRegenerationRate,
+            cardSpell.VitalEnergy, cardSpell.VitalEnergyRegenerationRate,
+            cardSpell.SpiritEnergy, cardSpell.SpiritEnergyRegenerationRate,
+            cardSpell.ArcaneEnergy, cardSpell.ArcaneEnergyRegenerationRate,
             cardSpell.DamageToDifferentFactionRate, cardSpell.ResistanceToDifferentFactionRate,
             cardSpell.DamageToSameFactionRate, cardSpell.ResistanceToSameFactionRate,
             cardSpell.NormalDamageRate, cardSpell.NormalResistanceRate,
@@ -9800,8 +10514,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        book.Mana = book.Mana + powerManager.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + powerManager.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + powerManager.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + powerManager.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -9853,8 +10571,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        book.Mana = book.Mana + userScienceFiction.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userScienceFiction.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -9906,8 +10628,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        book.Mana = book.Mana + userResearch.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userResearch.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userResearch.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userResearch.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -9959,8 +10685,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        book.Mana = book.Mana + userArchive.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userArchive.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userArchive.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userArchive.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -10012,8 +10742,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        book.Mana = book.Mana + userUniverse.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userUniverse.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userUniverse.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -10065,8 +10799,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        book.Mana = book.Mana + userHIIN.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userHIIN.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userHIIN.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -10118,8 +10856,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        book.Mana = book.Mana + userSSWN.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userSSWN.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userSSWN.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -10171,8 +10913,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        book.Mana = book.Mana + userHITN.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userHITN.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userHITN.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userHITN.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -10224,8 +10970,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        book.Mana = book.Mana + userHIHN.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userHIHN.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userHIHN.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -10277,8 +11027,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        book.Mana = book.Mana + userHIEN.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userHIEN.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userHIEN.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -10330,8 +11084,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        book.Mana = book.Mana + userHICA.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userHICA.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userHICA.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userHICA.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -10383,8 +11141,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        book.Mana = book.Mana + userHIRN.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userHIRN.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userHIRN.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -10436,8 +11198,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        book.Mana = book.Mana + userHIDC.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userHIDC.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userHIDC.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -10489,8 +11255,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        book.Mana = book.Mana + userHICB.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userHICB.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userHICB.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userHICB.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -10542,8 +11312,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        book.Mana = book.Mana + userHISN.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userHISN.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userHISN.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userHISN.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -10595,8 +11369,12 @@ public static class StatsHelper
         book.IgnoreReflectionRate = book.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         book.ReflectionDamageRate = book.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         book.ReflectionResistanceRate = book.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        book.Mana = book.Mana + userAnime.Mana;
-        book.ManaRegenerationRate = book.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        book.VitalEnergy = book.VitalEnergy + userAnime.VitalEnergy;
+        book.VitalEnergyRegenerationRate = book.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        book.SpiritEnergy = book.SpiritEnergy + userAnime.SpiritEnergy;
+        book.SpiritEnergyRegenerationRate = book.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        book.ArcaneEnergy = book.ArcaneEnergy + userAnime.ArcaneEnergy;
+        book.ArcaneEnergyRegenerationRate = book.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         book.DamageToDifferentFactionRate = book.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         book.ResistanceToDifferentFactionRate = book.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         book.DamageToSameFactionRate = book.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -10625,7 +11403,9 @@ public static class StatsHelper
             book.ComboRate, book.IgnoreComboRate, book.ComboDamageRate, book.ComboResistanceRate,
             book.StunRate, book.IgnoreStunRate,
             book.ReflectionRate, book.IgnoreReflectionRate, book.ReflectionDamageRate, book.ReflectionResistanceRate,
-            book.Mana, book.ManaRegenerationRate,
+            book.VitalEnergy, book.VitalEnergyRegenerationRate,
+            book.SpiritEnergy, book.SpiritEnergyRegenerationRate,
+            book.ArcaneEnergy, book.ArcaneEnergyRegenerationRate,
             book.DamageToDifferentFactionRate, book.ResistanceToDifferentFactionRate,
             book.DamageToSameFactionRate, book.ResistanceToSameFactionRate,
             book.NormalDamageRate, book.NormalResistanceRate,
@@ -10675,8 +11455,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + powerManager.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + powerManager.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + powerManager.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + powerManager.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -10728,8 +11512,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userScienceFiction.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userScienceFiction.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -10781,8 +11569,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userResearch.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userResearch.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userResearch.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userResearch.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -10834,8 +11626,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userArchive.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userArchive.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userArchive.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userArchive.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -10887,8 +11683,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userUniverse.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userUniverse.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userUniverse.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -10940,8 +11740,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userHIIN.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userHIIN.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userHIIN.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -10993,8 +11797,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userSSWN.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userSSWN.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userSSWN.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -11046,8 +11854,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userHITN.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userHITN.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userHITN.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userHITN.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -11099,8 +11911,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userHIHN.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userHIHN.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userHIHN.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -11152,8 +11968,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userHIEN.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userHIEN.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userHIEN.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -11205,8 +12025,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userHICA.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userHICA.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userHICA.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userHICA.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -11258,8 +12082,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userHIRN.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userHIRN.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userHIRN.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -11311,8 +12139,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userHIDC.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userHIDC.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userHIDC.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -11364,8 +12196,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userHICB.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userHICB.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userHICB.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userHICB.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -11417,8 +12253,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userHISN.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userHISN.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userHISN.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userHISN.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -11470,8 +12310,12 @@ public static class StatsHelper
         pet.IgnoreReflectionRate = pet.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         pet.ReflectionDamageRate = pet.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         pet.ReflectionResistanceRate = pet.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        pet.Mana = pet.Mana + userAnime.Mana;
-        pet.ManaRegenerationRate = pet.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        pet.VitalEnergy = pet.VitalEnergy + userAnime.VitalEnergy;
+        pet.VitalEnergyRegenerationRate = pet.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        pet.SpiritEnergy = pet.SpiritEnergy + userAnime.SpiritEnergy;
+        pet.SpiritEnergyRegenerationRate = pet.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        pet.ArcaneEnergy = pet.ArcaneEnergy + userAnime.ArcaneEnergy;
+        pet.ArcaneEnergyRegenerationRate = pet.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         pet.DamageToDifferentFactionRate = pet.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         pet.ResistanceToDifferentFactionRate = pet.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         pet.DamageToSameFactionRate = pet.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -11500,7 +12344,9 @@ public static class StatsHelper
             pet.ComboRate, pet.IgnoreComboRate, pet.ComboDamageRate, pet.ComboResistanceRate,
             pet.StunRate, pet.IgnoreStunRate,
             pet.ReflectionRate, pet.IgnoreReflectionRate, pet.ReflectionDamageRate, pet.ReflectionResistanceRate,
-            pet.Mana, pet.ManaRegenerationRate,
+            pet.VitalEnergy, pet.VitalEnergyRegenerationRate,
+            pet.SpiritEnergy, pet.SpiritEnergyRegenerationRate,
+            pet.ArcaneEnergy, pet.ArcaneEnergyRegenerationRate,
             pet.DamageToDifferentFactionRate, pet.ResistanceToDifferentFactionRate,
             pet.DamageToSameFactionRate, pet.ResistanceToSameFactionRate,
             pet.NormalDamageRate, pet.NormalResistanceRate,
@@ -11550,8 +12396,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + powerManager.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + powerManager.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + powerManager.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + powerManager.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + powerManager.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + powerManager.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + powerManager.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + powerManager.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + powerManager.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + powerManager.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + powerManager.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + powerManager.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + powerManager.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + powerManager.DamageToSameFactionRate;
@@ -11603,8 +12453,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userScienceFiction.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userScienceFiction.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userScienceFiction.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userScienceFiction.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userScienceFiction.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userScienceFiction.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userScienceFiction.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userScienceFiction.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userScienceFiction.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userScienceFiction.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userScienceFiction.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userScienceFiction.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userScienceFiction.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userScienceFiction.DamageToSameFactionRate;
@@ -11656,8 +12510,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userResearch.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userResearch.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userResearch.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userResearch.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userResearch.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userResearch.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userResearch.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userResearch.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userResearch.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userResearch.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userResearch.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userResearch.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userResearch.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userResearch.DamageToSameFactionRate;
@@ -11709,8 +12567,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userArchive.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userArchive.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userArchive.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userArchive.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userArchive.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userArchive.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userArchive.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userArchive.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userArchive.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userArchive.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userArchive.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userArchive.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userArchive.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userArchive.DamageToSameFactionRate;
@@ -11762,8 +12624,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userUniverse.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userUniverse.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userUniverse.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userUniverse.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userUniverse.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userUniverse.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userUniverse.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userUniverse.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userUniverse.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userUniverse.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userUniverse.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userUniverse.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userUniverse.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userUniverse.DamageToSameFactionRate;
@@ -11815,8 +12681,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userHIIN.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userHIIN.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userHIIN.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userHIIN.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userHIIN.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userHIIN.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userHIIN.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userHIIN.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userHIIN.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userHIIN.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userHIIN.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userHIIN.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userHIIN.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userHIIN.DamageToSameFactionRate;
@@ -11868,8 +12738,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userSSWN.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userSSWN.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userSSWN.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userSSWN.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userSSWN.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userSSWN.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userSSWN.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userSSWN.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userSSWN.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userSSWN.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userSSWN.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userSSWN.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userSSWN.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userSSWN.DamageToSameFactionRate;
@@ -11921,8 +12795,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userHITN.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userHITN.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userHITN.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userHITN.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userHITN.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userHITN.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userHITN.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userHITN.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userHITN.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userHITN.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userHITN.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userHITN.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userHITN.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userHITN.DamageToSameFactionRate;
@@ -11974,8 +12852,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userHIHN.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userHIHN.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userHIHN.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userHIHN.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userHIHN.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userHIHN.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userHIHN.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userHIHN.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userHIHN.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userHIHN.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userHIHN.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userHIHN.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userHIHN.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userHIHN.DamageToSameFactionRate;
@@ -12027,8 +12909,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userHIEN.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userHIEN.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userHIEN.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userHIEN.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userHIEN.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userHIEN.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userHIEN.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userHIEN.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userHIEN.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userHIEN.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userHIEN.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userHIEN.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userHIEN.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userHIEN.DamageToSameFactionRate;
@@ -12080,8 +12966,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userHICA.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userHICA.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userHICA.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userHICA.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userHICA.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userHICA.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userHICA.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userHICA.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userHICA.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userHICA.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userHICA.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userHICA.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userHICA.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userHICA.DamageToSameFactionRate;
@@ -12133,8 +13023,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userHIRN.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userHIRN.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userHIRN.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userHIRN.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userHIRN.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userHIRN.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userHIRN.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userHIRN.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userHIRN.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userHIRN.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userHIRN.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userHIRN.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userHIRN.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userHIRN.DamageToSameFactionRate;
@@ -12186,8 +13080,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userHIDC.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userHIDC.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userHIDC.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userHIDC.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userHIDC.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userHIDC.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userHIDC.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userHIDC.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userHIDC.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userHIDC.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userHIDC.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userHIDC.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userHIDC.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userHIDC.DamageToSameFactionRate;
@@ -12239,8 +13137,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userHICB.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userHICB.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userHICB.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userHICB.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userHICB.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userHICB.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userHICB.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userHICB.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userHICB.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userHICB.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userHICB.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userHICB.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userHICB.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userHICB.DamageToSameFactionRate;
@@ -12292,8 +13194,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userHISN.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userHISN.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userHISN.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userHISN.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userHISN.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userHISN.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userHISN.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userHISN.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userHISN.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userHISN.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userHISN.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userHISN.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userHISN.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userHISN.DamageToSameFactionRate;
@@ -12345,8 +13251,12 @@ public static class StatsHelper
         cardSoldier.IgnoreReflectionRate = cardSoldier.IgnoreReflectionRate + userAnime.IgnoreReflectionRate;
         cardSoldier.ReflectionDamageRate = cardSoldier.ReflectionDamageRate + userAnime.ReflectionDamageRate;
         cardSoldier.ReflectionResistanceRate = cardSoldier.ReflectionResistanceRate + userAnime.ReflectionResistanceRate;
-        cardSoldier.Mana = cardSoldier.Mana + userAnime.Mana;
-        cardSoldier.ManaRegenerationRate = cardSoldier.ManaRegenerationRate + userAnime.ManaRegenerationRate;
+        cardSoldier.VitalEnergy = cardSoldier.VitalEnergy + userAnime.VitalEnergy;
+        cardSoldier.VitalEnergyRegenerationRate = cardSoldier.VitalEnergyRegenerationRate + userAnime.VitalEnergyRegenerationRate;
+        cardSoldier.SpiritEnergy = cardSoldier.SpiritEnergy + userAnime.SpiritEnergy;
+        cardSoldier.SpiritEnergyRegenerationRate = cardSoldier.SpiritEnergyRegenerationRate + userAnime.SpiritEnergyRegenerationRate;
+        cardSoldier.ArcaneEnergy = cardSoldier.ArcaneEnergy + userAnime.ArcaneEnergy;
+        cardSoldier.ArcaneEnergyRegenerationRate = cardSoldier.ArcaneEnergyRegenerationRate + userAnime.ArcaneEnergyRegenerationRate;
         cardSoldier.DamageToDifferentFactionRate = cardSoldier.DamageToDifferentFactionRate + userAnime.DamageToDifferentFactionRate;
         cardSoldier.ResistanceToDifferentFactionRate = cardSoldier.ResistanceToDifferentFactionRate + userAnime.ResistanceToDifferentFactionRate;
         cardSoldier.DamageToSameFactionRate = cardSoldier.DamageToSameFactionRate + userAnime.DamageToSameFactionRate;
@@ -12375,7 +13285,9 @@ public static class StatsHelper
             cardSoldier.ComboRate, cardSoldier.IgnoreComboRate, cardSoldier.ComboDamageRate, cardSoldier.ComboResistanceRate,
             cardSoldier.StunRate, cardSoldier.IgnoreStunRate,
             cardSoldier.ReflectionRate, cardSoldier.IgnoreReflectionRate, cardSoldier.ReflectionDamageRate, cardSoldier.ReflectionResistanceRate,
-            cardSoldier.Mana, cardSoldier.ManaRegenerationRate,
+            cardSoldier.VitalEnergy, cardSoldier.VitalEnergyRegenerationRate,
+            cardSoldier.SpiritEnergy, cardSoldier.SpiritEnergyRegenerationRate,
+            cardSoldier.ArcaneEnergy, cardSoldier.ArcaneEnergyRegenerationRate,
             cardSoldier.DamageToDifferentFactionRate, cardSoldier.ResistanceToDifferentFactionRate,
             cardSoldier.DamageToSameFactionRate, cardSoldier.ResistanceToSameFactionRate,
             cardSoldier.NormalDamageRate, cardSoldier.NormalResistanceRate,

@@ -61,8 +61,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userRank.LifestealRate += 0.1 * statMultiplier;
-                userRank.Mana += 15000000 * statMultiplier;
-                userRank.ManaRegenerationRate += 0.1 * statMultiplier;
+                userRank.VitalEnergy += 15000000 * statMultiplier;
+                userRank.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userRank.SpiritEnergy += 15000000 * statMultiplier;
+                userRank.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userRank.ArcaneEnergy += 15000000 * statMultiplier;
+                userRank.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userRank.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -144,8 +148,12 @@ public static class EnhanceHelper
                 userRank.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userRank.AccuracyRate += 0.1 * statMultiplier;
                 userRank.LifestealRate += 0.1 * statMultiplier;
-                userRank.Mana += 15000000 * statMultiplier;
-                userRank.ManaRegenerationRate += 0.1 * statMultiplier;
+                userRank.VitalEnergy += 15000000 * statMultiplier;
+                userRank.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userRank.SpiritEnergy += 15000000 * statMultiplier;
+                userRank.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userRank.ArcaneEnergy += 15000000 * statMultiplier;
+                userRank.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userRank.ShieldStrength += 15000000 * statMultiplier;
                 userRank.Tenacity += 0.5 * statMultiplier;
                 userRank.ResistanceRate += 0.1 * statMultiplier;
@@ -222,8 +230,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userMaster.LifestealRate += 0.1 * statMultiplier;
-                userMaster.Mana += 15000000 * statMultiplier;
-                userMaster.ManaRegenerationRate += 0.1 * statMultiplier;
+                userMaster.VitalEnergy += 15000000 * statMultiplier;
+                userMaster.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userMaster.SpiritEnergy += 15000000 * statMultiplier;
+                userMaster.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userMaster.ArcaneEnergy += 15000000 * statMultiplier;
+                userMaster.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userMaster.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -305,8 +317,12 @@ public static class EnhanceHelper
                 userMaster.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userMaster.AccuracyRate += 0.1 * statMultiplier;
                 userMaster.LifestealRate += 0.1 * statMultiplier;
-                userMaster.Mana += 15000000 * statMultiplier;
-                userMaster.ManaRegenerationRate += 0.1 * statMultiplier;
+                userMaster.VitalEnergy += 15000000 * statMultiplier;
+                userMaster.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userMaster.SpiritEnergy += 15000000 * statMultiplier;
+                userMaster.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userMaster.ArcaneEnergy += 15000000 * statMultiplier;
+                userMaster.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userMaster.ShieldStrength += 15000000 * statMultiplier;
                 userMaster.Tenacity += 0.5 * statMultiplier;
                 userMaster.ResistanceRate += 0.1 * statMultiplier;
@@ -383,8 +399,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userAnime.LifestealRate += 0.1 * statMultiplier;
-                userAnime.Mana += 15000000 * statMultiplier;
-                userAnime.ManaRegenerationRate += 0.1 * statMultiplier;
+                userAnime.VitalEnergy += 15000000 * statMultiplier;
+                userAnime.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userAnime.SpiritEnergy += 15000000 * statMultiplier;
+                userAnime.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userAnime.ArcaneEnergy += 15000000 * statMultiplier;
+                userAnime.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userAnime.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -466,8 +486,12 @@ public static class EnhanceHelper
                 userAnime.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userAnime.AccuracyRate += 0.1 * statMultiplier;
                 userAnime.LifestealRate += 0.1 * statMultiplier;
-                userAnime.Mana += 15000000 * statMultiplier;
-                userAnime.ManaRegenerationRate += 0.1 * statMultiplier;
+                userAnime.VitalEnergy += 15000000 * statMultiplier;
+                userAnime.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userAnime.SpiritEnergy += 15000000 * statMultiplier;
+                userAnime.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userAnime.ArcaneEnergy += 15000000 * statMultiplier;
+                userAnime.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userAnime.ShieldStrength += 15000000 * statMultiplier;
                 userAnime.Tenacity += 0.5 * statMultiplier;
                 userAnime.ResistanceRate += 0.1 * statMultiplier;
@@ -544,8 +568,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 rank.LifestealRate += 0.1 * statMultiplier;
-                rank.Mana += 15000000 * statMultiplier;
-                rank.ManaRegenerationRate += 0.1 * statMultiplier;
+                rank.VitalEnergy += 15000000 * statMultiplier;
+                rank.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                rank.SpiritEnergy += 15000000 * statMultiplier;
+                rank.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                rank.ArcaneEnergy += 15000000 * statMultiplier;
+                rank.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 rank.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -627,8 +655,12 @@ public static class EnhanceHelper
                 rank.VitalityRegenerationRate += 0.1 * statMultiplier;
                 rank.AccuracyRate += 0.1 * statMultiplier;
                 rank.LifestealRate += 0.1 * statMultiplier;
-                rank.Mana += 15000000 * statMultiplier;
-                rank.ManaRegenerationRate += 0.1 * statMultiplier;
+                rank.VitalEnergy += 15000000 * statMultiplier;
+                rank.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                rank.SpiritEnergy += 15000000 * statMultiplier;
+                rank.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                rank.ArcaneEnergy += 15000000 * statMultiplier;
+                rank.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 rank.ShieldStrength += 15000000 * statMultiplier;
                 rank.Tenacity += 0.5 * statMultiplier;
                 rank.ResistanceRate += 0.1 * statMultiplier;
@@ -705,8 +737,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userScienceFiction.LifestealRate += 0.1 * statMultiplier;
-                userScienceFiction.Mana += 15000000 * statMultiplier;
-                userScienceFiction.ManaRegenerationRate += 0.1 * statMultiplier;
+                userScienceFiction.VitalEnergy += 15000000 * statMultiplier;
+                userScienceFiction.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userScienceFiction.SpiritEnergy += 15000000 * statMultiplier;
+                userScienceFiction.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userScienceFiction.ArcaneEnergy += 15000000 * statMultiplier;
+                userScienceFiction.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userScienceFiction.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -788,8 +824,12 @@ public static class EnhanceHelper
                 userScienceFiction.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userScienceFiction.AccuracyRate += 0.1 * statMultiplier;
                 userScienceFiction.LifestealRate += 0.1 * statMultiplier;
-                userScienceFiction.Mana += 15000000 * statMultiplier;
-                userScienceFiction.ManaRegenerationRate += 0.1 * statMultiplier;
+                userScienceFiction.VitalEnergy += 15000000 * statMultiplier;
+                userScienceFiction.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userScienceFiction.SpiritEnergy += 15000000 * statMultiplier;
+                userScienceFiction.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userScienceFiction.ArcaneEnergy += 15000000 * statMultiplier;
+                userScienceFiction.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userScienceFiction.ShieldStrength += 15000000 * statMultiplier;
                 userScienceFiction.Tenacity += 0.5 * statMultiplier;
                 userScienceFiction.ResistanceRate += 0.1 * statMultiplier;
@@ -866,8 +906,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userArchive.LifestealRate += 0.1 * statMultiplier;
-                userArchive.Mana += 15000000 * statMultiplier;
-                userArchive.ManaRegenerationRate += 0.1 * statMultiplier;
+                userArchive.VitalEnergy += 15000000 * statMultiplier;
+                userArchive.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userArchive.SpiritEnergy += 15000000 * statMultiplier;
+                userArchive.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userArchive.ArcaneEnergy += 15000000 * statMultiplier;
+                userArchive.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userArchive.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -949,8 +993,12 @@ public static class EnhanceHelper
                 userArchive.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userArchive.AccuracyRate += 0.1 * statMultiplier;
                 userArchive.LifestealRate += 0.1 * statMultiplier;
-                userArchive.Mana += 15000000 * statMultiplier;
-                userArchive.ManaRegenerationRate += 0.1 * statMultiplier;
+                userArchive.VitalEnergy += 15000000 * statMultiplier;
+                userArchive.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userArchive.SpiritEnergy += 15000000 * statMultiplier;
+                userArchive.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userArchive.ArcaneEnergy += 15000000 * statMultiplier;
+                userArchive.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userArchive.ShieldStrength += 15000000 * statMultiplier;
                 userArchive.Tenacity += 0.5 * statMultiplier;
                 userArchive.ResistanceRate += 0.1 * statMultiplier;
@@ -1027,8 +1075,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userResearch.LifestealRate += 0.1 * statMultiplier;
-                userResearch.Mana += 15000000 * statMultiplier;
-                userResearch.ManaRegenerationRate += 0.1 * statMultiplier;
+                userResearch.VitalEnergy += 15000000 * statMultiplier;
+                userResearch.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userResearch.SpiritEnergy += 15000000 * statMultiplier;
+                userResearch.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userResearch.ArcaneEnergy += 15000000 * statMultiplier;
+                userResearch.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userResearch.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -1110,8 +1162,12 @@ public static class EnhanceHelper
                 userResearch.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userResearch.AccuracyRate += 0.1 * statMultiplier;
                 userResearch.LifestealRate += 0.1 * statMultiplier;
-                userResearch.Mana += 15000000 * statMultiplier;
-                userResearch.ManaRegenerationRate += 0.1 * statMultiplier;
+                userResearch.VitalEnergy += 15000000 * statMultiplier;
+                userResearch.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userResearch.SpiritEnergy += 15000000 * statMultiplier;
+                userResearch.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userResearch.ArcaneEnergy += 15000000 * statMultiplier;
+                userResearch.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userResearch.ShieldStrength += 15000000 * statMultiplier;
                 userResearch.Tenacity += 0.5 * statMultiplier;
                 userResearch.ResistanceRate += 0.1 * statMultiplier;
@@ -1188,8 +1244,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userUniverse.LifestealRate += 0.1 * statMultiplier;
-                userUniverse.Mana += 15000000 * statMultiplier;
-                userUniverse.ManaRegenerationRate += 0.1 * statMultiplier;
+                userUniverse.VitalEnergy += 15000000 * statMultiplier;
+                userUniverse.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userUniverse.SpiritEnergy += 15000000 * statMultiplier;
+                userUniverse.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userUniverse.ArcaneEnergy += 15000000 * statMultiplier;
+                userUniverse.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userUniverse.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -1271,8 +1331,12 @@ public static class EnhanceHelper
                 userUniverse.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userUniverse.AccuracyRate += 0.1 * statMultiplier;
                 userUniverse.LifestealRate += 0.1 * statMultiplier;
-                userUniverse.Mana += 15000000 * statMultiplier;
-                userUniverse.ManaRegenerationRate += 0.1 * statMultiplier;
+                userUniverse.VitalEnergy += 15000000 * statMultiplier;
+                userUniverse.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userUniverse.SpiritEnergy += 15000000 * statMultiplier;
+                userUniverse.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userUniverse.ArcaneEnergy += 15000000 * statMultiplier;
+                userUniverse.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userUniverse.ShieldStrength += 15000000 * statMultiplier;
                 userUniverse.Tenacity += 0.5 * statMultiplier;
                 userUniverse.ResistanceRate += 0.1 * statMultiplier;
@@ -1349,8 +1413,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userHICA.LifestealRate += 0.1 * statMultiplier;
-                userHICA.Mana += 15000000 * statMultiplier;
-                userHICA.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHICA.VitalEnergy += 15000000 * statMultiplier;
+                userHICA.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHICA.SpiritEnergy += 15000000 * statMultiplier;
+                userHICA.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHICA.ArcaneEnergy += 15000000 * statMultiplier;
+                userHICA.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHICA.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -1432,8 +1500,12 @@ public static class EnhanceHelper
                 userHICA.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userHICA.AccuracyRate += 0.1 * statMultiplier;
                 userHICA.LifestealRate += 0.1 * statMultiplier;
-                userHICA.Mana += 15000000 * statMultiplier;
-                userHICA.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHICA.VitalEnergy += 15000000 * statMultiplier;
+                userHICA.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHICA.SpiritEnergy += 15000000 * statMultiplier;
+                userHICA.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHICA.ArcaneEnergy += 15000000 * statMultiplier;
+                userHICA.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHICA.ShieldStrength += 15000000 * statMultiplier;
                 userHICA.Tenacity += 0.5 * statMultiplier;
                 userHICA.ResistanceRate += 0.1 * statMultiplier;
@@ -1510,8 +1582,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userHICB.LifestealRate += 0.1 * statMultiplier;
-                userHICB.Mana += 15000000 * statMultiplier;
-                userHICB.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHICB.VitalEnergy += 15000000 * statMultiplier;
+                userHICB.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHICB.SpiritEnergy += 15000000 * statMultiplier;
+                userHICB.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHICB.ArcaneEnergy += 15000000 * statMultiplier;
+                userHICB.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHICB.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -1593,8 +1669,12 @@ public static class EnhanceHelper
                 userHICB.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userHICB.AccuracyRate += 0.1 * statMultiplier;
                 userHICB.LifestealRate += 0.1 * statMultiplier;
-                userHICB.Mana += 15000000 * statMultiplier;
-                userHICB.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHICB.VitalEnergy += 15000000 * statMultiplier;
+                userHICB.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHICB.SpiritEnergy += 15000000 * statMultiplier;
+                userHICB.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHICB.ArcaneEnergy += 15000000 * statMultiplier;
+                userHICB.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHICB.ShieldStrength += 15000000 * statMultiplier;
                 userHICB.Tenacity += 0.5 * statMultiplier;
                 userHICB.ResistanceRate += 0.1 * statMultiplier;
@@ -1671,8 +1751,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userHIDC.LifestealRate += 0.1 * statMultiplier;
-                userHIDC.Mana += 15000000 * statMultiplier;
-                userHIDC.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIDC.VitalEnergy += 15000000 * statMultiplier;
+                userHIDC.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIDC.SpiritEnergy += 15000000 * statMultiplier;
+                userHIDC.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIDC.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIDC.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIDC.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -1754,8 +1838,12 @@ public static class EnhanceHelper
                 userHIDC.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userHIDC.AccuracyRate += 0.1 * statMultiplier;
                 userHIDC.LifestealRate += 0.1 * statMultiplier;
-                userHIDC.Mana += 15000000 * statMultiplier;
-                userHIDC.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIDC.VitalEnergy += 15000000 * statMultiplier;
+                userHIDC.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIDC.SpiritEnergy += 15000000 * statMultiplier;
+                userHIDC.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIDC.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIDC.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIDC.ShieldStrength += 15000000 * statMultiplier;
                 userHIDC.Tenacity += 0.5 * statMultiplier;
                 userHIDC.ResistanceRate += 0.1 * statMultiplier;
@@ -1832,8 +1920,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userHIEN.LifestealRate += 0.1 * statMultiplier;
-                userHIEN.Mana += 15000000 * statMultiplier;
-                userHIEN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIEN.VitalEnergy += 15000000 * statMultiplier;
+                userHIEN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIEN.SpiritEnergy += 15000000 * statMultiplier;
+                userHIEN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIEN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIEN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIEN.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -1915,8 +2007,12 @@ public static class EnhanceHelper
                 userHIEN.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userHIEN.AccuracyRate += 0.1 * statMultiplier;
                 userHIEN.LifestealRate += 0.1 * statMultiplier;
-                userHIEN.Mana += 15000000 * statMultiplier;
-                userHIEN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIEN.VitalEnergy += 15000000 * statMultiplier;
+                userHIEN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIEN.SpiritEnergy += 15000000 * statMultiplier;
+                userHIEN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIEN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIEN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIEN.ShieldStrength += 15000000 * statMultiplier;
                 userHIEN.Tenacity += 0.5 * statMultiplier;
                 userHIEN.ResistanceRate += 0.1 * statMultiplier;
@@ -1993,8 +2089,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userHIHN.LifestealRate += 0.1 * statMultiplier;
-                userHIHN.Mana += 15000000 * statMultiplier;
-                userHIHN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIHN.VitalEnergy += 15000000 * statMultiplier;
+                userHIHN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIHN.SpiritEnergy += 15000000 * statMultiplier;
+                userHIHN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIHN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIHN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIHN.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -2076,8 +2176,12 @@ public static class EnhanceHelper
                 userHIHN.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userHIHN.AccuracyRate += 0.1 * statMultiplier;
                 userHIHN.LifestealRate += 0.1 * statMultiplier;
-                userHIHN.Mana += 15000000 * statMultiplier;
-                userHIHN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIHN.VitalEnergy += 15000000 * statMultiplier;
+                userHIHN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIHN.SpiritEnergy += 15000000 * statMultiplier;
+                userHIHN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIHN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIHN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIHN.ShieldStrength += 15000000 * statMultiplier;
                 userHIHN.Tenacity += 0.5 * statMultiplier;
                 userHIHN.ResistanceRate += 0.1 * statMultiplier;
@@ -2154,8 +2258,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userHIIN.LifestealRate += 0.1 * statMultiplier;
-                userHIIN.Mana += 15000000 * statMultiplier;
-                userHIIN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIIN.VitalEnergy += 15000000 * statMultiplier;
+                userHIIN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIIN.SpiritEnergy += 15000000 * statMultiplier;
+                userHIIN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIIN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIIN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIIN.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -2237,8 +2345,12 @@ public static class EnhanceHelper
                 userHIIN.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userHIIN.AccuracyRate += 0.1 * statMultiplier;
                 userHIIN.LifestealRate += 0.1 * statMultiplier;
-                userHIIN.Mana += 15000000 * statMultiplier;
-                userHIIN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIIN.VitalEnergy += 15000000 * statMultiplier;
+                userHIIN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIIN.SpiritEnergy += 15000000 * statMultiplier;
+                userHIIN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIIN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIIN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIIN.ShieldStrength += 15000000 * statMultiplier;
                 userHIIN.Tenacity += 0.5 * statMultiplier;
                 userHIIN.ResistanceRate += 0.1 * statMultiplier;
@@ -2315,8 +2427,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userHIRN.LifestealRate += 0.1 * statMultiplier;
-                userHIRN.Mana += 15000000 * statMultiplier;
-                userHIRN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIRN.VitalEnergy += 15000000 * statMultiplier;
+                userHIRN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIRN.SpiritEnergy += 15000000 * statMultiplier;
+                userHIRN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIRN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIRN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIRN.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -2398,8 +2514,12 @@ public static class EnhanceHelper
                 userHIRN.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userHIRN.AccuracyRate += 0.1 * statMultiplier;
                 userHIRN.LifestealRate += 0.1 * statMultiplier;
-                userHIRN.Mana += 15000000 * statMultiplier;
-                userHIRN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHIRN.VitalEnergy += 15000000 * statMultiplier;
+                userHIRN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIRN.SpiritEnergy += 15000000 * statMultiplier;
+                userHIRN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHIRN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHIRN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHIRN.ShieldStrength += 15000000 * statMultiplier;
                 userHIRN.Tenacity += 0.5 * statMultiplier;
                 userHIRN.ResistanceRate += 0.1 * statMultiplier;
@@ -2476,8 +2596,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userHISN.LifestealRate += 0.1 * statMultiplier;
-                userHISN.Mana += 15000000 * statMultiplier;
-                userHISN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHISN.VitalEnergy += 15000000 * statMultiplier;
+                userHISN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHISN.SpiritEnergy += 15000000 * statMultiplier;
+                userHISN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHISN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHISN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHISN.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -2559,8 +2683,12 @@ public static class EnhanceHelper
                 userHISN.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userHISN.AccuracyRate += 0.1 * statMultiplier;
                 userHISN.LifestealRate += 0.1 * statMultiplier;
-                userHISN.Mana += 15000000 * statMultiplier;
-                userHISN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHISN.VitalEnergy += 15000000 * statMultiplier;
+                userHISN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHISN.SpiritEnergy += 15000000 * statMultiplier;
+                userHISN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHISN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHISN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHISN.ShieldStrength += 15000000 * statMultiplier;
                 userHISN.Tenacity += 0.5 * statMultiplier;
                 userHISN.ResistanceRate += 0.1 * statMultiplier;
@@ -2637,8 +2765,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userHITN.LifestealRate += 0.1 * statMultiplier;
-                userHITN.Mana += 15000000 * statMultiplier;
-                userHITN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHITN.VitalEnergy += 15000000 * statMultiplier;
+                userHITN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHITN.SpiritEnergy += 15000000 * statMultiplier;
+                userHITN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHITN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHITN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHITN.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -2720,8 +2852,12 @@ public static class EnhanceHelper
                 userHITN.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userHITN.AccuracyRate += 0.1 * statMultiplier;
                 userHITN.LifestealRate += 0.1 * statMultiplier;
-                userHITN.Mana += 15000000 * statMultiplier;
-                userHITN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userHITN.VitalEnergy += 15000000 * statMultiplier;
+                userHITN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHITN.SpiritEnergy += 15000000 * statMultiplier;
+                userHITN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userHITN.ArcaneEnergy += 15000000 * statMultiplier;
+                userHITN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userHITN.ShieldStrength += 15000000 * statMultiplier;
                 userHITN.Tenacity += 0.5 * statMultiplier;
                 userHITN.ResistanceRate += 0.1 * statMultiplier;
@@ -2798,8 +2934,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userSSWN.LifestealRate += 0.1 * statMultiplier;
-                userSSWN.Mana += 15000000 * statMultiplier;
-                userSSWN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userSSWN.VitalEnergy += 15000000 * statMultiplier;
+                userSSWN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userSSWN.SpiritEnergy += 15000000 * statMultiplier;
+                userSSWN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userSSWN.ArcaneEnergy += 15000000 * statMultiplier;
+                userSSWN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userSSWN.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -2881,8 +3021,12 @@ public static class EnhanceHelper
                 userSSWN.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userSSWN.AccuracyRate += 0.1 * statMultiplier;
                 userSSWN.LifestealRate += 0.1 * statMultiplier;
-                userSSWN.Mana += 15000000 * statMultiplier;
-                userSSWN.ManaRegenerationRate += 0.1 * statMultiplier;
+                userSSWN.VitalEnergy += 15000000 * statMultiplier;
+                userSSWN.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userSSWN.SpiritEnergy += 15000000 * statMultiplier;
+                userSSWN.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userSSWN.ArcaneEnergy += 15000000 * statMultiplier;
+                userSSWN.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userSSWN.ShieldStrength += 15000000 * statMultiplier;
                 userSSWN.Tenacity += 0.5 * statMultiplier;
                 userSSWN.ResistanceRate += 0.1 * statMultiplier;
@@ -3067,8 +3211,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userCosmicImprint.LifestealRate += 0.1 * statMultiplier;
-                userCosmicImprint.Mana += 15000000 * statMultiplier;
-                userCosmicImprint.ManaRegenerationRate += 0.1 * statMultiplier;
+                userCosmicImprint.VitalEnergy += 15000000 * statMultiplier;
+                userCosmicImprint.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userCosmicImprint.SpiritEnergy += 15000000 * statMultiplier;
+                userCosmicImprint.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userCosmicImprint.ArcaneEnergy += 15000000 * statMultiplier;
+                userCosmicImprint.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userCosmicImprint.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -3150,8 +3298,12 @@ public static class EnhanceHelper
                 userCosmicImprint.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userCosmicImprint.AccuracyRate += 0.1 * statMultiplier;
                 userCosmicImprint.LifestealRate += 0.1 * statMultiplier;
-                userCosmicImprint.Mana += 15000000 * statMultiplier;
-                userCosmicImprint.ManaRegenerationRate += 0.1 * statMultiplier;
+                userCosmicImprint.VitalEnergy += 15000000 * statMultiplier;
+                userCosmicImprint.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userCosmicImprint.SpiritEnergy += 15000000 * statMultiplier;
+                userCosmicImprint.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userCosmicImprint.ArcaneEnergy += 15000000 * statMultiplier;
+                userCosmicImprint.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userCosmicImprint.ShieldStrength += 15000000 * statMultiplier;
                 userCosmicImprint.Tenacity += 0.5 * statMultiplier;
                 userCosmicImprint.ResistanceRate += 0.1 * statMultiplier;
@@ -3228,8 +3380,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userPrimordialImprint.LifestealRate += 0.1 * statMultiplier;
-                userPrimordialImprint.Mana += 15000000 * statMultiplier;
-                userPrimordialImprint.ManaRegenerationRate += 0.1 * statMultiplier;
+                userPrimordialImprint.VitalEnergy += 15000000 * statMultiplier;
+                userPrimordialImprint.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userPrimordialImprint.SpiritEnergy += 15000000 * statMultiplier;
+                userPrimordialImprint.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userPrimordialImprint.ArcaneEnergy += 15000000 * statMultiplier;
+                userPrimordialImprint.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userPrimordialImprint.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -3311,8 +3467,12 @@ public static class EnhanceHelper
                 userPrimordialImprint.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userPrimordialImprint.AccuracyRate += 0.1 * statMultiplier;
                 userPrimordialImprint.LifestealRate += 0.1 * statMultiplier;
-                userPrimordialImprint.Mana += 15000000 * statMultiplier;
-                userPrimordialImprint.ManaRegenerationRate += 0.1 * statMultiplier;
+                userPrimordialImprint.VitalEnergy += 15000000 * statMultiplier;
+                userPrimordialImprint.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userPrimordialImprint.SpiritEnergy += 15000000 * statMultiplier;
+                userPrimordialImprint.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userPrimordialImprint.ArcaneEnergy += 15000000 * statMultiplier;
+                userPrimordialImprint.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userPrimordialImprint.ShieldStrength += 15000000 * statMultiplier;
                 userPrimordialImprint.Tenacity += 0.5 * statMultiplier;
                 userPrimordialImprint.ResistanceRate += 0.1 * statMultiplier;
@@ -3389,8 +3549,12 @@ public static class EnhanceHelper
             else if (lvl > 4000 && lvl <= 4500)
             {
                 userPathOfLordImprint.LifestealRate += 0.1 * statMultiplier;
-                userPathOfLordImprint.Mana += 15000000 * statMultiplier;
-                userPathOfLordImprint.ManaRegenerationRate += 0.1 * statMultiplier;
+                userPathOfLordImprint.VitalEnergy += 15000000 * statMultiplier;
+                userPathOfLordImprint.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userPathOfLordImprint.SpiritEnergy += 15000000 * statMultiplier;
+                userPathOfLordImprint.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userPathOfLordImprint.ArcaneEnergy += 15000000 * statMultiplier;
+                userPathOfLordImprint.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userPathOfLordImprint.ShieldStrength += 15000000 * statMultiplier;
             }
             else if (lvl > 4500 && lvl <= 5000)
@@ -3472,8 +3636,12 @@ public static class EnhanceHelper
                 userPathOfLordImprint.VitalityRegenerationRate += 0.1 * statMultiplier;
                 userPathOfLordImprint.AccuracyRate += 0.1 * statMultiplier;
                 userPathOfLordImprint.LifestealRate += 0.1 * statMultiplier;
-                userPathOfLordImprint.Mana += 15000000 * statMultiplier;
-                userPathOfLordImprint.ManaRegenerationRate += 0.1 * statMultiplier;
+                userPathOfLordImprint.VitalEnergy += 15000000 * statMultiplier;
+                userPathOfLordImprint.VitalEnergyRegenerationRate += 0.1 * statMultiplier;
+                userPathOfLordImprint.SpiritEnergy += 15000000 * statMultiplier;
+                userPathOfLordImprint.SpiritEnergyRegenerationRate += 0.1 * statMultiplier;
+                userPathOfLordImprint.ArcaneEnergy += 15000000 * statMultiplier;
+                userPathOfLordImprint.ArcaneEnergyRegenerationRate += 0.1 * statMultiplier;
                 userPathOfLordImprint.ShieldStrength += 15000000 * statMultiplier;
                 userPathOfLordImprint.Tenacity += 0.5 * statMultiplier;
                 userPathOfLordImprint.ResistanceRate += 0.1 * statMultiplier;

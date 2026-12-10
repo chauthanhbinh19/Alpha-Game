@@ -48,8 +48,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -106,8 +110,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -164,8 +172,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -222,8 +234,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -280,8 +296,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -338,8 +358,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -396,8 +420,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -454,8 +482,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -512,8 +544,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -570,8 +606,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -628,8 +668,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -686,8 +730,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -744,8 +792,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -802,8 +854,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -860,8 +916,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -918,8 +978,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -976,8 +1040,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1034,8 +1102,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1092,8 +1164,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1150,8 +1226,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1208,8 +1288,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1266,8 +1350,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1324,8 +1412,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1382,8 +1474,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1440,8 +1536,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1498,8 +1598,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1556,8 +1660,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1614,8 +1722,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1672,8 +1784,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1730,8 +1846,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1788,8 +1908,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1846,8 +1970,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1904,8 +2032,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -1962,8 +2094,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2020,8 +2156,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2078,8 +2218,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2136,8 +2280,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2194,8 +2342,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2252,8 +2404,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2310,8 +2466,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2368,8 +2528,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2426,8 +2590,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2484,8 +2652,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2542,8 +2714,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2600,8 +2776,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2658,8 +2838,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2716,8 +2900,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2774,8 +2962,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2832,8 +3024,12 @@ public static class MappingExtensionsHelper
             IgnoreReflectionRate = reader.GetDouble("ignore_reflection_rate"),
             ReflectionDamageRate = reader.GetDouble("reflection_damage_rate"),
             ReflectionResistanceRate = reader.GetDouble("reflection_resistance_rate"),
-            Mana = reader.GetDouble("mana"),
-            ManaRegenerationRate = reader.GetDouble("mana_regeneration_rate"),
+            VitalEnergy = reader.GetDouble("vital_energy"),
+            VitalEnergyRegenerationRate = reader.GetDouble("vital_energy_regeneration_rate"),
+            SpiritEnergy = reader.GetDouble("spirit_energy"),
+            SpiritEnergyRegenerationRate = reader.GetDouble("spirit_energy_regeneration_rate"),
+            ArcaneEnergy = reader.GetDouble("arcane_energy"),
+            ArcaneEnergyRegenerationRate = reader.GetDouble("arcane_energy_regeneration_rate"),
             DamageToDifferentFactionRate = reader.GetDouble("damage_to_different_faction_rate"),
             ResistanceToDifferentFactionRate = reader.GetDouble("resistance_to_different_faction_rate"),
             DamageToSameFactionRate = reader.GetDouble("damage_to_same_faction_rate"),
@@ -2892,8 +3088,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", achievement.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", achievement.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", achievement.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", achievement.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", achievement.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", achievement.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", achievement.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", achievement.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", achievement.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", achievement.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", achievement.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", achievement.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", achievement.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", achievement.DamageToSameFactionRate);
@@ -2950,8 +3150,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", alchemy.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", alchemy.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", alchemy.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", alchemy.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", alchemy.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", alchemy.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", alchemy.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", alchemy.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", alchemy.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", alchemy.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", alchemy.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", alchemy.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", alchemy.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", alchemy.DamageToSameFactionRate);
@@ -3008,8 +3212,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", architecture.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", architecture.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", architecture.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", architecture.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", architecture.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", architecture.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", architecture.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", architecture.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", architecture.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", architecture.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", architecture.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", architecture.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", architecture.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", architecture.DamageToSameFactionRate);
@@ -3066,8 +3274,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", artifact.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", artifact.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", artifact.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", artifact.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", artifact.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", artifact.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", artifact.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", artifact.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", artifact.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", artifact.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", artifact.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", artifact.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", artifact.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", artifact.DamageToSameFactionRate);
@@ -3124,8 +3336,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", artwork.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", artwork.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", artwork.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", artwork.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", artwork.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", artwork.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", artwork.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", artwork.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", artwork.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", artwork.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", artwork.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", artwork.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", artwork.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", artwork.DamageToSameFactionRate);
@@ -3182,8 +3398,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", avatar.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", avatar.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", avatar.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", avatar.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", avatar.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", avatar.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", avatar.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", avatar.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", avatar.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", avatar.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", avatar.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", avatar.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", avatar.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", avatar.DamageToSameFactionRate);
@@ -3240,8 +3460,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", badge.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", badge.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", badge.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", badge.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", badge.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", badge.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", badge.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", badge.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", badge.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", badge.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", badge.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", badge.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", badge.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", badge.DamageToSameFactionRate);
@@ -3298,8 +3522,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", beverage.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", beverage.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", beverage.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", beverage.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", beverage.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", beverage.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", beverage.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", beverage.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", beverage.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", beverage.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", beverage.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", beverage.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", beverage.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", beverage.DamageToSameFactionRate);
@@ -3356,8 +3584,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", book.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", book.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", book.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", book.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", book.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", book.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", book.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", book.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", book.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", book.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", book.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", book.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", book.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", book.DamageToSameFactionRate);
@@ -3414,8 +3646,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", border.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", border.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", border.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", border.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", border.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", border.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", border.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", border.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", border.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", border.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", border.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", border.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", border.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", border.DamageToSameFactionRate);
@@ -3472,8 +3708,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", building.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", building.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", building.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", building.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", building.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", building.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", building.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", building.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", building.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", building.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", building.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", building.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", building.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", building.DamageToSameFactionRate);
@@ -3530,8 +3770,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardAdmiral.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardAdmiral.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardAdmiral.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardAdmiral.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardAdmiral.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardAdmiral.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardAdmiral.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardAdmiral.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardAdmiral.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardAdmiral.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardAdmiral.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardAdmiral.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardAdmiral.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardAdmiral.DamageToSameFactionRate);
@@ -3588,8 +3832,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardCaptain.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardCaptain.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardCaptain.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardCaptain.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardCaptain.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardCaptain.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardCaptain.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardCaptain.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardCaptain.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardCaptain.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardCaptain.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardCaptain.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardCaptain.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardCaptain.DamageToSameFactionRate);
@@ -3646,8 +3894,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardColonel.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardColonel.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardColonel.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardColonel.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardColonel.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardColonel.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardColonel.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardColonel.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardColonel.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardColonel.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardColonel.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardColonel.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardColonel.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardColonel.DamageToSameFactionRate);
@@ -3704,8 +3956,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardGeneral.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardGeneral.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardGeneral.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardGeneral.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardGeneral.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardGeneral.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardGeneral.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardGeneral.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardGeneral.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardGeneral.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardGeneral.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardGeneral.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardGeneral.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardGeneral.DamageToSameFactionRate);
@@ -3762,8 +4018,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardHero.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardHero.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardHero.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardHero.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardHero.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardHero.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardHero.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardHero.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardHero.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardHero.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardHero.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardHero.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardHero.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardHero.DamageToSameFactionRate);
@@ -3820,8 +4080,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardLife.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardLife.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardLife.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardLife.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardLife.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardLife.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardLife.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardLife.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardLife.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardLife.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardLife.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardLife.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardLife.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardLife.DamageToSameFactionRate);
@@ -3878,8 +4142,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardMilitary.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardMilitary.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardMilitary.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardMilitary.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardMilitary.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardMilitary.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardMilitary.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardMilitary.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardMilitary.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardMilitary.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardMilitary.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardMilitary.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardMilitary.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardMilitary.DamageToSameFactionRate);
@@ -3936,8 +4204,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardMonster.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardMonster.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardMonster.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardMonster.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardMonster.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardMonster.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardMonster.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardMonster.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardMonster.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardMonster.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardMonster.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardMonster.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardMonster.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardMonster.DamageToSameFactionRate);
@@ -3994,8 +4266,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardSoldier.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardSoldier.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardSoldier.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardSoldier.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardSoldier.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardSoldier.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardSoldier.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardSoldier.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardSoldier.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardSoldier.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardSoldier.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardSoldier.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardSoldier.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardSoldier.DamageToSameFactionRate);
@@ -4052,8 +4328,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", cardSpell.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", cardSpell.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", cardSpell.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", cardSpell.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", cardSpell.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", cardSpell.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", cardSpell.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", cardSpell.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", cardSpell.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", cardSpell.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", cardSpell.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", cardSpell.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", cardSpell.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", cardSpell.DamageToSameFactionRate);
@@ -4110,8 +4390,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", collaborationEquipment.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", collaborationEquipment.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", collaborationEquipment.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", collaborationEquipment.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", collaborationEquipment.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", collaborationEquipment.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", collaborationEquipment.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", collaborationEquipment.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", collaborationEquipment.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", collaborationEquipment.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", collaborationEquipment.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", collaborationEquipment.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", collaborationEquipment.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", collaborationEquipment.DamageToSameFactionRate);
@@ -4168,8 +4452,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", collaboration.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", collaboration.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", collaboration.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", collaboration.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", collaboration.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", collaboration.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", collaboration.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", collaboration.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", collaboration.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", collaboration.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", collaboration.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", collaboration.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", collaboration.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", collaboration.DamageToSameFactionRate);
@@ -4226,8 +4514,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", core.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", core.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", core.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", core.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", core.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", core.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", core.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", core.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", core.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", core.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", core.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", core.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", core.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", core.DamageToSameFactionRate);
@@ -4284,8 +4576,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", emoji.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", emoji.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", emoji.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", emoji.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", emoji.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", emoji.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", emoji.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", emoji.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", emoji.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", emoji.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", emoji.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", emoji.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", emoji.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", emoji.DamageToSameFactionRate);
@@ -4342,8 +4638,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", equipment.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", equipment.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", equipment.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", equipment.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", equipment.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", equipment.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", equipment.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", equipment.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", equipment.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", equipment.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", equipment.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", equipment.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", equipment.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", equipment.DamageToSameFactionRate);
@@ -4400,8 +4700,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", fashion.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", fashion.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", fashion.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", fashion.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", fashion.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", fashion.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", fashion.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", fashion.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", fashion.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", fashion.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", fashion.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", fashion.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", fashion.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", fashion.DamageToSameFactionRate);
@@ -4458,8 +4762,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", food.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", food.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", food.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", food.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", food.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", food.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", food.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", food.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", food.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", food.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", food.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", food.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", food.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", food.DamageToSameFactionRate);
@@ -4516,8 +4824,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", forge.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", forge.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", forge.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", forge.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", forge.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", forge.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", forge.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", forge.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", forge.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", forge.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", forge.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", forge.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", forge.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", forge.DamageToSameFactionRate);
@@ -4574,8 +4886,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", furniture.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", furniture.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", furniture.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", furniture.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", furniture.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", furniture.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", furniture.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", furniture.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", furniture.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", furniture.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", furniture.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", furniture.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", furniture.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", furniture.DamageToSameFactionRate);
@@ -4632,8 +4948,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", magicFormationCircle.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", magicFormationCircle.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", magicFormationCircle.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", magicFormationCircle.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", magicFormationCircle.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", magicFormationCircle.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", magicFormationCircle.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", magicFormationCircle.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", magicFormationCircle.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", magicFormationCircle.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", magicFormationCircle.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", magicFormationCircle.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", magicFormationCircle.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", magicFormationCircle.DamageToSameFactionRate);
@@ -4690,8 +5010,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", mechaBeast.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", mechaBeast.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", mechaBeast.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", mechaBeast.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", mechaBeast.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", mechaBeast.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", mechaBeast.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", mechaBeast.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", mechaBeast.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", mechaBeast.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", mechaBeast.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", mechaBeast.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", mechaBeast.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", mechaBeast.DamageToSameFactionRate);
@@ -4748,8 +5072,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", medal.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", medal.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", medal.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", medal.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", medal.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", medal.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", medal.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", medal.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", medal.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", medal.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", medal.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", medal.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", medal.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", medal.DamageToSameFactionRate);
@@ -4806,8 +5134,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", outfit.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", outfit.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", outfit.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", outfit.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", outfit.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", outfit.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", outfit.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", outfit.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", outfit.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", outfit.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", outfit.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", outfit.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", outfit.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", outfit.DamageToSameFactionRate);
@@ -4864,8 +5196,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", pet.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", pet.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", pet.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", pet.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", pet.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", pet.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", pet.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", pet.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", pet.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", pet.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", pet.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", pet.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", pet.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", pet.DamageToSameFactionRate);
@@ -4922,8 +5258,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", plant.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", plant.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", plant.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", plant.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", plant.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", plant.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", plant.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", plant.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", plant.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", plant.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", plant.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", plant.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", plant.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", plant.DamageToSameFactionRate);
@@ -4980,8 +5320,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", puppet.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", puppet.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", puppet.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", puppet.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", puppet.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", puppet.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", puppet.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", puppet.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", puppet.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", puppet.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", puppet.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", puppet.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", puppet.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", puppet.DamageToSameFactionRate);
@@ -5038,8 +5382,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", relic.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", relic.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", relic.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", relic.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", relic.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", relic.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", relic.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", relic.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", relic.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", relic.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", relic.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", relic.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", relic.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", relic.DamageToSameFactionRate);
@@ -5096,8 +5444,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", robot.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", robot.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", robot.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", robot.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", robot.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", robot.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", robot.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", robot.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", robot.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", robot.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", robot.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", robot.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", robot.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", robot.DamageToSameFactionRate);
@@ -5154,8 +5506,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", rune.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", rune.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", rune.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", rune.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", rune.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", rune.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", rune.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", rune.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", rune.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", rune.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", rune.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", rune.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", rune.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", rune.DamageToSameFactionRate);
@@ -5212,8 +5568,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", skill.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", skill.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", skill.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", skill.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", skill.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", skill.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", skill.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", skill.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", skill.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", skill.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", skill.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", skill.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", skill.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", skill.DamageToSameFactionRate);
@@ -5270,8 +5630,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", spiritBeast.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", spiritBeast.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", spiritBeast.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", spiritBeast.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", spiritBeast.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", spiritBeast.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", spiritBeast.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", spiritBeast.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", spiritBeast.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", spiritBeast.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", spiritBeast.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", spiritBeast.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", spiritBeast.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", spiritBeast.DamageToSameFactionRate);
@@ -5328,8 +5692,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", spiritCard.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", spiritCard.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", spiritCard.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", spiritCard.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", spiritCard.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", spiritCard.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", spiritCard.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", spiritCard.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", spiritCard.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", spiritCard.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", spiritCard.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", spiritCard.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", spiritCard.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", spiritCard.DamageToSameFactionRate);
@@ -5386,8 +5754,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", symbol.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", symbol.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", symbol.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", symbol.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", symbol.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", symbol.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", symbol.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", symbol.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", symbol.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", symbol.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", symbol.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", symbol.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", symbol.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", symbol.DamageToSameFactionRate);
@@ -5444,8 +5816,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", talisman.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", talisman.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", talisman.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", talisman.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", talisman.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", talisman.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", talisman.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", talisman.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", talisman.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", talisman.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", talisman.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", talisman.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", talisman.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", talisman.DamageToSameFactionRate);
@@ -5502,8 +5878,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", technology.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", technology.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", technology.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", technology.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", technology.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", technology.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", technology.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", technology.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", technology.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", technology.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", technology.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", technology.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", technology.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", technology.DamageToSameFactionRate);
@@ -5560,8 +5940,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", title.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", title.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", title.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", title.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", title.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", title.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", title.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", title.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", title.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", title.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", title.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", title.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", title.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", title.DamageToSameFactionRate);
@@ -5618,8 +6002,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", vehicle.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", vehicle.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", vehicle.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", vehicle.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", vehicle.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", vehicle.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", vehicle.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", vehicle.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", vehicle.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", vehicle.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", vehicle.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", vehicle.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", vehicle.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", vehicle.DamageToSameFactionRate);
@@ -5676,8 +6064,12 @@ public static class MappingExtensionsHelper
         command.Parameters.AddWithValue("@ignore_reflection_rate", weapon.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", weapon.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", weapon.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", weapon.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", weapon.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", weapon.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", weapon.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", weapon.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", weapon.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", weapon.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", weapon.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", weapon.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", weapon.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", weapon.DamageToSameFactionRate);

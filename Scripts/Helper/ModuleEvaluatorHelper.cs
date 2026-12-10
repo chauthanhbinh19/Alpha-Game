@@ -6,7 +6,7 @@ public static class ModuleEvaluatorHelper
     {
         foreach (var item in list)
         {
-            double multiplier = 1 + item.UserModules.CurrentMultiplier/100;
+            double multiplier = 1 + item.UserModules.CurrentMultiplier / 100;
 
             item.Health *= multiplier;
             item.PhysicalAttack *= multiplier;
@@ -34,8 +34,12 @@ public static class ModuleEvaluatorHelper
             item.VitalityRegenerationResistanceRate *= multiplier;
             item.AccuracyRate *= multiplier;
             item.LifestealRate *= multiplier;
-            item.Mana = (float)(item.Mana * multiplier);
-            item.ManaRegenerationRate *= multiplier;
+            item.VitalEnergy = item.VitalEnergy * multiplier;
+            item.VitalEnergyRegenerationRate *= multiplier;
+            item.SpiritEnergy = item.SpiritEnergy * multiplier;
+            item.SpiritEnergyRegenerationRate *= multiplier;
+            item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+            item.ArcaneEnergyRegenerationRate *= multiplier;
             item.ShieldStrength *= multiplier;
             item.Tenacity *= multiplier;
             item.ResistanceRate *= multiplier;
@@ -75,7 +79,9 @@ public static class ModuleEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -88,7 +94,7 @@ public static class ModuleEvaluatorHelper
     {
         if (item == null) return default;
 
-        double multiplier = 1 + item.UserModules.CurrentMultiplier/100;
+        double multiplier = 1 + item.UserModules.CurrentMultiplier / 100;
 
         item.Health *= multiplier;
         item.PhysicalAttack *= multiplier;
@@ -116,8 +122,11 @@ public static class ModuleEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -157,7 +166,9 @@ public static class ModuleEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
