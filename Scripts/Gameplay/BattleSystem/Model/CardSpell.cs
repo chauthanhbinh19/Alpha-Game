@@ -44,8 +44,12 @@ public class CardSpell : CardBase
         this.VitalityRegenerationResistanceRate = cardSpell.VitalityRegenerationResistanceRate;
         this.AccuracyRate = cardSpell.AccuracyRate;
         this.LifestealRate = cardSpell.LifestealRate;
-        this.Mana = cardSpell.Mana;
-        this.ManaRegenerationRate = cardSpell.ManaRegenerationRate;
+        this.VitalEnergy = cardSpell.VitalEnergy;
+        this.VitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate;
+        this.SpiritEnergy = cardSpell.SpiritEnergy;
+        this.SpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate;
+        this.ArcaneEnergy = cardSpell.ArcaneEnergy;
+        this.ArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate;
         this.ShieldStrength = cardSpell.ShieldStrength;
         this.Tenacity = cardSpell.Tenacity;
         this.ResistanceRate = cardSpell.ResistanceRate;
@@ -101,8 +105,12 @@ public class CardSpell : CardBase
         this.CurrentVitalityRegenerationResistanceRate = cardSpell.VitalityRegenerationResistanceRate;
         this.CurrentAccuracyRate = cardSpell.AccuracyRate;
         this.CurrentLifestealRate = cardSpell.LifestealRate;
-        this.CurrentMana = cardSpell.Mana;
-        this.CurrentManaRegenerationRate = cardSpell.ManaRegenerationRate;
+        this.CurrentVitalEnergy = cardSpell.VitalEnergy;
+        this.CurrentVitalEnergyRegenerationRate = cardSpell.VitalEnergyRegenerationRate;
+        this.CurrentSpiritEnergy = cardSpell.SpiritEnergy;
+        this.CurrentSpiritEnergyRegenerationRate = cardSpell.SpiritEnergyRegenerationRate;
+        this.CurrentArcaneEnergy = cardSpell.ArcaneEnergy;
+        this.CurrentArcaneEnergyRegenerationRate = cardSpell.ArcaneEnergyRegenerationRate;
         this.CurrentShieldStrength = cardSpell.ShieldStrength;
         this.CurrentTenacity = cardSpell.Tenacity;
         this.CurrentResistanceRate = cardSpell.ResistanceRate;
@@ -145,7 +153,9 @@ public class CardSpell : CardBase
         if (multiplier < 0) multiplier = 0; 
 
         this.CurrentHealth = Math.Max(0, this.CurrentHealth * multiplier);
-        this.CurrentMana *= multiplier;
+        this.CurrentVitalEnergy *= multiplier;
+        this.CurrentSpiritEnergy *= multiplier;
+        this.CurrentArcaneEnergy *= multiplier;
         
         // Chỉ số Tấn công và Phòng thủ
         this.CurrentPhysicalAttack *= multiplier;
@@ -175,7 +185,9 @@ public class CardSpell : CardBase
         this.CurrentVitalityRegenerationResistanceRate *= multiplier;
         this.CurrentAccuracyRate *= multiplier;
         this.CurrentLifestealRate *= multiplier;
-        this.CurrentManaRegenerationRate *= multiplier;
+        this.CurrentVitalEnergyRegenerationRate *= multiplier;
+        this.CurrentSpiritEnergyRegenerationRate *= multiplier;
+        this.CurrentArcaneEnergyRegenerationRate *= multiplier;
         this.CurrentShieldStrength *= multiplier;
         this.CurrentTenacity *= multiplier;
         this.CurrentResistanceRate *= multiplier;

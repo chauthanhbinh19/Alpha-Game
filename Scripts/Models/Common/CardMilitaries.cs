@@ -59,8 +59,12 @@ public class CardMilitaries : BaseEntity, IPowerSortable, ICard, IStats
         VitalityRegenerationRate = -1;
         AccuracyRate = -1;
         LifestealRate = -1;
-        Mana = -1;
-        ManaRegenerationRate = -1;
+        VitalEnergy = -1;
+        VitalEnergyRegenerationRate = -1;
+        SpiritEnergy = -1;
+        SpiritEnergyRegenerationRate = -1;
+        ArcaneEnergy = -1;
+        ArcaneEnergyRegenerationRate = -1;
         ShieldStrength = -1;
         Tenacity = -1;
         ResistanceRate = -1;

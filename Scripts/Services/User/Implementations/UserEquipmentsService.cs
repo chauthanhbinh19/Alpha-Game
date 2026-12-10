@@ -49,8 +49,12 @@ public class UserEquipmentsService : IUserEquipmentsService
             c.ResistanceRate = c.ResistanceRate + rank.ResistanceRate;
             c.ComboRate = c.ComboRate + rank.ComboRate;
             c.ReflectionRate = c.ReflectionRate + rank.ReflectionRate;
-            c.Mana = c.Mana + rank.Mana;
-            c.ManaRegenerationRate = c.ManaRegenerationRate + rank.ManaRegenerationRate;
+            c.VitalEnergy = c.VitalEnergy + rank.VitalEnergy;
+            c.VitalEnergyRegenerationRate = c.VitalEnergyRegenerationRate + rank.VitalEnergyRegenerationRate;
+            c.SpiritEnergy = c.SpiritEnergy + rank.SpiritEnergy;
+            c.SpiritEnergyRegenerationRate = c.SpiritEnergyRegenerationRate + rank.SpiritEnergyRegenerationRate;
+            c.ArcaneEnergy = c.ArcaneEnergy + rank.ArcaneEnergy;
+            c.ArcaneEnergyRegenerationRate = c.ArcaneEnergyRegenerationRate + rank.ArcaneEnergyRegenerationRate;
             c.DamageToDifferentFactionRate = c.DamageToDifferentFactionRate + rank.DamageToDifferentFactionRate;
             c.ResistanceToDifferentFactionRate = c.ResistanceToDifferentFactionRate + rank.ResistanceToDifferentFactionRate;
             c.DamageToSameFactionRate = c.DamageToSameFactionRate + rank.DamageToSameFactionRate;
@@ -73,7 +77,9 @@ public class UserEquipmentsService : IUserEquipmentsService
             c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
             c.StunRate, c.IgnoreStunRate,
             c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-            c.Mana, c.ManaRegenerationRate,
+            c.VitalEnergy, c.VitalEnergyRegenerationRate,
+            c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+            c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
             c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
             c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
             c.NormalDamageRate, c.NormalResistanceRate,

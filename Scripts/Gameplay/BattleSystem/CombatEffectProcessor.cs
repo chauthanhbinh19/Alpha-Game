@@ -502,25 +502,69 @@ public static class CombatEffectProcessor
                 }
                 break;
 
-            case AppConstants.EffectProperty.MANA:
+            case AppConstants.EffectProperty.VITAL_ENERGY:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    target.CurrentMana = target.CurrentMana + (target.Mana * effect.Value / 100);
+                    target.CurrentVitalEnergy = target.CurrentVitalEnergy + (target.VitalEnergy * effect.Value / 100);
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
-                    target.CurrentMana = target.CurrentMana + effect.Value;
+                    target.CurrentVitalEnergy = target.CurrentVitalEnergy + effect.Value;
                 }
                 break;
 
-            case AppConstants.EffectProperty.MANA_REGENERATION_RATE:
+            case AppConstants.EffectProperty.VITAL_ENERGY_REGENERATION_RATE:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    target.CurrentManaRegenerationRate = target.CurrentManaRegenerationRate + (target.ManaRegenerationRate * effect.Value / 100);
+                    target.CurrentVitalEnergyRegenerationRate = target.CurrentVitalEnergyRegenerationRate + (target.VitalEnergyRegenerationRate * effect.Value / 100);
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
-                    target.CurrentManaRegenerationRate = target.CurrentManaRegenerationRate + effect.Value;
+                    target.CurrentVitalEnergyRegenerationRate = target.CurrentVitalEnergyRegenerationRate + effect.Value;
+                }
+                break;
+            
+            case AppConstants.EffectProperty.SPIRIT_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentSpiritEnergy = target.CurrentSpiritEnergy + (target.SpiritEnergy * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentSpiritEnergy = target.CurrentSpiritEnergy + effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentSpiritEnergyRegenerationRate = target.CurrentSpiritEnergyRegenerationRate + (target.SpiritEnergyRegenerationRate * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentSpiritEnergyRegenerationRate = target.CurrentSpiritEnergyRegenerationRate + effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentArcaneEnergy = target.CurrentArcaneEnergy + (target.ArcaneEnergy * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentArcaneEnergy = target.CurrentArcaneEnergy + effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentArcaneEnergyRegenerationRate = target.CurrentArcaneEnergyRegenerationRate + (target.ArcaneEnergyRegenerationRate * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentArcaneEnergyRegenerationRate = target.CurrentArcaneEnergyRegenerationRate + effect.Value;
                 }
                 break;
 
@@ -1058,25 +1102,69 @@ public static class CombatEffectProcessor
                 }
                 break;
 
-            case AppConstants.EffectProperty.MANA:
+            case AppConstants.EffectProperty.VITAL_ENERGY:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    target.CurrentMana = target.CurrentMana - (target.Mana * effect.Value / 100);
+                    target.CurrentVitalEnergy = target.CurrentVitalEnergy - (target.VitalEnergy * effect.Value / 100);
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
-                    target.CurrentMana = target.CurrentMana - effect.Value;
+                    target.CurrentVitalEnergy = target.CurrentVitalEnergy - effect.Value;
                 }
                 break;
 
-            case AppConstants.EffectProperty.MANA_REGENERATION_RATE:
+            case AppConstants.EffectProperty.VITAL_ENERGY_REGENERATION_RATE:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    target.CurrentManaRegenerationRate = target.CurrentManaRegenerationRate - (target.ManaRegenerationRate * effect.Value / 100);
+                    target.CurrentVitalEnergyRegenerationRate = target.CurrentVitalEnergyRegenerationRate - (target.VitalEnergyRegenerationRate * effect.Value / 100);
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
-                    target.CurrentManaRegenerationRate = target.CurrentManaRegenerationRate - effect.Value;
+                    target.CurrentVitalEnergyRegenerationRate = target.CurrentVitalEnergyRegenerationRate - effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentSpiritEnergy = target.CurrentSpiritEnergy - (target.SpiritEnergy * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentSpiritEnergy = target.CurrentSpiritEnergy - effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentSpiritEnergyRegenerationRate = target.CurrentSpiritEnergyRegenerationRate - (target.SpiritEnergyRegenerationRate * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentSpiritEnergyRegenerationRate = target.CurrentSpiritEnergyRegenerationRate - effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentArcaneEnergy = target.CurrentArcaneEnergy - (target.ArcaneEnergy * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentArcaneEnergy = target.CurrentArcaneEnergy - effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentArcaneEnergyRegenerationRate = target.CurrentArcaneEnergyRegenerationRate - (target.ArcaneEnergyRegenerationRate * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentArcaneEnergyRegenerationRate = target.CurrentArcaneEnergyRegenerationRate - effect.Value;
                 }
                 break;
 
@@ -1614,25 +1702,69 @@ public static class CombatEffectProcessor
                 }
                 break;
 
-            case AppConstants.EffectProperty.MANA:
+            case AppConstants.EffectProperty.VITAL_ENERGY:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    target.CurrentMana = (target.Mana * effect.Value / 100);
+                    target.CurrentVitalEnergy = (target.VitalEnergy * effect.Value / 100);
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
-                    target.CurrentMana = effect.Value;
+                    target.CurrentVitalEnergy = effect.Value;
                 }
                 break;
 
-            case AppConstants.EffectProperty.MANA_REGENERATION_RATE:
+            case AppConstants.EffectProperty.VITAL_ENERGY_REGENERATION_RATE:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    target.CurrentManaRegenerationRate = (target.ManaRegenerationRate * effect.Value / 100);
+                    target.CurrentVitalEnergyRegenerationRate = (target.VitalEnergyRegenerationRate * effect.Value / 100);
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
-                    target.CurrentManaRegenerationRate = effect.Value;
+                    target.CurrentVitalEnergyRegenerationRate = effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentSpiritEnergy = (target.SpiritEnergy * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentSpiritEnergy = effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentSpiritEnergyRegenerationRate = (target.SpiritEnergyRegenerationRate * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentSpiritEnergyRegenerationRate = effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentArcaneEnergy = (target.ArcaneEnergy * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentArcaneEnergy = effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentArcaneEnergyRegenerationRate = (target.ArcaneEnergyRegenerationRate * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentArcaneEnergyRegenerationRate = effect.Value;
                 }
                 break;
 
@@ -2257,25 +2389,69 @@ public static class CombatEffectProcessor
                 }
                 break;
 
-            case AppConstants.EffectProperty.MANA:
+            case AppConstants.EffectProperty.VITAL_ENERGY:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    target.CurrentMana = (target.Mana * effect.Value / 100);
+                    target.CurrentVitalEnergy = (target.VitalEnergy * effect.Value / 100);
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
-                    target.CurrentMana = effect.Value;
+                    target.CurrentVitalEnergy = effect.Value;
                 }
                 break;
 
-            case AppConstants.EffectProperty.MANA_REGENERATION_RATE:
+            case AppConstants.EffectProperty.VITAL_ENERGY_REGENERATION_RATE:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    target.CurrentManaRegenerationRate = (target.ManaRegenerationRate * effect.Value / 100);
+                    target.CurrentVitalEnergyRegenerationRate = (target.VitalEnergyRegenerationRate * effect.Value / 100);
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
-                    target.CurrentManaRegenerationRate = effect.Value;
+                    target.CurrentVitalEnergyRegenerationRate = effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentSpiritEnergy = (target.SpiritEnergy * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentSpiritEnergy = effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentSpiritEnergyRegenerationRate = (target.SpiritEnergyRegenerationRate * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentSpiritEnergyRegenerationRate = effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentArcaneEnergy = (target.ArcaneEnergy * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentArcaneEnergy = effect.Value;
+                }
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    target.CurrentArcaneEnergyRegenerationRate = (target.ArcaneEnergyRegenerationRate * effect.Value / 100);
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    target.CurrentArcaneEnergyRegenerationRate = effect.Value;
                 }
                 break;
 
@@ -2881,30 +3057,82 @@ public static class CombatEffectProcessor
                 break;
 
             // --- MANA STATS ---
-            case AppConstants.EffectProperty.MANA:
+            case AppConstants.EffectProperty.VITAL_ENERGY:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    stealValue = target.Mana * effect.Value / 100f;
+                    stealValue = target.VitalEnergy * effect.Value / 100f;
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
                     stealValue = effect.Value;
                 }
-                target.CurrentMana = target.CurrentMana - stealValue;
-                caster.CurrentMana = caster.CurrentMana + stealValue;
+                target.CurrentVitalEnergy = target.CurrentVitalEnergy - stealValue;
+                caster.CurrentVitalEnergy = caster.CurrentVitalEnergy + stealValue;
                 break;
 
-            case AppConstants.EffectProperty.MANA_REGENERATION_RATE:
+            case AppConstants.EffectProperty.VITAL_ENERGY_REGENERATION_RATE:
                 if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
                 {
-                    stealValue = target.ManaRegenerationRate * effect.Value / 100f;
+                    stealValue = target.VitalEnergyRegenerationRate * effect.Value / 100f;
                 }
                 else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
                 {
                     stealValue = effect.Value;
                 }
-                target.CurrentManaRegenerationRate = target.CurrentManaRegenerationRate - stealValue;
-                caster.CurrentManaRegenerationRate = caster.CurrentManaRegenerationRate + stealValue;
+                target.CurrentVitalEnergyRegenerationRate = target.CurrentVitalEnergyRegenerationRate - stealValue;
+                caster.CurrentVitalEnergyRegenerationRate = caster.CurrentVitalEnergyRegenerationRate + stealValue;
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    stealValue = target.SpiritEnergy * effect.Value / 100f;
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    stealValue = effect.Value;
+                }
+                target.CurrentSpiritEnergy = target.CurrentSpiritEnergy - stealValue;
+                caster.CurrentSpiritEnergy = caster.CurrentSpiritEnergy + stealValue;
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    stealValue = target.SpiritEnergyRegenerationRate * effect.Value / 100f;
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    stealValue = effect.Value;
+                }
+                target.CurrentSpiritEnergyRegenerationRate = target.CurrentSpiritEnergyRegenerationRate - stealValue;
+                caster.CurrentSpiritEnergyRegenerationRate = caster.CurrentSpiritEnergyRegenerationRate + stealValue;
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    stealValue = target.ArcaneEnergy * effect.Value / 100f;
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    stealValue = effect.Value;
+                }
+                target.CurrentArcaneEnergy = target.CurrentArcaneEnergy - stealValue;
+                caster.CurrentArcaneEnergy = caster.CurrentArcaneEnergy + stealValue;
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY_REGENERATION_RATE:
+                if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.PERCENTAGE))
+                {
+                    stealValue = target.ArcaneEnergyRegenerationRate * effect.Value / 100f;
+                }
+                else if (effect.ValueType.Equals(AppConstants.EffectPropertyAction.FLAT))
+                {
+                    stealValue = effect.Value;
+                }
+                target.CurrentArcaneEnergyRegenerationRate = target.CurrentArcaneEnergyRegenerationRate - stealValue;
+                caster.CurrentArcaneEnergyRegenerationRate = caster.CurrentArcaneEnergyRegenerationRate + stealValue;
                 break;
 
             // --- SHIELD & CONTROL ---
@@ -3307,13 +3535,29 @@ public static class CombatEffectProcessor
                 caster.CurrentLifestealRate = target.CurrentLifestealRate;
                 break;
 
-            // --- MANA STATS ---
-            case AppConstants.EffectProperty.MANA:
-                caster.CurrentMana = target.CurrentMana;
+            // --- VITAL_ENERGY STATS ---
+            case AppConstants.EffectProperty.VITAL_ENERGY:
+                caster.CurrentVitalEnergy = target.CurrentVitalEnergy;
                 break;
 
-            case AppConstants.EffectProperty.MANA_REGENERATION_RATE:
-                caster.CurrentManaRegenerationRate = target.CurrentManaRegenerationRate;
+            case AppConstants.EffectProperty.VITAL_ENERGY_REGENERATION_RATE:
+                caster.CurrentVitalEnergyRegenerationRate = target.CurrentVitalEnergyRegenerationRate;
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY:
+                caster.CurrentSpiritEnergy = target.CurrentSpiritEnergy;
+                break;
+
+            case AppConstants.EffectProperty.SPIRIT_ENERGY_REGENERATION_RATE:
+                caster.CurrentSpiritEnergyRegenerationRate = target.CurrentSpiritEnergyRegenerationRate;
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY:
+                caster.CurrentArcaneEnergy = target.CurrentArcaneEnergy;
+                break;
+
+            case AppConstants.EffectProperty.ARCANE_ENERGY_REGENERATION_RATE:
+                caster.CurrentArcaneEnergyRegenerationRate = target.CurrentArcaneEnergyRegenerationRate;
                 break;
 
             // --- SHIELD & CONTROL ---

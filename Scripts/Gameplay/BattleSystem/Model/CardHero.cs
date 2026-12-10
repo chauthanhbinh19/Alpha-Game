@@ -44,8 +44,12 @@ public class CardHero : CardBase
         this.VitalityRegenerationResistanceRate = cardHero.VitalityRegenerationResistanceRate;
         this.AccuracyRate = cardHero.AccuracyRate;
         this.LifestealRate = cardHero.LifestealRate;
-        this.Mana = cardHero.Mana;
-        this.ManaRegenerationRate = cardHero.ManaRegenerationRate;
+        this.VitalEnergy = cardHero.VitalEnergy;
+        this.VitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate;
+        this.SpiritEnergy = cardHero.SpiritEnergy;
+        this.SpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate;
+        this.ArcaneEnergy = cardHero.ArcaneEnergy;
+        this.ArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate;
         this.ShieldStrength = cardHero.ShieldStrength;
         this.Tenacity = cardHero.Tenacity;
         this.ResistanceRate = cardHero.ResistanceRate;
@@ -101,8 +105,12 @@ public class CardHero : CardBase
         this.CurrentVitalityRegenerationResistanceRate = cardHero.VitalityRegenerationResistanceRate;
         this.CurrentAccuracyRate = cardHero.AccuracyRate;
         this.CurrentLifestealRate = cardHero.LifestealRate;
-        this.CurrentMana = cardHero.Mana;
-        this.CurrentManaRegenerationRate = cardHero.ManaRegenerationRate;
+        this.CurrentVitalEnergy = cardHero.VitalEnergy;
+        this.CurrentVitalEnergyRegenerationRate = cardHero.VitalEnergyRegenerationRate;
+        this.CurrentSpiritEnergy = cardHero.SpiritEnergy;
+        this.CurrentSpiritEnergyRegenerationRate = cardHero.SpiritEnergyRegenerationRate;
+        this.CurrentArcaneEnergy = cardHero.ArcaneEnergy;
+        this.CurrentArcaneEnergyRegenerationRate = cardHero.ArcaneEnergyRegenerationRate;
         this.CurrentShieldStrength = cardHero.ShieldStrength;
         this.CurrentTenacity = cardHero.Tenacity;
         this.CurrentResistanceRate = cardHero.ResistanceRate;
@@ -146,7 +154,9 @@ public class CardHero : CardBase
         if (multiplier < 0) multiplier = 0; 
 
         this.CurrentHealth = Math.Max(0, this.CurrentHealth * multiplier);
-        this.CurrentMana *= multiplier;
+        this.CurrentVitalEnergy *= multiplier;
+        this.CurrentSpiritEnergy *= multiplier;
+        this.CurrentArcaneEnergy *= multiplier;
         
         // Chỉ số Tấn công và Phòng thủ
         this.CurrentPhysicalAttack *= multiplier;
@@ -176,7 +186,9 @@ public class CardHero : CardBase
         this.CurrentVitalityRegenerationResistanceRate *= multiplier;
         this.CurrentAccuracyRate *= multiplier;
         this.CurrentLifestealRate *= multiplier;
-        this.CurrentManaRegenerationRate *= multiplier;
+        this.CurrentVitalEnergyRegenerationRate *= multiplier;
+        this.CurrentSpiritEnergyRegenerationRate *= multiplier;
+        this.CurrentArcaneEnergyRegenerationRate *= multiplier;
         this.CurrentShieldStrength *= multiplier;
         this.CurrentTenacity *= multiplier;
         this.CurrentResistanceRate *= multiplier;

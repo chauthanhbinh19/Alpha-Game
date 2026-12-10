@@ -171,7 +171,7 @@ public class CardVisual : MonoBehaviour, IPointerClickHandler, IGameplayObserver
         }
 
         float healthRatio = GetRatio(CardData.CurrentHealth, CardData.Health);
-        float manaRatio = GetRatio(CardData.CurrentMana, CardData.Mana);
+        // float manaRatio = GetRatio(CardData.CurrentMana, CardData.Mana);
         float shieldRatio = GetRatio(CardData.CurrentShieldStrength, CardData.ShieldStrength);
 
         if (HealthSlider != null)
@@ -183,7 +183,7 @@ public class CardVisual : MonoBehaviour, IPointerClickHandler, IGameplayObserver
         if (ManaSlider != null)
         {
             ManaSlider.maxValue = 1f;
-            ManaSlider.value = manaRatio;
+            // ManaSlider.value = manaRatio;
         }
 
         if (ShieldSlider != null)
@@ -198,11 +198,11 @@ public class CardVisual : MonoBehaviour, IPointerClickHandler, IGameplayObserver
             HealthRatioText.text = $"x{multiplierText}";
         }
 
-        if (ManaRatioText != null)
-        {
-            string multiplierText = CardData.Mana > 0 ? $"{(CardData.CurrentMana / CardData.Mana):0.##}" : "0";
-            ManaRatioText.text = $"x{multiplierText}";
-        }
+        // if (ManaRatioText != null)
+        // {
+        //     string multiplierText = CardData.Mana > 0 ? $"{(CardData.CurrentMana / CardData.Mana):0.##}" : "0";
+        //     ManaRatioText.text = $"x{multiplierText}";
+        // }
 
         if (ShieldRatioText != null)
         {

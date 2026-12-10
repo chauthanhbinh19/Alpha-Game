@@ -81,8 +81,14 @@ public static class MedalMapperHelper
         entity.AccuracyRate = dto.Stats.AccuracyRate;
         entity.LifestealRate = dto.Stats.LifestealRate;
 
-        entity.Mana = dto.Stats.Mana;
-        entity.ManaRegenerationRate = dto.Stats.ManaRegenerationRate;
+        entity.VitalEnergy = dto.Stats.VitalEnergy;
+        entity.VitalEnergyRegenerationRate = dto.Stats.VitalEnergyRegenerationRate;
+
+        entity.SpiritEnergy = dto.Stats.SpiritEnergy;
+        entity.SpiritEnergyRegenerationRate = dto.Stats.SpiritEnergyRegenerationRate;
+
+        entity.ArcaneEnergy = dto.Stats.ArcaneEnergy;
+        entity.ArcaneEnergyRegenerationRate = dto.Stats.ArcaneEnergyRegenerationRate;
 
         entity.ShieldStrength = dto.Stats.ShieldStrength;
         entity.Tenacity = dto.Stats.Tenacity;
@@ -173,8 +179,14 @@ public static class MedalMapperHelper
         entity.AccuracyRate = dto.Stats.AccuracyRate;
         entity.LifestealRate = dto.Stats.LifestealRate;
 
-        entity.Mana = dto.Stats.Mana;
-        entity.ManaRegenerationRate = dto.Stats.ManaRegenerationRate;
+        entity.VitalEnergy = dto.Stats.VitalEnergy;
+        entity.VitalEnergyRegenerationRate = dto.Stats.VitalEnergyRegenerationRate;
+
+        entity.SpiritEnergy = dto.Stats.SpiritEnergy;
+        entity.SpiritEnergyRegenerationRate = dto.Stats.SpiritEnergyRegenerationRate;
+
+        entity.ArcaneEnergy = dto.Stats.ArcaneEnergy;
+        entity.ArcaneEnergyRegenerationRate = dto.Stats.ArcaneEnergyRegenerationRate;
 
         entity.ShieldStrength = dto.Stats.ShieldStrength;
         entity.Tenacity = dto.Stats.Tenacity;

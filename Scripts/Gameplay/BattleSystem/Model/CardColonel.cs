@@ -44,8 +44,12 @@ public class CardColonel : CardBase
         this.VitalityRegenerationResistanceRate = cardColonel.VitalityRegenerationResistanceRate;
         this.AccuracyRate = cardColonel.AccuracyRate;
         this.LifestealRate = cardColonel.LifestealRate;
-        this.Mana = cardColonel.Mana;
-        this.ManaRegenerationRate = cardColonel.ManaRegenerationRate;
+        this.VitalEnergy = cardColonel.VitalEnergy;
+        this.VitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate;
+        this.SpiritEnergy = cardColonel.SpiritEnergy;
+        this.SpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate;
+        this.ArcaneEnergy = cardColonel.ArcaneEnergy;
+        this.ArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate;
         this.ShieldStrength = cardColonel.ShieldStrength;
         this.Tenacity = cardColonel.Tenacity;
         this.ResistanceRate = cardColonel.ResistanceRate;
@@ -101,8 +105,12 @@ public class CardColonel : CardBase
         this.CurrentVitalityRegenerationResistanceRate = cardColonel.VitalityRegenerationResistanceRate;
         this.CurrentAccuracyRate = cardColonel.AccuracyRate;
         this.CurrentLifestealRate = cardColonel.LifestealRate;
-        this.CurrentMana = cardColonel.Mana;
-        this.CurrentManaRegenerationRate = cardColonel.ManaRegenerationRate;
+        this.CurrentVitalEnergy = cardColonel.VitalEnergy;
+        this.CurrentVitalEnergyRegenerationRate = cardColonel.VitalEnergyRegenerationRate;
+        this.CurrentSpiritEnergy = cardColonel.SpiritEnergy;
+        this.CurrentSpiritEnergyRegenerationRate = cardColonel.SpiritEnergyRegenerationRate;
+        this.CurrentArcaneEnergy = cardColonel.ArcaneEnergy;
+        this.CurrentArcaneEnergyRegenerationRate = cardColonel.ArcaneEnergyRegenerationRate;
         this.CurrentShieldStrength = cardColonel.ShieldStrength;
         this.CurrentTenacity = cardColonel.Tenacity;
         this.CurrentResistanceRate = cardColonel.ResistanceRate;
@@ -145,7 +153,9 @@ public class CardColonel : CardBase
         if (multiplier < 0) multiplier = 0; 
 
         this.CurrentHealth = Math.Max(0, this.CurrentHealth * multiplier);
-        this.CurrentMana *= multiplier;
+        this.CurrentVitalEnergy *= multiplier;
+        this.CurrentSpiritEnergy *= multiplier;
+        this.CurrentArcaneEnergy *= multiplier;
         
         // Chỉ số Tấn công và Phòng thủ
         this.CurrentPhysicalAttack *= multiplier;
@@ -175,7 +185,9 @@ public class CardColonel : CardBase
         this.CurrentVitalityRegenerationResistanceRate *= multiplier;
         this.CurrentAccuracyRate *= multiplier;
         this.CurrentLifestealRate *= multiplier;
-        this.CurrentManaRegenerationRate *= multiplier;
+        this.CurrentVitalEnergyRegenerationRate *= multiplier;
+        this.CurrentSpiritEnergyRegenerationRate *= multiplier;
+        this.CurrentArcaneEnergyRegenerationRate *= multiplier;
         this.CurrentShieldStrength *= multiplier;
         this.CurrentTenacity *= multiplier;
         this.CurrentResistanceRate *= multiplier;

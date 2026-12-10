@@ -73,8 +73,12 @@ public class UserCardColonelsService : IUserCardColonelsService
             c.IgnoreReflectionRate = c.IgnoreReflectionRate + equipments.IgnoreReflectionRate;
             c.ReflectionDamageRate = c.ReflectionDamageRate + equipments.ReflectionDamageRate;
             c.ReflectionResistanceRate = c.ReflectionResistanceRate + equipments.ReflectionResistanceRate;
-            c.Mana = c.Mana + equipments.Mana;
-            c.ManaRegenerationRate = c.ManaRegenerationRate + equipments.ManaRegenerationRate;
+            c.VitalEnergy = c.VitalEnergy + equipments.VitalEnergy;
+            c.VitalEnergyRegenerationRate = c.VitalEnergyRegenerationRate + equipments.VitalEnergyRegenerationRate;
+            c.SpiritEnergy = c.SpiritEnergy + equipments.SpiritEnergy;
+            c.SpiritEnergyRegenerationRate = c.SpiritEnergyRegenerationRate + equipments.SpiritEnergyRegenerationRate;
+            c.ArcaneEnergy = c.ArcaneEnergy + equipments.ArcaneEnergy;
+            c.ArcaneEnergyRegenerationRate = c.ArcaneEnergyRegenerationRate + equipments.ArcaneEnergyRegenerationRate;
             c.DamageToDifferentFactionRate = c.DamageToDifferentFactionRate + equipments.DamageToDifferentFactionRate;
             c.ResistanceToDifferentFactionRate = c.ResistanceToDifferentFactionRate + equipments.ResistanceToDifferentFactionRate;
             c.DamageToSameFactionRate = c.DamageToSameFactionRate + equipments.DamageToSameFactionRate;
@@ -101,7 +105,9 @@ public class UserCardColonelsService : IUserCardColonelsService
             c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
             c.StunRate, c.IgnoreStunRate,
             c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-            c.Mana, c.ManaRegenerationRate,
+            c.VitalEnergy, c.VitalEnergyRegenerationRate,
+            c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+            c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
             c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
             c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
             c.NormalDamageRate, c.NormalResistanceRate,
@@ -154,8 +160,12 @@ public class UserCardColonelsService : IUserCardColonelsService
             c.IgnoreReflectionRate = c.IgnoreReflectionRate + rank.IgnoreReflectionRate;
             c.ReflectionDamageRate = c.ReflectionDamageRate + rank.ReflectionDamageRate;
             c.ReflectionResistanceRate = c.ReflectionResistanceRate + rank.ReflectionResistanceRate;
-            c.Mana = c.Mana + rank.Mana;
-            c.ManaRegenerationRate = c.ManaRegenerationRate + rank.ManaRegenerationRate;
+            c.VitalEnergy = c.VitalEnergy + rank.VitalEnergy;
+            c.VitalEnergyRegenerationRate = c.VitalEnergyRegenerationRate + rank.VitalEnergyRegenerationRate;
+            c.SpiritEnergy = c.SpiritEnergy + rank.SpiritEnergy;
+            c.SpiritEnergyRegenerationRate = c.SpiritEnergyRegenerationRate + rank.SpiritEnergyRegenerationRate;
+            c.ArcaneEnergy = c.ArcaneEnergy + rank.ArcaneEnergy;
+            c.ArcaneEnergyRegenerationRate = c.ArcaneEnergyRegenerationRate + rank.ArcaneEnergyRegenerationRate;
             c.DamageToDifferentFactionRate = c.DamageToDifferentFactionRate + rank.DamageToDifferentFactionRate;
             c.ResistanceToDifferentFactionRate = c.ResistanceToDifferentFactionRate + rank.ResistanceToDifferentFactionRate;
             c.DamageToSameFactionRate = c.DamageToSameFactionRate + rank.DamageToSameFactionRate;
@@ -182,7 +192,9 @@ public class UserCardColonelsService : IUserCardColonelsService
             c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
             c.StunRate, c.IgnoreStunRate,
             c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-            c.Mana, c.ManaRegenerationRate,
+            c.VitalEnergy, c.VitalEnergyRegenerationRate,
+            c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+            c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
             c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
             c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
             c.NormalDamageRate, c.NormalResistanceRate,
@@ -235,8 +247,12 @@ public class UserCardColonelsService : IUserCardColonelsService
             c.IgnoreReflectionRate = c.IgnoreReflectionRate + master.IgnoreReflectionRate;
             c.ReflectionDamageRate = c.ReflectionDamageRate + master.ReflectionDamageRate;
             c.ReflectionResistanceRate = c.ReflectionResistanceRate + master.ReflectionResistanceRate;
-            c.Mana = c.Mana + master.Mana;
-            c.ManaRegenerationRate = c.ManaRegenerationRate + master.ManaRegenerationRate;
+            c.VitalEnergy = c.VitalEnergy + master.VitalEnergy;
+            c.VitalEnergyRegenerationRate = c.VitalEnergyRegenerationRate + master.VitalEnergyRegenerationRate;
+            c.SpiritEnergy = c.SpiritEnergy + master.SpiritEnergy;
+            c.SpiritEnergyRegenerationRate = c.SpiritEnergyRegenerationRate + master.SpiritEnergyRegenerationRate;
+            c.ArcaneEnergy = c.ArcaneEnergy + master.ArcaneEnergy;
+            c.ArcaneEnergyRegenerationRate = c.ArcaneEnergyRegenerationRate + master.ArcaneEnergyRegenerationRate;
             c.DamageToDifferentFactionRate = c.DamageToDifferentFactionRate + master.DamageToDifferentFactionRate;
             c.ResistanceToDifferentFactionRate = c.ResistanceToDifferentFactionRate + master.ResistanceToDifferentFactionRate;
             c.DamageToSameFactionRate = c.DamageToSameFactionRate + master.DamageToSameFactionRate;
@@ -263,7 +279,9 @@ public class UserCardColonelsService : IUserCardColonelsService
             c.ComboRate, c.IgnoreComboRate, c.ComboDamageRate, c.ComboResistanceRate,
             c.StunRate, c.IgnoreStunRate,
             c.ReflectionRate, c.IgnoreReflectionRate, c.ReflectionDamageRate, c.ReflectionResistanceRate,
-            c.Mana, c.ManaRegenerationRate,
+            c.VitalEnergy, c.VitalEnergyRegenerationRate,
+            c.SpiritEnergy, c.SpiritEnergyRegenerationRate,
+            c.ArcaneEnergy, c.ArcaneEnergyRegenerationRate,
             c.DamageToDifferentFactionRate, c.ResistanceToDifferentFactionRate,
             c.DamageToSameFactionRate, c.ResistanceToSameFactionRate,
             c.NormalDamageRate, c.NormalResistanceRate,

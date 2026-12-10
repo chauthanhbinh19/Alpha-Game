@@ -85,10 +85,21 @@ public class MagicFormationCircleStatsDTO
     public double LifestealRate { get; set; }
 
     [Range(0, double.MaxValue)]
-    public double Mana { get; set; }
+    public double VitalEnergy { get; set; }
 
     [Range(0, double.MaxValue)]
-    public double ManaRegenerationRate { get; set; }
+    public double VitalEnergyRegenerationRate { get; set; }
+
+    [Range(0, double.MaxValue)]
+    public double SpiritEnergy { get; set; }
+
+    [Range(0, double.MaxValue)]
+    public double SpiritEnergyRegenerationRate { get; set; }
+    [Range(0, double.MaxValue)]
+    public double ArcaneEnergy { get; set; }
+
+    [Range(0, double.MaxValue)]
+    public double ArcaneEnergyRegenerationRate { get; set; }
 
     [Range(0, double.MaxValue)]
     public double ShieldStrength { get; set; }

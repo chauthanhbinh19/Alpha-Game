@@ -483,12 +483,32 @@ public class UIManager : MonoBehaviour
             runeTexture = TextureHelper.LoadTextureCached(ImageConstants.Rune.STUN_RUNE_URL);
             runeImage.texture = runeTexture;
         }
-        else if (property.Equals(AppConstants.StatFields.MANA))
+        else if (property.Equals(AppConstants.StatFields.VITAL_ENERGY))
         {
             runeTexture = TextureHelper.LoadTextureCached(ImageConstants.Rune.MANA_RUNE_URL);
             runeImage.texture = runeTexture;
         }
-        else if (property.Equals(AppConstants.StatFields.MANA_REGENERATION_RATE))
+        else if (property.Equals(AppConstants.StatFields.VITAL_ENERGY_REGENERATION_RATE))
+        {
+            runeTexture = TextureHelper.LoadTextureCached(ImageConstants.Rune.MANA_RUNE_URL);
+            runeImage.texture = runeTexture;
+        }
+        else if (property.Equals(AppConstants.StatFields.SPIRIT_ENERGY))
+        {
+            runeTexture = TextureHelper.LoadTextureCached(ImageConstants.Rune.MANA_RUNE_URL);
+            runeImage.texture = runeTexture;
+        }
+        else if (property.Equals(AppConstants.StatFields.SPIRIT_ENERGY_REGENERATION_RATE))
+        {
+            runeTexture = TextureHelper.LoadTextureCached(ImageConstants.Rune.MANA_RUNE_URL);
+            runeImage.texture = runeTexture;
+        }
+        else if (property.Equals(AppConstants.StatFields.ARCANE_ENERGY))
+        {
+            runeTexture = TextureHelper.LoadTextureCached(ImageConstants.Rune.MANA_RUNE_URL);
+            runeImage.texture = runeTexture;
+        }
+        else if (property.Equals(AppConstants.StatFields.ARCANE_ENERGY_REGENERATION_RATE))
         {
             runeTexture = TextureHelper.LoadTextureCached(ImageConstants.Rune.MANA_RUNE_URL);
             runeImage.texture = runeTexture;

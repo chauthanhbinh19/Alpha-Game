@@ -151,8 +151,12 @@ public static class AppConstants
         public const string VITALITY_REGENERATION_RESISTANCE_RATE = "VITALITY_REGENERATION_RESISTANCE_RATE"; // Tỷ lệ kháng hồi phục sinh lực
         public const string ACCURACY_RATE = "ACCURACY_RATE"; // Tỷ lệ chính xác
         public const string LIFESTEAL_RATE = "LIFESTEAL_RATE"; // Tỷ lệ hút máu
-        public const string MANA = "MANA"; // Năng lượng sử dụng kỹ năng
-        public const string MANA_REGENERATION_RATE = "MANA_REGENERATION_RATE"; // Tỷ lệ hồi năng lượng
+        public const string VITAL_ENERGY = "VITAL_ENERGY"; // Năng lượng sinh lực
+        public const string VITAL_ENERGY_REGENERATION_RATE = "VITAL_ENERGY_REGENERATION_RATE"; // Tỷ lệ hồi năng lượng sinh lực
+        public const string SPIRIT_ENERGY = "SPIRIT_ENERGY"; // Năng lượng tinh thần
+        public const string SPIRIT_ENERGY_REGENERATION_RATE = "SPIRIT_ENERGY_REGENERATION_RATE"; // Tỷ lệ hồi năng lượng tinh thần
+        public const string ARCANE_ENERGY = "ARCANE_ENERGY"; // Năng lượng phép thuật
+        public const string ARCANE_ENERGY_REGENERATION_RATE = "ARCANE_ENERGY_REGENERATION_RATE"; // Tỷ lệ hồi năng lượng phép thuật
         public const string SHIELD_STRENGTH = "SHIELD_STRENGTH"; // Sức mạnh lá chắn
         public const string TENACITY = "TENACITY"; // Chỉ số kiên cường hoặc giảm thời gian hiệu ứng bất lợi
         public const string RESISTANCE_RATE = "RESISTANCE_RATE"; // Tỷ lệ kháng tất cả loại sát thương hoặc hiệu ứng
@@ -188,8 +192,9 @@ public static class AppConstants
             CRITICAL_RESISTANCE_RATE, IGNORE_CRITICAL_RATE, PENETRATION_RATE,
             PENETRATION_RESISTANCE_RATE, EVASION_RATE, DAMAGE_ABSORPTION_RATE,
             IGNORE_DAMAGE_ABSORPTION_RATE, ABSORBED_DAMAGE_RATE, VITALITY_REGENERATION_RATE,
-            VITALITY_REGENERATION_RESISTANCE_RATE, ACCURACY_RATE, LIFESTEAL_RATE, MANA,
-            MANA_REGENERATION_RATE, SHIELD_STRENGTH, TENACITY, RESISTANCE_RATE,
+            VITALITY_REGENERATION_RESISTANCE_RATE, ACCURACY_RATE, LIFESTEAL_RATE, VITAL_ENERGY,
+            VITAL_ENERGY_REGENERATION_RATE, SPIRIT_ENERGY, SPIRIT_ENERGY_REGENERATION_RATE, ARCANE_ENERGY,
+            ARCANE_ENERGY_REGENERATION_RATE, SHIELD_STRENGTH, TENACITY, RESISTANCE_RATE,
             COMBO_RATE, IGNORE_COMBO_RATE, COMBO_DAMAGE_RATE, COMBO_RESISTANCE_RATE,
             STUN_RATE, IGNORE_STUN_RATE, REFLECTION_RATE, IGNORE_REFLECTION_RATE,
             REFLECTION_DAMAGE_RATE, REFLECTION_RESISTANCE_RATE, DAMAGE_TO_DIFFERENT_FACTION_RATE,
