@@ -71,8 +71,12 @@ public class AnimeStatsRepository : IAnimeStatsRepository
                 animeStats.IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate");
                 animeStats.ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate");
                 animeStats.ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate");
-                animeStats.Mana = reader.GetDoubleSafe("mana");
-                animeStats.ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate");
+                animeStats.VitalEnergy = reader.GetDoubleSafe("vital_energy");
+                animeStats.VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate");
+                animeStats.SpiritEnergy = reader.GetDoubleSafe("spirit_energy");
+                animeStats.SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate");
+                animeStats.ArcaneEnergy = reader.GetDoubleSafe("arcane_energy");
+                animeStats.ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate");
                 animeStats.DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate");
                 animeStats.ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate");
                 animeStats.DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate");
@@ -130,7 +134,7 @@ public class AnimeStatsRepository : IAnimeStatsRepository
                     // -------- UPDATE ----------
                     string updateSQL = @"
                     UPDATE anime_stats
-                    SET anime_level = @anime_level, power = @power, health = @health, mana = @mana, speed = @speed,  
+                    SET anime_level = @anime_level, power = @power, health = @health, vital_energy = @vital_energy, spirit_energy = @spirit_energy, arcane_energy = @arcane_energy, speed = @speed,  
                         physical_attack = @physical_attack, physical_defense = @physical_defense,  
                         magical_attack = @magical_attack, magical_defense = @magical_defense,  
                         chemical_attack = @chemical_attack, chemical_defense = @chemical_defense,  
@@ -142,7 +146,7 @@ public class AnimeStatsRepository : IAnimeStatsRepository
                         accuracy_rate = @accuracy_rate, lifesteal_rate = @lifesteal_rate,  
                         shield_strength = @shield_strength, tenacity = @tenacity, resistance_rate = @resistance_rate,  
                         combo_rate = @combo_rate, reflection_rate = @reflection_rate,  
-                        mana_regeneration_rate = @mana_regeneration_rate,  
+                        vital_energy_regeneration_rate = @vital_energy_regeneration_rate, spirit_energy_regeneration_rate = @spirit_energy_regeneration_rate, arcane_energy_regeneration_rate = @arcane_energy_regeneration_rate,  
                         damage_to_different_faction_rate = @damage_to_different_faction_rate,  
                         resistance_to_different_faction_rate = @resistance_to_different_faction_rate,  
                         damage_to_same_faction_rate = @damage_to_same_faction_rate,  
@@ -166,28 +170,28 @@ public class AnimeStatsRepository : IAnimeStatsRepository
                     // -------- INSERT ----------
                     string insertSQL = @"
                     INSERT INTO anime_stats
-                    (user_id, anime_id, anime_level, power, health, mana, speed, 
+                    (user_id, anime_id, anime_level, power, health, vital_energy, spirit_energy, arcane_energy, speed, 
                      physical_attack, physical_defense, magical_attack, magical_defense, 
                      chemical_attack, chemical_defense, atomic_attack, atomic_defense, 
                      mental_attack, mental_defense, 
                      critical_damage_rate, critical_rate, penetration_rate, evasion_rate, 
                      damage_absorption_rate, vitality_regeneration_rate, accuracy_rate, lifesteal_rate, 
                      shield_strength, tenacity, resistance_rate, combo_rate, reflection_rate, 
-                     mana_regeneration_rate, damage_to_different_faction_rate, resistance_to_different_faction_rate, 
+                     vital_energy_regeneration_rate, spirit_energy_regeneration_rate, arcane_energy_regeneration_rate, damage_to_different_faction_rate, resistance_to_different_faction_rate, 
                      damage_to_same_faction_rate, resistance_to_same_faction_rate, 
                      percent_all_health, percent_all_physical_attack, percent_all_physical_defense, 
                      percent_all_magical_attack, percent_all_magical_defense, percent_all_chemical_attack, 
                      percent_all_chemical_defense, percent_all_atomic_attack, percent_all_atomic_defense, 
                      percent_all_mental_attack, percent_all_mental_defense)
                     VALUES (
-                        @user_id, @anime_id, @anime_level, @power, @health, @mana, @speed,
+                        @user_id, @anime_id, @anime_level, @power, @health, @vital_energy, @spirit_energy, @arcane_energy, @speed,
                         @physical_attack, @physical_defense, @magical_attack, @magical_defense,
                         @chemical_attack, @chemical_defense, @atomic_attack, @atomic_defense,
                         @mental_attack, @mental_defense,
                         @critical_damage_rate, @critical_rate, @penetration_rate, @evasion_rate,
                         @damage_absorption_rate, @vitality_regeneration_rate, @accuracy_rate, @lifesteal_rate,
                         @shield_strength, @tenacity, @resistance_rate, @combo_rate, @reflection_rate,
-                        @mana_regeneration_rate, @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
+                        @vital_energy_regeneration_rate, @spirit_energy_regeneration_rate, @arcane_energy_regeneration_rate, @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
                         @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
                         @percent_all_health, @percent_all_physical_attack, @percent_all_physical_defense,
                         @percent_all_magical_attack, @percent_all_magical_defense, @percent_all_chemical_attack,
@@ -227,7 +231,9 @@ public class AnimeStatsRepository : IAnimeStatsRepository
             SELECT 
                 SUM(power) AS power,
                 SUM(health) AS health,
-                SUM(mana) AS mana,
+                SUM(vital_energy) AS vital_energy,
+                SUM(spirit_energy) AS spirit_energy,
+                SUM(arcane_energy) AS arcane_energy,
                 SUM(physical_attack) AS physical_attack,
                 SUM(physical_defense) AS physical_defense,
                 SUM(magical_attack) AS magical_attack,
@@ -266,7 +272,9 @@ public class AnimeStatsRepository : IAnimeStatsRepository
                 SUM(ignore_reflection_rate) AS ignore_reflection_rate,
                 SUM(reflection_damage_rate) AS reflection_damage_rate,
                 SUM(reflection_resistance_rate) AS reflection_resistance_rate,
-                SUM(mana_regeneration_rate) AS mana_regeneration_rate,
+                SUM(vital_energy_regeneration_rate) AS vital_energy_regeneration_rate,
+                SUM(spirit_energy_regeneration_rate) AS spirit_energy_regeneration_rate,
+                SUM(arcane_energy_regeneration_rate) AS arcane_energy_regeneration_rate,
                 SUM(damage_to_different_faction_rate) AS damage_to_different_faction_rate,
                 SUM(resistance_to_different_faction_rate) AS resistance_to_different_faction_rate,
                 SUM(damage_to_same_faction_rate) AS damage_to_same_faction_rate,
@@ -298,7 +306,9 @@ public class AnimeStatsRepository : IAnimeStatsRepository
             {
                 animeStats.Power = GetDoubleSafe(reader, "power");
                 animeStats.Health = GetDoubleSafe(reader, "health");
-                animeStats.Mana = GetDoubleSafe(reader, "mana");
+                animeStats.VitalEnergy = GetDoubleSafe(reader, "vital_energy");
+                animeStats.SpiritEnergy = GetDoubleSafe(reader, "spirit_energy");
+                animeStats.ArcaneEnergy = GetDoubleSafe(reader, "arcane_energy");
 
                 animeStats.PhysicalAttack = GetDoubleSafe(reader, "physical_attack");
                 animeStats.PhysicalDefense = GetDoubleSafe(reader, "physical_defense");
@@ -351,7 +361,9 @@ public class AnimeStatsRepository : IAnimeStatsRepository
                 animeStats.ReflectionDamageRate = GetDoubleSafe(reader, "reflection_damage_rate");
                 animeStats.ReflectionResistanceRate = GetDoubleSafe(reader, "reflection_resistance_rate");
 
-                animeStats.ManaRegenerationRate = GetDoubleSafe(reader, "mana_regeneration_rate");
+                animeStats.VitalEnergyRegenerationRate = GetDoubleSafe(reader, "vital_energy_regeneration_rate");
+                animeStats.SpiritEnergyRegenerationRate = GetDoubleSafe(reader, "spirit_energy_regeneration_rate");
+                animeStats.ArcaneEnergyRegenerationRate = GetDoubleSafe(reader, "arcane_energy_regeneration_rate");
 
                 animeStats.DamageToDifferentFactionRate = GetDoubleSafe(reader, "damage_to_different_faction_rate");
                 animeStats.ResistanceToDifferentFactionRate = GetDoubleSafe(reader, "resistance_to_different_faction_rate");
@@ -403,7 +415,9 @@ public class AnimeStatsRepository : IAnimeStatsRepository
         cmd.Parameters.AddWithValue("@anime_level", a.Level == 0 ? 1 : a.Level);
         cmd.Parameters.AddWithValue("@power", a.Power);
         cmd.Parameters.AddWithValue("@health", a.Health);
-        cmd.Parameters.AddWithValue("@mana", a.Mana);
+        cmd.Parameters.AddWithValue("@vital_energy", a.VitalEnergy);
+        cmd.Parameters.AddWithValue("@spirit_energy", a.SpiritEnergy);
+        cmd.Parameters.AddWithValue("@arcane_energy", a.ArcaneEnergy);
         cmd.Parameters.AddWithValue("@speed", a.Speed);
 
         cmd.Parameters.AddWithValue("@physical_attack", a.PhysicalAttack);
@@ -433,7 +447,9 @@ public class AnimeStatsRepository : IAnimeStatsRepository
         cmd.Parameters.AddWithValue("@combo_rate", a.ComboRate);
         cmd.Parameters.AddWithValue("@reflection_rate", a.ReflectionRate);
 
-        cmd.Parameters.AddWithValue("@mana_regeneration_rate", a.ManaRegenerationRate);
+        cmd.Parameters.AddWithValue("@vital_energy_regeneration_rate", a.VitalEnergyRegenerationRate);
+        cmd.Parameters.AddWithValue("@spirit_energy_regeneration_rate", a.SpiritEnergyRegenerationRate);
+        cmd.Parameters.AddWithValue("@arcane_energy_regeneration_rate", a.ArcaneEnergyRegenerationRate);
         cmd.Parameters.AddWithValue("@damage_to_different_faction_rate", a.DamageToDifferentFactionRate);
         cmd.Parameters.AddWithValue("@resistance_to_different_faction_rate", a.ResistanceToDifferentFactionRate);
         cmd.Parameters.AddWithValue("@damage_to_same_faction_rate", a.DamageToSameFactionRate);

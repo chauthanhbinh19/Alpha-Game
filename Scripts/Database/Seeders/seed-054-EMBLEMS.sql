@@ -1,4 +1,3 @@
--- Seed data for table EMBLEMS, imported from part3.txt.
 INSERT INTO emblems ( id, name, image, type ) VALUES ( 'EB1', 'ANGER Emblem', 'Emblem/Faction_A/ANGER_Emblem.png', 'Faction_A' );
 INSERT INTO emblems ( id, name, image, type ) VALUES ( 'EB2', 'DEATH Emblem', 'Emblem/Faction_A/DEATH_Emblem.png', 'Faction_A' );
 INSERT INTO emblems ( id, name, image, type ) VALUES ( 'EB3', 'FAMINE Emblem', 'Emblem/Faction_A/FAMINE_Emblem.png', 'Faction_A' );

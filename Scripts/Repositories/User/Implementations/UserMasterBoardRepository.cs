@@ -83,8 +83,12 @@ public class UserMasterBoardRepository : IUserMasterBoardRepository
                                 IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                                 ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                                 ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                                Mana = reader.GetDoubleSafe("mana"),
-                                ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                                VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
                                 DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                                 ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                                 DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -146,7 +150,7 @@ public class UserMasterBoardRepository : IUserMasterBoardRepository
                     combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
                     stun_rate, ignore_stun_rate,
                     reflection_rate, ignore_reflection_rate, reflection_damage_rate, reflection_resistance_rate,
-                    mana, mana_regeneration_rate,
+                    vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate,
                     damage_to_different_faction_rate, resistance_to_different_faction_rate,
                     damage_to_same_faction_rate, resistance_to_same_faction_rate,
                     normal_damage_rate, normal_resistance_rate,
@@ -169,7 +173,7 @@ public class UserMasterBoardRepository : IUserMasterBoardRepository
                     @combo_rate, @ignore_combo_rate, @combo_damage_rate, @combo_resistance_rate,
                     @stun_rate, @ignore_stun_rate,
                     @reflection_rate, @ignore_reflection_rate, @reflection_damage_rate, @reflection_resistance_rate,
-                    @mana, @mana_regeneration_rate,
+                    @vital_energy, @vital_energy_regeneration_rate, @spirit_energy, @spirit_energy_regeneration_rate, @arcane_energy, @arcane_energy_regeneration_rate,
                     @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
                     @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
                     @normal_damage_rate, @normal_resistance_rate,
@@ -228,8 +232,12 @@ public class UserMasterBoardRepository : IUserMasterBoardRepository
                     insertCommand.Parameters.AddWithValue("@ignore_reflection_rate", masterBoard.IgnoreReflectionRate);
                     insertCommand.Parameters.AddWithValue("@reflection_damage_rate", masterBoard.ReflectionDamageRate);
                     insertCommand.Parameters.AddWithValue("@reflection_resistance_rate", masterBoard.ReflectionResistanceRate);
-                    insertCommand.Parameters.AddWithValue("@mana", masterBoard.Mana);
-                    insertCommand.Parameters.AddWithValue("@mana_regeneration_rate", masterBoard.ManaRegenerationRate);
+                    insertCommand.Parameters.AddWithValue("@vital_energy", masterBoard.VitalEnergy);
+                    insertCommand.Parameters.AddWithValue("@vital_energy_regeneration_rate", masterBoard.VitalEnergyRegenerationRate);
+                    insertCommand.Parameters.AddWithValue("@spirit_energy", masterBoard.SpiritEnergy);
+                    insertCommand.Parameters.AddWithValue("@spirit_energy_regeneration_rate", masterBoard.SpiritEnergyRegenerationRate);
+                    insertCommand.Parameters.AddWithValue("@arcane_energy", masterBoard.ArcaneEnergy);
+                    insertCommand.Parameters.AddWithValue("@arcane_energy_regeneration_rate", masterBoard.ArcaneEnergyRegenerationRate);
                     insertCommand.Parameters.AddWithValue("@damage_to_different_faction_rate", masterBoard.DamageToDifferentFactionRate);
                     insertCommand.Parameters.AddWithValue("@resistance_to_different_faction_rate", masterBoard.ResistanceToDifferentFactionRate);
                     insertCommand.Parameters.AddWithValue("@damage_to_same_faction_rate", masterBoard.DamageToSameFactionRate);
@@ -295,7 +303,7 @@ public class UserMasterBoardRepository : IUserMasterBoardRepository
                 stun_rate = @stun_rate, ignore_stun_rate = @ignore_stun_rate,
                 reflection_rate = @reflection_rate, ignore_reflection_rate = @ignore_reflection_rate, 
                 reflection_damage_rate = @reflection_damage_rate, reflection_resistance_rate = @reflection_resistance_rate,
-                mana = @mana, mana_regeneration_rate = @mana_regeneration_rate, 
+                vital_energy = @vital_energy, vital_energy_regeneration_rate = @vital_energy_regeneration_rate, spirit_energy = @spirit_energy, spirit_energy_regeneration_rate = @spirit_energy_regeneration_rate, arcane_energy = @arcane_energy, arcane_energy_regeneration_rate = @arcane_energy_regeneration_rate, 
                 damage_to_different_faction_rate = @damage_to_different_faction_rate, 
                 resistance_to_different_faction_rate = @resistance_to_different_faction_rate, 
                 damage_to_same_faction_rate = @damage_to_same_faction_rate, 
@@ -365,8 +373,12 @@ public class UserMasterBoardRepository : IUserMasterBoardRepository
                     updateCommand.Parameters.AddWithValue("@ignore_reflection_rate", masterBoard.IgnoreReflectionRate * multiplier);
                     updateCommand.Parameters.AddWithValue("@reflection_damage_rate", masterBoard.ReflectionDamageRate * multiplier);
                     updateCommand.Parameters.AddWithValue("@reflection_resistance_rate", masterBoard.ReflectionResistanceRate * multiplier);
-                    updateCommand.Parameters.AddWithValue("@mana", masterBoard.Mana * multiplier);
-                    updateCommand.Parameters.AddWithValue("@mana_regeneration_rate", masterBoard.ManaRegenerationRate * multiplier);
+                    updateCommand.Parameters.AddWithValue("@vital_energy", masterBoard.VitalEnergy * multiplier);
+                    updateCommand.Parameters.AddWithValue("@vital_energy_regeneration_rate", masterBoard.VitalEnergyRegenerationRate * multiplier);
+                    updateCommand.Parameters.AddWithValue("@spirit_energy", masterBoard.SpiritEnergy * multiplier);
+                    updateCommand.Parameters.AddWithValue("@spirit_energy_regeneration_rate", masterBoard.SpiritEnergyRegenerationRate * multiplier);
+                    updateCommand.Parameters.AddWithValue("@arcane_energy", masterBoard.ArcaneEnergy * multiplier);
+                    updateCommand.Parameters.AddWithValue("@arcane_energy_regeneration_rate", masterBoard.ArcaneEnergyRegenerationRate * multiplier);
                     updateCommand.Parameters.AddWithValue("@damage_to_different_faction_rate", masterBoard.DamageToDifferentFactionRate * multiplier);
                     updateCommand.Parameters.AddWithValue("@resistance_to_different_faction_rate", masterBoard.ResistanceToDifferentFactionRate * multiplier);
                     updateCommand.Parameters.AddWithValue("@damage_to_same_faction_rate", masterBoard.DamageToSameFactionRate * multiplier);

@@ -80,8 +80,12 @@ public class UserRanksRepository : IUserRanksRepository
                             userRank.IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate");
                             userRank.ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate");
                             userRank.ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate");
-                            userRank.Mana = reader.GetDoubleSafe("mana");
-                            userRank.ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate");
+                            userRank.VitalEnergy = reader.GetDoubleSafe("vital_energy");
+                            userRank.VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate");
+                            userRank.SpiritEnergy = reader.GetDoubleSafe("spirit_energy");
+                            userRank.SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate");
+                            userRank.ArcaneEnergy = reader.GetDoubleSafe("arcane_energy");
+                            userRank.ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate");
                             userRank.DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate");
                             userRank.ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate");
                             userRank.DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate");
@@ -256,7 +260,7 @@ public class UserRanksRepository : IUserRanksRepository
             // -------------------------------------------------------------------------------------
             string upsertSQL = $@"
         INSERT INTO `{safeUserTable}` (
-            user_id, `{safeObjectColumn}`, rank_id, rank_level, power, health, mana, speed,
+            user_id, `{safeObjectColumn}`, rank_id, rank_level, power, health, vital_energy, spirit_energy, arcane_energy, speed,
             physical_attack, physical_defense, magical_attack, magical_defense, chemical_attack, chemical_defense,
             atomic_attack, atomic_defense, mental_attack, mental_defense,
             critical_damage_rate, critical_rate, critical_resistance_rate, ignore_critical_rate,
@@ -266,7 +270,7 @@ public class UserRanksRepository : IUserRanksRepository
             shield_strength, tenacity, resistance_rate,
             combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
             stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-            reflection_damage_rate, reflection_resistance_rate, mana_regeneration_rate,
+            reflection_damage_rate, reflection_resistance_rate, vital_energy_regeneration_rate, spirit_energy_regeneration_rate, arcane_energy_regeneration_rate,
             damage_to_different_faction_rate, resistance_to_different_faction_rate,
             damage_to_same_faction_rate, resistance_to_same_faction_rate,
             normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
@@ -275,7 +279,7 @@ public class UserRanksRepository : IUserRanksRepository
             percent_all_atomic_attack, percent_all_atomic_defense, percent_all_mental_attack, percent_all_mental_defense
         )
         VALUES (
-            @user_id, @objectId, @rank_id, @rank_level, @power, @health, @mana, @speed,
+            @user_id, @objectId, @rank_id, @rank_level, @power, @health, @vital_energy, @spirit_energy, @arcane_energy, @speed,
             @physical_attack, @physical_defense, @magical_attack, @magical_defense,
             @chemical_attack, @chemical_defense, @atomic_attack, @atomic_defense, @mental_attack, @mental_defense,
             @critical_damage_rate, @critical_rate, @critical_resistance_rate, @ignore_critical_rate,
@@ -285,7 +289,7 @@ public class UserRanksRepository : IUserRanksRepository
             @accuracy_rate, @lifesteal_rate, @shield_strength, @tenacity, @resistance_rate,
             @combo_rate, @ignore_combo_rate, @combo_damage_rate, @combo_resistance_rate, @stun_rate, @ignore_stun_rate,
             @reflection_rate, @ignore_reflection_rate,
-            @reflection_damage_rate, @reflection_resistance_rate, @mana_regeneration_rate,
+            @reflection_damage_rate, @reflection_resistance_rate, @vital_energy_regeneration_rate, @spirit_energy_regeneration_rate, @arcane_energy_regeneration_rate,
             @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
             @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
             @normal_damage_rate, @normal_resistance_rate,
@@ -298,7 +302,7 @@ public class UserRanksRepository : IUserRanksRepository
             @percent_all_mental_attack, @percent_all_mental_defense
         )
         ON DUPLICATE KEY UPDATE
-            rank_level = VALUES(rank_level), power = VALUES(power), health = VALUES(health), mana = VALUES(mana), speed = VALUES(speed),
+            rank_level = VALUES(rank_level), power = VALUES(power), health = VALUES(health), vital_energy = VALUES(vital_energy), spirit_energy = VALUES(spirit_energy), arcane_energy = VALUES(arcane_energy), speed = VALUES(speed),
             physical_attack = VALUES(physical_attack), physical_defense = VALUES(physical_defense),
             magical_attack = VALUES(magical_attack), magical_defense = VALUES(magical_defense),
             chemical_attack = VALUES(chemical_attack), chemical_defense = VALUES(chemical_defense),
@@ -318,7 +322,7 @@ public class UserRanksRepository : IUserRanksRepository
             combo_resistance_rate = VALUES(combo_resistance_rate), stun_rate = VALUES(stun_rate),
             ignore_stun_rate = VALUES(ignore_stun_rate), reflection_rate = VALUES(reflection_rate),
             ignore_reflection_rate = VALUES(ignore_reflection_rate), reflection_damage_rate = VALUES(reflection_damage_rate),
-            reflection_resistance_rate = VALUES(reflection_resistance_rate), mana_regeneration_rate = VALUES(mana_regeneration_rate),
+            reflection_resistance_rate = VALUES(reflection_resistance_rate), vital_energy_regeneration_rate = VALUES(vital_energy_regeneration_rate), spirit_energy_regeneration_rate = VALUES(spirit_energy_regeneration_rate), arcane_energy_regeneration_rate = VALUES(arcane_energy_regeneration_rate),
             damage_to_different_faction_rate = VALUES(damage_to_different_faction_rate),
             resistance_to_different_faction_rate = VALUES(resistance_to_different_faction_rate),
             damage_to_same_faction_rate = VALUES(damage_to_same_faction_rate),
@@ -383,7 +387,9 @@ public class UserRanksRepository : IUserRanksRepository
                 SELECT 
                     SUM(power) AS total_power,
                     SUM(health) AS total_health,
-                    SUM(mana) AS total_mana,
+                    SUM(vital_energy) AS total_vital_energy,
+                    SUM(spirit_energy) AS total_spirit_energy,
+                    SUM(arcane_energy) AS total_arcane_energy,
                     SUM(physical_attack) AS total_physical_attack,
                     SUM(physical_defense) AS total_physical_defense,
                     SUM(magical_attack) AS total_magical_attack,
@@ -422,7 +428,9 @@ public class UserRanksRepository : IUserRanksRepository
                     SUM(ignore_reflection_rate) AS total_ignore_reflection_rate,
                     SUM(reflection_damage_rate) AS total_reflection_damage_rate,
                     SUM(reflection_resistance_rate) AS total_reflection_resistance_rate,
-                    SUM(mana_regeneration_rate) AS total_mana_regeneration_rate,
+                    SUM(vital_energy_regeneration_rate) AS total_vital_energy_regeneration_rate,
+                    SUM(spirit_energy_regeneration_rate) AS total_spirit_energy_regeneration_rate,
+                    SUM(arcane_energy_regeneration_rate) AS total_arcane_energy_regeneration_rate,
                     SUM(damage_to_different_faction_rate) AS total_damage_to_different_faction_rate,
                     SUM(resistance_to_different_faction_rate) AS total_resistance_to_different_faction_rate,
                     SUM(damage_to_same_faction_rate) AS total_damage_to_same_faction_rate,
@@ -458,7 +466,9 @@ public class UserRanksRepository : IUserRanksRepository
                         {
                             userRanks.Power = reader.IsDBNull(reader.GetOrdinal("total_power")) ? 0 : reader.GetDoubleSafe("total_power");
                             userRanks.Health = reader.IsDBNull(reader.GetOrdinal("total_health")) ? 0 : reader.GetDoubleSafe("total_health");
-                            userRanks.Mana = reader.IsDBNull(reader.GetOrdinal("total_mana")) ? 0 : reader.GetFloat("total_mana");
+                            userRanks.VitalEnergy = reader.IsDBNull(reader.GetOrdinal("total_vital_energy")) ? 0 : reader.GetFloat("total_vital_energy");
+                            userRanks.SpiritEnergy = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy")) ? 0 : reader.GetFloat("total_spirit_energy");
+                            userRanks.ArcaneEnergy = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy")) ? 0 : reader.GetFloat("total_arcane_energy");
                             userRanks.PhysicalAttack = reader.IsDBNull(reader.GetOrdinal("total_physical_attack")) ? 0 : reader.GetDoubleSafe("total_physical_attack");
                             userRanks.PhysicalDefense = reader.IsDBNull(reader.GetOrdinal("total_physical_defense")) ? 0 : reader.GetDoubleSafe("total_physical_defense");
                             userRanks.MagicalAttack = reader.IsDBNull(reader.GetOrdinal("total_magical_attack")) ? 0 : reader.GetDoubleSafe("total_magical_attack");
@@ -497,7 +507,9 @@ public class UserRanksRepository : IUserRanksRepository
                             userRanks.IgnoreReflectionRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_reflection_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_reflection_rate");
                             userRanks.ReflectionDamageRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_damage_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_damage_rate");
                             userRanks.ReflectionResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_resistance_rate");
-                            userRanks.ManaRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_mana_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_mana_regeneration_rate");
+                            userRanks.VitalEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_vital_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_vital_energy_regeneration_rate");
+                            userRanks.SpiritEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_spirit_energy_regeneration_rate");
+                            userRanks.ArcaneEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_arcane_energy_regeneration_rate");
                             userRanks.DamageToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_different_faction_rate");
                             userRanks.ResistanceToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_to_different_faction_rate");
                             userRanks.DamageToSameFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_same_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_same_faction_rate");
@@ -538,7 +550,9 @@ public class UserRanksRepository : IUserRanksRepository
         command.Parameters.AddWithValue("@rank_level", a.Level == 0 ? 1 : a.Level);
         command.Parameters.AddWithValue("@power", a.Power);
         command.Parameters.AddWithValue("@health", a.Health);
-        command.Parameters.AddWithValue("@mana", a.Mana);
+        command.Parameters.AddWithValue("@vital_energy", a.VitalEnergy);
+        command.Parameters.AddWithValue("@spirit_energy", a.SpiritEnergy);
+        command.Parameters.AddWithValue("@arcane_energy", a.ArcaneEnergy);
         command.Parameters.AddWithValue("@speed", a.Speed);
 
         command.Parameters.AddWithValue("@physical_attack", a.PhysicalAttack);
@@ -581,7 +595,9 @@ public class UserRanksRepository : IUserRanksRepository
         command.Parameters.AddWithValue("@reflection_damage_rate", a.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", a.ReflectionResistanceRate);
 
-        command.Parameters.AddWithValue("@mana_regeneration_rate", a.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", a.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", a.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", a.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", a.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", a.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", a.DamageToSameFactionRate);

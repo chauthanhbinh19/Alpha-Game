@@ -63,8 +63,12 @@ public static class AppConstants
         public const string VITALITY_REGENERATION_RESISTANCE_RATE = "VitalityRegenerationResistanceRate";
         public const string ACCURACY_RATE = "AccuracyRate";
         public const string LIFE_STEAL_RATE = "LifestealRate";
-        public const string MANA = "Mana";
-        public const string MANA_REGENERATION_RATE = "ManaRegenerationRate";
+        public const string SPIRIT_ENERGY = "SpiritEnergy";
+        public const string SPIRIT_ENERGY_REGENERATION_RATE = "SpiritEnergyRegenerationRate";
+        public const string VITAL_ENERGY = "VitalEnergy";
+        public const string VITAL_ENERGY_REGENERATION_RATE = "VitalEnergyRegenerationRate";
+        public const string ARCANE_ENERGY = "ArcaneEnergy";
+        public const string ARCANE_ENERGY_REGENERATION_RATE = "ArcaneEnergyRegenerationRate";
         public const string SHIELD_STRENGTH = "ShieldStrength";
         public const string TENACITY = "Tenacity";
         public const string RESISTANCE_RATE = "ResistanceRate";

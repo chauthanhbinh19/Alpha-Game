@@ -110,8 +110,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                                 IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                                 ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                                 ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                                Mana = reader.GetDoubleSafe("mana"),
-                                ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                                VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
                                 DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                                 ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                                 DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -252,7 +256,7 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                 shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate, 
                 combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, 
                 reflection_rate, ignore_reflection_rate, reflection_damage_rate, 
-                reflection_resistance_rate, mana, mana_regeneration_rate, 
+                reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, 
                 damage_to_different_faction_rate, resistance_to_different_faction_rate, 
                 damage_to_same_faction_rate, resistance_to_same_faction_rate, 
                 normal_damage_rate, normal_resistance_rate, skill_damage_rate, 
@@ -275,7 +279,7 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                 @shield_strength, @tenacity, @resistance_rate, @combo_rate, @ignore_combo_rate,
                 @combo_damage_rate, @combo_resistance_rate, @stun_rate, @ignore_stun_rate,
                 @reflection_rate, @ignore_reflection_rate, @reflection_damage_rate,
-                @reflection_resistance_rate, @mana, @mana_regeneration_rate,
+                @reflection_resistance_rate, @vital_energy, @vital_energy_regeneration_rate, @spirit_energy, @spirit_energy_regeneration_rate, @arcane_energy, @arcane_energy_regeneration_rate,
                 @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
                 @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
                 @normal_damage_rate, @normal_resistance_rate, @skill_damage_rate,
@@ -336,8 +340,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
             insertCommand.Parameters.AddWithValue("@ignore_reflection_rate", avatar.IgnoreReflectionRate);
             insertCommand.Parameters.AddWithValue("@reflection_damage_rate", avatar.ReflectionDamageRate);
             insertCommand.Parameters.AddWithValue("@reflection_resistance_rate", avatar.ReflectionResistanceRate);
-            insertCommand.Parameters.AddWithValue("@mana", avatar.Mana);
-            insertCommand.Parameters.AddWithValue("@mana_regeneration_rate", avatar.ManaRegenerationRate);
+            insertCommand.Parameters.AddWithValue("@vital_energy", avatar.VitalEnergy);
+            insertCommand.Parameters.AddWithValue("@vital_energy_regeneration_rate", avatar.VitalEnergyRegenerationRate);
+            insertCommand.Parameters.AddWithValue("@spirit_energy", avatar.SpiritEnergy);
+            insertCommand.Parameters.AddWithValue("@spirit_energy_regeneration_rate", avatar.SpiritEnergyRegenerationRate);
+            insertCommand.Parameters.AddWithValue("@arcane_energy", avatar.ArcaneEnergy);
+            insertCommand.Parameters.AddWithValue("@arcane_energy_regeneration_rate", avatar.ArcaneEnergyRegenerationRate);
             insertCommand.Parameters.AddWithValue("@damage_to_different_faction_rate", avatar.DamageToDifferentFactionRate);
             insertCommand.Parameters.AddWithValue("@resistance_to_different_faction_rate", avatar.ResistanceToDifferentFactionRate);
             insertCommand.Parameters.AddWithValue("@damage_to_same_faction_rate", avatar.DamageToSameFactionRate);
@@ -415,7 +423,7 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                         shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate, 
                         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, 
                         reflection_rate, ignore_reflection_rate, reflection_damage_rate, 
-                        reflection_resistance_rate, mana, mana_regeneration_rate, 
+                        reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, 
                         damage_to_different_faction_rate, resistance_to_different_faction_rate, 
                         damage_to_same_faction_rate, resistance_to_same_faction_rate, 
                         normal_damage_rate, normal_resistance_rate, skill_damage_rate, 
@@ -452,7 +460,7 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                          @shield_strength{suffix}, @tenacity{suffix}, @resistance_rate{suffix}, @combo_rate{suffix}, @ignore_combo_rate{suffix},
                          @combo_damage_rate{suffix}, @combo_resistance_rate{suffix}, @stun_rate{suffix}, @ignore_stun_rate{suffix},
                          @reflection_rate{suffix}, @ignore_reflection_rate{suffix}, @reflection_damage_rate{suffix},
-                         @reflection_resistance_rate{suffix}, @mana{suffix}, @mana_regeneration_rate{suffix},
+                         @reflection_resistance_rate{suffix}, @vital_energy{suffix}, @vital_energy_regeneration_rate{suffix}, @spirit_energy{suffix}, @spirit_energy_regeneration_rate{suffix}, @arcane_energy{suffix}, @arcane_energy_regeneration_rate{suffix},
                          @damage_to_different_faction_rate{suffix}, @resistance_to_different_faction_rate{suffix},
                          @damage_to_same_faction_rate{suffix}, @resistance_to_same_faction_rate{suffix},
                          @normal_damage_rate{suffix}, @normal_resistance_rate{suffix}, @skill_damage_rate{suffix},
@@ -507,8 +515,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                         command.Parameters.AddWithValue($"@ignore_reflection_rate{suffix}", item.IgnoreReflectionRate);
                         command.Parameters.AddWithValue($"@reflection_damage_rate{suffix}", item.ReflectionDamageRate);
                         command.Parameters.AddWithValue($"@reflection_resistance_rate{suffix}", item.ReflectionResistanceRate);
-                        command.Parameters.AddWithValue($"@mana{suffix}", item.Mana);
-                        command.Parameters.AddWithValue($"@mana_regeneration_rate{suffix}", item.ManaRegenerationRate);
+                        command.Parameters.AddWithValue($"@vital_energy{suffix}", item.VitalEnergy);
+                        command.Parameters.AddWithValue($"@vital_energy_regeneration_rate{suffix}", item.VitalEnergyRegenerationRate);
+                        command.Parameters.AddWithValue($"@spirit_energy{suffix}", item.SpiritEnergy);
+                        command.Parameters.AddWithValue($"@spirit_energy_regeneration_rate{suffix}", item.SpiritEnergyRegenerationRate);
+                        command.Parameters.AddWithValue($"@arcane_energy{suffix}", item.ArcaneEnergy);
+                        command.Parameters.AddWithValue($"@arcane_energy_regeneration_rate{suffix}", item.ArcaneEnergyRegenerationRate);
                         command.Parameters.AddWithValue($"@damage_to_different_faction_rate{suffix}", item.DamageToDifferentFactionRate);
                         command.Parameters.AddWithValue($"@resistance_to_different_faction_rate{suffix}", item.ResistanceToDifferentFactionRate);
                         command.Parameters.AddWithValue($"@damage_to_same_faction_rate{suffix}", item.DamageToSameFactionRate);
@@ -879,8 +891,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                     IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                     ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                     ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                    Mana = reader.GetDoubleSafe("mana"),
-                    ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                    VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                    VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                    SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                    SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                    ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                    ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
                     DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                     ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                     DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -967,8 +983,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                     ignore_reflection_rate = ignore_reflection_rate + @ignore_reflection_rate,
                     reflection_damage_rate = reflection_damage_rate + @reflection_damage_rate,
                     reflection_resistance_rate = reflection_resistance_rate + @reflection_resistance_rate,
-                    mana = mana + @mana,
-                    mana_regeneration_rate = mana_regeneration_rate + @mana_regeneration_rate,
+                    vital_energy = vital_energy + @vital_energy,
+                    vital_energy_regeneration_rate = vital_energy_regeneration_rate + @vital_energy_regeneration_rate,
+                    spirit_energy = spirit_energy + @spirit_energy,
+                    spirit_energy_regeneration_rate = spirit_energy_regeneration_rate + @spirit_energy_regeneration_rate,
+                    arcane_energy = arcane_energy + @arcane_energy,
+                    arcane_energy_regeneration_rate = arcane_energy_regeneration_rate + @arcane_energy_regeneration_rate,
                     damage_to_different_faction_rate = damage_to_different_faction_rate + @damage_to_different_faction_rate,
                     resistance_to_different_faction_rate = resistance_to_different_faction_rate + @resistance_to_different_faction_rate,
                     damage_to_same_faction_rate = damage_to_same_faction_rate + @damage_to_same_faction_rate,
@@ -1043,8 +1063,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                 updateCommand.Parameters.AddWithValue("@ignore_reflection_rate", avatar.IgnoreReflectionRate);
                 updateCommand.Parameters.AddWithValue("@reflection_damage_rate", avatar.ReflectionDamageRate);
                 updateCommand.Parameters.AddWithValue("@reflection_resistance_rate", avatar.ReflectionResistanceRate);
-                updateCommand.Parameters.AddWithValue("@mana", avatar.Mana);
-                updateCommand.Parameters.AddWithValue("@mana_regeneration_rate", avatar.ManaRegenerationRate);
+                updateCommand.Parameters.AddWithValue("@vital_energy", avatar.VitalEnergy);
+                updateCommand.Parameters.AddWithValue("@vital_energy_regeneration_rate", avatar.VitalEnergyRegenerationRate);
+                updateCommand.Parameters.AddWithValue("@spirit_energy", avatar.SpiritEnergy);
+                updateCommand.Parameters.AddWithValue("@spirit_energy_regeneration_rate", avatar.SpiritEnergyRegenerationRate);
+                updateCommand.Parameters.AddWithValue("@arcane_energy", avatar.ArcaneEnergy);
+                updateCommand.Parameters.AddWithValue("@arcane_energy_regeneration_rate", avatar.ArcaneEnergyRegenerationRate);
                 updateCommand.Parameters.AddWithValue("@damage_to_different_faction_rate", avatar.DamageToDifferentFactionRate);
                 updateCommand.Parameters.AddWithValue("@resistance_to_different_faction_rate", avatar.ResistanceToDifferentFactionRate);
                 updateCommand.Parameters.AddWithValue("@damage_to_same_faction_rate", avatar.DamageToSameFactionRate);
@@ -1107,7 +1131,9 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                 SELECT 
                     SUM(cg.power * (1 + cg.current_star)) AS total_power,
                     SUM(cg.health * (1 + cg.current_star)) AS total_health,
-                    SUM(cg.mana * (1 + cg.current_star)) AS total_mana,
+                    SUM(cg.vital_energy * (1 + cg.current_star)) AS total_vital_energy,
+                    SUM(cg.spirit_energy * (1 + cg.current_star)) AS total_spirit_energy,
+                    SUM(cg.arcane_energy * (1 + cg.current_star)) AS total_arcane_energy,
                     SUM(cg.physical_attack * (1 + cg.current_star)) AS total_physical_attack,
                     SUM(cg.physical_defense * (1 + cg.current_star)) AS total_physical_defense,
                     SUM(cg.magical_attack * (1 + cg.current_star)) AS total_magical_attack,
@@ -1146,7 +1172,9 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                     SUM(cg.ignore_reflection_rate * (1 + cg.current_star)) AS total_ignore_reflection_rate,
                     SUM(cg.reflection_damage_rate * (1 + cg.current_star)) AS total_reflection_damage_rate,
                     SUM(cg.reflection_resistance_rate * (1 + cg.current_star)) AS total_reflection_resistance_rate,
-                    SUM(cg.mana_regeneration_rate * (1 + cg.current_star)) AS total_mana_regeneration_rate,
+                    SUM(cg.vital_energy_regeneration_rate * (1 + cg.current_star)) AS total_vital_energy_regeneration_rate,
+                    SUM(cg.spirit_energy_regeneration_rate * (1 + cg.current_star)) AS total_spirit_energy_regeneration_rate,
+                    SUM(cg.arcane_energy_regeneration_rate * (1 + cg.current_star)) AS total_arcane_energy_regeneration_rate,
                     SUM(cg.damage_to_different_faction_rate * (1 + cg.current_star)) AS total_damage_to_different_faction_rate,
                     SUM(cg.resistance_to_different_faction_rate * (1 + cg.current_star)) AS total_resistance_to_different_faction_rate,
                     SUM(cg.damage_to_same_faction_rate * (1 + cg.current_star)) AS total_damage_to_same_faction_rate,
@@ -1183,7 +1211,12 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                     {
                         sumAvatars.Power = reader["total_power"] as double? ?? 0;
                         sumAvatars.Health = reader["total_health"] as double? ?? 0;
-                        sumAvatars.Mana = reader["total_mana"] as double? ?? 0f;
+                        sumAvatars.VitalEnergy = reader["total_vital_energy"] as double? ?? 0;
+                        sumAvatars.VitalEnergyRegenerationRate = reader["total_vital_energy_regeneration_rate"] as double? ?? 0;
+                        sumAvatars.SpiritEnergy = reader["total_spirit_energy"] as double? ?? 0;
+                        sumAvatars.SpiritEnergyRegenerationRate = reader["total_spirit_energy_regeneration_rate"] as double? ?? 0;
+                        sumAvatars.ArcaneEnergy = reader["total_arcane_energy"] as double? ?? 0;
+                        sumAvatars.ArcaneEnergyRegenerationRate = reader["total_arcane_energy_regeneration_rate"] as double? ?? 0;
 
                         sumAvatars.PhysicalAttack = reader["total_physical_attack"] as double? ?? 0;
                         sumAvatars.PhysicalDefense = reader["total_physical_defense"] as double? ?? 0;
@@ -1232,8 +1265,6 @@ public class AvatarsGalleryRepository : IAvatarsGalleryRepository
                         sumAvatars.IgnoreReflectionRate = reader["total_ignore_reflection_rate"] as double? ?? 0;
                         sumAvatars.ReflectionDamageRate = reader["total_reflection_damage_rate"] as double? ?? 0;
                         sumAvatars.ReflectionResistanceRate = reader["total_reflection_resistance_rate"] as double? ?? 0;
-
-                        sumAvatars.ManaRegenerationRate = reader["total_mana_regeneration_rate"] as double? ?? 0;
 
                         sumAvatars.DamageToDifferentFactionRate = reader["total_damage_to_different_faction_rate"] as double? ?? 0;
                         sumAvatars.ResistanceToDifferentFactionRate = reader["total_resistance_to_different_faction_rate"] as double? ?? 0;

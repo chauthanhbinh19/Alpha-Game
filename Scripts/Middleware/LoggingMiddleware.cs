@@ -16,14 +16,14 @@ namespace Game.Middleware
         public async Task<object> InvokeAsync(ServiceContext context, ServiceDelegate next)
         {
             DateTime started = DateTime.UtcNow;
-            Log("[START] " + context.OperationName);
+            // Log("[START] " + context.OperationName);
 
             try
             {
                 object result = await next(context);
                 double elapsed = (DateTime.UtcNow - started).TotalMilliseconds;
-                Log("[SUCCESS] " + context.OperationName + " - " +
-                    elapsed.ToString("0.00") + " ms");
+                // Log("[SUCCESS] " + context.OperationName + " - " +
+                //     elapsed.ToString("0.00") + " ms");
                 return result;
             }
             catch (Exception exception)

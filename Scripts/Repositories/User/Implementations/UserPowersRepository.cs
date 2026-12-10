@@ -22,7 +22,9 @@ public class UserPowersRepository : IUserPowersRepository
                 SELECT 
                     SUM(power) AS total_power,
                     SUM(health) AS total_health,
-                    SUM(mana) AS total_mana,
+                    SUM(vital_energy) AS total_vital_energy,
+                    SUM(spirit_energy) AS total_spirit_energy,
+                    SUM(arcane_energy) AS total_arcane_energy,
                     SUM(physical_attack) AS total_physical_attack,
                     SUM(physical_defense) AS total_physical_defense,
                     SUM(magical_attack) AS total_magical_attack,
@@ -61,7 +63,9 @@ public class UserPowersRepository : IUserPowersRepository
                     SUM(ignore_reflection_rate) AS total_ignore_reflection_rate,
                     SUM(reflection_damage_rate) AS total_reflection_damage_rate,
                     SUM(reflection_resistance_rate) AS total_reflection_resistance_rate,
-                    SUM(mana_regeneration_rate) AS total_mana_regeneration_rate,
+                    SUM(vital_energy_regeneration_rate) AS total_vital_energy_regeneration_rate,
+                    SUM(spirit_energy_regeneration_rate) AS total_spirit_energy_regeneration_rate,
+                    SUM(arcane_energy_regeneration_rate) AS total_arcane_energy_regeneration_rate,
                     SUM(damage_to_different_faction_rate) AS total_damage_to_different_faction_rate,
                     SUM(resistance_to_different_faction_rate) AS total_resistance_to_different_faction_rate,
                     SUM(damage_to_same_faction_rate) AS total_damage_to_same_faction_rate,
@@ -95,7 +99,9 @@ public class UserPowersRepository : IUserPowersRepository
                         {
                             userPowers.Power = reader.IsDBNull(reader.GetOrdinal("total_power")) ? 0 : reader.GetDoubleSafe("total_power");
                             userPowers.Health = reader.IsDBNull(reader.GetOrdinal("total_health")) ? 0 : reader.GetDoubleSafe("total_health");
-                            userPowers.Mana = reader.IsDBNull(reader.GetOrdinal("total_mana")) ? 0 : reader.GetFloat("total_mana");
+                            userPowers.VitalEnergy = reader.IsDBNull(reader.GetOrdinal("total_vital_energy")) ? 0 : reader.GetFloat("total_vital_energy");
+                            userPowers.SpiritEnergy = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy")) ? 0 : reader.GetFloat("total_spirit_energy");
+                            userPowers.ArcaneEnergy = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy")) ? 0 : reader.GetFloat("total_arcane_energy");
                             userPowers.PhysicalAttack = reader.IsDBNull(reader.GetOrdinal("total_physical_attack")) ? 0 : reader.GetDoubleSafe("total_physical_attack");
                             userPowers.PhysicalDefense = reader.IsDBNull(reader.GetOrdinal("total_physical_defense")) ? 0 : reader.GetDoubleSafe("total_physical_defense");
                             userPowers.MagicalAttack = reader.IsDBNull(reader.GetOrdinal("total_magical_attack")) ? 0 : reader.GetDoubleSafe("total_magical_attack");
@@ -134,7 +140,9 @@ public class UserPowersRepository : IUserPowersRepository
                             userPowers.IgnoreReflectionRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_reflection_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_reflection_rate");
                             userPowers.ReflectionDamageRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_damage_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_damage_rate");
                             userPowers.ReflectionResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_resistance_rate");
-                            userPowers.ManaRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_mana_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_mana_regeneration_rate");
+                            userPowers.VitalEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_vital_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_vital_energy_regeneration_rate");
+                            userPowers.SpiritEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_spirit_energy_regeneration_rate");
+                            userPowers.ArcaneEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_arcane_energy_regeneration_rate");
                             userPowers.DamageToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_different_faction_rate");
                             userPowers.ResistanceToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_to_different_faction_rate");
                             userPowers.DamageToSameFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_same_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_same_faction_rate");

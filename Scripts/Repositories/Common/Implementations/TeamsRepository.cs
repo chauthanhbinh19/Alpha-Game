@@ -159,7 +159,7 @@ public class TeamsRepository : ITeamsRepository
                     c.vitality_regeneration_resistance_rate, c.accuracy_rate, c.lifesteal_rate, c.shield_strength, 
                     c.tenacity, c.resistance_rate, c.combo_rate, c.ignore_combo_rate, c.combo_damage_rate, 
                     c.combo_resistance_rate, c.stun_rate, c.ignore_stun_rate, c.reflection_rate, c.ignore_reflection_rate, 
-                    c.reflection_damage_rate, c.reflection_resistance_rate, c.mana, c.mana_regeneration_rate, 
+                    c.reflection_damage_rate, c.reflection_resistance_rate, c.vital_energy, c.vital_energy_regeneration_rate, c.spirit_energy, c.spirit_energy_regeneration_rate, c.arcane_energy, c.arcane_energy_regeneration_rate, 
                     c.damage_to_different_faction_rate, c.resistance_to_different_faction_rate, c.damage_to_same_faction_rate, 
                     c.resistance_to_same_faction_rate, c.normal_damage_rate, c.normal_resistance_rate, c.skill_damage_rate, c.skill_resistance_rate
             FROM user_card_heroes uc
@@ -181,7 +181,7 @@ public class TeamsRepository : ITeamsRepository
                     c.vitality_regeneration_resistance_rate, c.accuracy_rate, c.lifesteal_rate, c.shield_strength, 
                     c.tenacity, c.resistance_rate, c.combo_rate, c.ignore_combo_rate, c.combo_damage_rate, 
                     c.combo_resistance_rate, c.stun_rate, c.ignore_stun_rate, c.reflection_rate, c.ignore_reflection_rate, 
-                    c.reflection_damage_rate, c.reflection_resistance_rate, c.mana, c.mana_regeneration_rate, 
+                    c.reflection_damage_rate, c.reflection_resistance_rate, c.vital_energy, c.vital_energy_regeneration_rate, c.spirit_energy, c.spirit_energy_regeneration_rate, c.arcane_energy, c.arcane_energy_regeneration_rate, 
                     c.damage_to_different_faction_rate, c.resistance_to_different_faction_rate, c.damage_to_same_faction_rate, 
                     c.resistance_to_same_faction_rate, c.normal_damage_rate, c.normal_resistance_rate, c.skill_damage_rate, c.skill_resistance_rate
             FROM user_card_captains uc
@@ -203,7 +203,7 @@ public class TeamsRepository : ITeamsRepository
                     c.vitality_regeneration_resistance_rate, c.accuracy_rate, c.lifesteal_rate, c.shield_strength, 
                     c.tenacity, c.resistance_rate, c.combo_rate, c.ignore_combo_rate, c.combo_damage_rate, 
                     c.combo_resistance_rate, c.stun_rate, c.ignore_stun_rate, c.reflection_rate, c.ignore_reflection_rate, 
-                    c.reflection_damage_rate, c.reflection_resistance_rate, c.mana, c.mana_regeneration_rate, 
+                    c.reflection_damage_rate, c.reflection_resistance_rate, c.vital_energy, c.vital_energy_regeneration_rate, c.spirit_energy, c.spirit_energy_regeneration_rate, c.arcane_energy, c.arcane_energy_regeneration_rate, 
                     c.damage_to_different_faction_rate, c.resistance_to_different_faction_rate, c.damage_to_same_faction_rate, 
                     c.resistance_to_same_faction_rate, c.normal_damage_rate, c.normal_resistance_rate, c.skill_damage_rate, c.skill_resistance_rate
             FROM user_card_colonels uc
@@ -225,7 +225,7 @@ public class TeamsRepository : ITeamsRepository
                     c.vitality_regeneration_resistance_rate, c.accuracy_rate, c.lifesteal_rate, c.shield_strength, 
                     c.tenacity, c.resistance_rate, c.combo_rate, c.ignore_combo_rate, c.combo_damage_rate, 
                     c.combo_resistance_rate, c.stun_rate, c.ignore_stun_rate, c.reflection_rate, c.ignore_reflection_rate, 
-                    c.reflection_damage_rate, c.reflection_resistance_rate, c.mana, c.mana_regeneration_rate, 
+                    c.reflection_damage_rate, c.reflection_resistance_rate, c.vital_energy, c.vital_energy_regeneration_rate, c.spirit_energy, c.spirit_energy_regeneration_rate, c.arcane_energy, c.arcane_energy_regeneration_rate, 
                     c.damage_to_different_faction_rate, c.resistance_to_different_faction_rate, c.damage_to_same_faction_rate, 
                     c.resistance_to_same_faction_rate, c.normal_damage_rate, c.normal_resistance_rate, c.skill_damage_rate, c.skill_resistance_rate
             FROM user_card_generals uc
@@ -247,7 +247,7 @@ public class TeamsRepository : ITeamsRepository
                     c.vitality_regeneration_resistance_rate, c.accuracy_rate, c.lifesteal_rate, c.shield_strength, 
                     c.tenacity, c.resistance_rate, c.combo_rate, c.ignore_combo_rate, c.combo_damage_rate, 
                     c.combo_resistance_rate, c.stun_rate, c.ignore_stun_rate, c.reflection_rate, c.ignore_reflection_rate, 
-                    c.reflection_damage_rate, c.reflection_resistance_rate, c.mana, c.mana_regeneration_rate, 
+                    c.reflection_damage_rate, c.reflection_resistance_rate, c.vital_energy, c.vital_energy_regeneration_rate, c.spirit_energy, c.spirit_energy_regeneration_rate, c.arcane_energy, c.arcane_energy_regeneration_rate, 
                     c.damage_to_different_faction_rate, c.resistance_to_different_faction_rate, c.damage_to_same_faction_rate, 
                     c.resistance_to_same_faction_rate, c.normal_damage_rate, c.normal_resistance_rate, c.skill_damage_rate, c.skill_resistance_rate
             FROM user_card_admirals uc
@@ -269,7 +269,7 @@ public class TeamsRepository : ITeamsRepository
                     c.vitality_regeneration_resistance_rate, c.accuracy_rate, c.lifesteal_rate, c.shield_strength, 
                     c.tenacity, c.resistance_rate, c.combo_rate, c.ignore_combo_rate, c.combo_damage_rate, 
                     c.combo_resistance_rate, c.stun_rate, c.ignore_stun_rate, c.reflection_rate, c.ignore_reflection_rate, 
-                    c.reflection_damage_rate, c.reflection_resistance_rate, c.mana, c.mana_regeneration_rate, 
+                    c.reflection_damage_rate, c.reflection_resistance_rate, c.vital_energy, c.vital_energy_regeneration_rate, c.spirit_energy, c.spirit_energy_regeneration_rate, c.arcane_energy, c.arcane_energy_regeneration_rate, 
                     c.damage_to_different_faction_rate, c.resistance_to_different_faction_rate, c.damage_to_same_faction_rate, 
                     c.resistance_to_same_faction_rate, c.normal_damage_rate, c.normal_resistance_rate, c.skill_damage_rate, c.skill_resistance_rate
             FROM user_card_monsters uc
@@ -291,7 +291,7 @@ public class TeamsRepository : ITeamsRepository
                     c.vitality_regeneration_resistance_rate, c.accuracy_rate, c.lifesteal_rate, c.shield_strength, 
                     c.tenacity, c.resistance_rate, c.combo_rate, c.ignore_combo_rate, c.combo_damage_rate, 
                     c.combo_resistance_rate, c.stun_rate, c.ignore_stun_rate, c.reflection_rate, c.ignore_reflection_rate, 
-                    c.reflection_damage_rate, c.reflection_resistance_rate, c.mana, c.mana_regeneration_rate, 
+                    c.reflection_damage_rate, c.reflection_resistance_rate, c.vital_energy, c.vital_energy_regeneration_rate, c.spirit_energy, c.spirit_energy_regeneration_rate, c.arcane_energy, c.arcane_energy_regeneration_rate, 
                     c.damage_to_different_faction_rate, c.resistance_to_different_faction_rate, c.damage_to_same_faction_rate, 
                     c.resistance_to_same_faction_rate, c.normal_damage_rate, c.normal_resistance_rate, c.skill_damage_rate, c.skill_resistance_rate
             FROM user_card_militaries uc
@@ -313,7 +313,7 @@ public class TeamsRepository : ITeamsRepository
                     c.vitality_regeneration_resistance_rate, c.accuracy_rate, c.lifesteal_rate, c.shield_strength, 
                     c.tenacity, c.resistance_rate, c.combo_rate, c.ignore_combo_rate, c.combo_damage_rate, 
                     c.combo_resistance_rate, c.stun_rate, c.ignore_stun_rate, c.reflection_rate, c.ignore_reflection_rate, 
-                    c.reflection_damage_rate, c.reflection_resistance_rate, c.mana, c.mana_regeneration_rate, 
+                    c.reflection_damage_rate, c.reflection_resistance_rate, c.vital_energy, c.vital_energy_regeneration_rate, c.spirit_energy, c.spirit_energy_regeneration_rate, c.arcane_energy, c.arcane_energy_regeneration_rate, 
                     c.damage_to_different_faction_rate, c.resistance_to_different_faction_rate, c.damage_to_same_faction_rate, 
                     c.resistance_to_same_faction_rate, c.normal_damage_rate, c.normal_resistance_rate, c.skill_damage_rate, c.skill_resistance_rate
             FROM user_card_soldiers uc
@@ -335,7 +335,7 @@ public class TeamsRepository : ITeamsRepository
                     c.vitality_regeneration_resistance_rate, c.accuracy_rate, c.lifesteal_rate, c.shield_strength, 
                     c.tenacity, c.resistance_rate, c.combo_rate, c.ignore_combo_rate, c.combo_damage_rate, 
                     c.combo_resistance_rate, c.stun_rate, c.ignore_stun_rate, c.reflection_rate, c.ignore_reflection_rate, 
-                    c.reflection_damage_rate, c.reflection_resistance_rate, c.mana, c.mana_regeneration_rate, 
+                    c.reflection_damage_rate, c.reflection_resistance_rate, c.vital_energy, c.vital_energy_regeneration_rate, c.spirit_energy, c.spirit_energy_regeneration_rate, c.arcane_energy, c.arcane_energy_regeneration_rate, 
                     c.damage_to_different_faction_rate, c.resistance_to_different_faction_rate, c.damage_to_same_faction_rate, 
                     c.resistance_to_same_faction_rate, c.normal_damage_rate, c.normal_resistance_rate, c.skill_damage_rate, c.skill_resistance_rate
             FROM user_card_spells uc
@@ -404,8 +404,13 @@ public class TeamsRepository : ITeamsRepository
                     IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                     ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                     ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                    Mana = reader.GetDoubleSafe("mana"),
-                    ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                    VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                    VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                    SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                    SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                    ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                    ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
+
                     DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                     ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                     DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -458,8 +463,12 @@ public class TeamsRepository : ITeamsRepository
                         IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                         ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                         ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                        Mana = reader.GetDoubleSafe("mana"),
-                        ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                        VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                        VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                        SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                        SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                        ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                        ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
                         DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                         ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                         DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),

@@ -40,8 +40,12 @@ public interface IStats
     public double VitalityRegenerationResistanceRate { get; set; }
     public double AccuracyRate { get; set; }
     public double LifestealRate { get; set; }
-    public double Mana { get; set; }
-    public double ManaRegenerationRate { get; set; }
+    public double VitalEnergy { get; set; }
+    public double VitalEnergyRegenerationRate { get; set; }
+    public double SpiritEnergy { get; set; }
+    public double SpiritEnergyRegenerationRate { get; set; }
+    public double ArcaneEnergy { get; set; }
+    public double ArcaneEnergyRegenerationRate { get; set; }
     public double ShieldStrength { get; set; }
     public double Tenacity { get; set; }
     public double ResistanceRate { get; set; }

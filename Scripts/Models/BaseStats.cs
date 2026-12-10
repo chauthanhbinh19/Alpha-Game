@@ -42,8 +42,12 @@ public class BaseStats : IStats
     public double VitalityRegenerationResistanceRate { get; set; } = 0;
     public double AccuracyRate { get; set; } = 0;
     public double LifestealRate { get; set; } = 0;
-    public double Mana { get; set; } = 0;
-    public double ManaRegenerationRate { get; set; } = 0;
+    public double VitalEnergy { get; set; } = 0;
+    public double VitalEnergyRegenerationRate { get; set; } = 0;
+    public double SpiritEnergy { get; set; } = 0;
+    public double SpiritEnergyRegenerationRate { get; set; } = 0;
+    public double ArcaneEnergy { get; set; } = 0;
+    public double ArcaneEnergyRegenerationRate { get; set; } = 0;
     public double ShieldStrength { get; set; } = 0;
     public double Tenacity { get; set; } = 0;
     public double ResistanceRate { get; set; } = 0;

@@ -102,8 +102,12 @@ public class UserWorldsRepository : IUserWorldsRepository
                                 IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                                 ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                                 ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                                Mana = reader.GetDoubleSafe("mana"),
-                                ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                                VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
                                 DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                                 ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                                 DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -216,7 +220,7 @@ public class UserWorldsRepository : IUserWorldsRepository
                             combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
                             stun_rate, ignore_stun_rate,
                             reflection_rate, ignore_reflection_rate, reflection_damage_rate, reflection_resistance_rate,
-                            mana, mana_regeneration_rate,
+                            vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate,
                             damage_to_different_faction_rate, resistance_to_different_faction_rate,
                             damage_to_same_faction_rate, resistance_to_same_faction_rate,
                             normal_damage_rate, normal_resistance_rate,
@@ -233,7 +237,7 @@ public class UserWorldsRepository : IUserWorldsRepository
                             @combo_rate, @ignore_combo_rate, @combo_damage_rate, @combo_resistance_rate,
                             @stun_rate, @ignore_stun_rate,
                             @reflection_rate, @ignore_reflection_rate, @reflection_damage_rate, @reflection_resistance_rate,
-                            @mana, @mana_regeneration_rate,
+                            @vital_energy, @vital_energy_regeneration_rate, @spirit_energy, @spirit_energy_regeneration_rate, @arcane_energy, @arcane_energy_regeneration_rate,
                             @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
                             @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
                             @normal_damage_rate, @normal_resistance_rate,
@@ -291,8 +295,12 @@ public class UserWorldsRepository : IUserWorldsRepository
                             insertCommand.Parameters.AddWithValue("@ignore_reflection_rate", Worlds.IgnoreReflectionRate);
                             insertCommand.Parameters.AddWithValue("@reflection_damage_rate", Worlds.ReflectionDamageRate);
                             insertCommand.Parameters.AddWithValue("@reflection_resistance_rate", Worlds.ReflectionResistanceRate);
-                            insertCommand.Parameters.AddWithValue("@mana", Worlds.Mana);
-                            insertCommand.Parameters.AddWithValue("@mana_regeneration_rate", Worlds.ManaRegenerationRate);
+                            insertCommand.Parameters.AddWithValue("@vital_energy", Worlds.VitalEnergy);
+                            insertCommand.Parameters.AddWithValue("@vital_energy_regeneration_rate", Worlds.VitalEnergyRegenerationRate);
+                            insertCommand.Parameters.AddWithValue("@spirit_energy", Worlds.SpiritEnergy);
+                            insertCommand.Parameters.AddWithValue("@spirit_energy_regeneration_rate", Worlds.SpiritEnergyRegenerationRate);
+                            insertCommand.Parameters.AddWithValue("@arcane_energy", Worlds.ArcaneEnergy);
+                            insertCommand.Parameters.AddWithValue("@arcane_energy_regeneration_rate", Worlds.ArcaneEnergyRegenerationRate);
                             insertCommand.Parameters.AddWithValue("@damage_to_different_faction_rate", Worlds.DamageToDifferentFactionRate);
                             insertCommand.Parameters.AddWithValue("@resistance_to_different_faction_rate", Worlds.ResistanceToDifferentFactionRate);
                             insertCommand.Parameters.AddWithValue("@damage_to_same_faction_rate", Worlds.DamageToSameFactionRate);
@@ -445,7 +453,7 @@ public class UserWorldsRepository : IUserWorldsRepository
                     stun_rate = @stun_rate, ignore_stun_rate = @ignore_stun_rate,
                     reflection_rate = @reflection_rate, ignore_reflection_rate = @ignore_reflection_rate, 
                     reflection_damage_rate = @reflection_damage_rate, reflection_resistance_rate = @reflection_resistance_rate,
-                    mana = @mana, mana_regeneration_rate = @mana_regeneration_rate, 
+                    vital_energy = @vital_energy, vital_energy_regeneration_rate = @vital_energy_regeneration_rate, spirit_energy = @spirit_energy, spirit_energy_regeneration_rate = @spirit_energy_regeneration_rate, arcane_energy = @arcane_energy, arcane_energy_regeneration_rate = @arcane_energy_regeneration_rate, 
                     damage_to_different_faction_rate = @damage_to_different_faction_rate, 
                     resistance_to_different_faction_rate = @resistance_to_different_faction_rate, 
                     damage_to_same_faction_rate = @damage_to_same_faction_rate, 
@@ -499,8 +507,12 @@ public class UserWorldsRepository : IUserWorldsRepository
                     updateCommand.Parameters.AddWithValue("@ignore_reflection_rate", Worlds.IgnoreReflectionRate);
                     updateCommand.Parameters.AddWithValue("@reflection_damage_rate", Worlds.ReflectionDamageRate);
                     updateCommand.Parameters.AddWithValue("@reflection_resistance_rate", Worlds.ReflectionResistanceRate);
-                    updateCommand.Parameters.AddWithValue("@mana", Worlds.Mana);
-                    updateCommand.Parameters.AddWithValue("@mana_regeneration_rate", Worlds.ManaRegenerationRate);
+                    updateCommand.Parameters.AddWithValue("@vital_energy", Worlds.VitalEnergy);
+                    updateCommand.Parameters.AddWithValue("@vital_energy_regeneration_rate", Worlds.VitalEnergyRegenerationRate);
+                    updateCommand.Parameters.AddWithValue("@spirit_energy", Worlds.SpiritEnergy);
+                    updateCommand.Parameters.AddWithValue("@spirit_energy_regeneration_rate", Worlds.SpiritEnergyRegenerationRate);
+                    updateCommand.Parameters.AddWithValue("@arcane_energy", Worlds.ArcaneEnergy);
+                    updateCommand.Parameters.AddWithValue("@arcane_energy_regeneration_rate", Worlds.ArcaneEnergyRegenerationRate);
                     updateCommand.Parameters.AddWithValue("@damage_to_different_faction_rate", Worlds.DamageToDifferentFactionRate);
                     updateCommand.Parameters.AddWithValue("@resistance_to_different_faction_rate", Worlds.ResistanceToDifferentFactionRate);
                     updateCommand.Parameters.AddWithValue("@damage_to_same_faction_rate", Worlds.DamageToSameFactionRate);
@@ -592,8 +604,12 @@ public class UserWorldsRepository : IUserWorldsRepository
                                 IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                                 ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                                 ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                                Mana = reader.GetDoubleSafe("mana"),
-                                ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                                VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
                                 DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                                 ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                                 DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -631,7 +647,9 @@ public class UserWorldsRepository : IUserWorldsRepository
                 string selectSQL = @"SELECT 
                 SUM(power * (1 + quality / 10.0)) AS total_power,
                 SUM(health * (1 + quality / 10.0)) AS total_health,
-                SUM(mana * (1 + quality / 10.0)) AS total_mana,
+                SUM(vital_energy * (1 + quality / 10.0)) AS total_vital_energy,
+                SUM(spirit_energy * (1 + quality / 10.0)) AS total_spirit_energy,
+                SUM(arcane_energy * (1 + quality / 10.0)) AS total_arcane_energy,
                 SUM(physical_attack * (1 + quality / 10.0)) AS total_physical_attack,
                 SUM(physical_defense * (1 + quality / 10.0)) AS total_physical_defense,
                 SUM(magical_attack * (1 + quality / 10.0)) AS total_magical_attack,
@@ -670,7 +688,9 @@ public class UserWorldsRepository : IUserWorldsRepository
                 SUM(ignore_reflection_rate * (1 + quality / 10.0)) AS total_ignore_reflection_rate,
                 SUM(reflection_damage_rate * (1 + quality / 10.0)) AS total_reflection_damage_rate,
                 SUM(reflection_resistance_rate * (1 + quality / 10.0)) AS total_reflection_resistance_rate,
-                SUM(mana_regeneration_rate * (1 + quality / 10.0)) AS total_mana_regeneration_rate,
+                SUM(vital_energy_regeneration_rate * (1 + quality / 10.0)) AS total_vital_energy_regeneration_rate,
+                SUM(spirit_energy_regeneration_rate * (1 + quality / 10.0)) AS total_spirit_energy_regeneration_rate,
+                SUM(arcane_energy_regeneration_rate * (1 + quality / 10.0)) AS total_arcane_energy_regeneration_rate,
                 SUM(damage_to_different_faction_rate * (1 + quality / 10.0)) AS total_damage_to_different_faction_rate,
                 SUM(resistance_to_different_faction_rate * (1 + quality / 10.0)) AS total_resistance_to_different_faction_rate,
                 SUM(damage_to_same_faction_rate * (1 + quality / 10.0)) AS total_damage_to_same_faction_rate,
@@ -730,8 +750,12 @@ public class UserWorldsRepository : IUserWorldsRepository
                             sumWorlds.IgnoreReflectionRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_reflection_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_reflection_rate");
                             sumWorlds.ReflectionDamageRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_damage_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_damage_rate");
                             sumWorlds.ReflectionResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_resistance_rate");
-                            sumWorlds.Mana = reader.IsDBNull(reader.GetOrdinal("total_mana")) ? 0 : reader.GetDoubleSafe("total_mana");
-                            sumWorlds.ManaRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_mana_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_mana_regeneration_rate");
+                            sumWorlds.VitalEnergy = reader.IsDBNull(reader.GetOrdinal("total_vital_energy")) ? 0 : reader.GetDoubleSafe("total_vital_energy");
+                            sumWorlds.VitalEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_vital_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_vital_energy_regeneration_rate");
+                            sumWorlds.SpiritEnergy = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy")) ? 0 : reader.GetDoubleSafe("total_spirit_energy");
+                            sumWorlds.SpiritEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_spirit_energy_regeneration_rate");
+                            sumWorlds.ArcaneEnergy = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy")) ? 0 : reader.GetDoubleSafe("total_arcane_energy");
+                            sumWorlds.ArcaneEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_arcane_energy_regeneration_rate");
                             sumWorlds.DamageToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_different_faction_rate");
                             sumWorlds.ResistanceToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_to_different_faction_rate");
                             sumWorlds.DamageToSameFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_same_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_same_faction_rate");

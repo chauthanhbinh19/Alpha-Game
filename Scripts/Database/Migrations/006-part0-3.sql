@@ -25,7 +25,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -42,7 +42,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -58,7 +58,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM achievements
@@ -108,8 +108,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -162,7 +166,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -179,7 +183,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -195,7 +199,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM alchemies
@@ -245,8 +249,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -299,7 +307,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -316,7 +324,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -332,7 +340,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM architectures
@@ -382,8 +390,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -436,7 +448,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -453,7 +465,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -469,7 +481,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM artifacts
@@ -519,8 +531,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -573,7 +589,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -590,7 +606,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -606,7 +622,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM artworks
@@ -656,8 +672,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -710,7 +730,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -727,7 +747,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -743,7 +763,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM avatars
@@ -793,8 +813,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -847,7 +871,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -864,7 +888,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -880,7 +904,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM badges
@@ -930,8 +954,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -984,7 +1012,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -1001,7 +1029,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -1017,7 +1045,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM beverages
@@ -1067,8 +1095,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -1121,7 +1153,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -1138,7 +1170,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -1154,7 +1186,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM books
@@ -1204,8 +1236,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -1258,7 +1294,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -1275,7 +1311,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -1291,7 +1327,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM borders
@@ -1341,8 +1377,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -1395,7 +1435,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -1412,7 +1452,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -1428,7 +1468,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM buildings
@@ -1478,8 +1518,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -1532,7 +1576,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -1549,7 +1593,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -1565,7 +1609,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_admirals
@@ -1615,8 +1659,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -1669,7 +1717,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -1686,7 +1734,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -1702,7 +1750,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_captains
@@ -1752,8 +1800,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -1806,7 +1858,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -1823,7 +1875,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -1839,7 +1891,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_colonels
@@ -1889,8 +1941,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -1943,7 +1999,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -1960,7 +2016,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -1976,7 +2032,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_generals
@@ -2026,8 +2082,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -2080,7 +2140,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -2097,7 +2157,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -2113,7 +2173,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_heroes
@@ -2163,8 +2223,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -2217,7 +2281,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -2234,7 +2298,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -2250,7 +2314,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_lives
@@ -2300,8 +2364,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -2354,7 +2422,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -2371,7 +2439,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -2387,7 +2455,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_militaries
@@ -2437,8 +2505,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -2491,7 +2563,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -2508,7 +2580,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -2524,7 +2596,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_monsters
@@ -2574,8 +2646,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -2628,7 +2704,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -2645,7 +2721,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -2661,7 +2737,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_soldiers
@@ -2711,8 +2787,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -2765,7 +2845,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -2782,7 +2862,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -2798,7 +2878,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM card_spells
@@ -2848,8 +2928,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -2902,7 +2986,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -2919,7 +3003,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -2935,7 +3019,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM collaboration_equipments
@@ -2985,8 +3069,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -3039,7 +3127,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -3056,7 +3144,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -3072,7 +3160,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM collaborations
@@ -3122,8 +3210,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -3176,7 +3268,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -3193,7 +3285,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -3209,7 +3301,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM cores
@@ -3259,8 +3351,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -3313,7 +3409,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -3330,7 +3426,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -3346,7 +3442,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM emojis
@@ -3396,8 +3492,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -3450,7 +3550,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -3467,7 +3567,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -3483,7 +3583,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM equipments
@@ -3533,8 +3633,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -3587,7 +3691,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -3604,7 +3708,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -3620,7 +3724,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM fashions
@@ -3670,8 +3774,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -3724,7 +3832,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -3741,7 +3849,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -3757,7 +3865,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM foods
@@ -3807,8 +3915,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -3861,7 +3973,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -3878,7 +3990,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -3894,7 +4006,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM forges
@@ -3944,8 +4056,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -3998,7 +4114,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -4015,7 +4131,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -4031,7 +4147,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM furnitures
@@ -4081,8 +4197,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -4135,7 +4255,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -4152,7 +4272,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -4168,7 +4288,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM magic_formation_circles
@@ -4218,8 +4338,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -4272,7 +4396,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -4289,7 +4413,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -4305,7 +4429,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM mecha_beasts
@@ -4355,8 +4479,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -4409,7 +4537,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -4426,7 +4554,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -4442,7 +4570,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM medals
@@ -4492,8 +4620,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -4546,7 +4678,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -4563,7 +4695,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -4579,7 +4711,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM pets
@@ -4629,8 +4761,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -4683,7 +4819,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -4700,7 +4836,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -4716,7 +4852,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM plants
@@ -4766,8 +4902,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -4820,7 +4960,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -4837,7 +4977,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -4853,7 +4993,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM puppets
@@ -4903,8 +5043,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -4957,7 +5101,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -4974,7 +5118,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -4990,7 +5134,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM relics
@@ -5040,8 +5184,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -5094,7 +5242,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -5111,7 +5259,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -5127,7 +5275,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM robots
@@ -5177,8 +5325,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -5231,7 +5383,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -5248,7 +5400,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -5264,7 +5416,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM runes
@@ -5314,8 +5466,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -5368,7 +5524,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -5385,7 +5541,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -5401,7 +5557,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM skills
@@ -5451,8 +5607,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -5505,7 +5665,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -5522,7 +5682,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -5538,7 +5698,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM spirit_beasts
@@ -5588,8 +5748,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -5642,7 +5806,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -5659,7 +5823,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -5675,7 +5839,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM spirit_cards
@@ -5725,8 +5889,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -5779,7 +5947,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -5796,7 +5964,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -5812,7 +5980,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM symbols
@@ -5862,8 +6030,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -5916,7 +6088,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -5933,7 +6105,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -5949,7 +6121,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM talismans
@@ -5999,8 +6171,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -6053,7 +6229,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -6070,7 +6246,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -6086,7 +6262,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM technologies
@@ -6136,8 +6312,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -6190,7 +6370,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -6207,7 +6387,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -6223,7 +6403,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM titles
@@ -6273,8 +6453,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -6327,7 +6511,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -6344,7 +6528,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -6360,7 +6544,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM vehicles
@@ -6410,8 +6594,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -6464,7 +6652,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -6481,7 +6669,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -6497,7 +6685,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM weapons
@@ -6547,8 +6735,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,
@@ -6601,7 +6793,7 @@ BEGIN
     DECLARE v_tenacity, v_resistance_rate, v_combo_rate, v_ignore_combo_rate DOUBLE DEFAULT 0;
     DECLARE v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate, v_ignore_stun_rate DOUBLE DEFAULT 0;
     DECLARE v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate, v_reflection_resistance_rate DOUBLE DEFAULT 0;
-    DECLARE v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
+    DECLARE v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate, v_resistance_to_different_faction_rate DOUBLE DEFAULT 0;
     DECLARE v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate, v_normal_resistance_rate DOUBLE DEFAULT 0;
     DECLARE v_skill_damage_rate, v_skill_resistance_rate DOUBLE DEFAULT 0;
 
@@ -6618,7 +6810,7 @@ BEGIN
         IFNULL(tenacity, 0), IFNULL(resistance_rate, 0), IFNULL(combo_rate, 0), IFNULL(ignore_combo_rate, 0),
         IFNULL(combo_damage_rate, 0), IFNULL(combo_resistance_rate, 0), IFNULL(stun_rate, 0), IFNULL(ignore_stun_rate, 0),
         IFNULL(reflection_rate, 0), IFNULL(ignore_reflection_rate, 0), IFNULL(reflection_damage_rate, 0), IFNULL(reflection_resistance_rate, 0),
-        IFNULL(mana, 0), IFNULL(mana_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
+        IFNULL(vital_energy, 0), IFNULL(vital_energy_regeneration_rate, 0), IFNULL(spirit_energy, 0), IFNULL(spirit_energy_regeneration_rate, 0), IFNULL(arcane_energy, 0), IFNULL(arcane_energy_regeneration_rate, 0), IFNULL(damage_to_different_faction_rate, 0), IFNULL(resistance_to_different_faction_rate, 0),
         IFNULL(damage_to_same_faction_rate, 0), IFNULL(resistance_to_same_faction_rate, 0), IFNULL(normal_damage_rate, 0), IFNULL(normal_resistance_rate, 0),
         IFNULL(skill_damage_rate, 0), IFNULL(skill_resistance_rate, 0)
     INTO
@@ -6634,7 +6826,7 @@ BEGIN
         v_shield_strength, v_tenacity, v_resistance_rate, v_combo_rate,
         v_ignore_combo_rate, v_combo_damage_rate, v_combo_resistance_rate, v_stun_rate,
         v_ignore_stun_rate, v_reflection_rate, v_ignore_reflection_rate, v_reflection_damage_rate,
-        v_reflection_resistance_rate, v_mana, v_mana_regeneration_rate, v_damage_to_different_faction_rate,
+        v_reflection_resistance_rate, v_vital_energy, v_vital_energy_regeneration_rate, v_spirit_energy, v_spirit_energy_regeneration_rate, v_arcane_energy, v_arcane_energy_regeneration_rate, v_damage_to_different_faction_rate,
         v_resistance_to_different_faction_rate, v_damage_to_same_faction_rate, v_resistance_to_same_faction_rate, v_normal_damage_rate,
         v_normal_resistance_rate, v_skill_damage_rate, v_skill_resistance_rate
     FROM outfits
@@ -6684,8 +6876,12 @@ BEGIN
             NEW.ignore_reflection_rate = v_ignore_reflection_rate,
             NEW.reflection_damage_rate = v_reflection_damage_rate,
             NEW.reflection_resistance_rate = v_reflection_resistance_rate,
-            NEW.mana = v_mana,
-            NEW.mana_regeneration_rate = v_mana_regeneration_rate,
+            NEW.vital_energy = v_vital_energy,
+            NEW.vital_energy_regeneration_rate = v_vital_energy_regeneration_rate,
+            NEW.spirit_energy = v_spirit_energy,
+            NEW.spirit_energy_regeneration_rate = v_spirit_energy_regeneration_rate,
+            NEW.arcane_energy = v_arcane_energy,
+            NEW.arcane_energy_regeneration_rate = v_arcane_energy_regeneration_rate,
             NEW.damage_to_different_faction_rate = v_damage_to_different_faction_rate,
             NEW.resistance_to_different_faction_rate = v_resistance_to_different_faction_rate,
             NEW.damage_to_same_faction_rate = v_damage_to_same_faction_rate,

@@ -28,7 +28,9 @@ public static class PowerHelper
             userPower.ComboRate, userPower.IgnoreComboRate, userPower.ComboDamageRate, userPower.ComboResistanceRate,
             userPower.StunRate, userPower.IgnoreStunRate,
             userPower.ReflectionRate, userPower.IgnoreReflectionRate, userPower.ReflectionDamageRate, userPower.ReflectionResistanceRate,
-            userPower.Mana, userPower.ManaRegenerationRate,
+            userPower.VitalEnergy, userPower.VitalEnergyRegenerationRate,
+            userPower.SpiritEnergy, userPower.SpiritEnergyRegenerationRate,
+            userPower.ArcaneEnergy, userPower.ArcaneEnergyRegenerationRate,
             userPower.DamageToDifferentFactionRate, userPower.ResistanceToDifferentFactionRate,
             userPower.DamageToSameFactionRate, userPower.ResistanceToSameFactionRate,
             userPower.NormalDamageRate, userPower.NormalResistanceRate,
@@ -44,7 +46,9 @@ public static class PowerHelper
         double vitalityRegenerationRate, double vitalityRegenerationResistanceRate, double accuracyRate, double lifestealRate,
         double shieldStrength, double tenacity, double resistanceRate, double comboRate, double ignoreComboRate, double comboDamageRate, double comboResistanceRate,
         double stunRate, double ignoreStunRate, double reflectionRate, double ignoreReflectionRate, double reflectionDamageRate, double reflectionResistanceRate,
-        double mana, double manaRegenerationRate,
+        double vitalEnergy, double vitalEnergyRegenerationRate,
+        double spiritEnergy, double spiritEnergyRegenerationRate,
+        double arcaneEnergy, double arcaneEnergyRegenerationRate,
         double damageToDifferentFactionRate, double resistanceToDifferentFactionRate,
         double damageToSameFactionRate, double resistanceToSameFactionRate,
         double normalDamageRate, double normalResistanceRate,
@@ -95,9 +99,13 @@ public static class PowerHelper
         double adjustedSkillDamageRate = (skillDamageRate / 100) * totalAttack / 100;
         double adjustedSkillResistanceRate = (skillResistanceRate / 100) * totalDefense / 100;
 
-        // Điều chỉnh mana
-        double adjustedMana = mana * 0.5;
-        double adjustedManaRegeneration = (manaRegenerationRate / 100) * mana;
+        // Điều chỉnh năng lượng
+        double adjustedVitalEnergy = vitalEnergy * 0.5;
+        double adjustedVitalEnergyRegeneration = (vitalEnergyRegenerationRate / 100) * vitalEnergy;
+        double adjustedSpiritEnergy = spiritEnergy * 0.5;
+        double adjustedSpiritEnergyRegeneration = (spiritEnergyRegenerationRate / 100) * spiritEnergy;
+        double adjustedArcaneEnergy = arcaneEnergy * 0.5;
+        double adjustedArcaneEnergyRegeneration = (arcaneEnergyRegenerationRate / 100) * arcaneEnergy;
 
         // Tổng sức mạnh
         return (health * weight + totalAttack + totalDefense + speed * weight +
@@ -111,7 +119,9 @@ public static class PowerHelper
         adjustedReflectionRate + adjustedIgnoreReflectionRate + adjustedReflectionDamageRate + adjustedReflectionResistanceRate +
         adjustedDamageToDifferentFactionRate + adjustedResistanceToDifferentFactionRate +
         adjustedDamageToSameFactionRate + adjustedResistanceToSameFactionRate +
-        adjustedMana + adjustedManaRegeneration +
+        adjustedVitalEnergy + adjustedVitalEnergyRegeneration +
+        adjustedSpiritEnergy + adjustedSpiritEnergyRegeneration +
+        adjustedArcaneEnergy + adjustedArcaneEnergyRegeneration +
         adjustedNormalDamageRate + adjustedNormalResistanceRate +
         adjustedSkillDamageRate + adjustedSkillResistanceRate) / 10;
     }
@@ -388,8 +398,12 @@ public static class PowerHelper
             IgnoreReflectionRate = newP.IgnoreReflectionRate - oldP.IgnoreReflectionRate,
             ReflectionDamageRate = newP.ReflectionDamageRate - oldP.ReflectionDamageRate,
             ReflectionResistanceRate = newP.ReflectionResistanceRate - oldP.ReflectionResistanceRate,
-            Mana = newP.Mana - oldP.Mana,
-            ManaRegenerationRate = newP.ManaRegenerationRate - oldP.ManaRegenerationRate,
+            VitalEnergy = newP.VitalEnergy - oldP.VitalEnergy,
+            VitalEnergyRegenerationRate = newP.VitalEnergyRegenerationRate - oldP.VitalEnergyRegenerationRate,
+            SpiritEnergy = newP.SpiritEnergy - oldP.SpiritEnergy,
+            SpiritEnergyRegenerationRate = newP.SpiritEnergyRegenerationRate - oldP.SpiritEnergyRegenerationRate,
+            ArcaneEnergy = newP.ArcaneEnergy - oldP.ArcaneEnergy,
+            ArcaneEnergyRegenerationRate = newP.ArcaneEnergyRegenerationRate - oldP.ArcaneEnergyRegenerationRate,
             DamageToDifferentFactionRate = newP.DamageToDifferentFactionRate - oldP.DamageToDifferentFactionRate,
             ResistanceToDifferentFactionRate = newP.ResistanceToDifferentFactionRate - oldP.ResistanceToDifferentFactionRate,
             DamageToSameFactionRate = newP.DamageToSameFactionRate - oldP.DamageToSameFactionRate,
@@ -693,8 +707,12 @@ public static class PowerHelper
         UserGameDataCache.UserPower.IgnoreReflectionRate += source.IgnoreReflectionRate;
         UserGameDataCache.UserPower.ReflectionDamageRate += source.ReflectionDamageRate;
         UserGameDataCache.UserPower.ReflectionResistanceRate += source.ReflectionResistanceRate;
-        UserGameDataCache.UserPower.Mana += source.Mana;
-        UserGameDataCache.UserPower.ManaRegenerationRate += source.ManaRegenerationRate;
+        UserGameDataCache.UserPower.VitalEnergy += source.VitalEnergy;
+        UserGameDataCache.UserPower.VitalEnergyRegenerationRate += source.VitalEnergyRegenerationRate;
+        UserGameDataCache.UserPower.SpiritEnergy += source.SpiritEnergy;
+        UserGameDataCache.UserPower.SpiritEnergyRegenerationRate += source.SpiritEnergyRegenerationRate;
+        UserGameDataCache.UserPower.ArcaneEnergy += source.ArcaneEnergy;
+        UserGameDataCache.UserPower.ArcaneEnergyRegenerationRate += source.ArcaneEnergyRegenerationRate;
         UserGameDataCache.UserPower.DamageToDifferentFactionRate += source.DamageToDifferentFactionRate;
         UserGameDataCache.UserPower.ResistanceToDifferentFactionRate += source.ResistanceToDifferentFactionRate;
         UserGameDataCache.UserPower.DamageToSameFactionRate += source.DamageToSameFactionRate;
@@ -747,8 +765,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -787,8 +809,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -827,8 +853,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -867,8 +897,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -907,8 +941,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -947,8 +985,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -987,8 +1029,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1027,8 +1073,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1067,8 +1117,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1107,8 +1161,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1147,8 +1205,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1187,8 +1249,12 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1227,8 +1293,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1267,8 +1338,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1307,8 +1383,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1347,8 +1428,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1387,8 +1473,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1427,8 +1518,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1467,8 +1563,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1526,8 +1627,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1566,8 +1672,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1625,8 +1736,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1665,8 +1781,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1724,8 +1845,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1764,8 +1890,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1823,8 +1954,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1863,8 +1999,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1922,8 +2063,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -1962,8 +2108,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2021,8 +2172,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2061,8 +2217,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2120,8 +2281,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2160,8 +2326,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2219,8 +2390,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2259,8 +2435,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2318,8 +2499,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2358,8 +2544,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2417,8 +2608,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2457,8 +2653,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2516,8 +2717,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2556,8 +2762,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2615,8 +2826,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2655,8 +2871,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2714,8 +2935,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2754,8 +2980,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2813,8 +3044,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2853,8 +3089,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2912,8 +3153,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -2952,8 +3198,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3011,8 +3262,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3051,8 +3307,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3110,8 +3371,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3150,8 +3416,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3209,8 +3480,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3249,8 +3525,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3308,8 +3589,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3348,8 +3634,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3407,8 +3698,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3447,8 +3743,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3506,8 +3807,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3546,8 +3852,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3605,8 +3916,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3645,8 +3961,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3704,8 +4025,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3744,8 +4070,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3803,8 +4134,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3843,8 +4179,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3902,8 +4243,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -3942,8 +4288,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4001,8 +4352,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4041,8 +4397,13 @@ public static class PowerHelper
     //     tempUserPower.ResistanceRate += result.ResistanceRate;
     //     tempUserPower.ComboRate += result.ComboRate;
     //     tempUserPower.ReflectionRate += result.ReflectionRate;
-    //     tempUserPower.Mana += result.Mana;
-    //     tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+    //     tempUserPower.VitalEnergy += result.VitalEnergy;
+        // tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        // tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        // tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        // tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        // tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+    //     
     //     tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
     //     tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
     //     tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4100,8 +4461,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4140,8 +4506,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4199,8 +4570,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4239,8 +4615,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4298,8 +4679,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4338,8 +4724,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4397,8 +4788,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4437,8 +4833,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4496,8 +4897,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4536,8 +4942,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4595,8 +5006,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4635,8 +5051,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4694,8 +5115,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4734,8 +5160,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4793,8 +5224,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4833,8 +5269,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4892,8 +5333,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4932,8 +5378,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -4991,8 +5442,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5031,8 +5487,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5090,8 +5551,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5130,8 +5596,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5189,8 +5660,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5229,8 +5705,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5288,8 +5769,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5328,8 +5814,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5387,8 +5878,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5427,8 +5923,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5486,8 +5987,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5526,8 +6032,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5585,8 +6096,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5625,8 +6141,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5684,8 +6205,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5724,8 +6250,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5783,8 +6314,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5823,8 +6359,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5882,8 +6423,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5922,8 +6468,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -5981,8 +6532,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -6021,8 +6577,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -6080,8 +6641,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -6120,8 +6686,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -6179,8 +6750,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -6219,8 +6795,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -6278,8 +6859,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;
@@ -6318,8 +6904,13 @@ public static class PowerHelper
         tempUserPower.ResistanceRate += result.ResistanceRate;
         tempUserPower.ComboRate += result.ComboRate;
         tempUserPower.ReflectionRate += result.ReflectionRate;
-        tempUserPower.Mana += result.Mana;
-        tempUserPower.ManaRegenerationRate += result.ManaRegenerationRate;
+        tempUserPower.VitalEnergy += result.VitalEnergy;
+        tempUserPower.VitalEnergyRegenerationRate += result.VitalEnergyRegenerationRate;
+        tempUserPower.SpiritEnergy += result.SpiritEnergy;
+        tempUserPower.SpiritEnergyRegenerationRate += result.SpiritEnergyRegenerationRate;
+        tempUserPower.ArcaneEnergy += result.ArcaneEnergy;
+        tempUserPower.ArcaneEnergyRegenerationRate += result.ArcaneEnergyRegenerationRate;
+        
         tempUserPower.DamageToDifferentFactionRate += result.DamageToDifferentFactionRate;
         tempUserPower.ResistanceToDifferentFactionRate += result.ResistanceToDifferentFactionRate;
         tempUserPower.DamageToSameFactionRate += result.DamageToSameFactionRate;

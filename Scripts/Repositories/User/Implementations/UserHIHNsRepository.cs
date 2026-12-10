@@ -75,8 +75,12 @@ public class UserHIHNsRepository : IUserHIHNsRepository
                             userHIHN.IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate");
                             userHIHN.ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate");
                             userHIHN.ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate");
-                            userHIHN.Mana = reader.GetDoubleSafe("mana");
-                            userHIHN.ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate");
+                            userHIHN.VitalEnergy = reader.GetDoubleSafe("vital_energy");
+                            userHIHN.VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate");
+                            userHIHN.SpiritEnergy = reader.GetDoubleSafe("spirit_energy");
+                            userHIHN.SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate");
+                            userHIHN.ArcaneEnergy = reader.GetDoubleSafe("arcane_energy");
+                            userHIHN.ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate");
                             userHIHN.DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate");
                             userHIHN.ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate");
                             userHIHN.DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate");
@@ -231,7 +235,7 @@ public class UserHIHNsRepository : IUserHIHNsRepository
             // -------------------------------------------------------------------------------------
             string upsertSQL = @"
             INSERT INTO user_hihns (
-                user_id, hihn_id, hihn_level, power, health, mana, speed,
+                user_id, hihn_id, hihn_level, power, health, vital_energy, spirit_energy, arcane_energy, speed,
                 physical_attack, physical_defense, magical_attack, magical_defense, chemical_attack, chemical_defense,
                 atomic_attack, atomic_defense, mental_attack, mental_defense,
                 critical_damage_rate, critical_rate, critical_resistance_rate, ignore_critical_rate,
@@ -241,7 +245,7 @@ public class UserHIHNsRepository : IUserHIHNsRepository
                 shield_strength, tenacity, resistance_rate,
                 combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
                 stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-                reflection_damage_rate, reflection_resistance_rate, mana_regeneration_rate,
+                reflection_damage_rate, reflection_resistance_rate, vital_energy_regeneration_rate, spirit_energy_regeneration_rate, arcane_energy_regeneration_rate,
                 damage_to_different_faction_rate, resistance_to_different_faction_rate,
                 damage_to_same_faction_rate, resistance_to_same_faction_rate,
                 normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
@@ -250,7 +254,7 @@ public class UserHIHNsRepository : IUserHIHNsRepository
                 percent_all_atomic_attack, percent_all_atomic_defense, percent_all_mental_attack, percent_all_mental_defense
             )
             SELECT 
-                @user_id, c.id, @hihn_level, @power, @health, @mana, @speed,
+                @user_id, c.id, @hihn_level, @power, @health, @vital_energy, @spirit_energy, @arcane_energy, @speed,
                 @physical_attack, @physical_defense, @magical_attack, @magical_defense, @chemical_attack, @chemical_defense,
                 @atomic_attack, @atomic_defense, @mental_attack, @mental_defense,
                 @critical_damage_rate, @critical_rate, @critical_resistance_rate, @ignore_critical_rate,
@@ -260,7 +264,7 @@ public class UserHIHNsRepository : IUserHIHNsRepository
                 @shield_strength, @tenacity, @resistance_rate,
                 @combo_rate, @ignore_combo_rate, @combo_damage_rate, @combo_resistance_rate,
                 @stun_rate, @ignore_stun_rate, @reflection_rate, @ignore_reflection_rate,
-                @reflection_damage_rate, @reflection_resistance_rate, @mana_regeneration_rate,
+                @reflection_damage_rate, @reflection_resistance_rate, @vital_energy_regeneration_rate, @spirit_energy_regeneration_rate, @arcane_energy_regeneration_rate,
                 @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
                 @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
                 @normal_damage_rate, @normal_resistance_rate, @skill_damage_rate, @skill_resistance_rate,
@@ -270,7 +274,7 @@ public class UserHIHNsRepository : IUserHIHNsRepository
             FROM hihns c
             WHERE c.id = @hihn_id AND c.is_active = TRUE AND c.is_deleted = FALSE
             ON DUPLICATE KEY UPDATE
-                hihn_level = VALUES(hihn_level), power = VALUES(power), health = VALUES(health), mana = VALUES(mana), speed = VALUES(speed),
+                hihn_level = VALUES(hihn_level), power = VALUES(power), health = VALUES(health), vital_energy = VALUES(vital_energy), spirit_energy = VALUES(spirit_energy), arcane_energy = VALUES(arcane_energy), speed = VALUES(speed),
                 physical_attack = VALUES(physical_attack), physical_defense = VALUES(physical_defense),
                 magical_attack = VALUES(magical_attack), magical_defense = VALUES(magical_defense),
                 chemical_attack = VALUES(chemical_attack), chemical_defense = VALUES(chemical_defense),
@@ -290,7 +294,7 @@ public class UserHIHNsRepository : IUserHIHNsRepository
                 combo_resistance_rate = VALUES(combo_resistance_rate), stun_rate = VALUES(stun_rate),
                 ignore_stun_rate = VALUES(ignore_stun_rate), reflection_rate = VALUES(reflection_rate),
                 ignore_reflection_rate = VALUES(ignore_reflection_rate), reflection_damage_rate = VALUES(reflection_damage_rate),
-                reflection_resistance_rate = VALUES(reflection_resistance_rate), mana_regeneration_rate = VALUES(mana_regeneration_rate),
+                reflection_resistance_rate = VALUES(reflection_resistance_rate), vital_energy_regeneration_rate = VALUES(vital_energy_regeneration_rate), spirit_energy_regeneration_rate = VALUES(spirit_energy_regeneration_rate), arcane_energy_regeneration_rate = VALUES(arcane_energy_regeneration_rate),
                 damage_to_different_faction_rate = VALUES(damage_to_different_faction_rate),
                 resistance_to_different_faction_rate = VALUES(resistance_to_different_faction_rate),
                 damage_to_same_faction_rate = VALUES(damage_to_same_faction_rate),
@@ -356,7 +360,9 @@ public class UserHIHNsRepository : IUserHIHNsRepository
                 SELECT 
                     SUM(power) AS total_power,
                     SUM(health) AS total_health,
-                    SUM(mana) AS total_mana,
+                    SUM(vital_energy) AS total_vital_energy,
+                    SUM(spirit_energy) AS total_spirit_energy,
+                    SUM(arcane_energy) AS total_arcane_energy,
                     SUM(physical_attack) AS total_physical_attack,
                     SUM(physical_defense) AS total_physical_defense,
                     SUM(magical_attack) AS total_magical_attack,
@@ -395,7 +401,9 @@ public class UserHIHNsRepository : IUserHIHNsRepository
                     SUM(ignore_reflection_rate) AS total_ignore_reflection_rate,
                     SUM(reflection_damage_rate) AS total_reflection_damage_rate,
                     SUM(reflection_resistance_rate) AS total_reflection_resistance_rate,
-                    SUM(mana_regeneration_rate) AS total_mana_regeneration_rate,
+                    SUM(vital_energy_regeneration_rate) AS total_vital_energy_regeneration_rate,
+                    SUM(spirit_energy_regeneration_rate) AS total_spirit_energy_regeneration_rate,
+                    SUM(arcane_energy_regeneration_rate) AS total_arcane_energy_regeneration_rate,
                     SUM(damage_to_different_faction_rate) AS total_damage_to_different_faction_rate,
                     SUM(resistance_to_different_faction_rate) AS total_resistance_to_different_faction_rate,
                     SUM(damage_to_same_faction_rate) AS total_damage_to_same_faction_rate,
@@ -429,7 +437,9 @@ public class UserHIHNsRepository : IUserHIHNsRepository
                         {
                             userHIHNs.Power = reader.IsDBNull(reader.GetOrdinal("total_power")) ? 0 : reader.GetDoubleSafe("total_power");
                             userHIHNs.Health = reader.IsDBNull(reader.GetOrdinal("total_health")) ? 0 : reader.GetDoubleSafe("total_health");
-                            userHIHNs.Mana = reader.IsDBNull(reader.GetOrdinal("total_mana")) ? 0 : reader.GetFloat("total_mana");
+                            userHIHNs.VitalEnergy = reader.IsDBNull(reader.GetOrdinal("total_vital_energy")) ? 0 : reader.GetFloat("total_vital_energy");
+                            userHIHNs.SpiritEnergy = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy")) ? 0 : reader.GetFloat("total_spirit_energy");
+                            userHIHNs.ArcaneEnergy = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy")) ? 0 : reader.GetFloat("total_arcane_energy");
                             userHIHNs.PhysicalAttack = reader.IsDBNull(reader.GetOrdinal("total_physical_attack")) ? 0 : reader.GetDoubleSafe("total_physical_attack");
                             userHIHNs.PhysicalDefense = reader.IsDBNull(reader.GetOrdinal("total_physical_defense")) ? 0 : reader.GetDoubleSafe("total_physical_defense");
                             userHIHNs.MagicalAttack = reader.IsDBNull(reader.GetOrdinal("total_magical_attack")) ? 0 : reader.GetDoubleSafe("total_magical_attack");
@@ -468,7 +478,9 @@ public class UserHIHNsRepository : IUserHIHNsRepository
                             userHIHNs.IgnoreReflectionRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_reflection_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_reflection_rate");
                             userHIHNs.ReflectionDamageRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_damage_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_damage_rate");
                             userHIHNs.ReflectionResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_resistance_rate");
-                            userHIHNs.ManaRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_mana_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_mana_regeneration_rate");
+                            userHIHNs.VitalEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_vital_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_vital_energy_regeneration_rate");
+                            userHIHNs.SpiritEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_spirit_energy_regeneration_rate");
+                            userHIHNs.ArcaneEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_arcane_energy_regeneration_rate");
                             userHIHNs.DamageToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_different_faction_rate");
                             userHIHNs.ResistanceToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_to_different_faction_rate");
                             userHIHNs.DamageToSameFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_same_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_same_faction_rate");
@@ -508,7 +520,9 @@ public class UserHIHNsRepository : IUserHIHNsRepository
         command.Parameters.AddWithValue("@hihn_level", userHIHN.Level == 0 ? 1 : userHIHN.Level);
         command.Parameters.AddWithValue("@power", userHIHN.Power);
         command.Parameters.AddWithValue("@health", userHIHN.Health);
-        command.Parameters.AddWithValue("@mana", userHIHN.Mana);
+        command.Parameters.AddWithValue("@vital_energy", userHIHN.VitalEnergy);
+        command.Parameters.AddWithValue("@spirit_energy", userHIHN.SpiritEnergy);
+        command.Parameters.AddWithValue("@arcane_energy", userHIHN.ArcaneEnergy);
         command.Parameters.AddWithValue("@speed", userHIHN.Speed);
 
         command.Parameters.AddWithValue("@physical_attack", userHIHN.PhysicalAttack);
@@ -552,7 +566,9 @@ public class UserHIHNsRepository : IUserHIHNsRepository
         command.Parameters.AddWithValue("@reflection_damage_rate", userHIHN.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", userHIHN.ReflectionResistanceRate);
 
-        command.Parameters.AddWithValue("@mana_regeneration_rate", userHIHN.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", userHIHN.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", userHIHN.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", userHIHN.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", userHIHN.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", userHIHN.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", userHIHN.DamageToSameFactionRate);

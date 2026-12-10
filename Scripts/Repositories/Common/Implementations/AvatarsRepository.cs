@@ -124,8 +124,13 @@ public class AvatarsRepository : IAvatarsRepository
                     IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                     ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                     ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                    Mana = reader.GetDoubleSafe("mana"),
-                    ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                    VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
+                    
                     DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                     ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                     DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -274,8 +279,13 @@ public class AvatarsRepository : IAvatarsRepository
                                 IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                                 ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                                 ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                                Mana = reader.GetDoubleSafe("mana"),
-                                ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                                VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
+                                
                                 DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                                 ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                                 DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -365,7 +375,8 @@ public class AvatarsRepository : IAvatarsRepository
             resistance_rate, combo_rate, ignore_combo_rate, combo_damage_rate,
             combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate,
             ignore_reflection_rate, reflection_damage_rate, reflection_resistance_rate,
-            mana, mana_regeneration_rate, damage_to_different_faction_rate,
+            vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate,
+            arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
             resistance_to_different_faction_rate, damage_to_same_faction_rate,
             resistance_to_same_faction_rate, normal_damage_rate, normal_resistance_rate,
             skill_damage_rate, skill_resistance_rate, percent_all_health,
@@ -388,7 +399,8 @@ public class AvatarsRepository : IAvatarsRepository
             @resistance_rate, @combo_rate, @ignore_combo_rate, @combo_damage_rate,
             @combo_resistance_rate, @stun_rate, @ignore_stun_rate, @reflection_rate,
             @ignore_reflection_rate, @reflection_damage_rate, @reflection_resistance_rate,
-            @mana, @mana_regeneration_rate, @damage_to_different_faction_rate,
+            @vital_energy, @vital_energy_regeneration_rate, @spirit_energy, @spirit_energy_regeneration_rate,
+            @arcane_energy, @arcane_energy_regeneration_rate, @damage_to_different_faction_rate,
             @resistance_to_different_faction_rate, @damage_to_same_faction_rate,
             @resistance_to_same_faction_rate, @normal_damage_rate, @normal_resistance_rate,
             @skill_damage_rate, @skill_resistance_rate, @percent_all_health,
@@ -472,8 +484,12 @@ public class AvatarsRepository : IAvatarsRepository
             ignore_reflection_rate = @ignore_reflection_rate,
             reflection_damage_rate = @reflection_damage_rate,
             reflection_resistance_rate = @reflection_resistance_rate,
-            mana = @mana,
-            mana_regeneration_rate = @mana_regeneration_rate,
+            vital_energy = @vital_energy,
+            vital_energy_regeneration_rate = @vital_energy_regeneration_rate,
+            spirit_energy = @spirit_energy,
+            spirit_energy_regeneration_rate = @spirit_energy_regeneration_rate,
+            arcane_energy = @arcane_energy,
+            arcane_energy_regeneration_rate = @arcane_energy_regeneration_rate,
             damage_to_different_faction_rate = @damage_to_different_faction_rate,
             resistance_to_different_faction_rate = @resistance_to_different_faction_rate,
             damage_to_same_faction_rate = @damage_to_same_faction_rate,
@@ -591,8 +607,12 @@ public class AvatarsRepository : IAvatarsRepository
         command.Parameters.AddWithValue("@ignore_reflection_rate", entity.IgnoreReflectionRate);
         command.Parameters.AddWithValue("@reflection_damage_rate", entity.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", entity.ReflectionResistanceRate);
-        command.Parameters.AddWithValue("@mana", entity.Mana);
-        command.Parameters.AddWithValue("@mana_regeneration_rate", entity.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy", entity.VitalEnergy);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", entity.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy", entity.SpiritEnergy);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", entity.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy", entity.ArcaneEnergy);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", entity.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", entity.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", entity.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", entity.DamageToSameFactionRate);
@@ -688,8 +708,13 @@ public class AvatarsRepository : IAvatarsRepository
                     IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                     ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                     ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                    Mana = reader.GetDoubleSafe("mana"),
-                    ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                    VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
+                    
                     DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                     ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                     DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -821,8 +846,13 @@ public class AvatarsRepository : IAvatarsRepository
                     IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                     ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                     ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                    Mana = reader.GetDoubleSafe("mana"),
-                    ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                    VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
+                    
                     DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                     ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                     DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),

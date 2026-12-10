@@ -75,8 +75,12 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                             userPathOfLordImprint.IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate");
                             userPathOfLordImprint.ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate");
                             userPathOfLordImprint.ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate");
-                            userPathOfLordImprint.Mana = reader.GetDoubleSafe("mana");
-                            userPathOfLordImprint.ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate");
+                            userPathOfLordImprint.VitalEnergy = reader.GetDoubleSafe("vital_energy");
+                            userPathOfLordImprint.VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate");
+                            userPathOfLordImprint.SpiritEnergy = reader.GetDoubleSafe("spirit_energy");
+                            userPathOfLordImprint.SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate");
+                            userPathOfLordImprint.ArcaneEnergy = reader.GetDoubleSafe("arcane_energy");
+                            userPathOfLordImprint.ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate");
                             userPathOfLordImprint.DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate");
                             userPathOfLordImprint.ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate");
                             userPathOfLordImprint.DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate");
@@ -231,7 +235,7 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
             // -------------------------------------------------------------------------------------
             string upsertSQL = @"
             INSERT INTO user_hisns (
-                user_id, hisn_id, hisn_level, power, health, mana, speed,
+                user_id, hisn_id, hisn_level, power, health, vital_energy, spirit_energy, arcane_energy, speed,
                 physical_attack, physical_defense, magical_attack, magical_defense, chemical_attack, chemical_defense,
                 atomic_attack, atomic_defense, mental_attack, mental_defense,
                 critical_damage_rate, critical_rate, critical_resistance_rate, ignore_critical_rate,
@@ -241,7 +245,7 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                 shield_strength, tenacity, resistance_rate,
                 combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
                 stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-                reflection_damage_rate, reflection_resistance_rate, mana_regeneration_rate,
+                reflection_damage_rate, reflection_resistance_rate, vital_energy_regeneration_rate, spirit_energy_regeneration_rate, arcane_energy_regeneration_rate,
                 damage_to_different_faction_rate, resistance_to_different_faction_rate,
                 damage_to_same_faction_rate, resistance_to_same_faction_rate,
                 normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
@@ -250,7 +254,7 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                 percent_all_atomic_attack, percent_all_atomic_defense, percent_all_mental_attack, percent_all_mental_defense
             )
             SELECT 
-                @user_id, c.id, @hisn_level, @power, @health, @mana, @speed,
+                @user_id, c.id, @hisn_level, @power, @health, @vital_energy, @spirit_energy, @arcane_energy, @speed,
                 @physical_attack, @physical_defense, @magical_attack, @magical_defense, @chemical_attack, @chemical_defense,
                 @atomic_attack, @atomic_defense, @mental_attack, @mental_defense,
                 @critical_damage_rate, @critical_rate, @critical_resistance_rate, @ignore_critical_rate,
@@ -260,7 +264,7 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                 @shield_strength, @tenacity, @resistance_rate,
                 @combo_rate, @ignore_combo_rate, @combo_damage_rate, @combo_resistance_rate,
                 @stun_rate, @ignore_stun_rate, @reflection_rate, @ignore_reflection_rate,
-                @reflection_damage_rate, @reflection_resistance_rate, @mana_regeneration_rate,
+                @reflection_damage_rate, @reflection_resistance_rate, @vital_energy_regeneration_rate, @spirit_energy_regeneration_rate, @arcane_energy_regeneration_rate,
                 @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
                 @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
                 @normal_damage_rate, @normal_resistance_rate, @skill_damage_rate, @skill_resistance_rate,
@@ -270,7 +274,7 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
             FROM hisns c
             WHERE c.id = @hisn_id AND c.is_active = TRUE AND c.is_deleted = FALSE
             ON DUPLICATE KEY UPDATE
-                hisn_level = VALUES(hisn_level), power = VALUES(power), health = VALUES(health), mana = VALUES(mana), speed = VALUES(speed),
+                hisn_level = VALUES(hisn_level), power = VALUES(power), health = VALUES(health), vital_energy = VALUES(vital_energy), spirit_energy = VALUES(spirit_energy), arcane_energy = VALUES(arcane_energy), speed = VALUES(speed),
                 physical_attack = VALUES(physical_attack), physical_defense = VALUES(physical_defense),
                 magical_attack = VALUES(magical_attack), magical_defense = VALUES(magical_defense),
                 chemical_attack = VALUES(chemical_attack), chemical_defense = VALUES(chemical_defense),
@@ -290,7 +294,7 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                 combo_resistance_rate = VALUES(combo_resistance_rate), stun_rate = VALUES(stun_rate),
                 ignore_stun_rate = VALUES(ignore_stun_rate), reflection_rate = VALUES(reflection_rate),
                 ignore_reflection_rate = VALUES(ignore_reflection_rate), reflection_damage_rate = VALUES(reflection_damage_rate),
-                reflection_resistance_rate = VALUES(reflection_resistance_rate), mana_regeneration_rate = VALUES(mana_regeneration_rate),
+                reflection_resistance_rate = VALUES(reflection_resistance_rate), vital_energy_regeneration_rate = VALUES(vital_energy_regeneration_rate), spirit_energy_regeneration_rate = VALUES(spirit_energy_regeneration_rate), arcane_energy_regeneration_rate = VALUES(arcane_energy_regeneration_rate),
                 damage_to_different_faction_rate = VALUES(damage_to_different_faction_rate),
                 resistance_to_different_faction_rate = VALUES(resistance_to_different_faction_rate),
                 damage_to_same_faction_rate = VALUES(damage_to_same_faction_rate),
@@ -356,7 +360,9 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                 SELECT 
                     SUM(power) AS total_power,
                     SUM(health) AS total_health,
-                    SUM(mana) AS total_mana,
+                    SUM(vital_energy) AS total_vital_energy,
+                    SUM(spirit_energy) AS total_spirit_energy,
+                    SUM(arcane_energy) AS total_arcane_energy,
                     SUM(physical_attack) AS total_physical_attack,
                     SUM(physical_defense) AS total_physical_defense,
                     SUM(magical_attack) AS total_magical_attack,
@@ -395,7 +401,9 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                     SUM(ignore_reflection_rate) AS total_ignore_reflection_rate,
                     SUM(reflection_damage_rate) AS total_reflection_damage_rate,
                     SUM(reflection_resistance_rate) AS total_reflection_resistance_rate,
-                    SUM(mana_regeneration_rate) AS total_mana_regeneration_rate,
+                    SUM(vital_energy_regeneration_rate) AS total_vital_energy_regeneration_rate,
+                    SUM(spirit_energy_regeneration_rate) AS total_spirit_energy_regeneration_rate,
+                    SUM(arcane_energy_regeneration_rate) AS total_arcane_energy_regeneration_rate,
                     SUM(damage_to_different_faction_rate) AS total_damage_to_different_faction_rate,
                     SUM(resistance_to_different_faction_rate) AS total_resistance_to_different_faction_rate,
                     SUM(damage_to_same_faction_rate) AS total_damage_to_same_faction_rate,
@@ -429,7 +437,9 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                         {
                             userPathOfLordImprints.Power = reader.IsDBNull(reader.GetOrdinal("total_power")) ? 0 : reader.GetDoubleSafe("total_power");
                             userPathOfLordImprints.Health = reader.IsDBNull(reader.GetOrdinal("total_health")) ? 0 : reader.GetDoubleSafe("total_health");
-                            userPathOfLordImprints.Mana = reader.IsDBNull(reader.GetOrdinal("total_mana")) ? 0 : reader.GetFloat("total_mana");
+                            userPathOfLordImprints.VitalEnergy = reader.IsDBNull(reader.GetOrdinal("total_vital_energy")) ? 0 : reader.GetFloat("total_vital_energy");
+                            userPathOfLordImprints.SpiritEnergy = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy")) ? 0 : reader.GetFloat("total_spirit_energy");
+                            userPathOfLordImprints.ArcaneEnergy = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy")) ? 0 : reader.GetFloat("total_arcane_energy");
                             userPathOfLordImprints.PhysicalAttack = reader.IsDBNull(reader.GetOrdinal("total_physical_attack")) ? 0 : reader.GetDoubleSafe("total_physical_attack");
                             userPathOfLordImprints.PhysicalDefense = reader.IsDBNull(reader.GetOrdinal("total_physical_defense")) ? 0 : reader.GetDoubleSafe("total_physical_defense");
                             userPathOfLordImprints.MagicalAttack = reader.IsDBNull(reader.GetOrdinal("total_magical_attack")) ? 0 : reader.GetDoubleSafe("total_magical_attack");
@@ -468,7 +478,9 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
                             userPathOfLordImprints.IgnoreReflectionRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_reflection_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_reflection_rate");
                             userPathOfLordImprints.ReflectionDamageRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_damage_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_damage_rate");
                             userPathOfLordImprints.ReflectionResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_resistance_rate");
-                            userPathOfLordImprints.ManaRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_mana_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_mana_regeneration_rate");
+                            userPathOfLordImprints.VitalEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_vital_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_vital_energy_regeneration_rate");
+                            userPathOfLordImprints.SpiritEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_spirit_energy_regeneration_rate");
+                            userPathOfLordImprints.ArcaneEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_arcane_energy_regeneration_rate");
                             userPathOfLordImprints.DamageToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_different_faction_rate");
                             userPathOfLordImprints.ResistanceToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_to_different_faction_rate");
                             userPathOfLordImprints.DamageToSameFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_same_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_same_faction_rate");
@@ -508,7 +520,9 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
         command.Parameters.AddWithValue("@hisn_level", userPathOfLordImprint.Level == 0 ? 1 : userPathOfLordImprint.Level);
         command.Parameters.AddWithValue("@power", userPathOfLordImprint.Power);
         command.Parameters.AddWithValue("@health", userPathOfLordImprint.Health);
-        command.Parameters.AddWithValue("@mana", userPathOfLordImprint.Mana);
+        command.Parameters.AddWithValue("@vital_energy", userPathOfLordImprint.VitalEnergy);
+        command.Parameters.AddWithValue("@spirit_energy", userPathOfLordImprint.SpiritEnergy);
+        command.Parameters.AddWithValue("@arcane_energy", userPathOfLordImprint.ArcaneEnergy);
         command.Parameters.AddWithValue("@speed", userPathOfLordImprint.Speed);
 
         command.Parameters.AddWithValue("@physical_attack", userPathOfLordImprint.PhysicalAttack);
@@ -552,7 +566,9 @@ public class UserPathOfLordImprintsRepository : IUserPathOfLordImprintsRepositor
         command.Parameters.AddWithValue("@reflection_damage_rate", userPathOfLordImprint.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", userPathOfLordImprint.ReflectionResistanceRate);
 
-        command.Parameters.AddWithValue("@mana_regeneration_rate", userPathOfLordImprint.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", userPathOfLordImprint.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", userPathOfLordImprint.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", userPathOfLordImprint.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", userPathOfLordImprint.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", userPathOfLordImprint.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", userPathOfLordImprint.DamageToSameFactionRate);

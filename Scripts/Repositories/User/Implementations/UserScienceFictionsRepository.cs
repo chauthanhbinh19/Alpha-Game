@@ -77,8 +77,12 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
                             userScienceFiction.IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate");
                             userScienceFiction.ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate");
                             userScienceFiction.ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate");
-                            userScienceFiction.Mana = reader.GetDoubleSafe("mana");
-                            userScienceFiction.ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate");
+                            userScienceFiction.VitalEnergy = reader.GetDoubleSafe("vital_energy");
+                            userScienceFiction.VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate");
+                            userScienceFiction.SpiritEnergy = reader.GetDoubleSafe("spirit_energy");
+                            userScienceFiction.SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate");
+                            userScienceFiction.ArcaneEnergy = reader.GetDoubleSafe("arcane_energy");
+                            userScienceFiction.ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate");
                             userScienceFiction.DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate");
                             userScienceFiction.ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate");
                             userScienceFiction.DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate");
@@ -232,7 +236,7 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
             // -------------------------------------------------------------------------------------
             string upsertSQL = @"
             INSERT INTO user_science_fictions (
-                user_id, science_fiction_id, science_fiction_level, power, health, mana, speed,
+                user_id, science_fiction_id, science_fiction_level, power, health, vital_energy, spirit_energy, arcane_energy, speed,
                 physical_attack, physical_defense, magical_attack, magical_defense, chemical_attack, chemical_defense,
                 atomic_attack, atomic_defense, mental_attack, mental_defense,
                 critical_damage_rate, critical_rate, critical_resistance_rate, ignore_critical_rate,
@@ -242,7 +246,7 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
                 shield_strength, tenacity, resistance_rate,
                 combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
                 stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-                reflection_damage_rate, reflection_resistance_rate, mana_regeneration_rate,
+                reflection_damage_rate, reflection_resistance_rate, vital_energy_regeneration_rate, spirit_energy_regeneration_rate, arcane_energy_regeneration_rate,
                 damage_to_different_faction_rate, resistance_to_different_faction_rate,
                 damage_to_same_faction_rate, resistance_to_same_faction_rate,
                 normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
@@ -251,7 +255,7 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
                 percent_all_atomic_attack, percent_all_atomic_defense, percent_all_mental_attack, percent_all_mental_defense
             )
             SELECT 
-                @user_id, c.id, @science_fiction_level, @power, @health, @mana, @speed,
+                @user_id, c.id, @science_fiction_level, @power, @health, @vital_energy, @spirit_energy, @arcane_energy, @speed,
                 @physical_attack, @physical_defense, @magical_attack, @magical_defense, @chemical_attack, @chemical_defense,
                 @atomic_attack, @atomic_defense, @mental_attack, @mental_defense,
                 @critical_damage_rate, @critical_rate, @critical_resistance_rate, @ignore_critical_rate,
@@ -261,7 +265,7 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
                 @shield_strength, @tenacity, @resistance_rate,
                 @combo_rate, @ignore_combo_rate, @combo_damage_rate, @combo_resistance_rate,
                 @stun_rate, @ignore_stun_rate, @reflection_rate, @ignore_reflection_rate,
-                @reflection_damage_rate, @reflection_resistance_rate, @mana_regeneration_rate,
+                @reflection_damage_rate, @reflection_resistance_rate, @vital_energy_regeneration_rate, @spirit_energy_regeneration_rate, @arcane_energy_regeneration_rate,
                 @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
                 @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
                 @normal_damage_rate, @normal_resistance_rate, @skill_damage_rate, @skill_resistance_rate,
@@ -271,7 +275,7 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
             FROM science_fictions c
             WHERE c.id = @science_fiction_id AND c.is_active = TRUE AND c.is_deleted = FALSE
             ON DUPLICATE KEY UPDATE
-                science_fiction_level = VALUES(science_fiction_level), power = VALUES(power), health = VALUES(health), mana = VALUES(mana), speed = VALUES(speed),
+                science_fiction_level = VALUES(science_fiction_level), power = VALUES(power), health = VALUES(health), vital_energy = VALUES(vital_energy), spirit_energy = VALUES(spirit_energy), arcane_energy = VALUES(arcane_energy), speed = VALUES(speed),
                 physical_attack = VALUES(physical_attack), physical_defense = VALUES(physical_defense),
                 magical_attack = VALUES(magical_attack), magical_defense = VALUES(magical_defense),
                 chemical_attack = VALUES(chemical_attack), chemical_defense = VALUES(chemical_defense),
@@ -291,7 +295,7 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
                 combo_resistance_rate = VALUES(combo_resistance_rate), stun_rate = VALUES(stun_rate),
                 ignore_stun_rate = VALUES(ignore_stun_rate), reflection_rate = VALUES(reflection_rate),
                 ignore_reflection_rate = VALUES(ignore_reflection_rate), reflection_damage_rate = VALUES(reflection_damage_rate),
-                reflection_resistance_rate = VALUES(reflection_resistance_rate), mana_regeneration_rate = VALUES(mana_regeneration_rate),
+                reflection_resistance_rate = VALUES(reflection_resistance_rate), vital_energy_regeneration_rate = VALUES(vital_energy_regeneration_rate), spirit_energy_regeneration_rate = VALUES(spirit_energy_regeneration_rate), arcane_energy_regeneration_rate = VALUES(arcane_energy_regeneration_rate),
                 damage_to_different_faction_rate = VALUES(damage_to_different_faction_rate),
                 resistance_to_different_faction_rate = VALUES(resistance_to_different_faction_rate),
                 damage_to_same_faction_rate = VALUES(damage_to_same_faction_rate),
@@ -357,7 +361,9 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
                 SELECT 
                     SUM(power) AS total_power,
                     SUM(health) AS total_health,
-                    SUM(mana) AS total_mana,
+                    SUM(vital_energy) AS total_vital_energy,
+                    SUM(spirit_energy) AS total_spirit_energy,
+                    SUM(arcane_energy) AS total_arcane_energy,
                     SUM(physical_attack) AS total_physical_attack,
                     SUM(physical_defense) AS total_physical_defense,
                     SUM(magical_attack) AS total_magical_attack,
@@ -396,7 +402,9 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
                     SUM(ignore_reflection_rate) AS total_ignore_reflection_rate,
                     SUM(reflection_damage_rate) AS total_reflection_damage_rate,
                     SUM(reflection_resistance_rate) AS total_reflection_resistance_rate,
-                    SUM(mana_regeneration_rate) AS total_mana_regeneration_rate,
+                    SUM(vital_energy_regeneration_rate) AS total_vital_energy_regeneration_rate,
+                    SUM(spirit_energy_regeneration_rate) AS total_spirit_energy_regeneration_rate,
+                    SUM(arcane_energy_regeneration_rate) AS total_arcane_energy_regeneration_rate,
                     SUM(damage_to_different_faction_rate) AS total_damage_to_different_faction_rate,
                     SUM(resistance_to_different_faction_rate) AS total_resistance_to_different_faction_rate,
                     SUM(damage_to_same_faction_rate) AS total_damage_to_same_faction_rate,
@@ -432,7 +440,9 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
                         {
                             userScienceFictions.Power = reader.IsDBNull(reader.GetOrdinal("total_power")) ? 0 : reader.GetDoubleSafe("total_power");
                             userScienceFictions.Health = reader.IsDBNull(reader.GetOrdinal("total_health")) ? 0 : reader.GetDoubleSafe("total_health");
-                            userScienceFictions.Mana = reader.IsDBNull(reader.GetOrdinal("total_mana")) ? 0 : reader.GetFloat("total_mana");
+                            userScienceFictions.VitalEnergy = reader.IsDBNull(reader.GetOrdinal("total_vital_energy")) ? 0 : reader.GetFloat("total_vital_energy");
+                            userScienceFictions.SpiritEnergy = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy")) ? 0 : reader.GetFloat("total_spirit_energy");
+                            userScienceFictions.ArcaneEnergy = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy")) ? 0 : reader.GetFloat("total_arcane_energy");
                             userScienceFictions.PhysicalAttack = reader.IsDBNull(reader.GetOrdinal("total_physical_attack")) ? 0 : reader.GetDoubleSafe("total_physical_attack");
                             userScienceFictions.PhysicalDefense = reader.IsDBNull(reader.GetOrdinal("total_physical_defense")) ? 0 : reader.GetDoubleSafe("total_physical_defense");
                             userScienceFictions.MagicalAttack = reader.IsDBNull(reader.GetOrdinal("total_magical_attack")) ? 0 : reader.GetDoubleSafe("total_magical_attack");
@@ -471,7 +481,9 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
                             userScienceFictions.IgnoreReflectionRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_reflection_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_reflection_rate");
                             userScienceFictions.ReflectionDamageRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_damage_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_damage_rate");
                             userScienceFictions.ReflectionResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_resistance_rate");
-                            userScienceFictions.ManaRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_mana_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_mana_regeneration_rate");
+                            userScienceFictions.VitalEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_vital_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_vital_energy_regeneration_rate");
+                            userScienceFictions.SpiritEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_spirit_energy_regeneration_rate");
+                            userScienceFictions.ArcaneEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_arcane_energy_regeneration_rate");
                             userScienceFictions.DamageToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_different_faction_rate");
                             userScienceFictions.ResistanceToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_to_different_faction_rate");
                             userScienceFictions.DamageToSameFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_same_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_same_faction_rate");
@@ -511,7 +523,9 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
         command.Parameters.AddWithValue("@science_fiction_level", a.Level == 0 ? 1 : a.Level);
         command.Parameters.AddWithValue("@power", a.Power);
         command.Parameters.AddWithValue("@health", a.Health);
-        command.Parameters.AddWithValue("@mana", a.Mana);
+        command.Parameters.AddWithValue("@vital_energy", a.VitalEnergy);
+        command.Parameters.AddWithValue("@spirit_energy", a.SpiritEnergy);
+        command.Parameters.AddWithValue("@arcane_energy", a.ArcaneEnergy);
         command.Parameters.AddWithValue("@speed", a.Speed);
 
         command.Parameters.AddWithValue("@physical_attack", a.PhysicalAttack);
@@ -555,7 +569,9 @@ public class UserScienceFictionsRepository : IUserScienceFictionsRepository
         command.Parameters.AddWithValue("@reflection_damage_rate", a.ReflectionDamageRate);
         command.Parameters.AddWithValue("@reflection_resistance_rate", a.ReflectionResistanceRate);
 
-        command.Parameters.AddWithValue("@mana_regeneration_rate", a.ManaRegenerationRate);
+        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", a.VitalEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", a.SpiritEnergyRegenerationRate);
+        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", a.ArcaneEnergyRegenerationRate);
         command.Parameters.AddWithValue("@damage_to_different_faction_rate", a.DamageToDifferentFactionRate);
         command.Parameters.AddWithValue("@resistance_to_different_faction_rate", a.ResistanceToDifferentFactionRate);
         command.Parameters.AddWithValue("@damage_to_same_faction_rate", a.DamageToSameFactionRate);

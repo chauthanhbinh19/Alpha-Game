@@ -46,8 +46,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -87,7 +91,9 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -129,8 +135,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -170,7 +180,9 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -209,8 +221,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -250,7 +266,9 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -289,8 +307,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -330,7 +352,9 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -369,8 +393,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -410,7 +438,9 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -449,8 +479,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -490,7 +524,9 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -529,8 +565,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -570,7 +610,9 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -609,8 +651,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -650,7 +696,9 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -689,8 +737,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -730,7 +782,9 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,
@@ -769,8 +823,12 @@ public static class PowerEvaluatorHelper
         item.VitalityRegenerationResistanceRate *= multiplier;
         item.AccuracyRate *= multiplier;
         item.LifestealRate *= multiplier;
-        item.Mana = (float)(item.Mana * multiplier);
-        item.ManaRegenerationRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
         item.ShieldStrength *= multiplier;
         item.Tenacity *= multiplier;
         item.ResistanceRate *= multiplier;
@@ -810,7 +868,95 @@ public static class PowerEvaluatorHelper
             item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
             item.StunRate, item.IgnoreStunRate,
             item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
-            item.Mana, item.ManaRegenerationRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
+            item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
+            item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
+            item.NormalDamageRate, item.NormalResistanceRate,
+            item.SkillDamageRate, item.SkillResistanceRate
+        );
+    }
+    public static void EvaluatePower(this Objects item)
+    {
+        if (item == null) return;
+
+        double multiplier = CalculateTotalMultiplier(item);
+            
+        item.Health *= multiplier;
+        item.PhysicalAttack *= multiplier;
+        item.PhysicalDefense *= multiplier;
+        item.MagicalAttack *= multiplier;
+        item.MagicalDefense *= multiplier;
+        item.ChemicalAttack *= multiplier;
+        item.ChemicalDefense *= multiplier;
+        item.AtomicAttack *= multiplier;
+        item.AtomicDefense *= multiplier;
+        item.MentalAttack *= multiplier;
+        item.MentalDefense *= multiplier;
+        item.Speed *= multiplier;
+        item.CriticalDamageRate *= multiplier;
+        item.CriticalRate *= multiplier;
+        item.CriticalResistanceRate *= multiplier;
+        item.IgnoreCriticalRate *= multiplier;
+        item.PenetrationRate *= multiplier;
+        item.PenetrationResistanceRate *= multiplier;
+        item.EvasionRate *= multiplier;
+        item.DamageAbsorptionRate *= multiplier;
+        item.IgnoreDamageAbsorptionRate *= multiplier;
+        item.AbsorbedDamageRate *= multiplier;
+        item.VitalityRegenerationRate *= multiplier;
+        item.VitalityRegenerationResistanceRate *= multiplier;
+        item.AccuracyRate *= multiplier;
+        item.LifestealRate *= multiplier;
+        item.VitalEnergy = item.VitalEnergy * multiplier;
+        item.VitalEnergyRegenerationRate *= multiplier;
+        item.SpiritEnergy = item.SpiritEnergy * multiplier;
+        item.SpiritEnergyRegenerationRate *= multiplier;
+        item.ArcaneEnergy = item.ArcaneEnergy * multiplier;
+        item.ArcaneEnergyRegenerationRate *= multiplier;
+        item.ShieldStrength *= multiplier;
+        item.Tenacity *= multiplier;
+        item.ResistanceRate *= multiplier;
+        item.ComboRate *= multiplier;
+        item.IgnoreComboRate *= multiplier;
+        item.ComboDamageRate *= multiplier;
+        item.ComboResistanceRate *= multiplier;
+        item.StunRate *= multiplier;
+        item.IgnoreStunRate *= multiplier;
+        item.ReflectionRate *= multiplier;
+        item.IgnoreReflectionRate *= multiplier;
+        item.ReflectionDamageRate *= multiplier;
+        item.ReflectionResistanceRate *= multiplier;
+        item.DamageToDifferentFactionRate *= multiplier;
+        item.ResistanceToDifferentFactionRate *= multiplier;
+        item.DamageToSameFactionRate *= multiplier;
+        item.ResistanceToSameFactionRate *= multiplier;
+        item.NormalDamageRate *= multiplier;
+        item.NormalResistanceRate *= multiplier;
+        item.SkillDamageRate *= multiplier;
+        item.SkillResistanceRate *= multiplier;
+
+        item.Power = PowerHelper.CalculatePower(
+            item.Health,
+            item.PhysicalAttack, item.PhysicalDefense,
+            item.MagicalAttack, item.MagicalDefense,
+            item.ChemicalAttack, item.ChemicalDefense,
+            item.AtomicAttack, item.AtomicDefense,
+            item.MentalAttack, item.MentalDefense,
+            item.Speed,
+            item.CriticalDamageRate, item.CriticalRate, item.CriticalResistanceRate, item.IgnoreCriticalRate,
+            item.PenetrationRate, item.PenetrationResistanceRate, item.EvasionRate,
+            item.DamageAbsorptionRate, item.IgnoreDamageAbsorptionRate, item.AbsorbedDamageRate,
+            item.VitalityRegenerationRate, item.VitalityRegenerationResistanceRate,
+            item.AccuracyRate, item.LifestealRate,
+            item.ShieldStrength, item.Tenacity, item.ResistanceRate,
+            item.ComboRate, item.IgnoreComboRate, item.ComboDamageRate, item.ComboResistanceRate,
+            item.StunRate, item.IgnoreStunRate,
+            item.ReflectionRate, item.IgnoreReflectionRate, item.ReflectionDamageRate, item.ReflectionResistanceRate,
+            item.VitalEnergy, item.VitalEnergyRegenerationRate,
+            item.SpiritEnergy, item.SpiritEnergyRegenerationRate,
+            item.ArcaneEnergy, item.ArcaneEnergyRegenerationRate,
             item.DamageToDifferentFactionRate, item.ResistanceToDifferentFactionRate,
             item.DamageToSameFactionRate, item.ResistanceToSameFactionRate,
             item.NormalDamageRate, item.NormalResistanceRate,

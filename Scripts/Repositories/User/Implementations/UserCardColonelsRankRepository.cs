@@ -75,8 +75,12 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                             userRank.IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate");
                             userRank.ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate");
                             userRank.ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate");
-                            userRank.Mana = reader.GetDoubleSafe("mana");
-                            userRank.ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate");
+                            userRank.VitalEnergy = reader.GetDoubleSafe("vital_energy");
+                            userRank.VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate");
+                            userRank.SpiritEnergy = reader.GetDoubleSafe("spirit_energy");
+                            userRank.SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate");
+                            userRank.ArcaneEnergy = reader.GetDoubleSafe("arcane_energy");
+                            userRank.ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate");
                             userRank.DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate");
                             userRank.ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate");
                             userRank.DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate");
@@ -159,7 +163,7 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                             stun_rate = @stun_rate, ignore_stun_rate = @ignore_stun_rate,
                             reflection_rate = @reflection_rate, ignore_reflection_rate = @ignore_reflection_rate, 
                             reflection_damage_rate = @reflection_damage_rate, reflection_resistance_rate = @reflection_resistance_rate,
-                            mana = @mana, mana_regeneration_rate = @mana_regeneration_rate, 
+                            vital_energy = @vital_energy, vital_energy_regeneration_rate = @vital_energy_regeneration_rate, spirit_energy = @spirit_energy, spirit_energy_regeneration_rate = @spirit_energy_regeneration_rate, arcane_energy = @arcane_energy, arcane_energy_regeneration_rate = @arcane_energy_regeneration_rate, 
                             damage_to_different_faction_rate = @damage_to_different_faction_rate, 
                             resistance_to_different_faction_rate = @resistance_to_different_faction_rate, 
                             damage_to_same_faction_rate = @damage_to_same_faction_rate, 
@@ -221,8 +225,12 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                             updateCommand.Parameters.AddWithValue("@ignore_reflection_rate", userRank.IgnoreReflectionRate);
                             updateCommand.Parameters.AddWithValue("@reflection_damage_rate", userRank.ReflectionDamageRate);
                             updateCommand.Parameters.AddWithValue("@reflection_resistance_rate", userRank.ReflectionResistanceRate);
-                            updateCommand.Parameters.AddWithValue("@mana", userRank.Mana);
-                            updateCommand.Parameters.AddWithValue("@mana_regeneration_rate", userRank.ManaRegenerationRate);
+                            updateCommand.Parameters.AddWithValue("@vital_energy", userRank.VitalEnergy);
+                            updateCommand.Parameters.AddWithValue("@vital_energy_regeneration_rate", userRank.VitalEnergyRegenerationRate);
+                            updateCommand.Parameters.AddWithValue("@spirit_energy", userRank.SpiritEnergy);
+                            updateCommand.Parameters.AddWithValue("@spirit_energy_regeneration_rate", userRank.SpiritEnergyRegenerationRate);
+                            updateCommand.Parameters.AddWithValue("@arcane_energy", userRank.ArcaneEnergy);
+                            updateCommand.Parameters.AddWithValue("@arcane_energy_regeneration_rate", userRank.ArcaneEnergyRegenerationRate);
                             updateCommand.Parameters.AddWithValue("@damage_to_different_faction_rate", userRank.DamageToDifferentFactionRate);
                             updateCommand.Parameters.AddWithValue("@resistance_to_different_faction_rate", userRank.ResistanceToDifferentFactionRate);
                             updateCommand.Parameters.AddWithValue("@damage_to_same_faction_rate", userRank.DamageToSameFactionRate);
@@ -253,7 +261,7 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                         INSERT INTO user_card_colonels_Rank 
                         (
                             user_id, user_card_colonel_id, rank_id, rank_level, 
-                            power, health, mana, speed, 
+                            power, health, vital_energy, spirit_energy, arcane_energy, speed, 
                             physical_attack, physical_defense, magical_attack, magical_defense, 
                             chemical_attack, chemical_defense, atomic_attack, atomic_defense, 
                             mental_attack, mental_defense, 
@@ -267,7 +275,7 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                             combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
                             stun_rate, ignore_stun_rate,
                             reflection_rate, ignore_reflection_rate, reflection_damage_rate, reflection_resistance_rate,
-                            mana_regeneration_rate, 
+                            vital_energy_regeneration_rate, spirit_energy_regeneration_rate, arcane_energy_regeneration_rate, 
                             damage_to_different_faction_rate, resistance_to_different_faction_rate, 
                             damage_to_same_faction_rate, resistance_to_same_faction_rate, 
                             normal_damage_rate, normal_resistance_rate, 
@@ -280,7 +288,7 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                         VALUES 
                         (
                             @user_id, @card_id, @rank_id, @rank_level, 
-                            @power, @health, @mana, @speed, 
+                            @power, @health, @vital_energy, @spirit_energy, @arcane_energy, @speed, 
                             @physical_attack, @physical_defense, @magical_attack, @magical_defense, 
                             @chemical_attack, @chemical_defense, @atomic_attack, @atomic_defense, 
                             @mental_attack, @mental_defense, 
@@ -294,7 +302,7 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                             @combo_rate, @ignore_combo_rate, @combo_damage_rate, @combo_resistance_rate,
                             @stun_rate, @ignore_stun_rate,
                             @reflection_rate, @ignore_reflection_rate, @reflection_damage_rate, @reflection_resistance_rate,
-                            @mana_regeneration_rate, 
+                            @vital_energy_regeneration_rate, @spirit_energy_regeneration_rate, @arcane_energy_regeneration_rate, 
                             @damage_to_different_faction_rate, @resistance_to_different_faction_rate, 
                             @damage_to_same_faction_rate, @resistance_to_same_faction_rate, 
                             @normal_damage_rate, @normal_resistance_rate, 
@@ -352,8 +360,12 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                             insertCommand.Parameters.AddWithValue("@ignore_reflection_rate", userRank.IgnoreReflectionRate);
                             insertCommand.Parameters.AddWithValue("@reflection_damage_rate", userRank.ReflectionDamageRate);
                             insertCommand.Parameters.AddWithValue("@reflection_resistance_rate", userRank.ReflectionResistanceRate);
-                            insertCommand.Parameters.AddWithValue("@mana", userRank.Mana);
-                            insertCommand.Parameters.AddWithValue("@mana_regeneration_rate", userRank.ManaRegenerationRate);
+                            insertCommand.Parameters.AddWithValue("@vital_energy", userRank.VitalEnergy);
+                            insertCommand.Parameters.AddWithValue("@vital_energy_regeneration_rate", userRank.VitalEnergyRegenerationRate);
+                            insertCommand.Parameters.AddWithValue("@spirit_energy", userRank.SpiritEnergy);
+                            insertCommand.Parameters.AddWithValue("@spirit_energy_regeneration_rate", userRank.SpiritEnergyRegenerationRate);
+                            insertCommand.Parameters.AddWithValue("@arcane_energy", userRank.ArcaneEnergy);
+                            insertCommand.Parameters.AddWithValue("@arcane_energy_regeneration_rate", userRank.ArcaneEnergyRegenerationRate);
                             insertCommand.Parameters.AddWithValue("@damage_to_different_faction_rate", userRank.DamageToDifferentFactionRate);
                             insertCommand.Parameters.AddWithValue("@resistance_to_different_faction_rate", userRank.ResistanceToDifferentFactionRate);
                             insertCommand.Parameters.AddWithValue("@damage_to_same_faction_rate", userRank.DamageToSameFactionRate);
@@ -404,7 +416,9 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                 SELECT 
                     SUM(power) AS total_power,
                     SUM(health) AS total_health,
-                    SUM(mana) AS total_mana,
+                    SUM(vital_energy) AS total_vital_energy,
+                    SUM(spirit_energy) AS total_spirit_energy,
+                    SUM(arcane_energy) AS total_arcane_energy,
                     SUM(physical_attack) AS total_physical_attack,
                     SUM(physical_defense) AS total_physical_defense,
                     SUM(magical_attack) AS total_magical_attack,
@@ -443,7 +457,9 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                     SUM(ignore_reflection_rate) AS total_ignore_reflection_rate,
                     SUM(reflection_damage_rate) AS total_reflection_damage_rate,
                     SUM(reflection_resistance_rate) AS total_reflection_resistance_rate,
-                    SUM(mana_regeneration_rate) AS total_mana_regeneration_rate,
+                    SUM(vital_energy_regeneration_rate) AS total_vital_energy_regeneration_rate,
+                    SUM(spirit_energy_regeneration_rate) AS total_spirit_energy_regeneration_rate,
+                    SUM(arcane_energy_regeneration_rate) AS total_arcane_energy_regeneration_rate,
                     SUM(damage_to_different_faction_rate) AS total_damage_to_different_faction_rate,
                     SUM(resistance_to_different_faction_rate) AS total_resistance_to_different_faction_rate,
                     SUM(damage_to_same_faction_rate) AS total_damage_to_same_faction_rate,
@@ -477,7 +493,9 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                         {
                             userRank.Power = reader.IsDBNull(reader.GetOrdinal("total_power")) ? 0 : reader.GetDoubleSafe("total_power");
                             userRank.Health = reader.IsDBNull(reader.GetOrdinal("total_health")) ? 0 : reader.GetDoubleSafe("total_health");
-                            userRank.Mana = reader.IsDBNull(reader.GetOrdinal("total_mana")) ? 0 : reader.GetDoubleSafe("total_mana");
+                            userRank.VitalEnergy = reader.IsDBNull(reader.GetOrdinal("total_vital_energy")) ? 0 : reader.GetDoubleSafe("total_vital_energy");
+                            userRank.SpiritEnergy = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy")) ? 0 : reader.GetDoubleSafe("total_spirit_energy");
+                            userRank.ArcaneEnergy = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy")) ? 0 : reader.GetDoubleSafe("total_arcane_energy");
                             userRank.PhysicalAttack = reader.IsDBNull(reader.GetOrdinal("total_physical_attack")) ? 0 : reader.GetDoubleSafe("total_physical_attack");
                             userRank.PhysicalDefense = reader.IsDBNull(reader.GetOrdinal("total_physical_defense")) ? 0 : reader.GetDoubleSafe("total_physical_defense");
                             userRank.MagicalAttack = reader.IsDBNull(reader.GetOrdinal("total_magical_attack")) ? 0 : reader.GetDoubleSafe("total_magical_attack");
@@ -516,7 +534,9 @@ public class UserCardColonelsRankRepository : IUserCardColonelsRankRepository
                             userRank.IgnoreReflectionRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_reflection_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_reflection_rate");
                             userRank.ReflectionDamageRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_damage_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_damage_rate");
                             userRank.ReflectionResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_resistance_rate");
-                            userRank.ManaRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_mana_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_mana_regeneration_rate");
+                            userRank.VitalEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_vital_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_vital_energy_regeneration_rate");
+                            userRank.SpiritEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_spirit_energy_regeneration_rate");
+                            userRank.ArcaneEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_arcane_energy_regeneration_rate");
                             userRank.DamageToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_different_faction_rate");
                             userRank.ResistanceToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_to_different_faction_rate");
                             userRank.DamageToSameFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_same_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_same_faction_rate");

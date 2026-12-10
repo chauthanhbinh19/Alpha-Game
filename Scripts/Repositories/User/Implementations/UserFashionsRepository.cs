@@ -135,8 +135,12 @@ public class UserFashionsRepository : IUserFashionsRepository
                                 IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                                 ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                                 ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                                Mana = reader.GetDoubleSafe("mana"),
-                                ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                                VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
                                 DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                                 ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                                 DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -265,7 +269,7 @@ public class UserFashionsRepository : IUserFashionsRepository
                 combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
                 stun_rate, ignore_stun_rate,
                 reflection_rate, ignore_reflection_rate, reflection_damage_rate, reflection_resistance_rate,
-                mana, mana_regeneration_rate,
+                vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate,
                 damage_to_different_faction_rate, resistance_to_different_faction_rate,
                 damage_to_same_faction_rate, resistance_to_same_faction_rate,
                 normal_damage_rate, normal_resistance_rate,
@@ -282,7 +286,7 @@ public class UserFashionsRepository : IUserFashionsRepository
                 @combo_rate, @ignore_combo_rate, @combo_damage_rate, @combo_resistance_rate,
                 @stun_rate, @ignore_stun_rate,
                 @reflection_rate, @ignore_reflection_rate, @reflection_damage_rate, @reflection_resistance_rate,
-                @mana, @mana_regeneration_rate,
+                @vital_energy, @vital_energy_regeneration_rate, @spirit_energy, @spirit_energy_regeneration_rate, @arcane_energy, @arcane_energy_regeneration_rate,
                 @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
                 @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
                 @normal_damage_rate, @normal_resistance_rate,
@@ -339,8 +343,12 @@ public class UserFashionsRepository : IUserFashionsRepository
             command.Parameters.AddWithValue("@ignore_reflection_rate", fashion.IgnoreReflectionRate);
             command.Parameters.AddWithValue("@reflection_damage_rate", fashion.ReflectionDamageRate);
             command.Parameters.AddWithValue("@reflection_resistance_rate", fashion.ReflectionResistanceRate);
-            command.Parameters.AddWithValue("@mana", fashion.Mana);
-            command.Parameters.AddWithValue("@mana_regeneration_rate", fashion.ManaRegenerationRate);
+            command.Parameters.AddWithValue("@vital_energy", fashion.VitalEnergy);
+            command.Parameters.AddWithValue("@vital_energy_regeneration_rate", fashion.VitalEnergyRegenerationRate);
+            command.Parameters.AddWithValue("@spirit_energy", fashion.SpiritEnergy);
+            command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", fashion.SpiritEnergyRegenerationRate);
+            command.Parameters.AddWithValue("@arcane_energy", fashion.ArcaneEnergy);
+            command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", fashion.ArcaneEnergyRegenerationRate);
             command.Parameters.AddWithValue("@damage_to_different_faction_rate", fashion.DamageToDifferentFactionRate);
             command.Parameters.AddWithValue("@resistance_to_different_faction_rate", fashion.ResistanceToDifferentFactionRate);
             command.Parameters.AddWithValue("@damage_to_same_faction_rate", fashion.DamageToSameFactionRate);
@@ -443,7 +451,7 @@ public class UserFashionsRepository : IUserFashionsRepository
                 combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
                 stun_rate, ignore_stun_rate,
                 reflection_rate, ignore_reflection_rate, reflection_damage_rate, reflection_resistance_rate,
-                mana, mana_regeneration_rate,
+                vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate,
                 damage_to_different_faction_rate, resistance_to_different_faction_rate,
                 damage_to_same_faction_rate, resistance_to_same_faction_rate,
                 normal_damage_rate, normal_resistance_rate,
@@ -466,7 +474,7 @@ public class UserFashionsRepository : IUserFashionsRepository
                 @combo_rate_{j}, @ignore_combo_rate_{j}, @combo_damage_rate_{j}, @combo_resistance_rate_{j},
                 @stun_rate_{j}, @ignore_stun_rate_{j},
                 @reflection_rate_{j}, @ignore_reflection_rate_{j}, @reflection_damage_rate_{j}, @reflection_resistance_rate_{j},
-                @mana_{j}, @mana_regeneration_rate_{j},
+                @vital_energy_{j}, @vital_energy_regeneration_rate_{j}, @spirit_energy_{j}, @spirit_energy_regeneration_rate_{j}, @arcane_energy_{j}, @arcane_energy_regeneration_rate_{j},
                 @damage_to_different_faction_rate_{j}, @resistance_to_different_faction_rate_{j},
                 @damage_to_same_faction_rate_{j}, @resistance_to_same_faction_rate_{j},
                 @normal_damage_rate_{j}, @normal_resistance_rate_{j},
@@ -519,8 +527,12 @@ public class UserFashionsRepository : IUserFashionsRepository
                     new MySqlParameter($"@ignore_reflection_rate_{j}", c.IgnoreReflectionRate),
                     new MySqlParameter($"@reflection_damage_rate_{j}", c.ReflectionDamageRate),
                     new MySqlParameter($"@reflection_resistance_rate_{j}", c.ReflectionResistanceRate),
-                    new MySqlParameter($"@mana_{j}", c.Mana),
-                    new MySqlParameter($"@mana_regeneration_rate_{j}", c.ManaRegenerationRate),
+                    new MySqlParameter($"@vital_energy_{j}", c.VitalEnergy),
+                    new MySqlParameter($"@vital_energy_regeneration_rate_{j}", c.VitalEnergyRegenerationRate),
+                    new MySqlParameter($"@spirit_energy_{j}", c.SpiritEnergy),
+                    new MySqlParameter($"@spirit_energy_regeneration_rate_{j}", c.SpiritEnergyRegenerationRate),
+                    new MySqlParameter($"@arcane_energy_{j}", c.ArcaneEnergy),
+                    new MySqlParameter($"@arcane_energy_regeneration_rate_{j}", c.ArcaneEnergyRegenerationRate),
                     new MySqlParameter($"@damage_to_different_faction_rate_{j}", c.DamageToDifferentFactionRate),
                     new MySqlParameter($"@resistance_to_different_faction_rate_{j}", c.ResistanceToDifferentFactionRate),
                     new MySqlParameter($"@damage_to_same_faction_rate_{j}", c.DamageToSameFactionRate),
@@ -1218,8 +1230,12 @@ public class UserFashionsRepository : IUserFashionsRepository
                                 IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate"),
                                 ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate"),
                                 ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate"),
-                                Mana = reader.GetDoubleSafe("mana"),
-                                ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate"),
+                                VitalEnergy = reader.GetDoubleSafe("vital_energy"),
+                                VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate"),
+                                SpiritEnergy = reader.GetDoubleSafe("spirit_energy"),
+                                SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate"),
+                                ArcaneEnergy = reader.GetDoubleSafe("arcane_energy"),
+                                ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate"),
                                 DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate"),
                                 ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate"),
                                 DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate"),
@@ -1327,8 +1343,12 @@ public class UserFashionsRepository : IUserFashionsRepository
                     SUM(ignore_reflection_rate * total_multiplier) AS ignore_reflection_rate,
                     SUM(reflection_damage_rate * total_multiplier) AS reflection_damage_rate,
                     SUM(reflection_resistance_rate * total_multiplier) AS reflection_resistance_rate,
-                    SUM(mana * total_multiplier) AS mana,
-                    SUM(mana_regeneration_rate * total_multiplier) AS mana_regeneration_rate,
+                    SUM(vital_energy * total_multiplier) AS vital_energy,
+                    SUM(vital_energy_regeneration_rate * total_multiplier) AS vital_energy_regeneration_rate,
+                    SUM(spirit_energy * total_multiplier) AS spirit_energy,
+                    SUM(spirit_energy_regeneration_rate * total_multiplier) AS spirit_energy_regeneration_rate,
+                    SUM(arcane_energy * total_multiplier) AS arcane_energy,
+                    SUM(arcane_energy_regeneration_rate * total_multiplier) AS arcane_energy_regeneration_rate,
                     SUM(damage_to_different_faction_rate * total_multiplier) AS damage_to_different_faction_rate,
                     SUM(resistance_to_different_faction_rate * total_multiplier) AS resistance_to_different_faction_rate,
                     SUM(damage_to_same_faction_rate * total_multiplier) AS damage_to_same_faction_rate,
@@ -1386,8 +1406,12 @@ public class UserFashionsRepository : IUserFashionsRepository
                 sumFashions.IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate");
                 sumFashions.ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate");
                 sumFashions.ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate");
-                sumFashions.Mana = reader.GetDoubleSafe("mana");
-                sumFashions.ManaRegenerationRate = reader.GetDoubleSafe("mana_regeneration_rate");
+                sumFashions.VitalEnergy = reader.GetDoubleSafe("vital_energy");
+                sumFashions.VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate");
+                sumFashions.SpiritEnergy = reader.GetDoubleSafe("spirit_energy");
+                sumFashions.SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate");
+                sumFashions.ArcaneEnergy = reader.GetDoubleSafe("arcane_energy");
+                sumFashions.ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate");
                 sumFashions.DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate");
                 sumFashions.ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate");
                 sumFashions.DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate");

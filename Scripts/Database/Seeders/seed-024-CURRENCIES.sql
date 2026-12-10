@@ -1,4 +1,3 @@
--- Seed data for table CURRENCIES, imported from part3.txt.
 INSERT INTO currencies ( id, name, image ) VALUES ( 'CU1', 'Acient Gold', 'Currency/Acient_Gold.png' );
 INSERT INTO currencies ( id, name, image ) VALUES ( 'CU2', 'Adventurer Coin', 'Currency/Adventurer_Coin.png' );
 INSERT INTO currencies ( id, name, image ) VALUES ( 'CU3', 'Aether Coin', 'Currency/Aether_Coin.png' );

@@ -97,6 +97,8 @@ public class UserService : IUserService
             }
 
             string userId = registerResult.User.Id;
+            User user = await _userRepository.SignInWithoutUsernameAndPasswordAsync(userId);
+            AuthService.SetAuthenticatedUser(registerResult.User);
 
             // 2. Đăng ký DB thành công -> Khởi tạo các dữ liệu Tân thủ
             await _userCurrenciesService.InitiateUserCurrencyAsync(userId);
