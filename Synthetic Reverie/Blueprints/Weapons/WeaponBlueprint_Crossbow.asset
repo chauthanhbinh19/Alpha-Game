@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98a129140238ef02b614019411516356, type: 3}
+  m_Name: WeaponBlueprint_Crossbow
+  m_EditorClassIdentifier: 
+  weaponId: Crossbow
+  displayNameEN: Crossbow
+  displayNameVI: Nỏ
+  category: 1
+  grip: 6
+  mainHandSocket: 0
+  offHandSocket: 1
+  usesOffHandModel: 0
+  sheathSocket: 2
+  mainGrip:
+    position: {x: 0, y: 0, z: 0}
+    euler: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+  offGrip:
+    position: {x: 0, y: 0, z: 0}
+    euler: {x: 0, y: 0, z: 0}
+    scale: {x: 1, y: 1, z: 1}
+  animationSet: {fileID: 22100000, guid: e87e223a75c2d6ee6f0fa76d60ac8b0d, type: 2}
+  animationSpeed: 1
+  attackCount: 8
+  muzzleChildName: Muzzle
+  baseRange: 10
