@@ -1,6 +1,7 @@
 public class UserHICBs : BaseEntity
 {
     public string Id { get; set; }
+    public double CurrentMultiplier { get; set; }
     public double PercentAllHealth { get; set; }
     public double PercentAllPhysicalAttack { get; set; }
     public double PercentAllPhysicalDefense { get; set; }

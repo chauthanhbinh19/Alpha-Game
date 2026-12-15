@@ -3,22 +3,32 @@ using System.Threading.Tasks;
 public class UserPathOfLordImprintsService : IUserPathOfLordImprintsService
 {
     private readonly IUserPathOfLordImprintsRepository _userPathOfLordImprintsRepository;
+    private readonly IStatsRepository _statsRepository;
 
-    public UserPathOfLordImprintsService(IUserPathOfLordImprintsRepository userPathOfLordImprintsRepository)
+    public UserPathOfLordImprintsService(IUserPathOfLordImprintsRepository userPathOfLordImprintsRepository, IStatsRepository statsRepository)
     {
         _userPathOfLordImprintsRepository = userPathOfLordImprintsRepository;
+        _statsRepository = statsRepository;
     }
 
     public static IUserPathOfLordImprintsService Create() => ServiceContainer.GetService<IUserPathOfLordImprintsService>();
 
     public async Task<UserPathOfLordImprints> GetUserPathOfLordImprintsAsync(string userId, string id)
     {
-        return await _userPathOfLordImprintsRepository.GetUserPathOfLordImprintsAsync(userId, id);
+        var userPathOfLordImprints = await _userPathOfLordImprintsRepository.GetUserPathOfLordImprintsAsync(userId, id);
+
+        Stats stat = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_PATH_OF_LORD_IMPRINT);
+        userPathOfLordImprints = EnhanceHelper.CalculatePathOfLordImprintStats(userPathOfLordImprints, stat);
+        return userPathOfLordImprints;
     }
 
     public async Task<UserPathOfLordImprints> GetSumUserPathOfLordImprintsAsync(string userId)
     {
-        return await _userPathOfLordImprintsRepository.GetSumUserPathOfLordImprintsAsync(userId);
+        var sumUserPathOfLordImprints = await _userPathOfLordImprintsRepository.GetSumUserPathOfLordImprintsAsync(userId);
+        
+        Stats stat = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_PATH_OF_LORD_IMPRINT);
+        sumUserPathOfLordImprints = EnhanceHelper.CalculatePathOfLordImprintStats(sumUserPathOfLordImprints, stat);
+        return sumUserPathOfLordImprints;
     }
 
     public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPathOfLordImprintsAsync(string userId, UserPathOfLordImprints PathOfLordImprints, string type, List<RecipeItemDetailDTO> totalDeductions)

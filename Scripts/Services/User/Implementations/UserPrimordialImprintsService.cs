@@ -3,22 +3,32 @@ using System.Threading.Tasks;
 public class UserPrimordialImprintsService : IUserPrimordialImprintsService
 {
     private readonly IUserPrimordialImprintsRepository _userPrimordialImprintsRepository;
+    private readonly IStatsRepository _statsRepository;
 
-    public UserPrimordialImprintsService(IUserPrimordialImprintsRepository userPrimordialImprintsRepository)
+    public UserPrimordialImprintsService(IUserPrimordialImprintsRepository userPrimordialImprintsRepository, IStatsRepository statsRepository)
     {
         _userPrimordialImprintsRepository = userPrimordialImprintsRepository;
+        _statsRepository = statsRepository;
     }
 
     public static IUserPrimordialImprintsService Create() => ServiceContainer.GetService<IUserPrimordialImprintsService>();
 
     public async Task<UserPrimordialImprints> GetUserPrimordialImprintsAsync(string userId, string id)
     {
-        return await _userPrimordialImprintsRepository.GetUserPrimordialImprintsAsync(userId, id);
+        var userPrimordialImprints = await _userPrimordialImprintsRepository.GetUserPrimordialImprintsAsync(userId, id);
+
+        Stats stat = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_PRIMORDIAL_IMPRINT);
+        userPrimordialImprints = EnhanceHelper.CalculatePrimordialImprintStats(userPrimordialImprints, stat);
+        return userPrimordialImprints;
     }
 
     public async Task<UserPrimordialImprints> GetSumUserPrimordialImprintsAsync(string userId)
     {
-        return await _userPrimordialImprintsRepository.GetSumUserPrimordialImprintsAsync(userId);
+        var sumUserPrimordialImprints = await _userPrimordialImprintsRepository.GetSumUserPrimordialImprintsAsync(userId);
+        
+        Stats stat = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_PRIMORDIAL_IMPRINT);
+        sumUserPrimordialImprints = EnhanceHelper.CalculatePrimordialImprintStats(sumUserPrimordialImprints, stat);
+        return sumUserPrimordialImprints;
     }
 
     public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserPrimordialImprintsAsync(string userId, UserPrimordialImprints PrimordialImprints, string type, List<RecipeItemDetailDTO> totalDeductions)

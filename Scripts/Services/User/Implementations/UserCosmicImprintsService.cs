@@ -3,22 +3,32 @@ using System.Threading.Tasks;
 public class UserCosmicImprintsService : IUserCosmicImprintsService
 {
     private readonly IUserCosmicImprintsRepository _userCosmicImprintsRepository;
+    private readonly IStatsRepository _statsRepository;
 
-    public UserCosmicImprintsService(IUserCosmicImprintsRepository userCosmicImprintsRepository)
+    public UserCosmicImprintsService(IUserCosmicImprintsRepository userCosmicImprintsRepository, IStatsRepository statsRepository)
     {
         _userCosmicImprintsRepository = userCosmicImprintsRepository;
+        _statsRepository = statsRepository;
     }
 
     public static IUserCosmicImprintsService Create() => ServiceContainer.GetService<IUserCosmicImprintsService>();
 
     public async Task<UserCosmicImprints> GetUserCosmicImprintsAsync(string userId, string id)
     {
-        return await _userCosmicImprintsRepository.GetUserCosmicImprintsAsync(userId, id);
+        var userCosmicImprints = await _userCosmicImprintsRepository.GetUserCosmicImprintsAsync(userId, id);
+
+        Stats stats = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_COSMIC_IMPRINT);
+        userCosmicImprints = EnhanceHelper.CalculateCosmicImprintStats(userCosmicImprints, stats);
+        return userCosmicImprints;
     }
 
     public async Task<UserCosmicImprints> GetSumUserCosmicImprintsAsync(string userId)
     {
-        return await _userCosmicImprintsRepository.GetSumUserCosmicImprintsAsync(userId);
+        var sumUserCosmicImprints = await _userCosmicImprintsRepository.GetSumUserCosmicImprintsAsync(userId);
+
+        Stats stats = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_COSMIC_IMPRINT);
+        sumUserCosmicImprints = EnhanceHelper.CalculateCosmicImprintStats(sumUserCosmicImprints, stats);
+        return sumUserCosmicImprints;
     }
 
     public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserCosmicImprintsAsync(string userId, UserCosmicImprints CosmicImprints, string type, List<RecipeItemDetailDTO> totalDeductions)

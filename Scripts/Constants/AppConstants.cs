@@ -103,6 +103,31 @@ public static class AppConstants
         public const string PERCENT_ALL_MENTAL_DEFENSE = "PercentAllMentalDefense";
         public const string DESCRIPTION = "Description";
     }
+    public static class Stats
+    {
+        public class CodeName
+        {
+            public const string BASE_ANIME = "base_anime";
+            public const string BASE_ARCHIVE = "base_archive";
+            public const string BASE_HICA = "base_hica";
+            public const string BASE_HICB = "base_hicb";
+            public const string BASE_HIDC = "base_hidc";
+            public const string BASE_HIEN = "base_hien";
+            public const string BASE_HIHN = "base_hihn";
+            public const string BASE_HIIN = "base_hiin";
+            public const string BASE_HIRN = "base_hirn";
+            public const string BASE_HISN = "base_hisn";
+            public const string BASE_HITN = "base_hitn";
+            public const string BASE_SSWN = "base_ssvn";
+            public const string BASE_RESEARCH = "base_research";
+            public const string BASE_SCIENCE_FICTION = "base_science_fiction";
+            public const string BASE_UNIVERSE = "base_universe";
+            public const string BASE_COSMIC_IMPRINT = "base_cosmic_imprint";
+            public const string BASE_PRIMORDIAL_IMPRINT = "base_primordial_imprint";
+            public const string BASE_PATH_OF_LORD_IMPRINT = "base_path_of_lord_imprint";
+
+        }
+    }
     public static class Target
     {
         public const string SELF = "SELF";

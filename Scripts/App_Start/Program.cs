@@ -107,6 +107,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterInstance<IPrimordialImprintsRepository>(new PrimordialImprintsRepository());
         ServiceContainer.RegisterInstance<IPathOfLordImprintsRepository>(new PathOfLordImprintsRepository());
         ServiceContainer.RegisterInstance<ITradingsRepository>(new TradingsRepository());
+        ServiceContainer.RegisterInstance<IStatsRepository>(new StatsRepository());
 
         // Repositories - Gallery
         ServiceContainer.RegisterInstance<IAchievementsGalleryRepository>(new AchievementsGalleryRepository());

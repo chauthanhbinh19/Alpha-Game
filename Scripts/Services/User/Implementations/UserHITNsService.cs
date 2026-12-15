@@ -3,22 +3,32 @@ using System.Threading.Tasks;
 public class UserHITNsService : IUserHITNsService
 {
     private readonly IUserHITNsRepository _userHITNsRepository;
+    private readonly IStatsRepository _statsRepository;
 
-    public UserHITNsService(IUserHITNsRepository userHITNsRepository)
+    public UserHITNsService(IUserHITNsRepository userHITNsRepository, IStatsRepository statsRepository)
     {
         _userHITNsRepository = userHITNsRepository;
+        _statsRepository = statsRepository;
     }
 
     public static IUserHITNsService Create() => ServiceContainer.GetService<IUserHITNsService>();
 
     public async Task<UserHITNs> GetUserHITNsAsync(string userId, string id)
     {
-        return await _userHITNsRepository.GetUserHITNsAsync(userId, id);
+        var userHITNs = await _userHITNsRepository.GetUserHITNsAsync(userId, id);
+
+        Stats stats = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_HITN);
+        userHITNs = EnhanceHelper.CalculateHITNStats(userHITNs, stats);
+        return userHITNs;
     }
 
     public async Task<UserHITNs> GetSumUserHITNsAsync(string userId)
     {
-        return await _userHITNsRepository.GetSumUserHITNsAsync(userId);
+        var sumUserHITNs = await _userHITNsRepository.GetSumUserHITNsAsync(userId);
+        
+        Stats stats = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_HITN);
+        sumUserHITNs = EnhanceHelper.CalculateHITNStats(sumUserHITNs, stats);
+        return sumUserHITNs;
     }
 
     public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserHITNsAsync(string userId, UserHITNs HITNs, string type, List<RecipeItemDetailDTO> totalDeductions)

@@ -3,22 +3,32 @@ using System.Threading.Tasks;
 public class UserResearchsService : IUserResearchsService
 {
     private readonly IUserResearchsRepository _userResearchsRepository;
+    private readonly IStatsRepository _statsRepository;
 
-    public UserResearchsService(IUserResearchsRepository userResearchsRepository)
+    public UserResearchsService(IUserResearchsRepository userResearchsRepository, IStatsRepository statsRepository)
     {
         _userResearchsRepository = userResearchsRepository;
+        _statsRepository = statsRepository;
     }
 
     public static IUserResearchsService Create() => ServiceContainer.GetService<IUserResearchsService>();
 
     public async Task<UserResearchs> GetUserResearchsAsync(string userId, string id)
     {
-        return await _userResearchsRepository.GetUserResearchsAsync(userId, id);
+        var userResearchs = await _userResearchsRepository.GetUserResearchsAsync(userId, id);
+
+        Stats stat = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_RESEARCH);
+        userResearchs = EnhanceHelper.CalculateResearchStats(userResearchs, stat);
+        return userResearchs;
     }
 
     public async Task<UserResearchs> GetSumUserResearchsAsync(string userId)
     {
-        return await _userResearchsRepository.GetSumUserResearchsAsync(userId);
+        var sumUserResearchs = await _userResearchsRepository.GetSumUserResearchsAsync(userId);
+
+        Stats stat = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_RESEARCH);
+        sumUserResearchs = EnhanceHelper.CalculateResearchStats(sumUserResearchs, stat);
+        return sumUserResearchs;
     }
 
     public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserResearchsAsync(string userId, UserResearchs Researchs, string type, List<RecipeItemDetailDTO> totalDeductions)

@@ -3,22 +3,32 @@ using System.Threading.Tasks;
 public class UserArchivesService : IUserArchivesService
 {
     private readonly IUserArchivesRepository _userArchivesRepository;
+    private readonly IStatsRepository _statsRepository;
 
-    public UserArchivesService(IUserArchivesRepository userArchivesRepository)
+    public UserArchivesService(IUserArchivesRepository userArchivesRepository, IStatsRepository statsRepository)
     {
         _userArchivesRepository = userArchivesRepository;
+        _statsRepository = statsRepository;
     }
 
     public static IUserArchivesService Create() => ServiceContainer.GetService<IUserArchivesService>();
 
     public async Task<UserArchives> GetUserArchivesAsync(string userId, string id)
     {
-        return await _userArchivesRepository.GetUserArchivesAsync(userId, id);
+        var userArchives = await _userArchivesRepository.GetUserArchivesAsync(userId, id);
+
+        Stats stat = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_ARCHIVE);
+        userArchives = EnhanceHelper.CalculateArchiveStats(userArchives, stat);
+        return userArchives;
     }
 
     public async Task<UserArchives> GetSumUserArchivesAsync(string userId)
     {
-        return await _userArchivesRepository.GetSumUserArchivesAsync(userId);
+        var sumUserArchives = await _userArchivesRepository.GetSumUserArchivesAsync(userId);
+
+        Stats stat = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_ARCHIVE);
+        sumUserArchives = EnhanceHelper.CalculateArchiveStats(sumUserArchives, stat);
+        return sumUserArchives;
     }
 
     public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserArchivesAsync(string userId, UserArchives Archives, string type, List<RecipeItemDetailDTO> totalDeductions)

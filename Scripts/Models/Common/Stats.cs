@@ -1,4 +1,4 @@
-public class Stats : BaseEntity, IPowerSortable, IStats
+public class Stats : BaseEntity, IPowerSortable
 {
     public string Id { get; set; }
     public string Name { get; set; }

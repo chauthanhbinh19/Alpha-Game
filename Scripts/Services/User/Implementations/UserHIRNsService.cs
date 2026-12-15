@@ -3,22 +3,32 @@ using System.Threading.Tasks;
 public class UserHIRNsService : IUserHIRNsService
 {
     private readonly IUserHIRNsRepository _userHIRNsRepository;
+    private readonly IStatsRepository _statsRepository;
 
-    public UserHIRNsService(IUserHIRNsRepository userHIRNsRepository)
+    public UserHIRNsService(IUserHIRNsRepository userHIRNsRepository, IStatsRepository statsRepository)
     {
         _userHIRNsRepository = userHIRNsRepository;
+        _statsRepository = statsRepository;
     }
 
     public static IUserHIRNsService Create() => ServiceContainer.GetService<IUserHIRNsService>();
 
     public async Task<UserHIRNs> GetUserHIRNsAsync(string userId, string id)
     {
-        return await _userHIRNsRepository.GetUserHIRNsAsync(userId, id);
+        var userHIRNs = await _userHIRNsRepository.GetUserHIRNsAsync(userId, id);
+
+        Stats stats = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_HIRN);
+        userHIRNs = EnhanceHelper.CalculateHIRNStats(userHIRNs, stats);
+        return userHIRNs;
     }
 
     public async Task<UserHIRNs> GetSumUserHIRNsAsync(string userId)
     {
-        return await _userHIRNsRepository.GetSumUserHIRNsAsync(userId);
+        var sumUserHIRNs = await _userHIRNsRepository.GetSumUserHIRNsAsync(userId);
+        
+        Stats stats = await _statsRepository.GetStatsByCodeNameAsync(AppConstants.Stats.CodeName.BASE_HIRN);
+        sumUserHIRNs = EnhanceHelper.CalculateHIRNStats(sumUserHIRNs, stats);
+        return sumUserHIRNs;
     }
 
     public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateUserHIRNsAsync(string userId, UserHIRNs HIRNs, string type, List<RecipeItemDetailDTO> totalDeductions)

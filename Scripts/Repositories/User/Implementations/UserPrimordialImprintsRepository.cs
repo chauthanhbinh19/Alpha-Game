@@ -19,87 +19,23 @@ public class UserPrimordialImprintsRepository : IUserPrimordialImprintsRepositor
                 await connection.OpenAsync();
 
                 string selectSQL = @"
-                SELECT uc.*
-                FROM user_hisns uc INNER JOIN hisns c ON c.id = uc.hisn_id
-                WHERE uc.user_id = @user_id AND uc.hisn_id = @hisn_id AND c.is_active = TRUE AND c.is_deleted = FALSE;
+                SELECT uc.*, (uc.primordial_imprint_level * c.base_multiplier) AS current_multiplier
+                FROM user_primordial_imprints uc INNER JOIN primordial_imprints c ON c.id = uc.primordial_imprint_id
+                WHERE uc.user_id = @user_id AND uc.primordial_imprint_id = @primordial_imprint_id AND c.is_active = TRUE AND c.is_deleted = FALSE;
             ";
 
                 using (MySqlCommand selectCommand = new MySqlCommand(selectSQL, connection))
                 {
                     selectCommand.Parameters.AddWithValue("@user_id", userId);
-                    selectCommand.Parameters.AddWithValue("@hisn_id", id);
+                    selectCommand.Parameters.AddWithValue("@primordial_imprint_id", id);
 
                     using (MySqlDataReader reader = await selectCommand.ExecuteReaderAsync())
                     {
                         if (await reader.ReadAsync())
                         {
-                            userPrimordialImprint.Id = reader.GetStringSafe("hisn_id");
-                            userPrimordialImprint.Level = reader.GetIntSafe("hisn_level");
-                            userPrimordialImprint.Power = reader.GetDoubleSafe("power");
-                            userPrimordialImprint.Health = reader.GetDoubleSafe("health");
-                            userPrimordialImprint.PhysicalAttack = reader.GetDoubleSafe("physical_attack");
-                            userPrimordialImprint.PhysicalDefense = reader.GetDoubleSafe("physical_defense");
-                            userPrimordialImprint.MagicalAttack = reader.GetDoubleSafe("magical_attack");
-                            userPrimordialImprint.MagicalDefense = reader.GetDoubleSafe("magical_defense");
-                            userPrimordialImprint.ChemicalAttack = reader.GetDoubleSafe("chemical_attack");
-                            userPrimordialImprint.ChemicalDefense = reader.GetDoubleSafe("chemical_defense");
-                            userPrimordialImprint.AtomicAttack = reader.GetDoubleSafe("atomic_attack");
-                            userPrimordialImprint.AtomicDefense = reader.GetDoubleSafe("atomic_defense");
-                            userPrimordialImprint.MentalAttack = reader.GetDoubleSafe("mental_attack");
-                            userPrimordialImprint.MentalDefense = reader.GetDoubleSafe("mental_defense");
-                            userPrimordialImprint.Speed = reader.GetDoubleSafe("speed");
-                            userPrimordialImprint.CriticalDamageRate = reader.GetDoubleSafe("critical_damage_rate");
-                            userPrimordialImprint.CriticalRate = reader.GetDoubleSafe("critical_rate");
-                            userPrimordialImprint.CriticalResistanceRate = reader.GetDoubleSafe("critical_resistance_rate");
-                            userPrimordialImprint.IgnoreCriticalRate = reader.GetDoubleSafe("ignore_critical_rate");
-                            userPrimordialImprint.PenetrationRate = reader.GetDoubleSafe("penetration_rate");
-                            userPrimordialImprint.PenetrationResistanceRate = reader.GetDoubleSafe("penetration_resistance_rate");
-                            userPrimordialImprint.EvasionRate = reader.GetDoubleSafe("evasion_rate");
-                            userPrimordialImprint.DamageAbsorptionRate = reader.GetDoubleSafe("damage_absorption_rate");
-                            userPrimordialImprint.IgnoreDamageAbsorptionRate = reader.GetDoubleSafe("ignore_damage_absorption_rate");
-                            userPrimordialImprint.AbsorbedDamageRate = reader.GetDoubleSafe("absorbed_damage_rate");
-                            userPrimordialImprint.VitalityRegenerationRate = reader.GetDoubleSafe("vitality_regeneration_rate");
-                            userPrimordialImprint.VitalityRegenerationResistanceRate = reader.GetDoubleSafe("vitality_regeneration_resistance_rate");
-                            userPrimordialImprint.AccuracyRate = reader.GetDoubleSafe("accuracy_rate");
-                            userPrimordialImprint.LifestealRate = reader.GetDoubleSafe("lifesteal_rate");
-                            userPrimordialImprint.ShieldStrength = reader.GetDoubleSafe("shield_strength");
-                            userPrimordialImprint.Tenacity = reader.GetDoubleSafe("tenacity");
-                            userPrimordialImprint.ResistanceRate = reader.GetDoubleSafe("resistance_rate");
-                            userPrimordialImprint.ComboRate = reader.GetDoubleSafe("combo_rate");
-                            userPrimordialImprint.IgnoreComboRate = reader.GetDoubleSafe("ignore_combo_rate");
-                            userPrimordialImprint.ComboDamageRate = reader.GetDoubleSafe("combo_damage_rate");
-                            userPrimordialImprint.ComboResistanceRate = reader.GetDoubleSafe("combo_resistance_rate");
-                            userPrimordialImprint.StunRate = reader.GetDoubleSafe("stun_rate");
-                            userPrimordialImprint.IgnoreStunRate = reader.GetDoubleSafe("ignore_stun_rate");
-                            userPrimordialImprint.ReflectionRate = reader.GetDoubleSafe("reflection_rate");
-                            userPrimordialImprint.IgnoreReflectionRate = reader.GetDoubleSafe("ignore_reflection_rate");
-                            userPrimordialImprint.ReflectionDamageRate = reader.GetDoubleSafe("reflection_damage_rate");
-                            userPrimordialImprint.ReflectionResistanceRate = reader.GetDoubleSafe("reflection_resistance_rate");
-                            userPrimordialImprint.VitalEnergy = reader.GetDoubleSafe("vital_energy");
-                            userPrimordialImprint.VitalEnergyRegenerationRate = reader.GetDoubleSafe("vital_energy_regeneration_rate");
-                            userPrimordialImprint.SpiritEnergy = reader.GetDoubleSafe("spirit_energy");
-                            userPrimordialImprint.SpiritEnergyRegenerationRate = reader.GetDoubleSafe("spirit_energy_regeneration_rate");
-                            userPrimordialImprint.ArcaneEnergy = reader.GetDoubleSafe("arcane_energy");
-                            userPrimordialImprint.ArcaneEnergyRegenerationRate = reader.GetDoubleSafe("arcane_energy_regeneration_rate");
-                            userPrimordialImprint.DamageToDifferentFactionRate = reader.GetDoubleSafe("damage_to_different_faction_rate");
-                            userPrimordialImprint.ResistanceToDifferentFactionRate = reader.GetDoubleSafe("resistance_to_different_faction_rate");
-                            userPrimordialImprint.DamageToSameFactionRate = reader.GetDoubleSafe("damage_to_same_faction_rate");
-                            userPrimordialImprint.ResistanceToSameFactionRate = reader.GetDoubleSafe("resistance_to_same_faction_rate");
-                            userPrimordialImprint.NormalDamageRate = reader.GetDoubleSafe("normal_damage_rate");
-                            userPrimordialImprint.NormalResistanceRate = reader.GetDoubleSafe("normal_resistance_rate");
-                            userPrimordialImprint.SkillDamageRate = reader.GetDoubleSafe("skill_damage_rate");
-                            userPrimordialImprint.SkillResistanceRate = reader.GetDoubleSafe("skill_resistance_rate");
-                            userPrimordialImprint.PercentAllHealth = reader.GetDoubleSafe("percent_all_health");
-                            userPrimordialImprint.PercentAllPhysicalAttack = reader.GetDoubleSafe("percent_all_physical_attack");
-                            userPrimordialImprint.PercentAllPhysicalDefense = reader.GetDoubleSafe("percent_all_physical_defense");
-                            userPrimordialImprint.PercentAllMagicalAttack = reader.GetDoubleSafe("percent_all_magical_attack");
-                            userPrimordialImprint.PercentAllMagicalDefense = reader.GetDoubleSafe("percent_all_magical_defense");
-                            userPrimordialImprint.PercentAllChemicalAttack = reader.GetDoubleSafe("percent_all_chemical_attack");
-                            userPrimordialImprint.PercentAllChemicalDefense = reader.GetDoubleSafe("percent_all_chemical_defense");
-                            userPrimordialImprint.PercentAllAtomicAttack = reader.GetDoubleSafe("percent_all_atomic_attack");
-                            userPrimordialImprint.PercentAllAtomicDefense = reader.GetDoubleSafe("percent_all_atomic_defense");
-                            userPrimordialImprint.PercentAllMentalAttack = reader.GetDoubleSafe("percent_all_mental_attack");
-                            userPrimordialImprint.PercentAllMentalDefense = reader.GetDoubleSafe("percent_all_mental_defense");
+                            userPrimordialImprint.Id = reader.GetStringSafe("primordial_imprint_id");
+                            userPrimordialImprint.Level = reader.GetIntSafe("primordial_imprint_level");
+                            userPrimordialImprint.CurrentMultiplier = reader.IsDBNull(reader.GetOrdinal("current_multiplier")) ? 0 : reader.GetDoubleSafe("current_multiplier");
                         }
                     }
                 }
@@ -234,79 +170,15 @@ public class UserPrimordialImprintsRepository : IUserPrimordialImprintsRepositor
             // BƯỚC 2: UPSERT BẢNG USER_UNIVERSES
             // -------------------------------------------------------------------------------------
             string upsertSQL = @"
-            INSERT INTO user_hisns (
-                user_id, hisn_id, hisn_level, power, health, vital_energy, spirit_energy, arcane_energy, speed,
-                physical_attack, physical_defense, magical_attack, magical_defense, chemical_attack, chemical_defense,
-                atomic_attack, atomic_defense, mental_attack, mental_defense,
-                critical_damage_rate, critical_rate, critical_resistance_rate, ignore_critical_rate,
-                penetration_rate, penetration_resistance_rate, evasion_rate,
-                damage_absorption_rate, ignore_damage_absorption_rate, absorbed_damage_rate,
-                vitality_regeneration_rate, vitality_regeneration_resistance_rate, accuracy_rate, lifesteal_rate,
-                shield_strength, tenacity, resistance_rate,
-                combo_rate, ignore_combo_rate, combo_damage_rate, combo_resistance_rate,
-                stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-                reflection_damage_rate, reflection_resistance_rate, vital_energy_regeneration_rate, spirit_energy_regeneration_rate, arcane_energy_regeneration_rate,
-                damage_to_different_faction_rate, resistance_to_different_faction_rate,
-                damage_to_same_faction_rate, resistance_to_same_faction_rate,
-                normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
-                percent_all_health, percent_all_physical_attack, percent_all_physical_defense,
-                percent_all_magical_attack, percent_all_magical_defense, percent_all_chemical_attack, percent_all_chemical_defense,
-                percent_all_atomic_attack, percent_all_atomic_defense, percent_all_mental_attack, percent_all_mental_defense
+            INSERT INTO user_primordial_imprints (
+                user_id, primordial_imprint_id, primordial_imprint_level
             )
             SELECT 
-                @user_id, c.id, @hisn_level, @power, @health, @vital_energy, @spirit_energy, @arcane_energy, @speed,
-                @physical_attack, @physical_defense, @magical_attack, @magical_defense, @chemical_attack, @chemical_defense,
-                @atomic_attack, @atomic_defense, @mental_attack, @mental_defense,
-                @critical_damage_rate, @critical_rate, @critical_resistance_rate, @ignore_critical_rate,
-                @penetration_rate, @penetration_resistance_rate, @evasion_rate,
-                @damage_absorption_rate, @ignore_damage_absorption_rate, @absorbed_damage_rate,
-                @vitality_regeneration_rate, @vitality_regeneration_resistance_rate, @accuracy_rate, @lifesteal_rate,
-                @shield_strength, @tenacity, @resistance_rate,
-                @combo_rate, @ignore_combo_rate, @combo_damage_rate, @combo_resistance_rate,
-                @stun_rate, @ignore_stun_rate, @reflection_rate, @ignore_reflection_rate,
-                @reflection_damage_rate, @reflection_resistance_rate, @vital_energy_regeneration_rate, @spirit_energy_regeneration_rate, @arcane_energy_regeneration_rate,
-                @damage_to_different_faction_rate, @resistance_to_different_faction_rate,
-                @damage_to_same_faction_rate, @resistance_to_same_faction_rate,
-                @normal_damage_rate, @normal_resistance_rate, @skill_damage_rate, @skill_resistance_rate,
-                @percent_all_health, @percent_all_physical_attack, @percent_all_physical_defense,
-                @percent_all_magical_attack, @percent_all_magical_defense, @percent_all_chemical_attack, @percent_all_chemical_defense,
-                @percent_all_atomic_attack, @percent_all_atomic_defense, @percent_all_mental_attack, @percent_all_mental_defense
-            FROM hisns c
-            WHERE c.id = @hisn_id AND c.is_active = TRUE AND c.is_deleted = FALSE
+                @user_id, c.id, @primordial_imprint_level
+            FROM primordial_imprints c
+            WHERE c.id = @primordial_imprint_id AND c.is_active = TRUE AND c.is_deleted = FALSE
             ON DUPLICATE KEY UPDATE
-                hisn_level = VALUES(hisn_level), power = VALUES(power), health = VALUES(health), vital_energy = VALUES(vital_energy), spirit_energy = VALUES(spirit_energy), arcane_energy = VALUES(arcane_energy), speed = VALUES(speed),
-                physical_attack = VALUES(physical_attack), physical_defense = VALUES(physical_defense),
-                magical_attack = VALUES(magical_attack), magical_defense = VALUES(magical_defense),
-                chemical_attack = VALUES(chemical_attack), chemical_defense = VALUES(chemical_defense),
-                atomic_attack = VALUES(atomic_attack), atomic_defense = VALUES(atomic_defense),
-                mental_attack = VALUES(mental_attack), mental_defense = VALUES(mental_defense),
-                critical_damage_rate = VALUES(critical_damage_rate), critical_rate = VALUES(critical_rate),
-                critical_resistance_rate = VALUES(critical_resistance_rate), ignore_critical_rate = VALUES(ignore_critical_rate),
-                penetration_rate = VALUES(penetration_rate), penetration_resistance_rate = VALUES(penetration_resistance_rate),
-                evasion_rate = VALUES(evasion_rate), damage_absorption_rate = VALUES(damage_absorption_rate),
-                ignore_damage_absorption_rate = VALUES(ignore_damage_absorption_rate), absorbed_damage_rate = VALUES(absorbed_damage_rate),
-                vitality_regeneration_rate = VALUES(vitality_regeneration_rate),
-                vitality_regeneration_resistance_rate = VALUES(vitality_regeneration_resistance_rate),
-                accuracy_rate = VALUES(accuracy_rate), lifesteal_rate = VALUES(lifesteal_rate),
-                shield_strength = VALUES(shield_strength), tenacity = VALUES(tenacity),
-                resistance_rate = VALUES(resistance_rate), combo_rate = VALUES(combo_rate),
-                ignore_combo_rate = VALUES(ignore_combo_rate), combo_damage_rate = VALUES(combo_damage_rate),
-                combo_resistance_rate = VALUES(combo_resistance_rate), stun_rate = VALUES(stun_rate),
-                ignore_stun_rate = VALUES(ignore_stun_rate), reflection_rate = VALUES(reflection_rate),
-                ignore_reflection_rate = VALUES(ignore_reflection_rate), reflection_damage_rate = VALUES(reflection_damage_rate),
-                reflection_resistance_rate = VALUES(reflection_resistance_rate), vital_energy_regeneration_rate = VALUES(vital_energy_regeneration_rate), spirit_energy_regeneration_rate = VALUES(spirit_energy_regeneration_rate), arcane_energy_regeneration_rate = VALUES(arcane_energy_regeneration_rate),
-                damage_to_different_faction_rate = VALUES(damage_to_different_faction_rate),
-                resistance_to_different_faction_rate = VALUES(resistance_to_different_faction_rate),
-                damage_to_same_faction_rate = VALUES(damage_to_same_faction_rate),
-                resistance_to_same_faction_rate = VALUES(resistance_to_same_faction_rate),
-                normal_damage_rate = VALUES(normal_damage_rate), normal_resistance_rate = VALUES(normal_resistance_rate),
-                skill_damage_rate = VALUES(skill_damage_rate), skill_resistance_rate = VALUES(skill_resistance_rate),
-                percent_all_health = VALUES(percent_all_health),
-                percent_all_physical_attack = VALUES(percent_all_physical_attack), percent_all_physical_defense = VALUES(percent_all_physical_defense),
-                percent_all_magical_attack = VALUES(percent_all_magical_attack), percent_all_magical_defense = VALUES(percent_all_magical_defense),
-                percent_all_chemical_attack = VALUES(percent_all_chemical_attack), percent_all_chemical_defense = VALUES(percent_all_chemical_defense),
-                percent_all_atomic_attack = VALUES(percent_all_atomic_attack), percent_all_atomic_defense = VALUES(percent_all_atomic_defense),
-                percent_all_mental_attack = VALUES(percent_all_mental_attack), percent_all_mental_defense = VALUES(percent_all_mental_defense);";
+                primordial_imprint_level = VALUES(primordial_imprint_level);";
 
             int rowsAffected = 0;
             await using (var command = new MySqlCommand(upsertSQL, connection, transaction))
@@ -358,72 +230,8 @@ public class UserPrimordialImprintsRepository : IUserPrimordialImprintsRepositor
 
                 string selectSQL = @"
                 SELECT 
-                    SUM(power) AS total_power,
-                    SUM(health) AS total_health,
-                    SUM(vital_energy) AS total_vital_energy,
-                    SUM(spirit_energy) AS total_spirit_energy,
-                    SUM(arcane_energy) AS total_arcane_energy,
-                    SUM(physical_attack) AS total_physical_attack,
-                    SUM(physical_defense) AS total_physical_defense,
-                    SUM(magical_attack) AS total_magical_attack,
-                    SUM(magical_defense) AS total_magical_defense,
-                    SUM(chemical_attack) AS total_chemical_attack,
-                    SUM(chemical_defense) AS total_chemical_defense,
-                    SUM(atomic_attack) AS total_atomic_attack,
-                    SUM(atomic_defense) AS total_atomic_defense,
-                    SUM(mental_attack) AS total_mental_attack,
-                    SUM(mental_defense) AS total_mental_defense,
-                    SUM(speed) AS total_speed,
-                    SUM(critical_damage_rate) AS total_critical_damage_rate,
-                    SUM(critical_rate) AS total_critical_rate,
-                    SUM(critical_resistance_rate) AS total_critical_resistance_rate,
-                    SUM(ignore_critical_rate) AS total_ignore_critical_rate,
-                    SUM(penetration_rate) AS total_penetration_rate,
-                    SUM(penetration_resistance_rate) AS total_penetration_resistance_rate,
-                    SUM(evasion_rate) AS total_evasion_rate,
-                    SUM(damage_absorption_rate) AS total_damage_absorption_rate,
-                    SUM(ignore_damage_absorption_rate) AS total_ignore_damage_absorption_rate,
-                    SUM(absorbed_damage_rate) AS total_absorbed_damage_rate,
-                    SUM(vitality_regeneration_rate) AS total_vitality_regeneration_rate,
-                    SUM(vitality_regeneration_resistance_rate) AS total_vitality_regeneration_resistance_rate,
-                    SUM(accuracy_rate) AS total_accuracy_rate,
-                    SUM(lifesteal_rate) AS total_lifesteal_rate,
-                    SUM(shield_strength) AS total_shield_strength,
-                    SUM(tenacity) AS total_tenacity,
-                    SUM(resistance_rate) AS total_resistance_rate,
-                    SUM(combo_rate) AS total_combo_rate,
-                    SUM(ignore_combo_rate) AS total_ignore_combo_rate,
-                    SUM(combo_damage_rate) AS total_combo_damage_rate,
-                    SUM(combo_resistance_rate) AS total_combo_resistance_rate,
-                    SUM(stun_rate) AS total_stun_rate,
-                    SUM(ignore_stun_rate) AS total_ignore_stun_rate,
-                    SUM(reflection_rate) AS total_reflection_rate,
-                    SUM(ignore_reflection_rate) AS total_ignore_reflection_rate,
-                    SUM(reflection_damage_rate) AS total_reflection_damage_rate,
-                    SUM(reflection_resistance_rate) AS total_reflection_resistance_rate,
-                    SUM(vital_energy_regeneration_rate) AS total_vital_energy_regeneration_rate,
-                    SUM(spirit_energy_regeneration_rate) AS total_spirit_energy_regeneration_rate,
-                    SUM(arcane_energy_regeneration_rate) AS total_arcane_energy_regeneration_rate,
-                    SUM(damage_to_different_faction_rate) AS total_damage_to_different_faction_rate,
-                    SUM(resistance_to_different_faction_rate) AS total_resistance_to_different_faction_rate,
-                    SUM(damage_to_same_faction_rate) AS total_damage_to_same_faction_rate,
-                    SUM(resistance_to_same_faction_rate) AS total_resistance_to_same_faction_rate,
-                    SUM(normal_damage_rate) AS total_normal_damage_rate,
-                    SUM(normal_resistance_rate) AS total_normal_resistance_rate,
-                    SUM(skill_damage_rate) AS total_skill_damage_rate,
-                    SUM(skill_resistance_rate) AS total_skill_resistance_rate,
-                    SUM(percent_all_health) AS percent_all_health,
-                    SUM(percent_all_physical_attack) AS percent_all_physical_attack,
-                    SUM(percent_all_physical_defense) AS percent_all_physical_defense,
-                    SUM(percent_all_magical_attack) AS percent_all_magical_attack,
-                    SUM(percent_all_magical_defense) AS percent_all_magical_defense,
-                    SUM(percent_all_chemical_attack) AS percent_all_chemical_attack,
-                    SUM(percent_all_chemical_defense) AS percent_all_chemical_defense,
-                    SUM(percent_all_atomic_attack) AS percent_all_atomic_attack,
-                    SUM(percent_all_atomic_defense) AS percent_all_atomic_defense,
-                    SUM(percent_all_mental_attack) AS percent_all_mental_attack,
-                    SUM(percent_all_mental_defense) AS percent_all_mental_defense
-                FROM user_hisns uc INNER JOIN hisns c ON c.id = uc.hisn_id 
+                    SUM(uc.primordial_imprint_level * c.base_multiplier) AS current_multiplier
+                FROM user_primordial_imprints uc INNER JOIN primordial_imprints c ON c.id = uc.primordial_imprint_id 
                 WHERE uc.user_id = @user_id AND c.is_active = TRUE AND c.is_deleted = FALSE;
             ";
 
@@ -435,71 +243,7 @@ public class UserPrimordialImprintsRepository : IUserPrimordialImprintsRepositor
                     {
                         if (await reader.ReadAsync())
                         {
-                            userPrimordialImprints.Power = reader.IsDBNull(reader.GetOrdinal("total_power")) ? 0 : reader.GetDoubleSafe("total_power");
-                            userPrimordialImprints.Health = reader.IsDBNull(reader.GetOrdinal("total_health")) ? 0 : reader.GetDoubleSafe("total_health");
-                            userPrimordialImprints.VitalEnergy = reader.IsDBNull(reader.GetOrdinal("total_vital_energy")) ? 0 : reader.GetFloat("total_vital_energy");
-                            userPrimordialImprints.SpiritEnergy = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy")) ? 0 : reader.GetFloat("total_spirit_energy");
-                            userPrimordialImprints.ArcaneEnergy = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy")) ? 0 : reader.GetFloat("total_arcane_energy");
-                            userPrimordialImprints.PhysicalAttack = reader.IsDBNull(reader.GetOrdinal("total_physical_attack")) ? 0 : reader.GetDoubleSafe("total_physical_attack");
-                            userPrimordialImprints.PhysicalDefense = reader.IsDBNull(reader.GetOrdinal("total_physical_defense")) ? 0 : reader.GetDoubleSafe("total_physical_defense");
-                            userPrimordialImprints.MagicalAttack = reader.IsDBNull(reader.GetOrdinal("total_magical_attack")) ? 0 : reader.GetDoubleSafe("total_magical_attack");
-                            userPrimordialImprints.MagicalDefense = reader.IsDBNull(reader.GetOrdinal("total_magical_defense")) ? 0 : reader.GetDoubleSafe("total_magical_defense");
-                            userPrimordialImprints.ChemicalAttack = reader.IsDBNull(reader.GetOrdinal("total_chemical_attack")) ? 0 : reader.GetDoubleSafe("total_chemical_attack");
-                            userPrimordialImprints.ChemicalDefense = reader.IsDBNull(reader.GetOrdinal("total_chemical_defense")) ? 0 : reader.GetDoubleSafe("total_chemical_defense");
-                            userPrimordialImprints.AtomicAttack = reader.IsDBNull(reader.GetOrdinal("total_atomic_attack")) ? 0 : reader.GetDoubleSafe("total_atomic_attack");
-                            userPrimordialImprints.AtomicDefense = reader.IsDBNull(reader.GetOrdinal("total_atomic_defense")) ? 0 : reader.GetDoubleSafe("total_atomic_defense");
-                            userPrimordialImprints.MentalAttack = reader.IsDBNull(reader.GetOrdinal("total_mental_attack")) ? 0 : reader.GetDoubleSafe("total_mental_attack");
-                            userPrimordialImprints.MentalDefense = reader.IsDBNull(reader.GetOrdinal("total_mental_defense")) ? 0 : reader.GetDoubleSafe("total_mental_defense");
-                            userPrimordialImprints.Speed = reader.IsDBNull(reader.GetOrdinal("total_speed")) ? 0 : reader.GetDoubleSafe("total_speed");
-                            userPrimordialImprints.CriticalDamageRate = reader.IsDBNull(reader.GetOrdinal("total_critical_damage_rate")) ? 0 : reader.GetDoubleSafe("total_critical_damage_rate");
-                            userPrimordialImprints.CriticalRate = reader.IsDBNull(reader.GetOrdinal("total_critical_rate")) ? 0 : reader.GetDoubleSafe("total_critical_rate");
-                            userPrimordialImprints.CriticalResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_critical_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_critical_resistance_rate");
-                            userPrimordialImprints.IgnoreCriticalRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_critical_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_critical_rate");
-                            userPrimordialImprints.PenetrationRate = reader.IsDBNull(reader.GetOrdinal("total_penetration_rate")) ? 0 : reader.GetDoubleSafe("total_penetration_rate");
-                            userPrimordialImprints.PenetrationResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_penetration_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_penetration_resistance_rate");
-                            userPrimordialImprints.EvasionRate = reader.IsDBNull(reader.GetOrdinal("total_evasion_rate")) ? 0 : reader.GetDoubleSafe("total_evasion_rate");
-                            userPrimordialImprints.DamageAbsorptionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_absorption_rate")) ? 0 : reader.GetDoubleSafe("total_damage_absorption_rate");
-                            userPrimordialImprints.IgnoreDamageAbsorptionRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_damage_absorption_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_damage_absorption_rate");
-                            userPrimordialImprints.AbsorbedDamageRate = reader.IsDBNull(reader.GetOrdinal("total_absorbed_damage_rate")) ? 0 : reader.GetDoubleSafe("total_absorbed_damage_rate");
-                            userPrimordialImprints.VitalityRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_vitality_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_vitality_regeneration_rate");
-                            userPrimordialImprints.VitalityRegenerationResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_vitality_regeneration_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_vitality_regeneration_resistance_rate");
-                            userPrimordialImprints.AccuracyRate = reader.IsDBNull(reader.GetOrdinal("total_accuracy_rate")) ? 0 : reader.GetDoubleSafe("total_accuracy_rate");
-                            userPrimordialImprints.LifestealRate = reader.IsDBNull(reader.GetOrdinal("total_lifesteal_rate")) ? 0 : reader.GetDoubleSafe("total_lifesteal_rate");
-                            userPrimordialImprints.ShieldStrength = reader.IsDBNull(reader.GetOrdinal("total_shield_strength")) ? 0 : reader.GetDoubleSafe("total_shield_strength");
-                            userPrimordialImprints.Tenacity = reader.IsDBNull(reader.GetOrdinal("total_tenacity")) ? 0 : reader.GetDoubleSafe("total_tenacity");
-                            userPrimordialImprints.ResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_rate");
-                            userPrimordialImprints.ComboRate = reader.IsDBNull(reader.GetOrdinal("total_combo_rate")) ? 0 : reader.GetDoubleSafe("total_combo_rate");
-                            userPrimordialImprints.IgnoreComboRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_combo_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_combo_rate");
-                            userPrimordialImprints.ComboDamageRate = reader.IsDBNull(reader.GetOrdinal("total_combo_damage_rate")) ? 0 : reader.GetDoubleSafe("total_combo_damage_rate");
-                            userPrimordialImprints.ComboResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_combo_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_combo_resistance_rate");
-                            userPrimordialImprints.StunRate = reader.IsDBNull(reader.GetOrdinal("total_stun_rate")) ? 0 : reader.GetDoubleSafe("total_stun_rate");
-                            userPrimordialImprints.IgnoreStunRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_stun_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_stun_rate");
-                            userPrimordialImprints.ReflectionRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_rate");
-                            userPrimordialImprints.IgnoreReflectionRate = reader.IsDBNull(reader.GetOrdinal("total_ignore_reflection_rate")) ? 0 : reader.GetDoubleSafe("total_ignore_reflection_rate");
-                            userPrimordialImprints.ReflectionDamageRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_damage_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_damage_rate");
-                            userPrimordialImprints.ReflectionResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_reflection_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_reflection_resistance_rate");
-                            userPrimordialImprints.VitalEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_vital_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_vital_energy_regeneration_rate");
-                            userPrimordialImprints.SpiritEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_spirit_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_spirit_energy_regeneration_rate");
-                            userPrimordialImprints.ArcaneEnergyRegenerationRate = reader.IsDBNull(reader.GetOrdinal("total_arcane_energy_regeneration_rate")) ? 0 : reader.GetDoubleSafe("total_arcane_energy_regeneration_rate");
-                            userPrimordialImprints.DamageToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_different_faction_rate");
-                            userPrimordialImprints.ResistanceToDifferentFactionRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_to_different_faction_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_to_different_faction_rate");
-                            userPrimordialImprints.DamageToSameFactionRate = reader.IsDBNull(reader.GetOrdinal("total_damage_to_same_faction_rate")) ? 0 : reader.GetDoubleSafe("total_damage_to_same_faction_rate");
-                            userPrimordialImprints.ResistanceToSameFactionRate = reader.IsDBNull(reader.GetOrdinal("total_resistance_to_same_faction_rate")) ? 0 : reader.GetDoubleSafe("total_resistance_to_same_faction_rate");
-                            userPrimordialImprints.NormalDamageRate = reader.IsDBNull(reader.GetOrdinal("total_normal_damage_rate")) ? 0 : reader.GetDoubleSafe("total_normal_damage_rate");
-                            userPrimordialImprints.NormalResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_normal_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_normal_resistance_rate");
-                            userPrimordialImprints.SkillDamageRate = reader.IsDBNull(reader.GetOrdinal("total_skill_damage_rate")) ? 0 : reader.GetDoubleSafe("total_skill_damage_rate");
-                            userPrimordialImprints.SkillResistanceRate = reader.IsDBNull(reader.GetOrdinal("total_skill_resistance_rate")) ? 0 : reader.GetDoubleSafe("total_skill_resistance_rate");
-                            userPrimordialImprints.PercentAllHealth = reader.IsDBNull(reader.GetOrdinal("percent_all_health")) ? 0 : reader.GetDoubleSafe("percent_all_health");
-                            userPrimordialImprints.PercentAllPhysicalAttack = reader.IsDBNull(reader.GetOrdinal("percent_all_physical_attack")) ? 0 : reader.GetDoubleSafe("percent_all_physical_attack");
-                            userPrimordialImprints.PercentAllPhysicalDefense = reader.IsDBNull(reader.GetOrdinal("percent_all_physical_defense")) ? 0 : reader.GetDoubleSafe("percent_all_physical_defense");
-                            userPrimordialImprints.PercentAllMagicalAttack = reader.IsDBNull(reader.GetOrdinal("percent_all_magical_attack")) ? 0 : reader.GetDoubleSafe("percent_all_magical_attack");
-                            userPrimordialImprints.PercentAllMagicalDefense = reader.IsDBNull(reader.GetOrdinal("percent_all_magical_defense")) ? 0 : reader.GetDoubleSafe("percent_all_magical_defense");
-                            userPrimordialImprints.PercentAllChemicalAttack = reader.IsDBNull(reader.GetOrdinal("percent_all_chemical_attack")) ? 0 : reader.GetDoubleSafe("percent_all_chemical_attack");
-                            userPrimordialImprints.PercentAllChemicalDefense = reader.IsDBNull(reader.GetOrdinal("percent_all_chemical_defense")) ? 0 : reader.GetDoubleSafe("percent_all_chemical_defense");
-                            userPrimordialImprints.PercentAllAtomicAttack = reader.IsDBNull(reader.GetOrdinal("percent_all_atomic_attack")) ? 0 : reader.GetDoubleSafe("percent_all_atomic_attack");
-                            userPrimordialImprints.PercentAllAtomicDefense = reader.IsDBNull(reader.GetOrdinal("percent_all_atomic_defense")) ? 0 : reader.GetDoubleSafe("percent_all_atomic_defense");
-                            userPrimordialImprints.PercentAllMentalAttack = reader.IsDBNull(reader.GetOrdinal("percent_all_mental_attack")) ? 0 : reader.GetDoubleSafe("percent_all_mental_attack");
-                            userPrimordialImprints.PercentAllMentalDefense = reader.IsDBNull(reader.GetOrdinal("percent_all_mental_defense")) ? 0 : reader.GetDoubleSafe("percent_all_mental_defense");
+                            userPrimordialImprints.CurrentMultiplier = reader.IsDBNull(reader.GetOrdinal("current_multiplier")) ? 0 : reader.GetDoubleSafe("current_multiplier");
                         }
                     }
                 }
@@ -515,79 +259,79 @@ public class UserPrimordialImprintsRepository : IUserPrimordialImprintsRepositor
     private void AddAllParameters(MySqlCommand command, UserPrimordialImprints userPrimordialImprint, string userId, string type)
     {
         command.Parameters.AddWithValue("@user_id", userId);
-        command.Parameters.AddWithValue("@hisn_id", type);
+        command.Parameters.AddWithValue("@primordial_imprint_id", type);
 
-        command.Parameters.AddWithValue("@hisn_level", userPrimordialImprint.Level == 0 ? 1 : userPrimordialImprint.Level);
-        command.Parameters.AddWithValue("@power", userPrimordialImprint.Power);
-        command.Parameters.AddWithValue("@health", userPrimordialImprint.Health);
-        command.Parameters.AddWithValue("@vital_energy", userPrimordialImprint.VitalEnergy);
-        command.Parameters.AddWithValue("@spirit_energy", userPrimordialImprint.SpiritEnergy);
-        command.Parameters.AddWithValue("@arcane_energy", userPrimordialImprint.ArcaneEnergy);
-        command.Parameters.AddWithValue("@speed", userPrimordialImprint.Speed);
+        command.Parameters.AddWithValue("@primordial_imprint_level", userPrimordialImprint.Level == 0 ? 1 : userPrimordialImprint.Level);
+        // command.Parameters.AddWithValue("@power", userPrimordialImprint.Power);
+        // command.Parameters.AddWithValue("@health", userPrimordialImprint.Health);
+        // command.Parameters.AddWithValue("@vital_energy", userPrimordialImprint.VitalEnergy);
+        // command.Parameters.AddWithValue("@spirit_energy", userPrimordialImprint.SpiritEnergy);
+        // command.Parameters.AddWithValue("@arcane_energy", userPrimordialImprint.ArcaneEnergy);
+        // command.Parameters.AddWithValue("@speed", userPrimordialImprint.Speed);
 
-        command.Parameters.AddWithValue("@physical_attack", userPrimordialImprint.PhysicalAttack);
-        command.Parameters.AddWithValue("@physical_defense", userPrimordialImprint.PhysicalDefense);
-        command.Parameters.AddWithValue("@magical_attack", userPrimordialImprint.MagicalAttack);
-        command.Parameters.AddWithValue("@magical_defense", userPrimordialImprint.MagicalDefense);
+        // command.Parameters.AddWithValue("@physical_attack", userPrimordialImprint.PhysicalAttack);
+        // command.Parameters.AddWithValue("@physical_defense", userPrimordialImprint.PhysicalDefense);
+        // command.Parameters.AddWithValue("@magical_attack", userPrimordialImprint.MagicalAttack);
+        // command.Parameters.AddWithValue("@magical_defense", userPrimordialImprint.MagicalDefense);
 
-        command.Parameters.AddWithValue("@chemical_attack", userPrimordialImprint.ChemicalAttack);
-        command.Parameters.AddWithValue("@chemical_defense", userPrimordialImprint.ChemicalDefense);
-        command.Parameters.AddWithValue("@atomic_attack", userPrimordialImprint.AtomicAttack);
-        command.Parameters.AddWithValue("@atomic_defense", userPrimordialImprint.AtomicDefense);
-        command.Parameters.AddWithValue("@mental_attack", userPrimordialImprint.MentalAttack);
-        command.Parameters.AddWithValue("@mental_defense", userPrimordialImprint.MentalDefense);
+        // command.Parameters.AddWithValue("@chemical_attack", userPrimordialImprint.ChemicalAttack);
+        // command.Parameters.AddWithValue("@chemical_defense", userPrimordialImprint.ChemicalDefense);
+        // command.Parameters.AddWithValue("@atomic_attack", userPrimordialImprint.AtomicAttack);
+        // command.Parameters.AddWithValue("@atomic_defense", userPrimordialImprint.AtomicDefense);
+        // command.Parameters.AddWithValue("@mental_attack", userPrimordialImprint.MentalAttack);
+        // command.Parameters.AddWithValue("@mental_defense", userPrimordialImprint.MentalDefense);
 
-        command.Parameters.AddWithValue("@critical_damage_rate", userPrimordialImprint.CriticalDamageRate);
-        command.Parameters.AddWithValue("@critical_rate", userPrimordialImprint.CriticalRate);
-        command.Parameters.AddWithValue("@critical_resistance_rate", userPrimordialImprint.CriticalResistanceRate);
-        command.Parameters.AddWithValue("@ignore_critical_rate", userPrimordialImprint.IgnoreCriticalRate);
-        command.Parameters.AddWithValue("@penetration_resistance_rate", userPrimordialImprint.PenetrationResistanceRate);
-        command.Parameters.AddWithValue("@penetration_rate", userPrimordialImprint.PenetrationRate);
-        command.Parameters.AddWithValue("@evasion_rate", userPrimordialImprint.EvasionRate);
-        command.Parameters.AddWithValue("@damage_absorption_rate", userPrimordialImprint.DamageAbsorptionRate);
-        command.Parameters.AddWithValue("@vitality_regeneration_rate", userPrimordialImprint.VitalityRegenerationRate);
-        command.Parameters.AddWithValue("@ignore_damage_absorption_rate", userPrimordialImprint.IgnoreDamageAbsorptionRate);
-        command.Parameters.AddWithValue("@absorbed_damage_rate", userPrimordialImprint.AbsorbedDamageRate);
-        command.Parameters.AddWithValue("@vitality_regeneration_resistance_rate", userPrimordialImprint.VitalityRegenerationResistanceRate);
+        // command.Parameters.AddWithValue("@critical_damage_rate", userPrimordialImprint.CriticalDamageRate);
+        // command.Parameters.AddWithValue("@critical_rate", userPrimordialImprint.CriticalRate);
+        // command.Parameters.AddWithValue("@critical_resistance_rate", userPrimordialImprint.CriticalResistanceRate);
+        // command.Parameters.AddWithValue("@ignore_critical_rate", userPrimordialImprint.IgnoreCriticalRate);
+        // command.Parameters.AddWithValue("@penetration_resistance_rate", userPrimordialImprint.PenetrationResistanceRate);
+        // command.Parameters.AddWithValue("@penetration_rate", userPrimordialImprint.PenetrationRate);
+        // command.Parameters.AddWithValue("@evasion_rate", userPrimordialImprint.EvasionRate);
+        // command.Parameters.AddWithValue("@damage_absorption_rate", userPrimordialImprint.DamageAbsorptionRate);
+        // command.Parameters.AddWithValue("@vitality_regeneration_rate", userPrimordialImprint.VitalityRegenerationRate);
+        // command.Parameters.AddWithValue("@ignore_damage_absorption_rate", userPrimordialImprint.IgnoreDamageAbsorptionRate);
+        // command.Parameters.AddWithValue("@absorbed_damage_rate", userPrimordialImprint.AbsorbedDamageRate);
+        // command.Parameters.AddWithValue("@vitality_regeneration_resistance_rate", userPrimordialImprint.VitalityRegenerationResistanceRate);
 
-        command.Parameters.AddWithValue("@accuracy_rate", userPrimordialImprint.AccuracyRate);
-        command.Parameters.AddWithValue("@lifesteal_rate", userPrimordialImprint.LifestealRate);
-        command.Parameters.AddWithValue("@shield_strength", userPrimordialImprint.ShieldStrength);
-        command.Parameters.AddWithValue("@tenacity", userPrimordialImprint.Tenacity);
-        command.Parameters.AddWithValue("@resistance_rate", userPrimordialImprint.ResistanceRate);
-        command.Parameters.AddWithValue("@combo_rate", userPrimordialImprint.ComboRate);
-        command.Parameters.AddWithValue("@reflection_rate", userPrimordialImprint.ReflectionRate);
-        command.Parameters.AddWithValue("@ignore_combo_rate", userPrimordialImprint.IgnoreComboRate);
-        command.Parameters.AddWithValue("@combo_damage_rate", userPrimordialImprint.ComboDamageRate);
-        command.Parameters.AddWithValue("@combo_resistance_rate", userPrimordialImprint.ComboResistanceRate);
-        command.Parameters.AddWithValue("@stun_rate", userPrimordialImprint.StunRate);
-        command.Parameters.AddWithValue("@ignore_stun_rate", userPrimordialImprint.IgnoreStunRate);
-        command.Parameters.AddWithValue("@ignore_reflection_rate", userPrimordialImprint.IgnoreReflectionRate);
-        command.Parameters.AddWithValue("@reflection_damage_rate", userPrimordialImprint.ReflectionDamageRate);
-        command.Parameters.AddWithValue("@reflection_resistance_rate", userPrimordialImprint.ReflectionResistanceRate);
+        // command.Parameters.AddWithValue("@accuracy_rate", userPrimordialImprint.AccuracyRate);
+        // command.Parameters.AddWithValue("@lifesteal_rate", userPrimordialImprint.LifestealRate);
+        // command.Parameters.AddWithValue("@shield_strength", userPrimordialImprint.ShieldStrength);
+        // command.Parameters.AddWithValue("@tenacity", userPrimordialImprint.Tenacity);
+        // command.Parameters.AddWithValue("@resistance_rate", userPrimordialImprint.ResistanceRate);
+        // command.Parameters.AddWithValue("@combo_rate", userPrimordialImprint.ComboRate);
+        // command.Parameters.AddWithValue("@reflection_rate", userPrimordialImprint.ReflectionRate);
+        // command.Parameters.AddWithValue("@ignore_combo_rate", userPrimordialImprint.IgnoreComboRate);
+        // command.Parameters.AddWithValue("@combo_damage_rate", userPrimordialImprint.ComboDamageRate);
+        // command.Parameters.AddWithValue("@combo_resistance_rate", userPrimordialImprint.ComboResistanceRate);
+        // command.Parameters.AddWithValue("@stun_rate", userPrimordialImprint.StunRate);
+        // command.Parameters.AddWithValue("@ignore_stun_rate", userPrimordialImprint.IgnoreStunRate);
+        // command.Parameters.AddWithValue("@ignore_reflection_rate", userPrimordialImprint.IgnoreReflectionRate);
+        // command.Parameters.AddWithValue("@reflection_damage_rate", userPrimordialImprint.ReflectionDamageRate);
+        // command.Parameters.AddWithValue("@reflection_resistance_rate", userPrimordialImprint.ReflectionResistanceRate);
 
-        command.Parameters.AddWithValue("@vital_energy_regeneration_rate", userPrimordialImprint.VitalEnergyRegenerationRate);
-        command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", userPrimordialImprint.SpiritEnergyRegenerationRate);
-        command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", userPrimordialImprint.ArcaneEnergyRegenerationRate);
-        command.Parameters.AddWithValue("@damage_to_different_faction_rate", userPrimordialImprint.DamageToDifferentFactionRate);
-        command.Parameters.AddWithValue("@resistance_to_different_faction_rate", userPrimordialImprint.ResistanceToDifferentFactionRate);
-        command.Parameters.AddWithValue("@damage_to_same_faction_rate", userPrimordialImprint.DamageToSameFactionRate);
-        command.Parameters.AddWithValue("@resistance_to_same_faction_rate", userPrimordialImprint.ResistanceToSameFactionRate);
-        command.Parameters.AddWithValue("@normal_damage_rate", userPrimordialImprint.NormalDamageRate);
-        command.Parameters.AddWithValue("@normal_resistance_rate", userPrimordialImprint.NormalResistanceRate);
-        command.Parameters.AddWithValue("@skill_damage_rate", userPrimordialImprint.SkillDamageRate);
-        command.Parameters.AddWithValue("@skill_resistance_rate", userPrimordialImprint.SkillResistanceRate);
+        // command.Parameters.AddWithValue("@vital_energy_regeneration_rate", userPrimordialImprint.VitalEnergyRegenerationRate);
+        // command.Parameters.AddWithValue("@spirit_energy_regeneration_rate", userPrimordialImprint.SpiritEnergyRegenerationRate);
+        // command.Parameters.AddWithValue("@arcane_energy_regeneration_rate", userPrimordialImprint.ArcaneEnergyRegenerationRate);
+        // command.Parameters.AddWithValue("@damage_to_different_faction_rate", userPrimordialImprint.DamageToDifferentFactionRate);
+        // command.Parameters.AddWithValue("@resistance_to_different_faction_rate", userPrimordialImprint.ResistanceToDifferentFactionRate);
+        // command.Parameters.AddWithValue("@damage_to_same_faction_rate", userPrimordialImprint.DamageToSameFactionRate);
+        // command.Parameters.AddWithValue("@resistance_to_same_faction_rate", userPrimordialImprint.ResistanceToSameFactionRate);
+        // command.Parameters.AddWithValue("@normal_damage_rate", userPrimordialImprint.NormalDamageRate);
+        // command.Parameters.AddWithValue("@normal_resistance_rate", userPrimordialImprint.NormalResistanceRate);
+        // command.Parameters.AddWithValue("@skill_damage_rate", userPrimordialImprint.SkillDamageRate);
+        // command.Parameters.AddWithValue("@skill_resistance_rate", userPrimordialImprint.SkillResistanceRate);
 
-        command.Parameters.AddWithValue("@percent_all_health", userPrimordialImprint.PercentAllHealth);
-        command.Parameters.AddWithValue("@percent_all_physical_attack", userPrimordialImprint.PercentAllPhysicalAttack);
-        command.Parameters.AddWithValue("@percent_all_physical_defense", userPrimordialImprint.PercentAllPhysicalDefense);
-        command.Parameters.AddWithValue("@percent_all_magical_attack", userPrimordialImprint.PercentAllMagicalAttack);
-        command.Parameters.AddWithValue("@percent_all_magical_defense", userPrimordialImprint.PercentAllMagicalDefense);
-        command.Parameters.AddWithValue("@percent_all_chemical_attack", userPrimordialImprint.PercentAllChemicalAttack);
-        command.Parameters.AddWithValue("@percent_all_chemical_defense", userPrimordialImprint.PercentAllChemicalDefense);
-        command.Parameters.AddWithValue("@percent_all_atomic_attack", userPrimordialImprint.PercentAllAtomicAttack);
-        command.Parameters.AddWithValue("@percent_all_atomic_defense", userPrimordialImprint.PercentAllAtomicDefense);
-        command.Parameters.AddWithValue("@percent_all_mental_attack", userPrimordialImprint.PercentAllMentalAttack);
-        command.Parameters.AddWithValue("@percent_all_mental_defense", userPrimordialImprint.PercentAllMentalDefense);
+        // command.Parameters.AddWithValue("@percent_all_health", userPrimordialImprint.PercentAllHealth);
+        // command.Parameters.AddWithValue("@percent_all_physical_attack", userPrimordialImprint.PercentAllPhysicalAttack);
+        // command.Parameters.AddWithValue("@percent_all_physical_defense", userPrimordialImprint.PercentAllPhysicalDefense);
+        // command.Parameters.AddWithValue("@percent_all_magical_attack", userPrimordialImprint.PercentAllMagicalAttack);
+        // command.Parameters.AddWithValue("@percent_all_magical_defense", userPrimordialImprint.PercentAllMagicalDefense);
+        // command.Parameters.AddWithValue("@percent_all_chemical_attack", userPrimordialImprint.PercentAllChemicalAttack);
+        // command.Parameters.AddWithValue("@percent_all_chemical_defense", userPrimordialImprint.PercentAllChemicalDefense);
+        // command.Parameters.AddWithValue("@percent_all_atomic_attack", userPrimordialImprint.PercentAllAtomicAttack);
+        // command.Parameters.AddWithValue("@percent_all_atomic_defense", userPrimordialImprint.PercentAllAtomicDefense);
+        // command.Parameters.AddWithValue("@percent_all_mental_attack", userPrimordialImprint.PercentAllMentalAttack);
+        // command.Parameters.AddWithValue("@percent_all_mental_defense", userPrimordialImprint.PercentAllMentalDefense);
     }
 }
