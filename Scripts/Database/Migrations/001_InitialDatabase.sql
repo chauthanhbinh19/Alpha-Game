@@ -1145,7 +1145,7 @@ CREATE TABLE rarity(
 
 -- Table: emblems
 CREATE TABLE emblems(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     image VARCHAR(255) NOT NULL,
@@ -1155,8 +1155,8 @@ CREATE TABLE emblems(
 
 -- Table: emblem_milestones
 CREATE TABLE emblem_milestones (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    emblem_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    emblem_id VARCHAR(36) NOT NULL,
     threshold INT DEFAULT 0, -- 2,4,6,8,10
     description TEXT,
 	
@@ -1166,9 +1166,9 @@ CREATE TABLE emblem_milestones (
 
 -- Table: emblem_milestone_stats
 CREATE TABLE emblem_milestone_stats (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    milestone_id VARCHAR(32) NOT NULL,
-    stat_name VARCHAR(32) NOT NULL,  -- ví dụ: attack, hp, crit_rate
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    milestone_id VARCHAR(36) NOT NULL,
+    stat_name VARCHAR(36) NOT NULL,  -- ví dụ: attack, hp, crit_rate
     stat_value FLOAT NOT NULL,        -- giá trị
     is_percent BOOLEAN DEFAULT FALSE, -- % hay flat
 	
@@ -1178,15 +1178,15 @@ CREATE TABLE emblem_milestone_stats (
 
 -- Table: patterns
 CREATE TABLE patterns (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(100),
     cell_number INT DEFAULT 0
 );
 
 -- Table: pattern_cells
 CREATE TABLE pattern_cells (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
-    pattern_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    pattern_id VARCHAR(36) NOT NULL,
     offset_x INT DEFAULT 0,
     offset_y INT DEFAULT 0,
     is_main BOOLEAN DEFAULT FALSE,
@@ -1207,7 +1207,7 @@ CREATE TABLE targets (
 
 -- Table: classes
 CREATE TABLE classes(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     sub_type VARCHAR(100) NOT NULL,
     sub_image VARCHAR(255) NOT NULL,
     main_type VARCHAR(100) NOT NULL,
@@ -1220,17 +1220,163 @@ CREATE TABLE classes(
 
 -- Table: stats
 CREATE TABLE stats (
-    name VARCHAR(100) PRIMARY KEY
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    code_name VARCHAR(255) DEFAULT NULL,
+	power DOUBLE DEFAULT 0,
+    health DOUBLE DEFAULT 0,
+	physical_attack DOUBLE DEFAULT 0,
+	physical_defense DOUBLE DEFAULT 0,
+	magical_attack DOUBLE DEFAULT 0,
+	magical_defense DOUBLE DEFAULT 0,
+	chemical_attack DOUBLE DEFAULT 0,
+	chemical_defense DOUBLE DEFAULT 0,
+	atomic_attack DOUBLE DEFAULT 0,
+	atomic_defense DOUBLE DEFAULT 0,
+	mental_attack DOUBLE DEFAULT 0,
+	mental_defense DOUBLE DEFAULT 0,
+	speed DOUBLE DEFAULT 0,
+	critical_damage_rate DOUBLE DEFAULT 0,
+	critical_rate DOUBLE DEFAULT 0,
+	critical_resistance_rate DOUBLE DEFAULT 0, 
+	ignore_critical_rate DOUBLE DEFAULT 0, 
+	penetration_rate DOUBLE DEFAULT 0,
+    penetration_resistance_rate DOUBLE DEFAULT 0,
+	evasion_rate DOUBLE DEFAULT 0,
+	damage_absorption_rate DOUBLE DEFAULT 0,
+	ignore_damage_absorption_rate DOUBLE DEFAULT 0, 
+	absorbed_damage_rate DOUBLE DEFAULT 0, 
+	vitality_regeneration_rate DOUBLE DEFAULT 0,
+	vitality_regeneration_resistance_rate DOUBLE DEFAULT 0,
+	accuracy_rate DOUBLE DEFAULT 0,
+	lifesteal_rate DOUBLE DEFAULT 0,
+	shield_strength DOUBLE DEFAULT 0,
+	tenacity DOUBLE DEFAULT 0,
+	resistance_rate DOUBLE DEFAULT 0,
+	combo_rate DOUBLE DEFAULT 0, 
+	ignore_combo_rate DOUBLE DEFAULT 0, 
+	combo_damage_rate DOUBLE DEFAULT 0, 
+	combo_resistance_rate DOUBLE DEFAULT 0, 
+	stun_rate DOUBLE DEFAULT 0, 
+	ignore_stun_rate DOUBLE DEFAULT 0, 
+	reflection_rate DOUBLE DEFAULT 0,  
+	ignore_reflection_rate DOUBLE DEFAULT 0, 
+	reflection_damage_rate DOUBLE DEFAULT 0, 
+	reflection_resistance_rate DOUBLE DEFAULT 0, 
+	vital_energy DOUBLE DEFAULT 0,
+	vital_energy_regeneration_rate DOUBLE DEFAULT 0,
+	spirit_energy DOUBLE DEFAULT 0,
+	spirit_energy_regeneration_rate DOUBLE DEFAULT 0,
+	arcane_energy DOUBLE DEFAULT 0,
+	arcane_energy_regeneration_rate DOUBLE DEFAULT 0,
+	damage_to_different_faction_rate DOUBLE DEFAULT 0, 
+	resistance_to_different_faction_rate DOUBLE DEFAULT 0,
+	damage_to_same_faction_rate DOUBLE DEFAULT 0,
+	resistance_to_same_faction_rate DOUBLE DEFAULT 0 ,
+	normal_damage_rate DOUBLE DEFAULT 0, 
+	normal_resistance_rate DOUBLE DEFAULT 0, 
+	skill_damage_rate DOUBLE DEFAULT 0, 
+	skill_resistance_rate DOUBLE DEFAULT 0, 
+
+    percent_all_health DOUBLE DEFAULT 0,
+    percent_all_physical_attack DOUBLE DEFAULT 0,
+    percent_all_physical_defense DOUBLE DEFAULT 0,
+    percent_all_magical_attack DOUBLE DEFAULT 0,
+    percent_all_magical_defense DOUBLE DEFAULT 0,
+    percent_all_chemical_attack DOUBLE DEFAULT 0,
+    percent_all_chemical_defense DOUBLE DEFAULT 0,
+    percent_all_atomic_attack DOUBLE DEFAULT 0,
+    percent_all_atomic_defense DOUBLE DEFAULT 0,
+    percent_all_mental_attack DOUBLE DEFAULT 0,
+    percent_all_mental_defense DOUBLE DEFAULT 0,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE
 );
 
--- Table: card_heroes
-CREATE TABLE card_heroes(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+-- Table: operators
+CREATE TABLE operators(
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+	sprite VARCHAR(255) DEFAULT NULL,
+    rare VARCHAR(36) NOT NULL,
+    quality DOUBLE DEFAULT 0,
+    type VARCHAR(100) NOT NULL,
+    star INT DEFAULT 0,
+    power DOUBLE DEFAULT 0,
+    health DOUBLE DEFAULT 0,
+	physical_attack DOUBLE DEFAULT 0,
+	physical_defense DOUBLE DEFAULT 0,
+	magical_attack DOUBLE DEFAULT 0,
+	magical_defense DOUBLE DEFAULT 0,
+	chemical_attack DOUBLE DEFAULT 0,
+	chemical_defense DOUBLE DEFAULT 0,
+	atomic_attack DOUBLE DEFAULT 0,
+	atomic_defense DOUBLE DEFAULT 0,
+	mental_attack DOUBLE DEFAULT 0,
+	mental_defense DOUBLE DEFAULT 0,
+	speed DOUBLE DEFAULT 0,
+	critical_damage_rate DOUBLE DEFAULT 0,
+	critical_rate DOUBLE DEFAULT 0,
+	critical_resistance_rate DOUBLE DEFAULT 0, 
+	ignore_critical_rate DOUBLE DEFAULT 0, 
+	penetration_rate DOUBLE DEFAULT 0,
+    penetration_resistance_rate DOUBLE DEFAULT 0,
+	evasion_rate DOUBLE DEFAULT 0,
+	damage_absorption_rate DOUBLE DEFAULT 0,
+	ignore_damage_absorption_rate DOUBLE DEFAULT 0, 
+	absorbed_damage_rate DOUBLE DEFAULT 0, 
+	vitality_regeneration_rate DOUBLE DEFAULT 0,
+	vitality_regeneration_resistance_rate DOUBLE DEFAULT 0,
+	accuracy_rate DOUBLE DEFAULT 0,
+	lifesteal_rate DOUBLE DEFAULT 0,
+	shield_strength DOUBLE DEFAULT 0,
+	tenacity DOUBLE DEFAULT 0,
+	resistance_rate DOUBLE DEFAULT 0,
+	combo_rate DOUBLE DEFAULT 0, 
+	ignore_combo_rate DOUBLE DEFAULT 0, 
+	combo_damage_rate DOUBLE DEFAULT 0, 
+	combo_resistance_rate DOUBLE DEFAULT 0, 
+	stun_rate DOUBLE DEFAULT 0, 
+	ignore_stun_rate DOUBLE DEFAULT 0, 
+	reflection_rate DOUBLE DEFAULT 0,  
+	ignore_reflection_rate DOUBLE DEFAULT 0, 
+	reflection_damage_rate DOUBLE DEFAULT 0, 
+	reflection_resistance_rate DOUBLE DEFAULT 0, 
+	vital_energy DOUBLE DEFAULT 0,
+	vital_energy_regeneration_rate DOUBLE DEFAULT 0,
+	spirit_energy DOUBLE DEFAULT 0,
+	spirit_energy_regeneration_rate DOUBLE DEFAULT 0,
+	arcane_energy DOUBLE DEFAULT 0,
+	arcane_energy_regeneration_rate DOUBLE DEFAULT 0,
+	damage_to_different_faction_rate DOUBLE DEFAULT 0, 
+	resistance_to_different_faction_rate DOUBLE DEFAULT 0,
+	damage_to_same_faction_rate DOUBLE DEFAULT 0,
+	resistance_to_same_faction_rate DOUBLE DEFAULT 0 ,
+	normal_damage_rate DOUBLE DEFAULT 0, 
+	normal_resistance_rate DOUBLE DEFAULT 0, 
+	skill_damage_rate DOUBLE DEFAULT 0, 
+	skill_resistance_rate DOUBLE DEFAULT 0, 
+    description TEXT,
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+-- Table: card_heroes
+CREATE TABLE card_heroes(
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    code_name VARCHAR(255) DEFAULT NULL,
+    availability_type VARCHAR(30) DEFAULT 'Normal',
+    image VARCHAR(255) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -1297,12 +1443,12 @@ CREATE TABLE card_heroes(
 
 -- Table: card_soldiers
 CREATE TABLE card_soldiers(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -1369,12 +1515,12 @@ CREATE TABLE card_soldiers(
 
 -- Table: books
 CREATE TABLE books(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -1454,12 +1600,12 @@ CREATE TABLE books(
 
 -- Table: card_captains
 CREATE TABLE card_captains(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -1526,12 +1672,12 @@ CREATE TABLE card_captains(
 
 -- Table: card_colonels
 CREATE TABLE card_colonels(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -1598,12 +1744,12 @@ CREATE TABLE card_colonels(
 
 -- Table: card_generals
 CREATE TABLE card_generals(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -1670,12 +1816,12 @@ CREATE TABLE card_generals(
 
 -- Table: card_admirals
 CREATE TABLE card_admirals(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -1742,12 +1888,12 @@ CREATE TABLE card_admirals(
 
 -- Table: collaboration_equipments
 CREATE TABLE collaboration_equipments(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -1826,12 +1972,12 @@ CREATE TABLE collaboration_equipments(
 
 -- Table: card_monsters
 CREATE TABLE card_monsters(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -1898,7 +2044,7 @@ CREATE TABLE card_monsters(
 
 -- Table: currencies
 CREATE TABLE currencies(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
@@ -1918,12 +2064,12 @@ CREATE TABLE equipment_type(
 
 -- Table: equipments
 CREATE TABLE equipments(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     equipmentSet VARCHAR(100) NOT NULL,
@@ -2006,7 +2152,7 @@ CREATE TABLE equipments(
 
 -- Table: items
 CREATE TABLE items(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
@@ -2027,7 +2173,7 @@ CREATE TABLE items(
 
 -- Table: item_experience_configs
 CREATE TABLE item_experience_configs(
-    item_id VARCHAR(32) PRIMARY KEY,
+    item_id VARCHAR(36) PRIMARY KEY,
     experience_value DOUBLE DEFAULT 0,
 
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -2040,8 +2186,8 @@ CREATE TABLE item_experience_configs(
 
 -- Table: item_chest_configs
 CREATE TABLE item_chest_configs(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    item_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    item_id VARCHAR(36) NOT NULL,
     sequence_index INT DEFAULT 0,
     name VARCHAR(255) DEFAULT "",
 
@@ -2056,10 +2202,10 @@ CREATE TABLE item_chest_configs(
 
 -- Table: item_chest_configs_detail
 CREATE TABLE item_chest_configs_detail(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    item_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    item_id VARCHAR(36) NOT NULL,
     sequence_index INT DEFAULT 0,
-    object_id VARCHAR(32) NOT NULL,
+    object_id VARCHAR(36) NOT NULL,
     object_type VARCHAR(100) DEFAULT NULL,
     
     min_quantity BIGINT DEFAULT 1,
@@ -2079,12 +2225,12 @@ CREATE TABLE item_chest_configs_detail(
 
 -- Table: achievements
 CREATE TABLE achievements(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -2162,12 +2308,12 @@ CREATE TABLE achievements(
 
 -- Table: medals
 CREATE TABLE medals(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -2245,12 +2391,12 @@ CREATE TABLE medals(
 
 -- Table: pets
 CREATE TABLE pets(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -2342,12 +2488,12 @@ CREATE TABLE skill_sub_types (
 
 -- Table: skills
 CREATE TABLE skills(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     skill_type VARCHAR(100) NOT NULL,
@@ -2432,12 +2578,12 @@ CREATE TABLE skills(
 
 -- Table: symbols
 CREATE TABLE symbols(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     power DOUBLE DEFAULT 0,
@@ -2516,12 +2662,12 @@ CREATE TABLE symbols(
 
 -- Table: titles
 CREATE TABLE titles(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -2599,12 +2745,12 @@ CREATE TABLE titles(
 
 -- Table: borders
 CREATE TABLE borders(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -2682,12 +2828,12 @@ CREATE TABLE borders(
 
 -- Table: avatars
 CREATE TABLE avatars(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -2765,12 +2911,12 @@ CREATE TABLE avatars(
 
 -- Table: collaborations
 CREATE TABLE collaborations (
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -2848,12 +2994,12 @@ CREATE TABLE collaborations (
 
 -- Table: card_militaries
 CREATE TABLE card_militaries(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -2920,12 +3066,12 @@ CREATE TABLE card_militaries(
 
 -- Table: card_spells
 CREATE TABLE card_spells(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -2992,12 +3138,12 @@ CREATE TABLE card_spells(
 
 -- Table: relics
 CREATE TABLE relics(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -3076,12 +3222,12 @@ CREATE TABLE relics(
 
 -- Table: magic_formation_circles
 CREATE TABLE magic_formation_circles(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -3160,12 +3306,12 @@ CREATE TABLE magic_formation_circles(
 
 -- Table: talismans
 CREATE TABLE talismans(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -3244,12 +3390,12 @@ CREATE TABLE talismans(
 
 -- Table: puppets
 CREATE TABLE puppets(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -3328,12 +3474,12 @@ CREATE TABLE puppets(
 
 -- Table: alchemies
 CREATE TABLE alchemies(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -3412,12 +3558,12 @@ CREATE TABLE alchemies(
 
 -- Table: forges
 CREATE TABLE forges(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -3496,12 +3642,12 @@ CREATE TABLE forges(
 
 -- Table: card_lives
 CREATE TABLE card_lives(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -3581,12 +3727,12 @@ CREATE TABLE card_lives(
 
 -- Table: artworks
 CREATE TABLE artworks(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -3666,12 +3812,12 @@ CREATE TABLE artworks(
 
 -- Table: card_dark_worlds
 CREATE TABLE card_dark_worlds(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -3749,12 +3895,12 @@ CREATE TABLE card_dark_worlds(
 
 -- Table: card_dark_creatures
 CREATE TABLE card_dark_creatures(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -3832,9 +3978,9 @@ CREATE TABLE card_dark_creatures(
 
 -- Table: card_dark_world_creature
 CREATE TABLE card_dark_world_creature(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_dark_world_id VARCHAR(32),
-    card_dark_creature_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_dark_world_id VARCHAR(36),
+    card_dark_creature_id VARCHAR(36),
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     is_deleted BOOLEAN DEFAULT FALSE,
@@ -3847,12 +3993,12 @@ CREATE TABLE card_dark_world_creature(
 
 -- Table: card_light_worlds
 CREATE TABLE card_light_worlds(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -3930,12 +4076,12 @@ CREATE TABLE card_light_worlds(
 
 -- Table: card_tactics
 CREATE TABLE card_tactics(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -4013,12 +4159,12 @@ CREATE TABLE card_tactics(
 
 -- Table: card_contracts
 CREATE TABLE card_contracts(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -4096,12 +4242,12 @@ CREATE TABLE card_contracts(
 
 -- Table: card_penalties
 CREATE TABLE card_penalties(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -4179,12 +4325,12 @@ CREATE TABLE card_penalties(
 
 -- Table: spirit_beasts
 CREATE TABLE spirit_beasts(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,
@@ -4262,12 +4408,12 @@ CREATE TABLE spirit_beasts(
 
 -- Table: spirit_cards
 CREATE TABLE spirit_cards(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	type VARCHAR(100) NOT NULL,
 	star INT DEFAULT 0,
@@ -4348,12 +4494,12 @@ CREATE TABLE spirit_cards(
 
 -- Table: architectures
 CREATE TABLE architectures(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -4433,12 +4579,12 @@ CREATE TABLE architectures(
 
 -- Table: technologies
 CREATE TABLE technologies(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -4518,12 +4664,12 @@ CREATE TABLE technologies(
 
 -- Table: vehicles
 CREATE TABLE vehicles(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -4603,12 +4749,12 @@ CREATE TABLE vehicles(
 
 -- Table: artifacts
 CREATE TABLE artifacts(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -4688,12 +4834,12 @@ CREATE TABLE artifacts(
 
 -- Table: cores
 CREATE TABLE cores(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -4773,12 +4919,12 @@ CREATE TABLE cores(
 
 -- Table: weapons
 CREATE TABLE weapons(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
 	star INT DEFAULT 0,
@@ -4859,12 +5005,12 @@ CREATE TABLE weapons(
 
 -- Table: robots
 CREATE TABLE robots(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -4944,12 +5090,12 @@ CREATE TABLE robots(
 
 -- Table: badges
 CREATE TABLE badges(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -5029,12 +5175,12 @@ CREATE TABLE badges(
 
 -- Table: mecha_beasts
 CREATE TABLE mecha_beasts(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -5114,12 +5260,12 @@ CREATE TABLE mecha_beasts(
 
 -- Table: runes
 CREATE TABLE runes(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -5199,12 +5345,12 @@ CREATE TABLE runes(
 
 -- Table: furnitures
 CREATE TABLE furnitures(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
 	star INT DEFAULT 0,
@@ -5285,12 +5431,12 @@ CREATE TABLE furnitures(
 
 -- Table: foods
 CREATE TABLE foods(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -5370,12 +5516,12 @@ CREATE TABLE foods(
 
 -- Table: beverages
 CREATE TABLE beverages(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -5455,12 +5601,12 @@ CREATE TABLE beverages(
 
 -- Table: buildings
 CREATE TABLE buildings(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
 	star INT DEFAULT 0,
@@ -5541,12 +5687,12 @@ CREATE TABLE buildings(
 
 -- Table: plants
 CREATE TABLE plants(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -5626,12 +5772,12 @@ CREATE TABLE plants(
 
 -- Table: fashions
 CREATE TABLE fashions(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
 	star INT DEFAULT 0,
@@ -5712,12 +5858,12 @@ CREATE TABLE fashions(
 
 -- Table: emojis
 CREATE TABLE emojis(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -5797,12 +5943,12 @@ CREATE TABLE emojis(
 
 -- Table: outfits
 CREATE TABLE outfits(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
 	star INT DEFAULT 0,
@@ -5883,10 +6029,10 @@ CREATE TABLE outfits(
 
 -- Table: bases
 CREATE TABLE bases(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -5966,10 +6112,10 @@ CREATE TABLE bases(
 
 -- Table: worlds
 CREATE TABLE worlds(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -6049,10 +6195,10 @@ CREATE TABLE worlds(
 
 -- Table: cities
 CREATE TABLE cities(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -6132,10 +6278,10 @@ CREATE TABLE cities(
 
 -- Table: trains
 CREATE TABLE trains(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -6215,10 +6361,10 @@ CREATE TABLE trains(
 
 -- Table: employees
 CREATE TABLE employees(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
 	star INT DEFAULT 0,
 
@@ -6298,12 +6444,12 @@ CREATE TABLE employees(
 
 -- Table: structures
 CREATE TABLE structures(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     code_name VARCHAR(255) DEFAULT NULL,
     availability_type VARCHAR(30) DEFAULT 'Normal',
     image VARCHAR(255) NOT NULL,
-    rare VARCHAR(32) NOT NULL,
+    rare VARCHAR(36) NOT NULL,
     quality DOUBLE DEFAULT 0,
     type VARCHAR(100) NOT NULL,
     star INT DEFAULT 0,
@@ -6382,7 +6528,7 @@ CREATE TABLE structures(
 
 -- Table: shops
 CREATE TABLE shops (
-    shop_id VARCHAR(32) PRIMARY KEY,
+    shop_id VARCHAR(36) PRIMARY KEY,
     shop_name VARCHAR(100) NOT NULL,
     shop_code_name VARCHAR(100) NOT NULL,
     shop_type VARCHAR(50) DEFAULT 'GENERAL', -- Ví dụ: WEAPON, ARMOR, CONSUMABLE, EVENT
@@ -6396,13 +6542,13 @@ CREATE TABLE shops (
 
 -- Table: shop_details
 CREATE TABLE shop_details (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    shop_id VARCHAR(32) NOT NULL,
-    object_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    shop_id VARCHAR(36) NOT NULL,
+    object_id VARCHAR(36) NOT NULL,
     object_type VARCHAR(255) NOT NULL,
     object_quantity DOUBLE DEFAULT 0,
     sequence INT DEFAULT 0 DEFAULT 1,
-    currency_id VARCHAR(32) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
     stock_limit INT DEFAULT -1, -- -1: Không giới hạn, >0: Số lượng có hạn
     buy_limit_per_user INT DEFAULT 0, -- 0: Không giới hạn mua theo ngày/tài khoản
@@ -6421,7 +6567,7 @@ CREATE TABLE shop_details (
 
 -- Table: users
 CREATE TABLE users (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     email VARCHAR(255) NOT NULL UNIQUE,
     username VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(100) NOT NULL,
@@ -6450,10 +6596,10 @@ CREATE TABLE users (
 
 -- Table: user_shop_purchase
 CREATE TABLE user_shop_purchase (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    shop_id VARCHAR(32) NOT NULL,
-    object_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    shop_id VARCHAR(36) NOT NULL,
+    object_id VARCHAR(36) NOT NULL,
     object_type VARCHAR(255) NOT NULL,
     purchase_count INT DEFAULT 0,
     reset_key VARCHAR(20) DEFAULT NULL, -- Định dạng theo reset_type (Xem giải thích bên dưới)
@@ -6464,7 +6610,7 @@ CREATE TABLE user_shop_purchase (
 
 -- Table: features
 CREATE TABLE features (
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     feature_name VARCHAR(255) ,
     code_name VARCHAR(255) DEFAULT NULL,
     required_level INT DEFAULT 0,
@@ -6479,9 +6625,9 @@ CREATE TABLE features (
 
 -- Table: teams
 CREATE TABLE teams(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    team_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    team_id VARCHAR(36) NOT NULL,
     team_number INT DEFAULT 0,
     team_avatar VARCHAR(255) NOT NULL,
     team_border VARCHAR(255) NOT NULL,
@@ -6498,12 +6644,12 @@ CREATE TABLE teams(
 
 -- Table: team_emblems
 CREATE TABLE team_emblems(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	team_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	team_id VARCHAR(36) NOT NULL,
     position INT DEFAULT 0,
     card_type VARCHAR(100),
-    emblem_id VARCHAR(32),
+    emblem_id VARCHAR(36),
     emblem_quantity BIGINT,
     
     PRIMARY KEY (id),
@@ -6513,7 +6659,7 @@ CREATE TABLE team_emblems(
 
 -- Table: modules
 CREATE TABLE modules (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -6523,7 +6669,7 @@ CREATE TABLE modules (
 
 -- Table: upgrades
 CREATE TABLE upgrades (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -6533,7 +6679,7 @@ CREATE TABLE upgrades (
 
 -- Table: ranks
 CREATE TABLE ranks (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -6543,7 +6689,7 @@ CREATE TABLE ranks (
 
 -- Table: masters
 CREATE TABLE masters (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -6672,17 +6818,29 @@ CREATE TABLE realm_branch_step (
     UNIQUE KEY uk_branch_step (realm_branch_id, realm_step_id)
 );
 
+CREATE TABLE realms (
+    id INT UNSIGNED PRIMARY KEY AUTO_INCREMENT,
+    realm_branch_id INT UNSIGNED NOT NULL,
+    realm_step_id INT UNSIGNED NOT NULL,
+    order_index SMALLINT UNSIGNED DEFAULT 0,
+    stat_multiplier DOUBLE DEFAULT 1,
+    exp_multiplier DOUBLE DEFAULT 1,
+    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id) ON DELETE CASCADE,
+    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id) ON DELETE CASCADE,
+    UNIQUE KEY uk_branch_step (realm_branch_id, realm_step_id)
+);
+
 -- Table: user_card_heroes
 CREATE TABLE user_card_heroes(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_hero_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_hero_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
     affinity_level INT DEFAULT 0,
@@ -6759,10 +6917,10 @@ CREATE TABLE user_card_heroes(
 
 -- Table: user_card_heroes_rank
 CREATE TABLE user_card_heroes_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_hero_id VARCHAR(32) NOT NULL, 
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_hero_id VARCHAR(36) NOT NULL, 
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -6844,10 +7002,10 @@ CREATE TABLE user_card_heroes_rank(
 
 -- Table: user_card_heroes_master
 CREATE TABLE user_card_heroes_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_hero_id VARCHAR(32) NOT NULL, 
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_hero_id VARCHAR(36) NOT NULL, 
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -6929,10 +7087,10 @@ CREATE TABLE user_card_heroes_master(
 
 -- Table: user_card_heroes_module
 CREATE TABLE user_card_heroes_module (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32),
-    user_card_hero_id VARCHAR(32),
-    module_id VARCHAR(32),
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36),
+    user_card_hero_id VARCHAR(36),
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -6943,10 +7101,10 @@ CREATE TABLE user_card_heroes_module (
 
 -- Table: user_card_heroes_upgrade
 CREATE TABLE user_card_heroes_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_hero_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_hero_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -6957,9 +7115,9 @@ CREATE TABLE user_card_heroes_upgrade(
 
 -- Table: user_card_heroes_realm
 CREATE TABLE user_card_heroes_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_hero_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_hero_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -6979,15 +7137,15 @@ CREATE TABLE user_card_heroes_realm(
 
 -- Table: user_card_soldiers
 CREATE TABLE user_card_soldiers(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_soldier_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_soldier_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
     affinity_level INT DEFAULT 0,
@@ -7064,10 +7222,10 @@ CREATE TABLE user_card_soldiers(
 
 -- Table: user_card_soldiers_rank
 CREATE TABLE user_card_soldiers_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_soldier_id VARCHAR(32) NOT NULL, 
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_soldier_id VARCHAR(36) NOT NULL, 
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -7149,10 +7307,10 @@ CREATE TABLE user_card_soldiers_rank(
 
 -- Table: user_card_soldiers_master
 CREATE TABLE user_card_soldiers_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_soldier_id VARCHAR(32) NOT NULL, 
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_soldier_id VARCHAR(36) NOT NULL, 
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -7234,10 +7392,10 @@ CREATE TABLE user_card_soldiers_master(
 
 -- Table: user_card_soldiers_module
 CREATE TABLE user_card_soldiers_module (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32),
-    user_card_soldier_id VARCHAR(32),
-    module_id VARCHAR(32),
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36),
+    user_card_soldier_id VARCHAR(36),
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -7248,10 +7406,10 @@ CREATE TABLE user_card_soldiers_module (
 
 -- Table: user_card_soldiers_upgrade
 CREATE TABLE user_card_soldiers_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_soldier_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_soldier_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -7262,9 +7420,9 @@ CREATE TABLE user_card_soldiers_upgrade(
 
 -- Table: user_card_soldiers_realm
 CREATE TABLE user_card_soldiers_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_soldier_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_soldier_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -7284,15 +7442,15 @@ CREATE TABLE user_card_soldiers_realm(
 
 -- Table: user_books
 CREATE TABLE user_books(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    book_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    book_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
 	affinity_level INT DEFAULT 0,
@@ -7369,10 +7527,10 @@ CREATE TABLE user_books(
 
 -- Table: user_books_rank
 CREATE TABLE user_books_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_book_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_book_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -7454,10 +7612,10 @@ CREATE TABLE user_books_rank(
 
 -- Table: user_books_master
 CREATE TABLE user_books_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_book_id VARCHAR(32) NOT NULL,
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_book_id VARCHAR(36) NOT NULL,
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
 
     power DOUBLE DEFAULT 0,
@@ -7540,10 +7698,10 @@ CREATE TABLE user_books_master(
 
 -- Table: user_books_module
 CREATE TABLE user_books_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_book_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_book_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -7554,10 +7712,10 @@ CREATE TABLE user_books_module(
 
 -- Table: user_books_upgrade
 CREATE TABLE user_books_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_book_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_book_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -7568,9 +7726,9 @@ CREATE TABLE user_books_upgrade(
 
 -- Table: user_books_realm
 CREATE TABLE user_books_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_book_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_book_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -7590,15 +7748,15 @@ CREATE TABLE user_books_realm(
 
 -- Table: user_card_monsters
 CREATE TABLE user_card_monsters(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_monster_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_monster_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
     affinity_level INT DEFAULT 0,
@@ -7675,10 +7833,10 @@ CREATE TABLE user_card_monsters(
 
 -- Table: user_card_monsters_rank
 CREATE TABLE user_card_monsters_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_monster_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_monster_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -7760,10 +7918,10 @@ CREATE TABLE user_card_monsters_rank(
 
 -- Table: user_card_monsters_master
 CREATE TABLE user_card_monsters_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_monster_id VARCHAR(32) NOT NULL,
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_monster_id VARCHAR(36) NOT NULL,
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -7845,10 +8003,10 @@ CREATE TABLE user_card_monsters_master(
 
 -- Table: user_card_monsters_module
 CREATE TABLE user_card_monsters_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_monster_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_monster_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -7859,10 +8017,10 @@ CREATE TABLE user_card_monsters_module(
 
 -- Table: user_card_monsters_upgrade
 CREATE TABLE user_card_monsters_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_monster_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_monster_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -7873,9 +8031,9 @@ CREATE TABLE user_card_monsters_upgrade(
 
 -- Table: user_card_monsters_realm
 CREATE TABLE user_card_monsters_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_monster_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_monster_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -7895,15 +8053,15 @@ CREATE TABLE user_card_monsters_realm(
 
 -- Table: user_card_captains
 CREATE TABLE user_card_captains(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_captain_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_captain_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
     affinity_level INT DEFAULT 0,
@@ -7980,10 +8138,10 @@ CREATE TABLE user_card_captains(
 
 -- Table: user_card_captains_rank
 CREATE TABLE user_card_captains_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_captain_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_captain_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -8065,10 +8223,10 @@ CREATE TABLE user_card_captains_rank(
 
 -- Table: user_card_captains_master
 CREATE TABLE user_card_captains_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_captain_id VARCHAR(32) NOT NULL,
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_captain_id VARCHAR(36) NOT NULL,
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -8150,10 +8308,10 @@ CREATE TABLE user_card_captains_master(
 
 -- Table: user_card_captains_module
 CREATE TABLE user_card_captains_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_captain_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_captain_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -8164,10 +8322,10 @@ CREATE TABLE user_card_captains_module(
 
 -- Table: user_card_captains_upgrade
 CREATE TABLE user_card_captains_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_captain_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_captain_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -8178,9 +8336,9 @@ CREATE TABLE user_card_captains_upgrade(
 
 -- Table: user_card_captains_realm
 CREATE TABLE user_card_captains_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_captain_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_captain_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -8200,15 +8358,15 @@ CREATE TABLE user_card_captains_realm(
 
 -- Table: user_card_colonels
 CREATE TABLE user_card_colonels(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_colonel_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_colonel_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
     affinity_level INT DEFAULT 0,
@@ -8285,10 +8443,10 @@ CREATE TABLE user_card_colonels(
 
 -- Table: user_card_colonels_rank
 CREATE TABLE user_card_colonels_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_colonel_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_colonel_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -8370,10 +8528,10 @@ CREATE TABLE user_card_colonels_rank(
 
 -- Table: user_card_colonels_master
 CREATE TABLE user_card_colonels_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_colonel_id VARCHAR(32) NOT NULL,
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_colonel_id VARCHAR(36) NOT NULL,
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -8455,10 +8613,10 @@ CREATE TABLE user_card_colonels_master(
 
 -- Table: user_card_colonels_module
 CREATE TABLE user_card_colonels_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_colonel_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_colonel_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -8469,10 +8627,10 @@ CREATE TABLE user_card_colonels_module(
 
 -- Table: user_card_colonels_upgrade
 CREATE TABLE user_card_colonels_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_colonel_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_colonel_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -8483,9 +8641,9 @@ CREATE TABLE user_card_colonels_upgrade(
 
 -- Table: user_card_colonels_realm
 CREATE TABLE user_card_colonels_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_colonel_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_colonel_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -8505,15 +8663,15 @@ CREATE TABLE user_card_colonels_realm(
 
 -- Table: user_card_generals
 CREATE TABLE user_card_generals(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_general_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_general_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
     affinity_level INT DEFAULT 0,
@@ -8590,10 +8748,10 @@ CREATE TABLE user_card_generals(
 
 -- Table: user_card_generals_rank
 CREATE TABLE user_card_generals_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_general_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_general_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -8675,10 +8833,10 @@ CREATE TABLE user_card_generals_rank(
 
 -- Table: user_card_generals_master
 CREATE TABLE user_card_generals_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_general_id VARCHAR(32) NOT NULL,
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_general_id VARCHAR(36) NOT NULL,
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -8760,10 +8918,10 @@ CREATE TABLE user_card_generals_master(
 
 -- Table: user_card_generals_module
 CREATE TABLE user_card_generals_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_general_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_general_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -8774,10 +8932,10 @@ CREATE TABLE user_card_generals_module(
 
 -- Table: user_card_generals_upgrade
 CREATE TABLE user_card_generals_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_general_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_general_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -8788,9 +8946,9 @@ CREATE TABLE user_card_generals_upgrade(
 
 -- Table: user_card_generals_realm
 CREATE TABLE user_card_generals_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_general_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_general_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -8810,15 +8968,15 @@ CREATE TABLE user_card_generals_realm(
 
 -- Table: user_card_admirals
 CREATE TABLE user_card_admirals(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_admiral_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_admiral_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
     affinity_level INT DEFAULT 0,
@@ -8895,10 +9053,10 @@ CREATE TABLE user_card_admirals(
 
 -- Table: user_card_admirals_rank
 CREATE TABLE user_card_admirals_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_admiral_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_admiral_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -8980,10 +9138,10 @@ CREATE TABLE user_card_admirals_rank(
 
 -- Table: user_card_admirals_master
 CREATE TABLE user_card_admirals_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_admiral_id VARCHAR(32) NOT NULL,
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_admiral_id VARCHAR(36) NOT NULL,
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -9065,10 +9223,10 @@ CREATE TABLE user_card_admirals_master(
 
 -- Table: user_card_admirals_module
 CREATE TABLE user_card_admirals_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_admiral_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_admiral_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -9079,10 +9237,10 @@ CREATE TABLE user_card_admirals_module(
 
 -- Table: user_card_admirals_upgrade
 CREATE TABLE user_card_admirals_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_admiral_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_admiral_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -9093,9 +9251,9 @@ CREATE TABLE user_card_admirals_upgrade(
 
 -- Table: user_card_admirals_realm
 CREATE TABLE user_card_admirals_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_admiral_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_admiral_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -9115,10 +9273,10 @@ CREATE TABLE user_card_admirals_realm(
 
 -- Table: user_collaboration_equipments
 CREATE TABLE user_collaboration_equipments(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    collaboration_equipment_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    collaboration_equipment_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -9197,10 +9355,10 @@ CREATE TABLE user_collaboration_equipments(
 
 -- Table: user_collaboration_equipments_module
 CREATE TABLE user_collaboration_equipments_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_collaboration_equipment_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_collaboration_equipment_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -9211,10 +9369,10 @@ CREATE TABLE user_collaboration_equipments_module(
 
 -- Table: user_collaboration_equipments_upgrade
 CREATE TABLE user_collaboration_equipments_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_collaboration_equipment_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_collaboration_equipment_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -9225,9 +9383,9 @@ CREATE TABLE user_collaboration_equipments_upgrade(
 
 -- Table: user_collaboration_equipments_realm
 CREATE TABLE user_collaboration_equipments_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_collaboration_equipment_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_collaboration_equipment_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -9247,10 +9405,10 @@ CREATE TABLE user_collaboration_equipments_realm(
 
 -- Table: user_equipments
 CREATE TABLE user_equipments(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    equipment_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    equipment_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -9342,10 +9500,10 @@ CREATE TABLE user_equipments(
 
 -- Table: user_equipments_rank
 CREATE TABLE user_equipments_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_equipment_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_equipment_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -9427,10 +9585,10 @@ CREATE TABLE user_equipments_rank(
 
 -- Table: user_equipments_module
 CREATE TABLE user_equipments_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_equipment_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_equipment_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -9441,10 +9599,10 @@ CREATE TABLE user_equipments_module(
 
 -- Table: user_equipments_upgrade
 CREATE TABLE user_equipments_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_equipment_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_equipment_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -9455,9 +9613,9 @@ CREATE TABLE user_equipments_upgrade(
 
 -- Table: user_equipments_realm
 CREATE TABLE user_equipments_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_equipment_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_equipment_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -9477,15 +9635,15 @@ CREATE TABLE user_equipments_realm(
 
 -- Table: user_pets
 CREATE TABLE user_pets(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    pet_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    pet_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
 	affinity_level INT DEFAULT 0,
@@ -9562,10 +9720,10 @@ CREATE TABLE user_pets(
 
 -- Table: user_pets_rank
 CREATE TABLE user_pets_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_pet_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_pet_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -9647,10 +9805,10 @@ CREATE TABLE user_pets_rank(
 
 -- Table: user_pets_master
 CREATE TABLE user_pets_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_pet_id VARCHAR(32) NOT NULL,
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_pet_id VARCHAR(36) NOT NULL,
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -9732,10 +9890,10 @@ CREATE TABLE user_pets_master(
 
 -- Table: user_pets_module
 CREATE TABLE user_pets_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_pet_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_pet_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -9746,10 +9904,10 @@ CREATE TABLE user_pets_module(
 
 -- Table: user_pets_upgrade
 CREATE TABLE user_pets_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_pet_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_pet_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -9760,9 +9918,9 @@ CREATE TABLE user_pets_upgrade(
 
 -- Table: user_pets_realm
 CREATE TABLE user_pets_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_pet_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_pet_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -9782,15 +9940,15 @@ CREATE TABLE user_pets_realm(
 
 -- Table: user_card_militaries
 CREATE TABLE user_card_militaries(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_military_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_military_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
     affinity_level INT DEFAULT 0,
@@ -9867,10 +10025,10 @@ CREATE TABLE user_card_militaries(
 
 -- Table: user_card_militaries_rank
 CREATE TABLE user_card_militaries_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_military_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_military_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -9952,10 +10110,10 @@ CREATE TABLE user_card_militaries_rank(
 
 -- Table: user_card_militaries_master
 CREATE TABLE user_card_militaries_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_military_id VARCHAR(32) NOT NULL,
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_military_id VARCHAR(36) NOT NULL,
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -10037,10 +10195,10 @@ CREATE TABLE user_card_militaries_master(
 
 -- Table: user_card_militaries_module
 CREATE TABLE user_card_militaries_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_military_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_military_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10051,10 +10209,10 @@ CREATE TABLE user_card_militaries_module(
 
 -- Table: user_card_militaries_upgrade
 CREATE TABLE user_card_militaries_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_military_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_military_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10065,9 +10223,9 @@ CREATE TABLE user_card_militaries_upgrade(
 
 -- Table: user_card_militaries_realm
 CREATE TABLE user_card_militaries_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_military_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_military_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -10087,15 +10245,15 @@ CREATE TABLE user_card_militaries_realm(
 
 -- Table: user_card_spells
 CREATE TABLE user_card_spells(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_spell_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_spell_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
     quality DOUBLE DEFAULT 0,
-    team_id VARCHAR(32) DEFAULT null,
+    team_id VARCHAR(36) DEFAULT null,
     position VARCHAR(50) DEFAULT null,
     role VARCHAR(50) DEFAULT null,
     affinity_level INT DEFAULT 0,
@@ -10172,10 +10330,10 @@ CREATE TABLE user_card_spells(
 
 -- Table: user_card_spells_rank
 CREATE TABLE user_card_spells_rank(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_spell_id VARCHAR(32) NOT NULL,
-    rank_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_spell_id VARCHAR(36) NOT NULL,
+    rank_id VARCHAR(36) NOT NULL,
     rank_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -10257,10 +10415,10 @@ CREATE TABLE user_card_spells_rank(
 
 -- Table: user_card_spells_master
 CREATE TABLE user_card_spells_master(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_card_spell_id VARCHAR(32) NOT NULL,
-    master_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_card_spell_id VARCHAR(36) NOT NULL,
+    master_id VARCHAR(36) NOT NULL,
     master_level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
 	health DOUBLE DEFAULT 0,
@@ -10342,10 +10500,10 @@ CREATE TABLE user_card_spells_master(
 
 -- Table: user_card_spells_module
 CREATE TABLE user_card_spells_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_spell_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_spell_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10356,10 +10514,10 @@ CREATE TABLE user_card_spells_module(
 
 -- Table: user_card_spells_upgrade
 CREATE TABLE user_card_spells_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_spell_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_spell_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10370,9 +10528,9 @@ CREATE TABLE user_card_spells_upgrade(
 
 -- Table: user_card_spells_realm
 CREATE TABLE user_card_spells_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_spell_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_spell_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -10392,10 +10550,10 @@ CREATE TABLE user_card_spells_realm(
 
 -- Table: user_skills
 CREATE TABLE user_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
 	experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -10474,10 +10632,10 @@ CREATE TABLE user_skills(
 
 -- Table: user_skills_module
 CREATE TABLE user_skills_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_skill_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_skill_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10488,10 +10646,10 @@ CREATE TABLE user_skills_module(
 
 -- Table: user_skills_upgrade
 CREATE TABLE user_skills_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_skill_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_skill_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10502,9 +10660,9 @@ CREATE TABLE user_skills_upgrade(
 
 -- Table: user_skills_realm
 CREATE TABLE user_skills_realm (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    user_skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    user_skill_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -10524,9 +10682,9 @@ CREATE TABLE user_skills_realm (
 
 -- Table: user_items
 CREATE TABLE user_items (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    item_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    item_id VARCHAR(36) NOT NULL,
     sequence_index INT DEFAULT 0,
     quantity DOUBLE DEFAULT 0,
 
@@ -10542,10 +10700,10 @@ CREATE TABLE user_items (
 
 -- Table: user_achievements
 CREATE TABLE user_achievements(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    achievement_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    achievement_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
 	experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -10624,10 +10782,10 @@ CREATE TABLE user_achievements(
 
 -- Table: user_achievements_module
 CREATE TABLE user_achievements_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_achievement_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_achievement_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10638,10 +10796,10 @@ CREATE TABLE user_achievements_module(
 
 -- Table: user_achievements_upgrade
 CREATE TABLE user_achievements_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_achievement_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_achievement_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10652,9 +10810,9 @@ CREATE TABLE user_achievements_upgrade(
 
 -- Table: user_achievements_realm
 CREATE TABLE user_achievements_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_achievement_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_achievement_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -10674,10 +10832,10 @@ CREATE TABLE user_achievements_realm(
 
 -- Table: user_medals
 CREATE TABLE user_medals(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    medal_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    medal_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -10756,10 +10914,10 @@ CREATE TABLE user_medals(
 
 -- Table: user_medals_module
 CREATE TABLE user_medals_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_medal_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_medal_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10770,10 +10928,10 @@ CREATE TABLE user_medals_module(
 
 -- Table: user_medals_upgrade
 CREATE TABLE user_medals_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_medal_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_medal_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10784,9 +10942,9 @@ CREATE TABLE user_medals_upgrade(
 
 -- Table: user_medals_realm
 CREATE TABLE user_medals_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_medal_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_medal_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -10806,10 +10964,10 @@ CREATE TABLE user_medals_realm(
 
 -- Table: user_symbols
 CREATE TABLE user_symbols(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    symbol_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    symbol_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -10888,10 +11046,10 @@ CREATE TABLE user_symbols(
 
 -- Table: user_symbols_module
 CREATE TABLE user_symbols_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_symbol_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_symbol_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10902,10 +11060,10 @@ CREATE TABLE user_symbols_module(
 
 -- Table: user_symbols_upgrade
 CREATE TABLE user_symbols_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_symbol_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_symbol_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -10916,9 +11074,9 @@ CREATE TABLE user_symbols_upgrade(
 
 -- Table: user_symbols_realm
 CREATE TABLE user_symbols_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_symbol_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_symbol_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -10938,10 +11096,10 @@ CREATE TABLE user_symbols_realm(
 
 -- Table: user_titles
 CREATE TABLE user_titles(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    title_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    title_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -11020,10 +11178,10 @@ CREATE TABLE user_titles(
 
 -- Table: user_titles_module
 CREATE TABLE user_titles_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_title_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_title_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11034,10 +11192,10 @@ CREATE TABLE user_titles_module(
 
 -- Table: user_titles_upgrade
 CREATE TABLE user_titles_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_title_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_title_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11048,9 +11206,9 @@ CREATE TABLE user_titles_upgrade(
 
 -- Table: user_titles_realm
 CREATE TABLE user_titles_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_title_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_title_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -11070,10 +11228,10 @@ CREATE TABLE user_titles_realm(
 
 -- Table: user_borders
 CREATE TABLE user_borders(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    border_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    border_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
 	experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -11153,10 +11311,10 @@ CREATE TABLE user_borders(
 
 -- Table: user_borders_module
 CREATE TABLE user_borders_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_border_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_border_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11167,10 +11325,10 @@ CREATE TABLE user_borders_module(
 
 -- Table: user_borders_upgrade
 CREATE TABLE user_borders_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_border_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_border_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11181,9 +11339,9 @@ CREATE TABLE user_borders_upgrade(
 
 -- Table: user_borders_realm
 CREATE TABLE user_borders_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_border_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_border_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -11203,10 +11361,10 @@ CREATE TABLE user_borders_realm(
 
 -- Table: user_avatars
 CREATE TABLE user_avatars(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    avatar_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    avatar_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
 	experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -11286,10 +11444,10 @@ CREATE TABLE user_avatars(
 
 -- Table: user_avatars_module
 CREATE TABLE user_avatars_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_avatar_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_avatar_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11300,10 +11458,10 @@ CREATE TABLE user_avatars_module(
 
 -- Table: user_avatars_upgrade
 CREATE TABLE user_avatars_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_avatar_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_avatar_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11314,9 +11472,9 @@ CREATE TABLE user_avatars_upgrade(
 
 -- Table: user_avatars_realm
 CREATE TABLE user_avatars_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_avatar_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_avatar_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -11336,10 +11494,10 @@ CREATE TABLE user_avatars_realm(
 
 -- Table: user_collaborations
 CREATE TABLE user_collaborations(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    collaboration_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    collaboration_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -11418,10 +11576,10 @@ CREATE TABLE user_collaborations(
 
 -- Table: user_collaborations_module
 CREATE TABLE user_collaborations_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_collaboration_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_collaboration_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11432,10 +11590,10 @@ CREATE TABLE user_collaborations_module(
 
 -- Table: user_collaborations_upgrade
 CREATE TABLE user_collaborations_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_collaboration_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_collaboration_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11446,9 +11604,9 @@ CREATE TABLE user_collaborations_upgrade(
 
 -- Table: user_collaborations_realm
 CREATE TABLE user_collaborations_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_collaboration_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_collaboration_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -11468,10 +11626,10 @@ CREATE TABLE user_collaborations_realm(
 
 -- Table: user_relics
 CREATE TABLE user_relics(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-	relic_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+	relic_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
 	level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -11550,10 +11708,10 @@ CREATE TABLE user_relics(
 
 -- Table: user_relics_module
 CREATE TABLE user_relics_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_relic_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_relic_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11564,10 +11722,10 @@ CREATE TABLE user_relics_module(
 
 -- Table: user_relics_upgrade
 CREATE TABLE user_relics_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_relic_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_relic_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11578,9 +11736,9 @@ CREATE TABLE user_relics_upgrade(
 
 -- Table: user_relics_realm
 CREATE TABLE user_relics_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_relic_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_relic_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -11600,10 +11758,10 @@ CREATE TABLE user_relics_realm(
 
 -- Table: user_magic_formation_circles
 CREATE TABLE user_magic_formation_circles(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-	mfc_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+	mfc_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -11682,10 +11840,10 @@ CREATE TABLE user_magic_formation_circles(
 
 -- Table: user_magic_formation_circles_module
 CREATE TABLE user_magic_formation_circles_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_mfc_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_mfc_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11696,10 +11854,10 @@ CREATE TABLE user_magic_formation_circles_module(
 
 -- Table: user_magic_formation_circles_upgrade
 CREATE TABLE user_magic_formation_circles_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_mfc_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_mfc_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11710,9 +11868,9 @@ CREATE TABLE user_magic_formation_circles_upgrade(
 
 -- Table: user_magic_formation_circles_realm
 CREATE TABLE user_magic_formation_circles_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_mfc_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_mfc_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -11732,10 +11890,10 @@ CREATE TABLE user_magic_formation_circles_realm(
 
 -- Table: user_talismans
 CREATE TABLE user_talismans(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-	talisman_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+	talisman_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -11814,10 +11972,10 @@ CREATE TABLE user_talismans(
 
 -- Table: user_talismans_module
 CREATE TABLE user_talismans_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_talisman_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_talisman_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11828,10 +11986,10 @@ CREATE TABLE user_talismans_module(
 
 -- Table: user_talismans_upgrade
 CREATE TABLE user_talismans_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_talisman_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_talisman_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11842,9 +12000,9 @@ CREATE TABLE user_talismans_upgrade(
 
 -- Table: user_talismans_realm
 CREATE TABLE user_talismans_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_talisman_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_talisman_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -11864,10 +12022,10 @@ CREATE TABLE user_talismans_realm(
 
 -- Table: user_puppets
 CREATE TABLE user_puppets(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-	puppet_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+	puppet_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -11946,10 +12104,10 @@ CREATE TABLE user_puppets(
 
 -- Table: user_puppets_module
 CREATE TABLE user_puppets_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_puppet_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_puppet_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11960,10 +12118,10 @@ CREATE TABLE user_puppets_module(
 
 -- Table: user_puppets_upgrade
 CREATE TABLE user_puppets_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_puppet_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_puppet_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -11974,9 +12132,9 @@ CREATE TABLE user_puppets_upgrade(
 
 -- Table: user_puppets_realm
 CREATE TABLE user_puppets_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_puppet_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_puppet_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -11996,10 +12154,10 @@ CREATE TABLE user_puppets_realm(
 
 -- Table: user_alchemies
 CREATE TABLE user_alchemies(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-	alchemy_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+	alchemy_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -12078,10 +12236,10 @@ CREATE TABLE user_alchemies(
 
 -- Table: user_alchemies_module
 CREATE TABLE user_alchemies_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_alchemy_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_alchemy_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12092,10 +12250,10 @@ CREATE TABLE user_alchemies_module(
 
 -- Table: user_alchemies_upgrade
 CREATE TABLE user_alchemies_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_alchemy_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_alchemy_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12106,9 +12264,9 @@ CREATE TABLE user_alchemies_upgrade(
 
 -- Table: user_alchemies_realm
 CREATE TABLE user_alchemies_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_alchemy_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_alchemy_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -12128,10 +12286,10 @@ CREATE TABLE user_alchemies_realm(
 
 -- Table: user_forges
 CREATE TABLE user_forges(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-	forge_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+	forge_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -12210,10 +12368,10 @@ CREATE TABLE user_forges(
 
 -- Table: user_forges_module
 CREATE TABLE user_forges_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_forge_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_forge_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12224,10 +12382,10 @@ CREATE TABLE user_forges_module(
 
 -- Table: user_forges_upgrade
 CREATE TABLE user_forges_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_forge_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_forge_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12238,9 +12396,9 @@ CREATE TABLE user_forges_upgrade(
 
 -- Table: user_forges_realm
 CREATE TABLE user_forges_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_forge_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_forge_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -12260,10 +12418,10 @@ CREATE TABLE user_forges_realm(
 
 -- Table: user_card_lives
 CREATE TABLE user_card_lives(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-	card_life_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+	card_life_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -12342,10 +12500,10 @@ CREATE TABLE user_card_lives(
 
 -- Table: user_card_lives_module
 CREATE TABLE user_card_lives_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_life_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_life_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12356,10 +12514,10 @@ CREATE TABLE user_card_lives_module(
 
 -- Table: user_card_lives_upgrade
 CREATE TABLE user_card_lives_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_life_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_life_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12370,9 +12528,9 @@ CREATE TABLE user_card_lives_upgrade(
 
 -- Table: user_card_lives_realm
 CREATE TABLE user_card_lives_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_card_life_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_card_life_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -12392,10 +12550,10 @@ CREATE TABLE user_card_lives_realm(
 
 -- Table: user_artworks
 CREATE TABLE user_artworks(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    artwork_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    artwork_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -12474,10 +12632,10 @@ CREATE TABLE user_artworks(
 
 -- Table: user_artworks_module
 CREATE TABLE user_artworks_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_artwork_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_artwork_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12488,10 +12646,10 @@ CREATE TABLE user_artworks_module(
 
 -- Table: user_artworks_upgrade
 CREATE TABLE user_artworks_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_artwork_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_artwork_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12502,9 +12660,9 @@ CREATE TABLE user_artworks_upgrade(
 
 -- Table: user_artworks_realm
 CREATE TABLE user_artworks_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_artwork_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_artwork_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -12524,10 +12682,10 @@ CREATE TABLE user_artworks_realm(
 
 -- Table: user_spirit_beasts
 CREATE TABLE user_spirit_beasts(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    spirit_beast_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    spirit_beast_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -12606,10 +12764,10 @@ CREATE TABLE user_spirit_beasts(
 
 -- Table: user_spirit_beasts_module
 CREATE TABLE user_spirit_beasts_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_spirit_beast_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_spirit_beast_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12620,10 +12778,10 @@ CREATE TABLE user_spirit_beasts_module(
 
 -- Table: user_spirit_beasts_upgrade
 CREATE TABLE user_spirit_beasts_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_spirit_beast_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_spirit_beast_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12634,9 +12792,9 @@ CREATE TABLE user_spirit_beasts_upgrade(
 
 -- Table: user_spirit_beasts_realm
 CREATE TABLE user_spirit_beasts_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_spirit_beast_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_spirit_beast_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -12656,10 +12814,10 @@ CREATE TABLE user_spirit_beasts_realm(
 
 -- Table: user_spirit_cards
 CREATE TABLE user_spirit_cards(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    spirit_card_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    spirit_card_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -12738,10 +12896,10 @@ CREATE TABLE user_spirit_cards(
 
 -- Table: user_spirit_cards_module
 CREATE TABLE user_spirit_cards_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_spirit_card_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_spirit_card_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12752,10 +12910,10 @@ CREATE TABLE user_spirit_cards_module(
 
 -- Table: user_spirit_cards_upgrade
 CREATE TABLE user_spirit_cards_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_spirit_card_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_spirit_card_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12766,9 +12924,9 @@ CREATE TABLE user_spirit_cards_upgrade(
 
 -- Table: user_spirit_cards_realm
 CREATE TABLE user_spirit_cards_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_spirit_card_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_spirit_card_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -12788,10 +12946,10 @@ CREATE TABLE user_spirit_cards_realm(
 
 -- Table: user_architectures
 CREATE TABLE user_architectures(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    architecture_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    architecture_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -12870,10 +13028,10 @@ CREATE TABLE user_architectures(
 
 -- Table: user_architectures_module
 CREATE TABLE user_architectures_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_architecture_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_architecture_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12884,10 +13042,10 @@ CREATE TABLE user_architectures_module(
 
 -- Table: user_architectures_upgrade
 CREATE TABLE user_architectures_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_architecture_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_architecture_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -12898,9 +13056,9 @@ CREATE TABLE user_architectures_upgrade(
 
 -- Table: user_architectures_realm
 CREATE TABLE user_architectures_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_architecture_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_architecture_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -12920,10 +13078,10 @@ CREATE TABLE user_architectures_realm(
 
 -- Table: user_technologies
 CREATE TABLE user_technologies(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    technology_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    technology_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -13002,10 +13160,10 @@ CREATE TABLE user_technologies(
 
 -- Table: user_technologies_module
 CREATE TABLE user_technologies_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_technology_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_technology_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13016,10 +13174,10 @@ CREATE TABLE user_technologies_module(
 
 -- Table: user_technologies_upgrade
 CREATE TABLE user_technologies_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_technology_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_technology_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13030,9 +13188,9 @@ CREATE TABLE user_technologies_upgrade(
 
 -- Table: user_technologies_realm
 CREATE TABLE user_technologies_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_technology_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_technology_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -13052,10 +13210,10 @@ CREATE TABLE user_technologies_realm(
 
 -- Table: user_vehicles
 CREATE TABLE user_vehicles(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    vehicle_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    vehicle_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -13134,10 +13292,10 @@ CREATE TABLE user_vehicles(
 
 -- Table: user_vehicles_module
 CREATE TABLE user_vehicles_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_vehicle_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_vehicle_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13148,10 +13306,10 @@ CREATE TABLE user_vehicles_module(
 
 -- Table: user_vehicles_upgrade
 CREATE TABLE user_vehicles_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_vehicle_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_vehicle_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13162,9 +13320,9 @@ CREATE TABLE user_vehicles_upgrade(
 
 -- Table: user_vehicles_realm
 CREATE TABLE user_vehicles_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_vehicle_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_vehicle_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -13184,10 +13342,10 @@ CREATE TABLE user_vehicles_realm(
 
 -- Table: user_artifacts
 CREATE TABLE user_artifacts(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    artifact_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    artifact_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -13266,10 +13424,10 @@ CREATE TABLE user_artifacts(
 
 -- Table: user_artifacts_module
 CREATE TABLE user_artifacts_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_artifact_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_artifact_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13280,10 +13438,10 @@ CREATE TABLE user_artifacts_module(
 
 -- Table: user_artifacts_upgrade
 CREATE TABLE user_artifacts_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_artifact_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_artifact_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13294,9 +13452,9 @@ CREATE TABLE user_artifacts_upgrade(
 
 -- Table: user_artifacts_realm
 CREATE TABLE user_artifacts_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_artifact_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_artifact_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -13316,10 +13474,10 @@ CREATE TABLE user_artifacts_realm(
 
 -- Table: user_cores
 CREATE TABLE user_cores(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    core_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    core_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -13398,10 +13556,10 @@ CREATE TABLE user_cores(
 
 -- Table: user_cores_module
 CREATE TABLE user_cores_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_core_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_core_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13412,10 +13570,10 @@ CREATE TABLE user_cores_module(
 
 -- Table: user_cores_upgrade
 CREATE TABLE user_cores_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_core_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_core_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13426,9 +13584,9 @@ CREATE TABLE user_cores_upgrade(
 
 -- Table: user_cores_realm
 CREATE TABLE user_cores_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_core_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_core_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -13448,10 +13606,10 @@ CREATE TABLE user_cores_realm(
 
 -- Table: user_weapons
 CREATE TABLE user_weapons(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    weapon_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    weapon_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -13530,10 +13688,10 @@ CREATE TABLE user_weapons(
 
 -- Table: user_weapons_module
 CREATE TABLE user_weapons_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_weapon_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_weapon_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13544,10 +13702,10 @@ CREATE TABLE user_weapons_module(
 
 -- Table: user_weapons_upgrade
 CREATE TABLE user_weapons_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_weapon_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_weapon_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13558,9 +13716,9 @@ CREATE TABLE user_weapons_upgrade(
 
 -- Table: user_weapons_realm
 CREATE TABLE user_weapons_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_weapon_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_weapon_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -13580,10 +13738,10 @@ CREATE TABLE user_weapons_realm(
 
 -- Table: user_robots
 CREATE TABLE user_robots(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    robot_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    robot_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -13662,10 +13820,10 @@ CREATE TABLE user_robots(
 
 -- Table: user_robots_module
 CREATE TABLE user_robots_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_robot_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_robot_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13676,10 +13834,10 @@ CREATE TABLE user_robots_module(
 
 -- Table: user_robots_upgrade
 CREATE TABLE user_robots_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_robot_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_robot_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13690,9 +13848,9 @@ CREATE TABLE user_robots_upgrade(
 
 -- Table: user_robots_realm
 CREATE TABLE user_robots_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_robot_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_robot_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -13712,10 +13870,10 @@ CREATE TABLE user_robots_realm(
 
 -- Table: user_badges
 CREATE TABLE user_badges(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    badge_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    badge_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -13794,10 +13952,10 @@ CREATE TABLE user_badges(
 
 -- Table: user_badges_module
 CREATE TABLE user_badges_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_badge_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_badge_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13808,10 +13966,10 @@ CREATE TABLE user_badges_module(
 
 -- Table: user_badges_upgrade
 CREATE TABLE user_badges_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_badge_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_badge_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13822,9 +13980,9 @@ CREATE TABLE user_badges_upgrade(
 
 -- Table: user_badges_realm
 CREATE TABLE user_badges_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_badge_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_badge_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -13844,10 +14002,10 @@ CREATE TABLE user_badges_realm(
 
 -- Table: user_mecha_beasts
 CREATE TABLE user_mecha_beasts(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    mecha_beast_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    mecha_beast_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -13926,10 +14084,10 @@ CREATE TABLE user_mecha_beasts(
 
 -- Table: user_mecha_beasts_module
 CREATE TABLE user_mecha_beasts_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_mecha_beast_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_mecha_beast_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13940,10 +14098,10 @@ CREATE TABLE user_mecha_beasts_module(
 
 -- Table: user_mecha_beasts_upgrade
 CREATE TABLE user_mecha_beasts_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_mecha_beast_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_mecha_beast_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -13954,9 +14112,9 @@ CREATE TABLE user_mecha_beasts_upgrade(
 
 -- Table: user_mecha_beasts_realm
 CREATE TABLE user_mecha_beasts_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_mecha_beast_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_mecha_beast_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -13976,10 +14134,10 @@ CREATE TABLE user_mecha_beasts_realm(
 
 -- Table: user_runes
 CREATE TABLE user_runes(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    rune_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    rune_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -14058,10 +14216,10 @@ CREATE TABLE user_runes(
 
 -- Table: user_runes_module
 CREATE TABLE user_runes_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_rune_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_rune_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14072,10 +14230,10 @@ CREATE TABLE user_runes_module(
 
 -- Table: user_runes_upgrade
 CREATE TABLE user_runes_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_rune_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_rune_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14086,9 +14244,9 @@ CREATE TABLE user_runes_upgrade(
 
 -- Table: user_runes_realm
 CREATE TABLE user_runes_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_rune_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_rune_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -14108,10 +14266,10 @@ CREATE TABLE user_runes_realm(
 
 -- Table: user_furnitures
 CREATE TABLE user_furnitures(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    furniture_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    furniture_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -14190,10 +14348,10 @@ CREATE TABLE user_furnitures(
 
 -- Table: user_furnitures_module
 CREATE TABLE user_furnitures_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_furniture_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_furniture_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14204,10 +14362,10 @@ CREATE TABLE user_furnitures_module(
 
 -- Table: user_furnitures_upgrade
 CREATE TABLE user_furnitures_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_furniture_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_furniture_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14218,9 +14376,9 @@ CREATE TABLE user_furnitures_upgrade(
 
 -- Table: user_furnitures_realm
 CREATE TABLE user_furnitures_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_furniture_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_furniture_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -14240,10 +14398,10 @@ CREATE TABLE user_furnitures_realm(
 
 -- Table: user_foods
 CREATE TABLE user_foods(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    food_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    food_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -14322,10 +14480,10 @@ CREATE TABLE user_foods(
 
 -- Table: user_foods_module
 CREATE TABLE user_foods_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_food_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_food_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14336,10 +14494,10 @@ CREATE TABLE user_foods_module(
 
 -- Table: user_foods_upgrade
 CREATE TABLE user_foods_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_food_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_food_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14350,9 +14508,9 @@ CREATE TABLE user_foods_upgrade(
 
 -- Table: user_foods_realm
 CREATE TABLE user_foods_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_food_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_food_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -14372,10 +14530,10 @@ CREATE TABLE user_foods_realm(
 
 -- Table: user_beverages
 CREATE TABLE user_beverages(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    beverage_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    beverage_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -14454,10 +14612,10 @@ CREATE TABLE user_beverages(
 
 -- Table: user_beverages_module
 CREATE TABLE user_beverages_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_beverage_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_beverage_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14468,10 +14626,10 @@ CREATE TABLE user_beverages_module(
 
 -- Table: user_beverages_upgrade
 CREATE TABLE user_beverages_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_beverage_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_beverage_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14482,9 +14640,9 @@ CREATE TABLE user_beverages_upgrade(
 
 -- Table: user_beverages_realm
 CREATE TABLE user_beverages_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_beverage_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_beverage_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -14504,10 +14662,10 @@ CREATE TABLE user_beverages_realm(
 
 -- Table: user_buildings
 CREATE TABLE user_buildings(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    building_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    building_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -14586,10 +14744,10 @@ CREATE TABLE user_buildings(
 
 -- Table: user_buildings_module
 CREATE TABLE user_buildings_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_building_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_building_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14600,10 +14758,10 @@ CREATE TABLE user_buildings_module(
 
 -- Table: user_buildings_upgrade
 CREATE TABLE user_buildings_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_building_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_building_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14614,9 +14772,9 @@ CREATE TABLE user_buildings_upgrade(
 
 -- Table: user_buildings_realm
 CREATE TABLE user_buildings_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_building_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_building_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -14636,10 +14794,10 @@ CREATE TABLE user_buildings_realm(
 
 -- Table: user_plants
 CREATE TABLE user_plants(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    plant_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    plant_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -14718,10 +14876,10 @@ CREATE TABLE user_plants(
 
 -- Table: user_plants_module
 CREATE TABLE user_plants_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_plant_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_plant_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14732,10 +14890,10 @@ CREATE TABLE user_plants_module(
 
 -- Table: user_plants_upgrade
 CREATE TABLE user_plants_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_plant_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_plant_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14746,9 +14904,9 @@ CREATE TABLE user_plants_upgrade(
 
 -- Table: user_plants_realm
 CREATE TABLE user_plants_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_plant_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_plant_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -14768,10 +14926,10 @@ CREATE TABLE user_plants_realm(
 
 -- Table: user_fashions
 CREATE TABLE user_fashions(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    fashion_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    fashion_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -14850,10 +15008,10 @@ CREATE TABLE user_fashions(
 
 -- Table: user_fashions_module
 CREATE TABLE user_fashions_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_fashion_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_fashion_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14864,10 +15022,10 @@ CREATE TABLE user_fashions_module(
 
 -- Table: user_fashions_upgrade
 CREATE TABLE user_fashions_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_fashion_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_fashion_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14878,9 +15036,9 @@ CREATE TABLE user_fashions_upgrade(
 
 -- Table: user_fashions_realm
 CREATE TABLE user_fashions_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_fashion_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_fashion_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -14900,10 +15058,10 @@ CREATE TABLE user_fashions_realm(
 
 -- Table: user_emojis
 CREATE TABLE user_emojis(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    emoji_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    emoji_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -14982,10 +15140,10 @@ CREATE TABLE user_emojis(
 
 -- Table: user_emojis_module
 CREATE TABLE user_emojis_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_emoji_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_emoji_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -14996,10 +15154,10 @@ CREATE TABLE user_emojis_module(
 
 -- Table: user_emojis_upgrade
 CREATE TABLE user_emojis_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_emoji_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_emoji_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -15010,9 +15168,9 @@ CREATE TABLE user_emojis_upgrade(
 
 -- Table: user_emojis_realm
 CREATE TABLE user_emojis_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_emoji_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_emoji_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
     realm_branch_id INT UNSIGNED NOT NULL,
     realm_step_id INT UNSIGNED NOT NULL,
@@ -15032,10 +15190,10 @@ CREATE TABLE user_emojis_realm(
 
 -- Table: user_outfits
 CREATE TABLE user_outfits(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    outfit_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    outfit_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -15114,10 +15272,10 @@ CREATE TABLE user_outfits(
 
 -- Table: user_outfits_module
 CREATE TABLE user_outfits_module(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_outfit_id VARCHAR(32) NOT NULL,
-    module_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_outfit_id VARCHAR(36) NOT NULL,
+    module_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -15128,10 +15286,10 @@ CREATE TABLE user_outfits_module(
 
 -- Table: user_outfits_upgrade
 CREATE TABLE user_outfits_upgrade(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_outfit_id VARCHAR(32) NOT NULL,
-    upgrade_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_outfit_id VARCHAR(36) NOT NULL,
+    upgrade_id VARCHAR(36),
     current_level INT DEFAULT 0,
     current_multiplier DOUBLE,
     
@@ -15142,9 +15300,9 @@ CREATE TABLE user_outfits_upgrade(
 
 -- Table: user_outfits_realm
 CREATE TABLE user_outfits_realm(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-	user_outfit_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+	user_outfit_id VARCHAR(36) NOT NULL,
     realm_path_id INT UNSIGNED NOT NULL,
 	realm_branch_id INT UNSIGNED NOT NULL,
 	realm_step_id INT UNSIGNED NOT NULL,
@@ -15164,10 +15322,10 @@ CREATE TABLE user_outfits_realm(
 
 -- Table: user_bases
 CREATE TABLE user_bases(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    base_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    base_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -15252,10 +15410,10 @@ CREATE TABLE user_bases(
 
 -- Table: user_cities
 CREATE TABLE user_cities(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    city_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    city_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -15340,10 +15498,10 @@ CREATE TABLE user_cities(
 
 -- Table: user_employees
 CREATE TABLE user_employees(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    employee_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    employee_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -15428,10 +15586,10 @@ CREATE TABLE user_employees(
 
 -- Table: user_worlds
 CREATE TABLE user_worlds(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    world_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    world_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -15516,10 +15674,10 @@ CREATE TABLE user_worlds(
 
 -- Table: user_trains
 CREATE TABLE user_trains(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    train_id VARCHAR(32) NOT NULL,
-	rare VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    train_id VARCHAR(36) NOT NULL,
+	rare VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     experience DOUBLE DEFAULT 0,
     star INT DEFAULT 0,
@@ -15614,11 +15772,11 @@ CREATE TABLE user_settings (
 
 -- Table: card_heroes_gallery
 CREATE TABLE card_heroes_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_hero_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_hero_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -15700,11 +15858,11 @@ CREATE TABLE card_heroes_gallery(
 
 -- Table: books_gallery
 CREATE TABLE books_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    book_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    book_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -15786,11 +15944,11 @@ CREATE TABLE books_gallery(
 
 -- Table: card_monsters_gallery
 CREATE TABLE card_monsters_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_monster_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_monster_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -15872,11 +16030,11 @@ CREATE TABLE card_monsters_gallery(
 
 -- Table: card_captains_gallery
 CREATE TABLE card_captains_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_captain_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_captain_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -15958,11 +16116,11 @@ CREATE TABLE card_captains_gallery(
 
 -- Table: card_colonels_gallery
 CREATE TABLE card_colonels_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_colonel_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_colonel_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16044,11 +16202,11 @@ CREATE TABLE card_colonels_gallery(
 
 -- Table: card_generals_gallery
 CREATE TABLE card_generals_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_general_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_general_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16130,11 +16288,11 @@ CREATE TABLE card_generals_gallery(
 
 -- Table: card_admirals_gallery
 CREATE TABLE card_admirals_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_admiral_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_admiral_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16216,11 +16374,11 @@ CREATE TABLE card_admirals_gallery(
 
 -- Table: card_soldiers_gallery
 CREATE TABLE card_soldiers_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_soldier_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_soldier_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16302,11 +16460,11 @@ CREATE TABLE card_soldiers_gallery(
 
 -- Table: achievements_gallery
 CREATE TABLE achievements_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    achievement_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    achievement_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16388,11 +16546,11 @@ CREATE TABLE achievements_gallery(
 
 -- Table: collaboration_equipments_gallery
 CREATE TABLE collaboration_equipments_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    collaboration_equipment_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    collaboration_equipment_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16474,11 +16632,11 @@ CREATE TABLE collaboration_equipments_gallery(
 
 -- Table: equipments_gallery
 CREATE TABLE equipments_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    equipment_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    equipment_id VARCHAR(36) NOT NULL,
     
-	status VARCHAR(32),
+	status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16560,11 +16718,11 @@ CREATE TABLE equipments_gallery(
 
 -- Table: pets_gallery
 CREATE TABLE pets_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    pet_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    pet_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16646,11 +16804,11 @@ CREATE TABLE pets_gallery(
 
 -- Table: card_militaries_gallery
 CREATE TABLE card_militaries_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_military_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_military_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16732,11 +16890,11 @@ CREATE TABLE card_militaries_gallery(
 
 -- Table: card_spells_gallery
 CREATE TABLE card_spells_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_spell_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_spell_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16818,11 +16976,11 @@ CREATE TABLE card_spells_gallery(
 
 -- Table: skills_gallery
 CREATE TABLE skills_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16904,11 +17062,11 @@ CREATE TABLE skills_gallery(
 
 -- Table: medals_gallery
 CREATE TABLE medals_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    medal_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    medal_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -16990,11 +17148,11 @@ CREATE TABLE medals_gallery(
 
 -- Table: titles_gallery
 CREATE TABLE titles_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    title_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    title_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17076,11 +17234,11 @@ CREATE TABLE titles_gallery(
 
 -- Table: borders_gallery
 CREATE TABLE borders_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    border_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    border_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17162,11 +17320,11 @@ CREATE TABLE borders_gallery(
 
 -- Table: avatars_gallery
 CREATE TABLE avatars_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    avatar_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    avatar_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17248,11 +17406,11 @@ CREATE TABLE avatars_gallery(
 
 -- Table: symbols_gallery
 CREATE TABLE symbols_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    symbol_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    symbol_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17334,11 +17492,11 @@ CREATE TABLE symbols_gallery(
 
 -- Table: collaborations_gallery
 CREATE TABLE collaborations_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    collaboration_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    collaboration_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17420,11 +17578,11 @@ CREATE TABLE collaborations_gallery(
 
 -- Table: relics_gallery
 CREATE TABLE relics_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    relic_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    relic_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17506,11 +17664,11 @@ CREATE TABLE relics_gallery(
 
 -- Table: magic_formation_circles_gallery
 CREATE TABLE magic_formation_circles_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    mfc_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    mfc_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17592,11 +17750,11 @@ CREATE TABLE magic_formation_circles_gallery(
 
 -- Table: talismans_gallery
 CREATE TABLE talismans_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    talisman_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    talisman_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17678,11 +17836,11 @@ CREATE TABLE talismans_gallery(
 
 -- Table: puppets_gallery
 CREATE TABLE puppets_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    puppet_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    puppet_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17764,11 +17922,11 @@ CREATE TABLE puppets_gallery(
 
 -- Table: alchemies_gallery
 CREATE TABLE alchemies_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    alchemy_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    alchemy_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17850,11 +18008,11 @@ CREATE TABLE alchemies_gallery(
 
 -- Table: forges_gallery
 CREATE TABLE forges_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    forge_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    forge_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -17936,11 +18094,11 @@ CREATE TABLE forges_gallery(
 
 -- Table: card_lives_gallery
 CREATE TABLE card_lives_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_life_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_life_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18022,11 +18180,11 @@ CREATE TABLE card_lives_gallery(
 
 -- Table: artworks_gallery
 CREATE TABLE artworks_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    artwork_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    artwork_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18108,11 +18266,11 @@ CREATE TABLE artworks_gallery(
 
 -- Table: spirit_beasts_gallery
 CREATE TABLE spirit_beasts_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    spirit_beast_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    spirit_beast_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18194,11 +18352,11 @@ CREATE TABLE spirit_beasts_gallery(
 
 -- Table: spirit_cards_gallery
 CREATE TABLE spirit_cards_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    spirit_card_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    spirit_card_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18280,11 +18438,11 @@ CREATE TABLE spirit_cards_gallery(
 
 -- Table: architectures_gallery
 CREATE TABLE architectures_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    architecture_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    architecture_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18366,11 +18524,11 @@ CREATE TABLE architectures_gallery(
 
 -- Table: technologies_gallery
 CREATE TABLE technologies_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    technology_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    technology_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18452,11 +18610,11 @@ CREATE TABLE technologies_gallery(
 
 -- Table: vehicles_gallery
 CREATE TABLE vehicles_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    vehicle_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    vehicle_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18538,11 +18696,11 @@ CREATE TABLE vehicles_gallery(
 
 -- Table: artifacts_gallery
 CREATE TABLE artifacts_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    artifact_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    artifact_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18624,11 +18782,11 @@ CREATE TABLE artifacts_gallery(
 
 -- Table: cores_gallery
 CREATE TABLE cores_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    core_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    core_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18710,11 +18868,11 @@ CREATE TABLE cores_gallery(
 
 -- Table: weapons_gallery
 CREATE TABLE weapons_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    weapon_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    weapon_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18796,11 +18954,11 @@ CREATE TABLE weapons_gallery(
 
 -- Table: robots_gallery
 CREATE TABLE robots_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    robot_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    robot_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18882,11 +19040,11 @@ CREATE TABLE robots_gallery(
 
 -- Table: badges_gallery
 CREATE TABLE badges_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    badge_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    badge_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -18968,11 +19126,11 @@ CREATE TABLE badges_gallery(
 
 -- Table: mecha_beasts_gallery
 CREATE TABLE mecha_beasts_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    mecha_beast_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    mecha_beast_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19054,11 +19212,11 @@ CREATE TABLE mecha_beasts_gallery(
 
 -- Table: runes_gallery
 CREATE TABLE runes_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    rune_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    rune_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19140,11 +19298,11 @@ CREATE TABLE runes_gallery(
 
 -- Table: furnitures_gallery
 CREATE TABLE furnitures_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    furniture_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    furniture_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19226,11 +19384,11 @@ CREATE TABLE furnitures_gallery(
 
 -- Table: foods_gallery
 CREATE TABLE foods_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    food_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    food_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19312,11 +19470,11 @@ CREATE TABLE foods_gallery(
 
 -- Table: beverages_gallery
 CREATE TABLE beverages_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    beverage_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    beverage_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19398,11 +19556,11 @@ CREATE TABLE beverages_gallery(
 
 -- Table: buildings_gallery
 CREATE TABLE buildings_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    building_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    building_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19484,11 +19642,11 @@ CREATE TABLE buildings_gallery(
 
 -- Table: plants_gallery
 CREATE TABLE plants_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    plant_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    plant_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19570,11 +19728,11 @@ CREATE TABLE plants_gallery(
 
 -- Table: fashions_gallery
 CREATE TABLE fashions_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    fashion_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    fashion_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19656,11 +19814,11 @@ CREATE TABLE fashions_gallery(
 
 -- Table: emojis_gallery
 CREATE TABLE emojis_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    emoji_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    emoji_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19742,11 +19900,11 @@ CREATE TABLE emojis_gallery(
 
 -- Table: outfits_gallery
 CREATE TABLE outfits_gallery(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    outfit_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    outfit_id VARCHAR(36) NOT NULL,
     
-    status VARCHAR(32),
+    status VARCHAR(36),
     current_star INT,
     temp_star INT,
     power DOUBLE DEFAULT 0,
@@ -19828,9 +19986,9 @@ CREATE TABLE outfits_gallery(
 
 -- Table: user_currencies
 CREATE TABLE user_currencies(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     quantity BIGINT DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -19845,11 +20003,11 @@ CREATE TABLE user_currencies(
 
 -- Table: mails
 CREATE TABLE mails (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
-    sender_id VARCHAR(32) NULL,             -- NULL nếu là SYSTEM mail
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    sender_id VARCHAR(36) NULL,             -- NULL nếu là SYSTEM mail
     subject VARCHAR(100) NOT NULL, 
     body TEXT, 
-    type VARCHAR(32) NOT NULL,              -- SYSTEM, REWARD, RANKING, ANNOUNCEMENT...
+    type VARCHAR(36) NOT NULL,              -- SYSTEM, REWARD, RANKING, ANNOUNCEMENT...
     is_global BOOLEAN DEFAULT FALSE,        -- TRUE: Gửi toàn server (không cần tạo dòng trong user_mails)
     expired_at TIMESTAMP NULL,             -- Hạn chót nhận mail/quà
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -19865,10 +20023,10 @@ CREATE TABLE mails (
 
 -- Table: mail_items
 CREATE TABLE mail_items (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
-    mail_id VARCHAR(32) NOT NULL,
-    object_id VARCHAR(32) NOT NULL,         -- ID Card, Item, Gem, Gold...
-    object_type VARCHAR(32) NOT NULL,       -- CARD_HERO, ITEM, CURRENCY...
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    mail_id VARCHAR(36) NOT NULL,
+    object_id VARCHAR(36) NOT NULL,         -- ID Card, Item, Gem, Gold...
+    object_type VARCHAR(36) NOT NULL,       -- CARD_HERO, ITEM, CURRENCY...
     quantity INT DEFAULT 0 DEFAULT 1,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
@@ -19880,9 +20038,9 @@ CREATE TABLE mail_items (
 
 -- Table: user_mails
 CREATE TABLE user_mails (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
-    user_id VARCHAR(32) NOT NULL,
-    mail_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    user_id VARCHAR(36) NOT NULL,
+    mail_id VARCHAR(36) NOT NULL,
     is_read BOOLEAN DEFAULT FALSE, 
     is_claimed BOOLEAN DEFAULT FALSE,       -- Trạng thái nhận quà
     is_deleted BOOLEAN DEFAULT FALSE,
@@ -19907,7 +20065,7 @@ CREATE TABLE user_mails (
 
 -- Table: game_item_catalog
 CREATE TABLE game_item_catalog (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
     object_id VARCHAR(64) NOT NULL,
     object_type VARCHAR(50) NOT NULL,
     name VARCHAR(255) NOT NULL,
@@ -19979,8 +20137,8 @@ CREATE TABLE game_item_catalog (
 
 -- Table: user_game_item_catalog
 CREATE TABLE user_game_item_catalog (
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
     object_id VARCHAR(64) NOT NULL,
     object_type VARCHAR(50) NOT NULL,
     rare VARCHAR(50) DEFAULT NULL,
@@ -20053,8 +20211,8 @@ CREATE TABLE user_game_item_catalog (
 
 -- Table: user_powers
 CREATE TABLE user_powers(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
     type VARCHAR(255) NOT NULL,
     
     power DOUBLE DEFAULT 0,
@@ -20135,7 +20293,7 @@ CREATE TABLE user_powers(
 
 -- Table: user_stats
 CREATE TABLE user_stats(
-    user_id VARCHAR(32) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
     type VARCHAR(255) DEFAULT NULL,
     
     all_power DOUBLE DEFAULT 0,
@@ -20216,7 +20374,7 @@ CREATE TABLE user_stats(
 
 -- Table: animes
 CREATE TABLE animes (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -20231,9 +20389,9 @@ CREATE TABLE animes (
 
 -- Table: user_animes
 CREATE TABLE user_animes(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    anime_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    anime_id VARCHAR(36) NOT NULL,
     anime_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -20315,7 +20473,7 @@ CREATE TABLE user_animes(
 
 -- Table: science_fictions
 CREATE TABLE science_fictions (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -20330,9 +20488,9 @@ CREATE TABLE science_fictions (
 
 -- Table: user_science_fictions
 CREATE TABLE user_science_fictions(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    science_fiction_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    science_fiction_id VARCHAR(36) NOT NULL,
     science_fiction_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -20414,7 +20572,7 @@ CREATE TABLE user_science_fictions(
 
 -- Table: researchs
 CREATE TABLE researchs (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -20429,9 +20587,9 @@ CREATE TABLE researchs (
 
 -- Table: user_researchs
 CREATE TABLE user_researchs(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    research_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    research_id VARCHAR(36) NOT NULL,
     research_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -20513,7 +20671,7 @@ CREATE TABLE user_researchs(
 
 -- Table: archives
 CREATE TABLE archives (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -20528,9 +20686,9 @@ CREATE TABLE archives (
 
 -- Table: user_archives
 CREATE TABLE user_archives(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    archive_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    archive_id VARCHAR(36) NOT NULL,
     archive_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -20612,7 +20770,7 @@ CREATE TABLE user_archives(
 
 -- Table: universes
 CREATE TABLE universes (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -20627,9 +20785,9 @@ CREATE TABLE universes (
 
 -- Table: user_universes
 CREATE TABLE user_universes(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    universe_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    universe_id VARCHAR(36) NOT NULL,
     universe_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -20711,7 +20869,7 @@ CREATE TABLE user_universes(
 
 -- Table: hiins
 CREATE TABLE hiins (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -20726,9 +20884,9 @@ CREATE TABLE hiins (
 
 -- Table: user_hiins
 CREATE TABLE user_hiins(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    hiin_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    hiin_id VARCHAR(36) NOT NULL,
     hiin_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -20810,7 +20968,7 @@ CREATE TABLE user_hiins(
 
 -- Table: sswns
 CREATE TABLE sswns (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -20825,9 +20983,9 @@ CREATE TABLE sswns (
 
 -- Table: user_sswns
 CREATE TABLE user_sswns(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    sswn_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    sswn_id VARCHAR(36) NOT NULL,
     sswn_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -20909,7 +21067,7 @@ CREATE TABLE user_sswns(
 
 -- Table: hitns
 CREATE TABLE hitns (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -20924,9 +21082,9 @@ CREATE TABLE hitns (
 
 -- Table: user_hitns
 CREATE TABLE user_hitns(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    hitn_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    hitn_id VARCHAR(36) NOT NULL,
     hitn_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21008,7 +21166,7 @@ CREATE TABLE user_hitns(
 
 -- Table: hihns
 CREATE TABLE hihns (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21023,9 +21181,9 @@ CREATE TABLE hihns (
 
 -- Table: user_hihns
 CREATE TABLE user_hihns(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    hihn_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    hihn_id VARCHAR(36) NOT NULL,
     hihn_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21107,7 +21265,7 @@ CREATE TABLE user_hihns(
 
 -- Table: hiens
 CREATE TABLE hiens (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21122,9 +21280,9 @@ CREATE TABLE hiens (
 
 -- Table: user_hiens
 CREATE TABLE user_hiens(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    hien_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    hien_id VARCHAR(36) NOT NULL,
     hien_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21206,7 +21364,7 @@ CREATE TABLE user_hiens(
 
 -- Table: hicas
 CREATE TABLE hicas (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21221,9 +21379,9 @@ CREATE TABLE hicas (
 
 -- Table: user_hicas
 CREATE TABLE user_hicas(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    hica_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    hica_id VARCHAR(36) NOT NULL,
     hica_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21305,7 +21463,7 @@ CREATE TABLE user_hicas(
 
 -- Table: hirns
 CREATE TABLE hirns (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21320,9 +21478,9 @@ CREATE TABLE hirns (
 
 -- Table: user_hirns
 CREATE TABLE user_hirns(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    hirn_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    hirn_id VARCHAR(36) NOT NULL,
     hirn_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21404,7 +21562,7 @@ CREATE TABLE user_hirns(
 
 -- Table: hidcs
 CREATE TABLE hidcs (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21419,9 +21577,9 @@ CREATE TABLE hidcs (
 
 -- Table: user_hidcs
 CREATE TABLE user_hidcs(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    hidc_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    hidc_id VARCHAR(36) NOT NULL,
     hidc_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21503,7 +21661,7 @@ CREATE TABLE user_hidcs(
 
 -- Table: hicbs
 CREATE TABLE hicbs (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21518,9 +21676,9 @@ CREATE TABLE hicbs (
 
 -- Table: user_hicbs
 CREATE TABLE user_hicbs(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    hicb_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    hicb_id VARCHAR(36) NOT NULL,
     hicb_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21602,7 +21760,7 @@ CREATE TABLE user_hicbs(
 
 -- Table: hisns
 CREATE TABLE hisns (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21617,9 +21775,9 @@ CREATE TABLE hisns (
 
 -- Table: user_hisns
 CREATE TABLE user_hisns(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    hisn_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    hisn_id VARCHAR(36) NOT NULL,
     hisn_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21701,7 +21859,7 @@ CREATE TABLE user_hisns(
 
 -- Table: cosmic_imprINTs
 CREATE TABLE cosmic_imprINTs (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21716,9 +21874,9 @@ CREATE TABLE cosmic_imprINTs (
 
 -- Table: user_cosmic_imprINTs
 CREATE TABLE user_cosmic_imprINTs(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    cosmic_imprINT_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    cosmic_imprINT_id VARCHAR(36) NOT NULL,
     cosmic_imprINT_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21800,7 +21958,7 @@ CREATE TABLE user_cosmic_imprINTs(
 
 -- Table: primordial_imprINTs
 CREATE TABLE primordial_imprINTs (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21815,9 +21973,9 @@ CREATE TABLE primordial_imprINTs (
 
 -- Table: user_primordial_imprINTs
 CREATE TABLE user_primordial_imprINTs(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    primordial_imprINT_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    primordial_imprINT_id VARCHAR(36) NOT NULL,
     primordial_imprINT_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21899,7 +22057,7 @@ CREATE TABLE user_primordial_imprINTs(
 
 -- Table: path_of_lord_imprINTs
 CREATE TABLE path_of_lord_imprINTs (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(50),
     base_multiplier DOUBLE,
     max_level INT DEFAULT 100,
@@ -21914,9 +22072,9 @@ CREATE TABLE path_of_lord_imprINTs (
 
 -- Table: user_path_of_lord_imprINTs
 CREATE TABLE user_path_of_lord_imprINTs(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    path_of_lord_imprINT_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    path_of_lord_imprINT_id VARCHAR(36) NOT NULL,
     path_of_lord_imprINT_level INT DEFAULT 0,
     
     power DOUBLE DEFAULT 0,
@@ -21998,8 +22156,8 @@ CREATE TABLE user_path_of_lord_imprINTs(
 
 -- Table: user_gear_equipment
 CREATE TABLE user_gear_equipment(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22014,10 +22172,10 @@ CREATE TABLE user_gear_equipment(
 
 -- Table: user_gear_equipment_detail
 CREATE TABLE user_gear_equipment_detail(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
-    equipment_id VARCHAR(32) NOT NULL,
+    equipment_id VARCHAR(36) NOT NULL,
     position INT DEFAULT 0,
     
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22032,9 +22190,9 @@ CREATE TABLE user_gear_equipment_detail(
 
 -- Table: user_card_heroes_gear_equipment
 CREATE TABLE user_card_heroes_gear_equipment(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    card_hero_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    card_hero_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
     PRIMARY KEY (id)
@@ -22042,9 +22200,9 @@ CREATE TABLE user_card_heroes_gear_equipment(
 
 -- Table: user_card_captains_gear_equipment
 CREATE TABLE user_card_captains_gear_equipment(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    card_captain_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    card_captain_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
     PRIMARY KEY (id)
@@ -22052,9 +22210,9 @@ CREATE TABLE user_card_captains_gear_equipment(
 
 -- Table: user_card_colonels_gear_equipment
 CREATE TABLE user_card_colonels_gear_equipment(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    card_colonel_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    card_colonel_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
     PRIMARY KEY (id)
@@ -22062,9 +22220,9 @@ CREATE TABLE user_card_colonels_gear_equipment(
 
 -- Table: user_card_generals_gear_equipment
 CREATE TABLE user_card_generals_gear_equipment(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    card_general_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    card_general_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
     PRIMARY KEY (id)
@@ -22072,9 +22230,9 @@ CREATE TABLE user_card_generals_gear_equipment(
 
 -- Table: user_card_admirals_gear_equipment
 CREATE TABLE user_card_admirals_gear_equipment(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    card_admiral_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    card_admiral_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
     PRIMARY KEY (id)
@@ -22082,9 +22240,9 @@ CREATE TABLE user_card_admirals_gear_equipment(
 
 -- Table: user_card_monsters_gear_equipment
 CREATE TABLE user_card_monsters_gear_equipment(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    card_monster_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    card_monster_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
     PRIMARY KEY (id)
@@ -22092,9 +22250,9 @@ CREATE TABLE user_card_monsters_gear_equipment(
 
 -- Table: user_card_militaries_gear_equipment
 CREATE TABLE user_card_militaries_gear_equipment(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    card_military_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    card_military_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
     PRIMARY KEY (id)
@@ -22102,9 +22260,9 @@ CREATE TABLE user_card_militaries_gear_equipment(
 
 -- Table: user_card_soldiers_gear_equipment
 CREATE TABLE user_card_soldiers_gear_equipment(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    card_soldier_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    card_soldier_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
     PRIMARY KEY (id)
@@ -22112,9 +22270,9 @@ CREATE TABLE user_card_soldiers_gear_equipment(
 
 -- Table: user_card_spells_gear_equipment
 CREATE TABLE user_card_spells_gear_equipment(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
-    card_spell_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
+    card_spell_id VARCHAR(36) NOT NULL,
     number_of_gear INT DEFAULT 0,
     
     PRIMARY KEY (id)
@@ -22122,10 +22280,10 @@ CREATE TABLE user_card_spells_gear_equipment(
 
 -- Table: card_heroes_skills
 CREATE TABLE card_heroes_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_hero_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_hero_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     position INT DEFAULT 0,
 
@@ -22140,10 +22298,10 @@ CREATE TABLE card_heroes_skills(
 
 -- Table: card_captains_skills
 CREATE TABLE card_captains_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_captain_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_captain_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     position INT DEFAULT 0,
 
@@ -22160,10 +22318,10 @@ CREATE TABLE card_captains_skills(
 
 -- Table: card_colonels_skills
 CREATE TABLE card_colonels_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_colonel_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_colonel_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     position INT DEFAULT 0,
 
@@ -22180,10 +22338,10 @@ CREATE TABLE card_colonels_skills(
 
 -- Table: card_generals_skills
 CREATE TABLE card_generals_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_general_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_general_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     position INT DEFAULT 0,
 
@@ -22200,10 +22358,10 @@ CREATE TABLE card_generals_skills(
 
 -- Table: card_admirals_skills
 CREATE TABLE card_admirals_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_admiral_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_admiral_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     position INT DEFAULT 0,
 
@@ -22220,10 +22378,10 @@ CREATE TABLE card_admirals_skills(
 
 -- Table: card_militaries_skills
 CREATE TABLE card_militaries_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_military_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_military_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     position INT DEFAULT 0,
 
@@ -22240,10 +22398,10 @@ CREATE TABLE card_militaries_skills(
 
 -- Table: card_monsters_skills
 CREATE TABLE card_monsters_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_monster_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_monster_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     position INT DEFAULT 0,
 
@@ -22260,10 +22418,10 @@ CREATE TABLE card_monsters_skills(
 
 -- Table: card_spells_skills
 CREATE TABLE card_spells_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_spell_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_spell_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     position INT DEFAULT 0,
 
@@ -22280,10 +22438,10 @@ CREATE TABLE card_spells_skills(
 
 -- Table: card_soldiers_skills
 CREATE TABLE card_soldiers_skills(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    card_soldier_id VARCHAR(32) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_soldier_id VARCHAR(36) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     position INT DEFAULT 0,
 
@@ -22300,9 +22458,9 @@ CREATE TABLE card_soldiers_skills(
 
 -- Table: card_captain_trade
 CREATE TABLE card_captain_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_captain_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_captain_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22317,9 +22475,9 @@ CREATE TABLE card_captain_trade(
 
 -- Table: card_colonel_trade
 CREATE TABLE card_colonel_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_colonel_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_colonel_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22334,9 +22492,9 @@ CREATE TABLE card_colonel_trade(
 
 -- Table: card_general_trade
 CREATE TABLE card_general_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_general_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_general_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22351,9 +22509,9 @@ CREATE TABLE card_general_trade(
 
 -- Table: card_admiral_trade
 CREATE TABLE card_admiral_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_admiral_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_admiral_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22368,9 +22526,9 @@ CREATE TABLE card_admiral_trade(
 
 -- Table: book_trade
 CREATE TABLE book_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    book_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    book_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22385,9 +22543,9 @@ CREATE TABLE book_trade(
 
 -- Table: border_trade
 CREATE TABLE border_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    border_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    border_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22402,9 +22560,9 @@ CREATE TABLE border_trade(
 
 -- Table: avatar_trade
 CREATE TABLE avatar_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    avatar_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    avatar_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22419,9 +22577,9 @@ CREATE TABLE avatar_trade(
 
 -- Table: card_hero_trade
 CREATE TABLE card_hero_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_hero_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_hero_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22436,9 +22594,9 @@ CREATE TABLE card_hero_trade(
 
 -- Table: collaboration_trade
 CREATE TABLE collaboration_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    collaboration_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    collaboration_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22453,9 +22611,9 @@ CREATE TABLE collaboration_trade(
 
 -- Table: collaboration_equipment_trade
 CREATE TABLE collaboration_equipment_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    collaboration_equipment_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    collaboration_equipment_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22470,9 +22628,9 @@ CREATE TABLE collaboration_equipment_trade(
 
 -- Table: equipment_trade
 CREATE TABLE equipment_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    equipment_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    equipment_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22487,9 +22645,9 @@ CREATE TABLE equipment_trade(
 
 -- Table: skill_trade
 CREATE TABLE skill_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    skill_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
 	price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22504,9 +22662,9 @@ CREATE TABLE skill_trade(
 
 -- Table: item_trade
 CREATE TABLE item_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    item_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    item_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22521,9 +22679,9 @@ CREATE TABLE item_trade(
 
 -- Table: medal_trade
 CREATE TABLE medal_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    medal_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    medal_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22538,9 +22696,9 @@ CREATE TABLE medal_trade(
 
 -- Table: pet_trade
 CREATE TABLE pet_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    pet_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    pet_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22555,9 +22713,9 @@ CREATE TABLE pet_trade(
 
 -- Table: symbol_trade
 CREATE TABLE symbol_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    symbol_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    symbol_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22572,9 +22730,9 @@ CREATE TABLE symbol_trade(
 
 -- Table: title_trade
 CREATE TABLE title_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    title_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    title_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22589,9 +22747,9 @@ CREATE TABLE title_trade(
 
 -- Table: card_monster_trade
 CREATE TABLE card_monster_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_monster_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_monster_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22606,9 +22764,9 @@ CREATE TABLE card_monster_trade(
 
 -- Table: achievement_trade
 CREATE TABLE achievement_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    achievement_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    achievement_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22623,9 +22781,9 @@ CREATE TABLE achievement_trade(
 
 -- Table: card_military_trade
 CREATE TABLE card_military_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_military_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_military_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22640,9 +22798,9 @@ CREATE TABLE card_military_trade(
 
 -- Table: card_spell_trade
 CREATE TABLE card_spell_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_spell_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_spell_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22657,9 +22815,9 @@ CREATE TABLE card_spell_trade(
 
 -- Table: relic_trade
 CREATE TABLE relic_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    relic_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    relic_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22674,9 +22832,9 @@ CREATE TABLE relic_trade(
 
 -- Table: magic_formation_circle_trade
 CREATE TABLE magic_formation_circle_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    mfc_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    mfc_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22691,9 +22849,9 @@ CREATE TABLE magic_formation_circle_trade(
 
 -- Table: talisman_trade
 CREATE TABLE talisman_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    talisman_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    talisman_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22708,9 +22866,9 @@ CREATE TABLE talisman_trade(
 
 -- Table: puppet_trade
 CREATE TABLE puppet_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    puppet_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    puppet_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22725,9 +22883,9 @@ CREATE TABLE puppet_trade(
 
 -- Table: alchemy_trade
 CREATE TABLE alchemy_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    alchemy_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    alchemy_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22742,9 +22900,9 @@ CREATE TABLE alchemy_trade(
 
 -- Table: forge_trade
 CREATE TABLE forge_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    forge_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    forge_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22759,9 +22917,9 @@ CREATE TABLE forge_trade(
 
 -- Table: card_life_trade
 CREATE TABLE card_life_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_life_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_life_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22776,9 +22934,9 @@ CREATE TABLE card_life_trade(
 
 -- Table: artwork_trade
 CREATE TABLE artwork_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    artwork_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    artwork_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22793,9 +22951,9 @@ CREATE TABLE artwork_trade(
 
 -- Table: spirit_beast_trade
 CREATE TABLE spirit_beast_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    spirit_beast_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    spirit_beast_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22810,9 +22968,9 @@ CREATE TABLE spirit_beast_trade(
 
 -- Table: spirit_card_trade
 CREATE TABLE spirit_card_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    spirit_card_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    spirit_card_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22827,9 +22985,9 @@ CREATE TABLE spirit_card_trade(
 
 -- Table: architecture_trade
 CREATE TABLE architecture_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    architecture_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    architecture_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22844,9 +23002,9 @@ CREATE TABLE architecture_trade(
 
 -- Table: technology_trade
 CREATE TABLE technology_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    technology_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    technology_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22861,9 +23019,9 @@ CREATE TABLE technology_trade(
 
 -- Table: vehicle_trade
 CREATE TABLE vehicle_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    vehicle_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    vehicle_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22878,9 +23036,9 @@ CREATE TABLE vehicle_trade(
 
 -- Table: artifact_trade
 CREATE TABLE artifact_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    artifact_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    artifact_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22895,9 +23053,9 @@ CREATE TABLE artifact_trade(
 
 -- Table: core_trade
 CREATE TABLE core_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    core_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    core_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22912,9 +23070,9 @@ CREATE TABLE core_trade(
 
 -- Table: weapon_trade
 CREATE TABLE weapon_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    weapon_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    weapon_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22929,9 +23087,9 @@ CREATE TABLE weapon_trade(
 
 -- Table: robot_trade
 CREATE TABLE robot_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    robot_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    robot_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22946,9 +23104,9 @@ CREATE TABLE robot_trade(
 
 -- Table: badge_trade
 CREATE TABLE badge_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    badge_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    badge_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22963,9 +23121,9 @@ CREATE TABLE badge_trade(
 
 -- Table: mecha_beast_trade
 CREATE TABLE mecha_beast_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    mecha_beast_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    mecha_beast_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22980,9 +23138,9 @@ CREATE TABLE mecha_beast_trade(
 
 -- Table: rune_trade
 CREATE TABLE rune_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    rune_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    rune_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -22997,9 +23155,9 @@ CREATE TABLE rune_trade(
 
 -- Table: furniture_trade
 CREATE TABLE furniture_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    furniture_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    furniture_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23014,9 +23172,9 @@ CREATE TABLE furniture_trade(
 
 -- Table: food_trade
 CREATE TABLE food_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    food_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    food_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23031,9 +23189,9 @@ CREATE TABLE food_trade(
 
 -- Table: beverage_trade
 CREATE TABLE beverage_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    beverage_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    beverage_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23048,9 +23206,9 @@ CREATE TABLE beverage_trade(
 
 -- Table: building_trade
 CREATE TABLE building_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    building_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    building_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23065,9 +23223,9 @@ CREATE TABLE building_trade(
 
 -- Table: plant_trade
 CREATE TABLE plant_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    plant_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    plant_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23082,9 +23240,9 @@ CREATE TABLE plant_trade(
 
 -- Table: fashion_trade
 CREATE TABLE fashion_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    fashion_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    fashion_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23099,9 +23257,9 @@ CREATE TABLE fashion_trade(
 
 -- Table: emoji_trade
 CREATE TABLE emoji_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    emoji_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    emoji_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23116,9 +23274,9 @@ CREATE TABLE emoji_trade(
 
 -- Table: card_soldier_trade
 CREATE TABLE card_soldier_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    card_soldier_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    card_soldier_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23133,9 +23291,9 @@ CREATE TABLE card_soldier_trade(
 
 -- Table: outfit_trade
 CREATE TABLE outfit_trade(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    outfit_id VARCHAR(32) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    outfit_id VARCHAR(36) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     price DOUBLE DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23231,7 +23389,7 @@ CREATE TABLE game_architectures (
 
 -- Table: game_architecture_categories
 CREATE TABLE game_architecture_categories (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL, -- Ví dụ: 'cat_prep'
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL, -- Ví dụ: 'cat_prep'
     architecture_id VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL, -- Ví dụ: 'Preparation Tools'
     description TEXT,
@@ -23245,8 +23403,8 @@ CREATE TABLE game_architecture_categories (
 
 -- Table: game_architecture_tools
 CREATE TABLE game_architecture_tools (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL, -- Ví dụ: 'tool_crafting_bench'
-    category_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL, -- Ví dụ: 'tool_crafting_bench'
+    category_id VARCHAR(36) NOT NULL,
     name VARCHAR(255) NOT NULL, -- Ví dụ: 'Alchemy Crafting Table'
     description TEXT,
     max_level INT DEFAULT 100,
@@ -23260,7 +23418,7 @@ CREATE TABLE game_architecture_tools (
 
 -- Table: user_game_architectures
 CREATE TABLE user_game_architectures (
-    user_id VARCHAR(32) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
     architecture_id VARCHAR(255) NOT NULL,
     level INT DEFAULT 0,
     power DOUBLE DEFAULT 0,
@@ -23340,8 +23498,8 @@ CREATE TABLE user_game_architectures (
 
 -- Table: user_game_architecture_tools
 CREATE TABLE user_game_architecture_tools (
-    user_id VARCHAR(32) NOT NULL,
-    tool_id VARCHAR(32) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    tool_id VARCHAR(36) NOT NULL,
     level INT DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -23354,7 +23512,7 @@ CREATE TABLE user_game_architecture_tools (
 
 -- Table: campaigns
 CREATE TABLE campaigns(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
     chapter VARCHAR(100) NOT NULL,
     type VARCHAR(100),
     sub_type VARCHAR(100),
@@ -23371,8 +23529,8 @@ CREATE TABLE campaigns(
 
 -- Table: campaign_details
 CREATE TABLE campaign_details(
-    campaign_id VARCHAR(32) DEFAULT NULL,
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    campaign_id VARCHAR(36) DEFAULT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
     chapter VARCHAR(100) NOT NULL,
     name VARCHAR(100),
     difficulty VARCHAR(255),
@@ -23390,10 +23548,10 @@ CREATE TABLE campaign_details(
 
 -- Table: campaign_detail_card_heroes
 CREATE TABLE campaign_detail_card_heroes (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    campaign_id VARCHAR(32) DEFAULT NULL,
-    campaign_detail_id VARCHAR(32) DEFAULT NULL, 
-    card_hero_id VARCHAR(32) NOT NULL,  
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    campaign_id VARCHAR(36) DEFAULT NULL,
+    campaign_detail_id VARCHAR(36) DEFAULT NULL, 
+    card_hero_id VARCHAR(36) NOT NULL,  
     chapter VARCHAR(100) NOT NULL,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23408,10 +23566,10 @@ CREATE TABLE campaign_detail_card_heroes (
 
 -- Table: campaign_rewards
 CREATE TABLE campaign_rewards (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    campaign_id VARCHAR(32) DEFAULT NULL,
-    campaign_detail_id VARCHAR(32) DEFAULT NULL,
-    item_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    campaign_id VARCHAR(36) DEFAULT NULL,
+    campaign_detail_id VARCHAR(36) DEFAULT NULL,
+    item_id VARCHAR(36) NOT NULL,
     quantity BIGINT DEFAULT 1,    
     chapter VARCHAR(100) NOT NULL,
 
@@ -23427,10 +23585,10 @@ CREATE TABLE campaign_rewards (
 
 -- Table: user_campaign
 CREATE TABLE user_campaign (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,                                  
-    campaign_id VARCHAR(32) DEFAULT NULL, 
-    campaign_detail_id VARCHAR(32) DEFAULT NULL, 
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,                                  
+    campaign_id VARCHAR(36) DEFAULT NULL, 
+    campaign_detail_id VARCHAR(36) DEFAULT NULL, 
     stars INT DEFAULT 0,                          
     completion_time DATETIME,                     
     is_completed BOOLEAN DEFAULT FALSE, 
@@ -23460,8 +23618,8 @@ CREATE TABLE quests (
 
 -- Table: player_quests
 CREATE TABLE player_quests (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
     quest_id INT DEFAULT 0,
     status VARCHAR(255),
     start_time DATETIME,
@@ -23478,8 +23636,8 @@ CREATE TABLE player_quests (
 
 -- Table: quest_rewards
 CREATE TABLE quest_rewards (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    currency_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    currency_id VARCHAR(36) NOT NULL,
     quest_id INT DEFAULT 0,
     amount INT,
 
@@ -23494,7 +23652,7 @@ CREATE TABLE quest_rewards (
 
 -- Table: arena_mode
 CREATE TABLE arena_mode (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     mode VARCHAR(255) UNIQUE,
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -23504,8 +23662,8 @@ CREATE TABLE arena_mode (
 
 -- Table: arena
 CREATE TABLE arena (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
-    mode_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    mode_id VARCHAR(36) NOT NULL,
     start_time DATETIME,
     end_time DATETIME,
 
@@ -23518,9 +23676,9 @@ CREATE TABLE arena (
 
 -- Table: arena_participant
 CREATE TABLE arena_participant (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    arena_id VARCHAR(32) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    arena_id VARCHAR(36) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
     rank_poINT INT DEFAULT 0,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23536,10 +23694,10 @@ CREATE TABLE arena_participant (
 
 -- Table: arena_team
 CREATE TABLE arena_team(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	arena_id VARCHAR(32) NOT NULL,
-    user_id VARCHAR(32) NOT NULL,
-    team_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	arena_id VARCHAR(36) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    team_id VARCHAR(36) NOT NULL,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -23552,7 +23710,7 @@ CREATE TABLE arena_team(
 
 -- Table: tower_mode
 CREATE TABLE tower_mode (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     mode VARCHAR(255) UNIQUE,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23563,8 +23721,8 @@ CREATE TABLE tower_mode (
 
 -- Table: tower_floor
 CREATE TABLE tower_floor (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    mode_id VARCHAR(32),
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    mode_id VARCHAR(36),
     floor_number INT, -- tầng số mấy trong mode
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23578,10 +23736,10 @@ CREATE TABLE tower_floor (
 
 -- Table: tower_floor_enemy
 CREATE TABLE tower_floor_enemy (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    mode_id VARCHAR(32),
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    mode_id VARCHAR(36),
     floor_number INT,
-    enemy_id VARCHAR(32),     -- id của quái (tham chiếu đến bảng `enemy`)
+    enemy_id VARCHAR(36),     -- id của quái (tham chiếu đến bảng `enemy`)
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -23594,10 +23752,10 @@ CREATE TABLE tower_floor_enemy (
 
 -- Table: tower_rewards
 CREATE TABLE tower_rewards (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    mode_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    mode_id VARCHAR(36) NOT NULL,
     floor_number INT DEFAULT 0,
-    item_id VARCHAR(32) NOT NULL,
+    item_id VARCHAR(36) NOT NULL,
     quantity BIGINT DEFAULT 1,    
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23609,11 +23767,173 @@ CREATE TABLE tower_rewards (
     FOREIGN KEY (item_id) REFERENCES items(id)
 );
 
+-- Table: user_card_hero_operator
+CREATE TABLE user_card_hero_operator(
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_hero_id VARCHAR(36) NOT NULL,
+    operator_id VARCHAR(36) NOT NULL,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE,
+    
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (card_hero_id) REFERENCES user_card_heroes(card_hero_id),
+	FOREIGN KEY (operator_id) REFERENCES operators(id)
+);
+
+-- Table: user_card_captain_operator
+CREATE TABLE user_card_captain_operator(
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_captain_id VARCHAR(36) NOT NULL,
+    operator_id VARCHAR(36) NOT NULL,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE,
+    
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (card_captain_id) REFERENCES user_card_captains(card_captain_id),
+	FOREIGN KEY (operator_id) REFERENCES operators(id)
+);
+
+-- Table: user_card_colonel_operator
+CREATE TABLE user_card_colonel_operator(
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_colonel_id VARCHAR(36) NOT NULL,
+    operator_id VARCHAR(36) NOT NULL,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE,
+    
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (card_colonel_id) REFERENCES user_card_colonels(card_colonel_id),
+	FOREIGN KEY (operator_id) REFERENCES operators(id)
+);
+
+-- Table: user_card_general_operator
+CREATE TABLE user_card_general_operator(
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_general_id VARCHAR(36) NOT NULL,
+    operator_id VARCHAR(36) NOT NULL,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE,
+    
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (card_general_id) REFERENCES user_card_generals(card_general_id),
+	FOREIGN KEY (operator_id) REFERENCES operators(id)
+);
+
+-- Table: user_card_admiral_operator
+CREATE TABLE user_card_admiral_operator(
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_admiral_id VARCHAR(36) NOT NULL,
+    operator_id VARCHAR(36) NOT NULL,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE,
+    
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (card_admiral_id) REFERENCES user_card_admirals(card_admiral_id),
+	FOREIGN KEY (operator_id) REFERENCES operators(id)
+);
+
+-- Table: user_card_military_operator
+CREATE TABLE user_card_military_operator(
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_military_id VARCHAR(36) NOT NULL,
+    operator_id VARCHAR(36) NOT NULL,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE,
+    
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (card_military_id) REFERENCES user_card_militaries(card_military_id),
+	FOREIGN KEY (operator_id) REFERENCES operators(id)
+);
+
+-- Table: user_card_monster_operator
+CREATE TABLE user_card_monster_operator(
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_monster_id VARCHAR(36) NOT NULL,
+    operator_id VARCHAR(36) NOT NULL,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE,
+    
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (card_monster_id) REFERENCES user_card_monsters(card_monster_id),
+	FOREIGN KEY (operator_id) REFERENCES operators(id)
+);
+
+-- Table: user_card_soldier_operator
+CREATE TABLE user_card_soldier_operator(
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_soldier_id VARCHAR(36) NOT NULL,
+    operator_id VARCHAR(36) NOT NULL,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE,
+    
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (card_soldier_id) REFERENCES user_card_soldiers(card_soldier_id),
+	FOREIGN KEY (operator_id) REFERENCES operators(id)
+);
+
+-- Table: user_card_spell_operator
+CREATE TABLE user_card_spell_operator(
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    user_id VARCHAR(36) NOT NULL,
+    card_spell_id VARCHAR(36) NOT NULL,
+    operator_id VARCHAR(36) NOT NULL,
+
+	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    is_deleted BOOLEAN DEFAULT FALSE,
+    is_active BOOLEAN DEFAULT TRUE,
+    
+    PRIMARY KEY (id),
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (card_spell_id) REFERENCES user_card_spells(card_spell_id),
+	FOREIGN KEY (operator_id) REFERENCES operators(id)
+);
+
 -- Table: card_hero_emblem
 CREATE TABLE card_hero_emblem(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_hero_id VARCHAR(32),
-    emblem_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_hero_id VARCHAR(36),
+    emblem_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_hero_id) REFERENCES card_heroes(id),
@@ -23622,9 +23942,9 @@ CREATE TABLE card_hero_emblem(
 
 -- Table: card_captain_emblem
 CREATE TABLE card_captain_emblem(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_captain_id VARCHAR(32),
-    emblem_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_captain_id VARCHAR(36),
+    emblem_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_captain_id) REFERENCES card_captains(id),
@@ -23633,9 +23953,9 @@ CREATE TABLE card_captain_emblem(
 
 -- Table: card_colonel_emblem
 CREATE TABLE card_colonel_emblem(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_colonel_id VARCHAR(32),
-    emblem_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_colonel_id VARCHAR(36),
+    emblem_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_colonel_id) REFERENCES card_colonels(id),
@@ -23644,9 +23964,9 @@ CREATE TABLE card_colonel_emblem(
 
 -- Table: card_general_emblem
 CREATE TABLE card_general_emblem(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_general_id VARCHAR(32),
-    emblem_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_general_id VARCHAR(36),
+    emblem_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_general_id) REFERENCES card_generals(id),
@@ -23655,9 +23975,9 @@ CREATE TABLE card_general_emblem(
 
 -- Table: card_admiral_emblem
 CREATE TABLE card_admiral_emblem(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_admiral_id VARCHAR(32),
-    emblem_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_admiral_id VARCHAR(36),
+    emblem_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_admiral_id) REFERENCES card_admirals(id),
@@ -23666,9 +23986,9 @@ CREATE TABLE card_admiral_emblem(
 
 -- Table: card_monster_emblem
 CREATE TABLE card_monster_emblem(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_monster_id VARCHAR(32),
-    emblem_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_monster_id VARCHAR(36),
+    emblem_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_monster_id) REFERENCES card_monsters(id),
@@ -23677,9 +23997,9 @@ CREATE TABLE card_monster_emblem(
 
 -- Table: card_military_emblem
 CREATE TABLE card_military_emblem(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_military_id VARCHAR(32),
-    emblem_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_military_id VARCHAR(36),
+    emblem_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_military_id) REFERENCES card_militaries(id),
@@ -23688,9 +24008,9 @@ CREATE TABLE card_military_emblem(
 
 -- Table: card_spell_emblem
 CREATE TABLE card_spell_emblem(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_spell_id VARCHAR(32),
-    emblem_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_spell_id VARCHAR(36),
+    emblem_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_spell_id) REFERENCES card_spells(id),
@@ -23699,9 +24019,9 @@ CREATE TABLE card_spell_emblem(
 
 -- Table: card_soldier_emblem
 CREATE TABLE card_soldier_emblem(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_soldier_id VARCHAR(32),
-    emblem_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_soldier_id VARCHAR(36),
+    emblem_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_soldier_id) REFERENCES card_soldiers(id),
@@ -23710,9 +24030,9 @@ CREATE TABLE card_soldier_emblem(
 
 -- Table: card_hero_class
 CREATE TABLE card_hero_class(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_hero_id VARCHAR(32),
-    class_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_hero_id VARCHAR(36),
+    class_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_hero_id) REFERENCES card_heroes(id),
@@ -23721,9 +24041,9 @@ CREATE TABLE card_hero_class(
 
 -- Table: card_captain_class
 CREATE TABLE card_captain_class(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_captain_id VARCHAR(32),
-    class_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_captain_id VARCHAR(36),
+    class_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_captain_id) REFERENCES card_captains(id),
@@ -23732,9 +24052,9 @@ CREATE TABLE card_captain_class(
 
 -- Table: card_colonel_class
 CREATE TABLE card_colonel_class(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_colonel_id VARCHAR(32),
-    class_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_colonel_id VARCHAR(36),
+    class_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_colonel_id) REFERENCES card_colonels(id),
@@ -23743,9 +24063,9 @@ CREATE TABLE card_colonel_class(
 
 -- Table: card_general_class
 CREATE TABLE card_general_class(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_general_id VARCHAR(32),
-    class_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_general_id VARCHAR(36),
+    class_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_general_id) REFERENCES card_generals(id),
@@ -23754,9 +24074,9 @@ CREATE TABLE card_general_class(
 
 -- Table: card_admiral_class
 CREATE TABLE card_admiral_class(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_admiral_id VARCHAR(32),
-    class_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_admiral_id VARCHAR(36),
+    class_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_admiral_id) REFERENCES card_admirals(id),
@@ -23765,9 +24085,9 @@ CREATE TABLE card_admiral_class(
 
 -- Table: card_monster_class
 CREATE TABLE card_monster_class(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_monster_id VARCHAR(32),
-    class_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_monster_id VARCHAR(36),
+    class_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_monster_id) REFERENCES card_monsters(id),
@@ -23776,9 +24096,9 @@ CREATE TABLE card_monster_class(
 
 -- Table: card_military_class
 CREATE TABLE card_military_class(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_military_id VARCHAR(32),
-    class_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_military_id VARCHAR(36),
+    class_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_military_id) REFERENCES card_militaries(id),
@@ -23787,9 +24107,9 @@ CREATE TABLE card_military_class(
 
 -- Table: card_spell_class
 CREATE TABLE card_spell_class(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_spell_id VARCHAR(32),
-    class_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_spell_id VARCHAR(36),
+    class_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_spell_id) REFERENCES card_spells(id),
@@ -23798,9 +24118,9 @@ CREATE TABLE card_spell_class(
 
 -- Table: card_soldier_class
 CREATE TABLE card_soldier_class(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_soldier_id VARCHAR(32),
-    class_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_soldier_id VARCHAR(36),
+    class_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (card_soldier_id) REFERENCES card_soldiers(id),
@@ -23809,9 +24129,9 @@ CREATE TABLE card_soldier_class(
 
 -- Table: master_board
 CREATE TABLE master_board(
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
     name VARCHAR(100),
-    node_id VARCHAR(32) NOT NULL,
+    node_id VARCHAR(36) NOT NULL,
     type VARCHAR(100),
     rank_level VARCHAR(100),
     
@@ -23896,10 +24216,10 @@ CREATE TABLE master_board(
 
 -- Table: user_master_board
 CREATE TABLE user_master_board(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36) NOT NULL,
     name VARCHAR(100),
-    node_id VARCHAR(32) NOT NULL,
+    node_id VARCHAR(36) NOT NULL,
     rank_level VARCHAR(100),
     
     power DOUBLE DEFAULT 0,
@@ -23981,12 +24301,12 @@ CREATE TABLE user_master_board(
 
 -- Table: daily_checkin
 CREATE TABLE daily_checkin(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     day DATE,
     month INT,
     year INT,
     type VARCHAR(100),
-    object_id VARCHAR(32),
+    object_id VARCHAR(36),
     quantity BIGINT,
 
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -23997,9 +24317,9 @@ CREATE TABLE daily_checkin(
 
 -- Table: user_daily_checkin
 CREATE TABLE user_daily_checkin(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	user_id VARCHAR(32),
-    daily_checkin_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	user_id VARCHAR(36),
+    daily_checkin_id VARCHAR(36),
     status BOOLEAN DEFAULT false,
     day DATE,
     month INT,
@@ -24016,13 +24336,13 @@ CREATE TABLE user_daily_checkin(
 
 -- Table: recipes
 CREATE TABLE recipes (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(100) NOT NULL
 );
 
 -- Table: recipe_levels
 CREATE TABLE recipe_levels (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     min_level DOUBLE NOT NULL,
     max_level DOUBLE NOT NULL,
 
@@ -24032,9 +24352,9 @@ CREATE TABLE recipe_levels (
 
 -- Table: recipe_details
 CREATE TABLE recipe_details(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	recipe_id VARCHAR(32) NOT NULL,
-    recipe_level_id VARCHAR(32) NOT NULL,
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	recipe_id VARCHAR(36) NOT NULL,
+    recipe_level_id VARCHAR(36) NOT NULL,
     
     PRIMARY KEY (id),
     UNIQUE KEY `uq_legacy_fk_0055` (`recipe_id`, `recipe_level_id`),
@@ -24044,10 +24364,10 @@ CREATE TABLE recipe_details(
 
 -- Table: recipe_level_items
 CREATE TABLE recipe_level_items (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    recipe_id VARCHAR(32) NOT NULL,
-    recipe_level_id VARCHAR(32) NOT NULL,
-    item_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    recipe_id VARCHAR(36) NOT NULL,
+    recipe_level_id VARCHAR(36) NOT NULL,
+    item_id VARCHAR(36) NOT NULL,
     object_type VARCHAR(255) DEFAULT 'ITEMS',
     quantity DOUBLE DEFAULT 0,
     item_value DOUBLE DEFAULT 0,
@@ -24109,9 +24429,9 @@ CREATE TABLE trading_materials_produced (
 
 -- Table: feature_recipe
 CREATE TABLE feature_recipe(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	feature_id VARCHAR(32),
-    recipe_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	feature_id VARCHAR(36),
+    recipe_id VARCHAR(36),
     
     PRIMARY KEY (id),
     FOREIGN KEY (feature_id) REFERENCES features(id) ON DELETE CASCADE,
@@ -24120,7 +24440,7 @@ CREATE TABLE feature_recipe(
 
 -- Table: effects
 CREATE TABLE effects (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
     effect_type VARCHAR(100) NOT NULL COMMENT 'Nhóm hành vi hiệu ứng, ví dụ COMBAT hoặc DAMAGE_OVER_TIME',
     duration INT NOT NULL DEFAULT 0, -- số lượt hiệu lực
@@ -24134,7 +24454,7 @@ CREATE TABLE effects (
 
 -- Table: effect_property
 CREATE TABLE effect_property(
-    property_id VARCHAR(32) PRIMARY KEY,
+    property_id VARCHAR(36) PRIMARY KEY,
     property_code VARCHAR(50) NOT NULL UNIQUE COMMENT 'Mã property viết tắt, dùng trong code, ví dụ: ATTACK, DEFENSE',
     property_name VARCHAR(100) NOT NULL COMMENT 'Tên property dễ đọc, ví dụ: Attack, Defense',
     property_type VARCHAR(50) NOT NULL DEFAULT 'CARD_STATS',
@@ -24148,7 +24468,7 @@ CREATE TABLE effect_property(
 
 -- Table: effect_action
 CREATE TABLE effect_action(
-    action_id VARCHAR(32) PRIMARY KEY,
+    action_id VARCHAR(36) PRIMARY KEY,
     action_code VARCHAR(50) NOT NULL UNIQUE COMMENT 'Mã action viết tắt, ví dụ: INCREASE, DECREASE',
     action_name VARCHAR(100) NOT NULL COMMENT 'Tên action dễ đọc, ví dụ: Increase, Decrease',
     description TEXT NULL COMMENT 'Mô tả chi tiết về action',
@@ -24161,10 +24481,10 @@ CREATE TABLE effect_action(
 
 -- Table: effect_property_action
 CREATE TABLE effect_property_action (
-    id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-    effect_id VARCHAR(32) NOT NULL,
-    property_id VARCHAR(32) NOT NULL,
-    action_id VARCHAR(32) NOT NULL,
+    id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+    effect_id VARCHAR(36) NOT NULL,
+    property_id VARCHAR(36) NOT NULL,
+    action_id VARCHAR(36) NOT NULL,
     value_type VARCHAR(20) NOT NULL DEFAULT 'FLAT', -- 'Percentage' hoặc 'FLAT'
     value INT NOT NULL DEFAULT 0,                    -- giá trị phần trăm hoặc số tuyệt đối
     scaling_factor DECIMAL(8,4) NOT NULL DEFAULT 1.0000,
@@ -24181,9 +24501,9 @@ CREATE TABLE effect_property_action (
 
 -- Table: skill_effect
 CREATE TABLE skill_effect(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	skill_id VARCHAR(32),
-    effect_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	skill_id VARCHAR(36),
+    effect_id VARCHAR(36),
 	min_value DECIMAL(10,2) DEFAULT 0,  -- giá trị tối thiểu của hiệu ứng
 	max_value DECIMAL(10,2) DEFAULT 0,  -- giá trị tối đa của hiệu ứng
 	trigger_phase VARCHAR(50) NOT NULL,     -- thời điểm kích hoạt hiệu ứng: start, main, end
@@ -24203,8 +24523,8 @@ CREATE TABLE skill_effect(
 
 -- Table: skill_patterns
 CREATE TABLE skill_patterns (
-    skill_id VARCHAR(32) NOT NULL,
-    pattern_id VARCHAR(32) NOT NULL,
+    skill_id VARCHAR(36) NOT NULL,
+    pattern_id VARCHAR(36) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     is_deleted BOOLEAN DEFAULT FALSE,
@@ -24216,9 +24536,9 @@ CREATE TABLE skill_patterns (
 
 -- Table: card_dark_world_effect
 CREATE TABLE card_dark_world_effect(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_dark_world_id VARCHAR(32),
-    effect_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_dark_world_id VARCHAR(36),
+    effect_id VARCHAR(36),
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     is_deleted BOOLEAN DEFAULT FALSE,
@@ -24230,9 +24550,9 @@ CREATE TABLE card_dark_world_effect(
 
 -- Table: card_light_world_effect
 CREATE TABLE card_light_world_effect(
-	id VARCHAR(32) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
-	card_light_world_id VARCHAR(32),
-    effect_id VARCHAR(32),
+	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
+	card_light_world_id VARCHAR(36),
+    effect_id VARCHAR(36),
 	created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     is_deleted BOOLEAN DEFAULT FALSE,
@@ -24250,7 +24570,7 @@ CREATE TABLE `shop_packages` (
     `price_usd` DECIMAL(10,2) NOT NULL,              -- Giá bán thực tế
     `original_price_usd` DECIMAL(10,2) NULL,          -- Giá gốc chưa giảm (để gạch ngang trên UI)
     `discount_percent` INT UNSIGNED NOT NULL DEFAULT 0, -- % Giảm giá (0 nếu không giảm)
-    `reward_currency_id` VARCHAR(32) NOT NULL,
+    `reward_currency_id` VARCHAR(36) NOT NULL,
     `reward_amount` BIGINT UNSIGNED NOT NULL,
     `is_active` TINYINT(1) NOT NULL DEFAULT 1,
     PRIMARY KEY (`package_id`),
@@ -24261,7 +24581,7 @@ CREATE TABLE `shop_packages` (
 CREATE TABLE `payment_transactions` (
     `transaction_id` VARCHAR(128) NOT NULL COMMENT 'Mã đơn hàng nội bộ (Order ID)',
     `provider_tx_id` VARCHAR(128) NULL COMMENT 'Mã giao dịch từ VNPAY/MoMo/Google/Apple',
-    `player_id` VARCHAR(32) NOT NULL,
+    `player_id` VARCHAR(36) NOT NULL,
     `package_id` VARCHAR(64) NOT NULL,
     
     -- Giá trị nạp & Giá gói
@@ -24271,13 +24591,13 @@ CREATE TABLE `payment_transactions` (
     `exchange_rate` DECIMAL(12,6) NOT NULL DEFAULT 1.000000 COMMENT 'Tỷ giá quy đổi ra USD',
     
     -- Vật phẩm thưởng
-    `currency_type` VARCHAR(32) NOT NULL COMMENT 'Loại tiền game nhận được (GEM, COIN)',
+    `currency_type` VARCHAR(36) NOT NULL COMMENT 'Loại tiền game nhận được (GEM, COIN)',
     `currency_amount_granted` BIGINT UNSIGNED NOT NULL COMMENT 'Số lượng tiền game nhận được',
     
     -- Trạng thái & NCC
     `status` ENUM('PENDING', 'SUCCESS', 'FAILED', 'EXPIRED') NOT NULL DEFAULT 'PENDING',
-    `provider` VARCHAR(32) NOT NULL COMMENT 'GOOGLE_PLAY, APP_STORE, VNPAY, MOMO',
-    `payment_method` VARCHAR(32) NULL COMMENT 'QR, ATM, CREDIT_CARD, WALLET',
+    `provider` VARCHAR(36) NOT NULL COMMENT 'GOOGLE_PLAY, APP_STORE, VNPAY, MOMO',
+    `payment_method` VARCHAR(36) NULL COMMENT 'QR, ATM, CREDIT_CARD, WALLET',
     
     -- Thời gian
     `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -24307,7 +24627,7 @@ CREATE TABLE game_growth_config (
     min_level INT DEFAULT 0 DEFAULT 1,               -- Level/Star bắt đầu áp dụng
     max_level INT DEFAULT 0,                          -- Level/Star kết thúc áp dụng (vd: 100000)
     
-    formula_type VARCHAR(32) NOT NULL DEFAULT 'POWER', -- Loại công thức: 'POWER', 'EXPONENTIAL', 'LINEAR'
+    formula_type VARCHAR(36) NOT NULL DEFAULT 'POWER', -- Loại công thức: 'POWER', 'EXPONENTIAL', 'LINEAR'
     
     -- Các tham số tác động cho công thức:
     -- EXP = base_exp + (level ^ power_factor) * multiplier + (level * linear_factor)

@@ -3231,7 +3231,7 @@ CREATE TRIGGER trg_after_insert_items AFTER INSERT ON items FOR EACH ROW BEGIN
         0, 0, 0, 0,
         0, 0, 0,
         0, 0, 0,
-        0, 0,
+        0, 0, 0, 0, 0, 0,
         NEW.created_at, NEW.updated_at, NEW.is_deleted, NEW.is_active
     );
 END;
@@ -3263,7 +3263,8 @@ CREATE TRIGGER trg_after_insert_currencies AFTER INSERT ON currencies FOR EACH R
         0, 0, 0, 0,
         0, 0, 0,
         0, 0, 0,
-        0, 0,
+        0, 0, 0, 0, 0, 0,
         NEW.created_at, NEW.updated_at, NEW.is_deleted, NEW.is_active
     );
 END;
+

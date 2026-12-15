@@ -449,7 +449,7 @@ INSERT INTO realm_branches (id, order_index, stat_multiplier, exp_multiplier, co
 
 -- 1. Table: realm_path_branch (24 paths x 11 branches = 264 dòng; đổi b.order_index <= 11 nếu chỉ muốn 11 nhánh)
 -- Table: path_branch
-INSERT INTO path_branch (id, path_id, branch_id, order_index) VALUES
+INSERT INTO realm_path_branch (id, realm_path_id, realm_branch_id, order_index) VALUES
 (1, 1, 1, 1),
 (2, 1, 2, 2),
 (3, 1, 3, 3),
