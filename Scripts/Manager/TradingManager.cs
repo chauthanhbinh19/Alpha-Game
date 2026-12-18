@@ -1287,6 +1287,27 @@ public class TradingManager : MonoBehaviour
                 int executedMultiplier = effectiveMultiplier;
                 ApplySuccessfulTradeToLocalState(executedMultiplier);
 
+                // Gom các ObjectType từ producedItems (loại bỏ null/rỗng và trùng lặp)
+                List<string> input = producedItems?
+                    .Where(x => x != null && !string.IsNullOrWhiteSpace(x.ObjectType))
+                    .Select(x => x.ObjectType.Trim())
+                    .Distinct()
+                    .ToList() ?? new List<string>();
+
+                if (input.Count > 0)
+                {
+                    PowerResultDTO powerResult = await PowerHelper.RefreshPowerByObjectTypesAsync(input);
+
+                    if (powerResult != null && powerResult.HasChanged)
+                    {
+                        double diff = powerResult.Difference;
+                        int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
+                        double deltaPower = Math.Abs(diff);
+
+                        PowerController.Instance.ShowPower(powerResult.CurrentPower, deltaPower, status);
+                    }
+                }
+
                 // Giữ nguyên item đã chọn, chỉ đưa số lượt về 0
                 _tradeMultiplier = 0;
                 SyncMultiplierUI();

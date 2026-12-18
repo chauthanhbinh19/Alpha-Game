@@ -291,6 +291,10 @@ public static class AppConstants
         public const string SPECIFIC_TO_GENERAL = "SPECIFIC_TO_GENERAL";
         public const string GENERAL_TO_SPECIFIC = "SPECIFIC_TO_SPECIFIC";
         public const string GENERAL_TO_GENERAL = "GENERAL_TO_GENERAL";
+        public static class CodeName
+        {
+            
+        }
     }
     public static class Rare
     {

@@ -57,7 +57,8 @@ namespace Game.Core.Permissions
             Module.USER_HIHNS, Module.USER_HIINS, Module.USER_HIRNS, Module.USER_HISNS, Module.USER_HITNS, Module.USER_SSWNS,
             Module.USER_RESEARCHS, Module.USER_SCIENCE_FICTIONS, Module.USER_UNIVERSES, Module.USER_RANKS, Module.USER_MASTERS,
             Module.USER_MODULES, Module.USER_UPGRADES, Module.USER_COSMIC_IMPRINTS, Module.USER_PRIMORDIAL_IMPRINTS,
-            Module.USER_PATH_OF_LORD_IMPRINTS
+            Module.USER_PATH_OF_LORD_IMPRINTS,
+            Module.REALMS
         };
 
         public static readonly Dictionary<string, string[]> Modules = BuildModules();

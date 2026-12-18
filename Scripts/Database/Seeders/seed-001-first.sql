@@ -553,6 +553,10 @@ INSERT IGNORE INTO `permissions` (`code`, `module`, `description`) VALUES
 ('delete', 'researchs', NULL),
 ('update', 'researchs', NULL),
 ('view', 'researchs', NULL),
+('create', 'realms', NULL),
+('delete', 'realms', NULL),
+('update', 'realms', NULL),
+('view', 'realms', NULL),
 ('create', 'robots', NULL),
 ('delete', 'robots', NULL),
 ('update', 'robots', NULL),
@@ -1257,6 +1261,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'symbols_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'talismans' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'talismans_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
+            OR (p.module = 'teams' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'technologies' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'technologies_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'titles' AND p.code IN ('create', 'delete', 'update', 'view'))
@@ -1340,7 +1345,8 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'vehicles' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'vehicles_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'weapons' AND p.code IN ('create', 'delete', 'update', 'view'))
-            OR (p.module = 'weapons_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))))
+            OR (p.module = 'weapons_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
+            OR (p.module = 'realms' AND p.code IN ('create', 'delete', 'update', 'view'))))
    OR (r.name = 'moderator' AND ((p.module = 'chat' AND p.code IN ('delete', 'moderate', 'send', 'view'))
             OR (p.module = 'guild' AND p.code IN ('create', 'delete', 'manage', 'update', 'view'))))
    OR (r.name = 'support' AND ((p.module = 'chat' AND p.code = 'view')
@@ -1605,6 +1611,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'vehicles_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'weapons' AND p.code = 'view')
             OR (p.module = 'weapons_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
+            OR (p.module = 'realms' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'worlds' AND p.code = 'view')));
 
 

@@ -89,6 +89,7 @@ public class TeamsService : ITeamsService
         {
             if (card == null) continue;
             applyBuffAndRecalculate(card);
+            card.EvaluatePower();
         }
 
         return cards;

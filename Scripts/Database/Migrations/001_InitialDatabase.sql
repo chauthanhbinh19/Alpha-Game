@@ -7118,21 +7118,30 @@ CREATE TABLE user_card_heroes_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_hero_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_hero_id) REFERENCES user_card_heroes(user_id, card_hero_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_card_hero_id) REFERENCES user_card_heroes(user_id, card_hero_id)
 );
 
 -- Table: user_card_soldiers
@@ -7423,21 +7432,30 @@ CREATE TABLE user_card_soldiers_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_soldier_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_soldier_id) REFERENCES user_card_soldiers(user_id, card_soldier_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_card_soldier_id) REFERENCES user_card_soldiers(user_id, card_soldier_id)
 );
 
 -- Table: user_books
@@ -7729,21 +7747,30 @@ CREATE TABLE user_books_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_book_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_book_id) REFERENCES user_books(user_id, book_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_book_id) REFERENCES user_books(user_id, book_id)
 );
 
 -- Table: user_card_monsters
@@ -8034,21 +8061,30 @@ CREATE TABLE user_card_monsters_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_monster_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_monster_id) REFERENCES user_card_monsters(user_id, card_monster_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_card_monster_id) REFERENCES user_card_monsters(user_id, card_monster_id)
 );
 
 -- Table: user_card_captains
@@ -8339,22 +8375,30 @@ CREATE TABLE user_card_captains_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_captain_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_captain_id) REFERENCES user_card_captains(user_id, card_captain_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
-);
+    FOREIGN KEY (user_id, user_card_captain_id) REFERENCES user_card_captains(user_id, card_captain_id)
 
 -- Table: user_card_colonels
 CREATE TABLE user_card_colonels(
@@ -8644,21 +8688,30 @@ CREATE TABLE user_card_colonels_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_colonel_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_colonel_id) REFERENCES user_card_colonels(user_id, card_colonel_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_card_colonel_id) REFERENCES user_card_colonels(user_id, card_colonel_id)
 );
 
 -- Table: user_card_generals
@@ -8949,21 +9002,30 @@ CREATE TABLE user_card_generals_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_general_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_general_id) REFERENCES user_card_generals(user_id, card_general_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_card_general_id) REFERENCES user_card_generals(user_id, card_general_id)
 );
 
 -- Table: user_card_admirals
@@ -9254,21 +9316,30 @@ CREATE TABLE user_card_admirals_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_admiral_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_admiral_id) REFERENCES user_card_admirals(user_id, card_admiral_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_card_admiral_id) REFERENCES user_card_admirals(user_id, card_admiral_id)
 );
 
 -- Table: user_collaboration_equipments
@@ -9386,21 +9457,30 @@ CREATE TABLE user_collaboration_equipments_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_collaboration_equipment_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_collaboration_equipment_id) REFERENCES user_collaboration_equipments(user_id, collaboration_equipment_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_collaboration_equipment_id) REFERENCES user_collaboration_equipments(user_id, collaboration_equipment_id)
 );
 
 -- Table: user_equipments
@@ -9616,21 +9696,30 @@ CREATE TABLE user_equipments_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_equipment_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_equipment_id) REFERENCES user_equipments(user_id, equipment_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_equipment_id) REFERENCES user_equipments(user_id, equipment_id)
 );
 
 -- Table: user_pets
@@ -9921,21 +10010,30 @@ CREATE TABLE user_pets_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_pet_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_pet_id) REFERENCES user_pets(user_id, pet_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_pet_id) REFERENCES user_pets(user_id, pet_id)
 );
 
 -- Table: user_card_militaries
@@ -10226,21 +10324,30 @@ CREATE TABLE user_card_militaries_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_military_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_military_id) REFERENCES user_card_militaries(user_id, card_military_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_card_military_id) REFERENCES user_card_militaries(user_id, card_military_id)
 );
 
 -- Table: user_card_spells
@@ -10531,21 +10638,30 @@ CREATE TABLE user_card_spells_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_spell_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_spell_id) REFERENCES user_card_spells(user_id, card_spell_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_card_spell_id) REFERENCES user_card_spells(user_id, card_spell_id)
 );
 
 -- Table: user_skills
@@ -10663,21 +10779,30 @@ CREATE TABLE user_skills_realm (
     id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
     user_id VARCHAR(36) NOT NULL,
     user_skill_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_skill_id) REFERENCES user_skills(user_id, skill_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_skill_id) REFERENCES user_skills(user_id, skill_id)
 );
 
 -- Table: user_items
@@ -10813,21 +10938,30 @@ CREATE TABLE user_achievements_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_achievement_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_achievement_id) REFERENCES user_achievements(user_id, achievement_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_achievement_id) REFERENCES user_achievements(user_id, achievement_id)
 );
 
 -- Table: user_medals
@@ -10945,21 +11079,30 @@ CREATE TABLE user_medals_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_medal_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_medal_id) REFERENCES user_medals(user_id, medal_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_medal_id) REFERENCES user_medals(user_id, medal_id)
 );
 
 -- Table: user_symbols
@@ -11077,21 +11220,30 @@ CREATE TABLE user_symbols_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_symbol_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_symbol_id) REFERENCES user_symbols(user_id, symbol_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_symbol_id) REFERENCES user_symbols(user_id, symbol_id)
 );
 
 -- Table: user_titles
@@ -11209,21 +11361,30 @@ CREATE TABLE user_titles_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_title_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_title_id) REFERENCES user_titles(user_id, title_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_title_id) REFERENCES user_titles(user_id, title_id)
 );
 
 -- Table: user_borders
@@ -11342,21 +11503,30 @@ CREATE TABLE user_borders_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_border_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_border_id) REFERENCES user_borders(user_id, border_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_border_id) REFERENCES user_borders(user_id, border_id)
 );
 
 -- Table: user_avatars
@@ -11475,22 +11645,30 @@ CREATE TABLE user_avatars_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_avatar_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_avatar_id) REFERENCES user_avatars(user_id, avatar_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
-);
+    FOREIGN KEY (user_id, user_avatar_id) REFERENCES user_avatars(user_id, avatar_id)
 
 -- Table: user_collaborations
 CREATE TABLE user_collaborations(
@@ -11607,21 +11785,30 @@ CREATE TABLE user_collaborations_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_collaboration_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_collaboration_id) REFERENCES user_collaborations(user_id, collaboration_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_collaboration_id) REFERENCES user_collaborations(user_id, collaboration_id)
 );
 
 -- Table: user_relics
@@ -11739,21 +11926,30 @@ CREATE TABLE user_relics_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_relic_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_relic_id) REFERENCES user_relics(user_id, relic_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_relic_id) REFERENCES user_relics(user_id, relic_id)
 );
 
 -- Table: user_magic_formation_circles
@@ -11871,21 +12067,30 @@ CREATE TABLE user_magic_formation_circles_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_mfc_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_mfc_id) REFERENCES user_magic_formation_circles(user_id, mfc_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_mfc_id) REFERENCES user_magic_formation_circles(user_id, mfc_id)
 );
 
 -- Table: user_talismans
@@ -12003,21 +12208,30 @@ CREATE TABLE user_talismans_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_talisman_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_talisman_id) REFERENCES user_talismans(user_id, talisman_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_talisman_id) REFERENCES user_talismans(user_id, talisman_id)
 );
 
 -- Table: user_puppets
@@ -12135,21 +12349,30 @@ CREATE TABLE user_puppets_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_puppet_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_puppet_id) REFERENCES user_puppets(user_id, puppet_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_puppet_id) REFERENCES user_puppets(user_id, puppet_id)
 );
 
 -- Table: user_alchemies
@@ -12267,21 +12490,30 @@ CREATE TABLE user_alchemies_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_alchemy_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_alchemy_id) REFERENCES user_alchemies(user_id, alchemy_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_alchemy_id) REFERENCES user_alchemies(user_id, alchemy_id)
 );
 
 -- Table: user_forges
@@ -12399,21 +12631,30 @@ CREATE TABLE user_forges_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_forge_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_forge_id) REFERENCES user_forges(user_id, forge_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_forge_id) REFERENCES user_forges(user_id, forge_id)
 );
 
 -- Table: user_card_lives
@@ -12531,21 +12772,30 @@ CREATE TABLE user_card_lives_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_card_life_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_card_life_id) REFERENCES user_card_lives(user_id, card_life_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_card_life_id) REFERENCES user_card_lives(user_id, card_life_id)
 );
 
 -- Table: user_artworks
@@ -12663,21 +12913,30 @@ CREATE TABLE user_artworks_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_artwork_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_artwork_id) REFERENCES user_artworks(user_id, artwork_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_artwork_id) REFERENCES user_artworks(user_id, artwork_id)
 );
 
 -- Table: user_spirit_beasts
@@ -12795,21 +13054,30 @@ CREATE TABLE user_spirit_beasts_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_spirit_beast_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_spirit_beast_id) REFERENCES user_spirit_beasts(user_id, spirit_beast_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_spirit_beast_id) REFERENCES user_spirit_beasts(user_id, spirit_beast_id)
 );
 
 -- Table: user_spirit_cards
@@ -12927,21 +13195,30 @@ CREATE TABLE user_spirit_cards_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_spirit_card_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_spirit_card_id) REFERENCES user_spirit_cards(user_id, spirit_card_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_spirit_card_id) REFERENCES user_spirit_cards(user_id, spirit_card_id)
 );
 
 -- Table: user_architectures
@@ -13059,21 +13336,30 @@ CREATE TABLE user_architectures_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_architecture_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_architecture_id) REFERENCES user_architectures(user_id, architecture_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_architecture_id) REFERENCES user_architectures(user_id, architecture_id)
 );
 
 -- Table: user_technologies
@@ -13191,21 +13477,30 @@ CREATE TABLE user_technologies_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_technology_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_technology_id) REFERENCES user_technologies(user_id, technology_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_technology_id) REFERENCES user_technologies(user_id, technology_id)
 );
 
 -- Table: user_vehicles
@@ -13323,21 +13618,30 @@ CREATE TABLE user_vehicles_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_vehicle_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_vehicle_id) REFERENCES user_vehicles(user_id, vehicle_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_vehicle_id) REFERENCES user_vehicles(user_id, vehicle_id)
 );
 
 -- Table: user_artifacts
@@ -13455,21 +13759,30 @@ CREATE TABLE user_artifacts_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_artifact_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_artifact_id) REFERENCES user_artifacts(user_id, artifact_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_artifact_id) REFERENCES user_artifacts(user_id, artifact_id)
 );
 
 -- Table: user_cores
@@ -13587,21 +13900,30 @@ CREATE TABLE user_cores_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_core_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_core_id) REFERENCES user_cores(user_id, core_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_core_id) REFERENCES user_cores(user_id, core_id)
 );
 
 -- Table: user_weapons
@@ -13719,21 +14041,30 @@ CREATE TABLE user_weapons_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_weapon_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_weapon_id) REFERENCES user_weapons(user_id, weapon_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_weapon_id) REFERENCES user_weapons(user_id, weapon_id)
 );
 
 -- Table: user_robots
@@ -13851,21 +14182,30 @@ CREATE TABLE user_robots_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_robot_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_robot_id) REFERENCES user_robots(user_id, robot_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_robot_id) REFERENCES user_robots(user_id, robot_id)
 );
 
 -- Table: user_badges
@@ -13983,21 +14323,30 @@ CREATE TABLE user_badges_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_badge_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_badge_id) REFERENCES user_badges(user_id, badge_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_badge_id) REFERENCES user_badges(user_id, badge_id)
 );
 
 -- Table: user_mecha_beasts
@@ -14115,21 +14464,30 @@ CREATE TABLE user_mecha_beasts_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_mecha_beast_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_mecha_beast_id) REFERENCES user_mecha_beasts(user_id, mecha_beast_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_mecha_beast_id) REFERENCES user_mecha_beasts(user_id, mecha_beast_id)
 );
 
 -- Table: user_runes
@@ -14247,21 +14605,30 @@ CREATE TABLE user_runes_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_rune_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_rune_id) REFERENCES user_runes(user_id, rune_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_rune_id) REFERENCES user_runes(user_id, rune_id)
 );
 
 -- Table: user_furnitures
@@ -14379,21 +14746,30 @@ CREATE TABLE user_furnitures_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_furniture_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_furniture_id) REFERENCES user_furnitures(user_id, furniture_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_furniture_id) REFERENCES user_furnitures(user_id, furniture_id)
 );
 
 -- Table: user_foods
@@ -14511,21 +14887,30 @@ CREATE TABLE user_foods_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_food_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_food_id) REFERENCES user_foods(user_id, food_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_food_id) REFERENCES user_foods(user_id, food_id)
 );
 
 -- Table: user_beverages
@@ -14643,21 +15028,30 @@ CREATE TABLE user_beverages_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_beverage_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_beverage_id) REFERENCES user_beverages(user_id, beverage_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_beverage_id) REFERENCES user_beverages(user_id, beverage_id)
 );
 
 -- Table: user_buildings
@@ -14775,21 +15169,30 @@ CREATE TABLE user_buildings_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_building_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_building_id) REFERENCES user_buildings(user_id, building_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_building_id) REFERENCES user_buildings(user_id, building_id)
 );
 
 -- Table: user_plants
@@ -14907,21 +15310,30 @@ CREATE TABLE user_plants_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_plant_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_plant_id) REFERENCES user_plants(user_id, plant_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_plant_id) REFERENCES user_plants(user_id, plant_id)
 );
 
 -- Table: user_fashions
@@ -15039,21 +15451,30 @@ CREATE TABLE user_fashions_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_fashion_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_fashion_id) REFERENCES user_fashions(user_id, fashion_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_fashion_id) REFERENCES user_fashions(user_id, fashion_id)
 );
 
 -- Table: user_emojis
@@ -15171,21 +15592,30 @@ CREATE TABLE user_emojis_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_emoji_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-    realm_branch_id INT UNSIGNED NOT NULL,
-    realm_step_id INT UNSIGNED NOT NULL,
-    realm_ascension_id INT UNSIGNED NOT NULL,
-    realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_emoji_id) REFERENCES user_emojis(user_id, emoji_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_emoji_id) REFERENCES user_emojis(user_id, emoji_id)
 );
 
 -- Table: user_outfits
@@ -15303,21 +15733,30 @@ CREATE TABLE user_outfits_realm(
 	id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) NOT NULL,
 	user_id VARCHAR(36) NOT NULL,
 	user_outfit_id VARCHAR(36) NOT NULL,
-    realm_path_id INT UNSIGNED NOT NULL,
-	realm_branch_id INT UNSIGNED NOT NULL,
-	realm_step_id INT UNSIGNED NOT NULL,
-	realm_ascension_id INT UNSIGNED NOT NULL,
-	realm_major_id INT UNSIGNED NOT NULL,
-    cultivation_path ENUM('SPELL', 'BODY', 'SOUL') NULL DEFAULT 'SPELL',
-    current_experience BIGINT DEFAULT 0,
+    v_realm_path_id INT UNSIGNED NOT NULL,
+	v_realm_branch_id INT UNSIGNED NOT NULL,
+	v_realm_step_id INT UNSIGNED NOT NULL,
+	v_realm_ascension_id INT UNSIGNED NOT NULL,
+	v_realm_major_id INT UNSIGNED NOT NULL,
+
+	s_realm_path_id INT UNSIGNED NOT NULL,
+	s_realm_branch_id INT UNSIGNED NOT NULL,
+	s_realm_step_id INT UNSIGNED NOT NULL,
+	s_realm_ascension_id INT UNSIGNED NOT NULL,
+	s_realm_major_id INT UNSIGNED NOT NULL,
+
+	a_realm_path_id INT UNSIGNED NOT NULL,
+	a_realm_branch_id INT UNSIGNED NOT NULL,
+	a_realm_step_id INT UNSIGNED NOT NULL,
+	a_realm_ascension_id INT UNSIGNED NOT NULL,
+	a_realm_major_id INT UNSIGNED NOT NULL,
+    
+    v_current_experience BIGINT DEFAULT 0,
+	s_current_experience BIGINT DEFAULT 0,
+	a_current_experience BIGINT DEFAULT 0,
     
     PRIMARY KEY (id),
-    FOREIGN KEY (user_id, user_outfit_id) REFERENCES user_outfits(user_id, outfit_id),
-    FOREIGN KEY (realm_path_id) REFERENCES realm_paths(id),
-    FOREIGN KEY (realm_branch_id) REFERENCES realm_branches(id),
-    FOREIGN KEY (realm_step_id) REFERENCES realm_steps(id),
-    FOREIGN KEY (realm_ascension_id) REFERENCES realm_ascensions(id),
-    FOREIGN KEY (realm_major_id) REFERENCES realm_majors(id)
+    FOREIGN KEY (user_id, user_outfit_id) REFERENCES user_outfits(user_id, outfit_id)
 );
 
 -- Table: user_bases

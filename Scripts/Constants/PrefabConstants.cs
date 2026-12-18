@@ -451,6 +451,18 @@ public static class PrefabConstants
         public const string RANK_ITEM_POPUP_PREFAB = "RankItemPopupPrefab";
         public const string SET_RANK_BUTTON_PREFAB = "SetRankButtonPrefab";
     }
+    public static class Realm
+    {
+        public const string REALM_PANEL_PREFAB = "RealmPanelPrefab";
+        public const string RANK_BUTTON_PREFAB = "RankButtonPrefab";
+        public const string POPUP_RANK_PANEL_PREFAB = "PopupRankPanelPrefab";
+        public const string POPUP_RANK_QUANTITY_PANEL_PREFAB = "PopupRankQuantityPanelPrefab";
+        public const string POPUP_RANK_BUTTON_PREFAB = "PopupRankButtonPrefab";
+        public const string MAIN_RANK_PANEL_PREFAB = "MainRankPanelPrefab";
+        public const string RANK_ITEM_PREFAB = "RankItemPrefab";
+        public const string RANK_ITEM_POPUP_PREFAB = "RankItemPopupPrefab";
+        public const string SET_RANK_BUTTON_PREFAB = "SetRankButtonPrefab";
+    }
     public static class Research
     {
         public const string RESEARCH_PANEL_PREFAB = "ResearchPanelPrefab";

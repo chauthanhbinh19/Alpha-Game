@@ -108,6 +108,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterInstance<IPathOfLordImprintsRepository>(new PathOfLordImprintsRepository());
         ServiceContainer.RegisterInstance<ITradingsRepository>(new TradingsRepository());
         ServiceContainer.RegisterInstance<IStatsRepository>(new StatsRepository());
+        ServiceContainer.RegisterInstance<IRealmsRepository>(new RealmsRepository());
 
         // Repositories - Gallery
         ServiceContainer.RegisterInstance<IAchievementsGalleryRepository>(new AchievementsGalleryRepository());
@@ -366,6 +367,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterSingleton<IPrimordialImprintsService, PrimordialImprintsService>();
         ServiceContainer.RegisterSingleton<IPathOfLordImprintsService, PathOfLordImprintsService>();
         ServiceContainer.RegisterSingleton<ITradingsService, TradingsService>();
+        ServiceContainer.RegisterSingleton<IRealmsService, RealmsService>();
 
         //Services - Gallery
         ServiceContainer.RegisterSingleton<IAchievementsGalleryService, AchievementsGalleryService>();

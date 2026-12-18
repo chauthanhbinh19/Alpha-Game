@@ -1646,7 +1646,7 @@ CREATE TRIGGER trg_after_insert_user_achievements AFTER INSERT ON user_achieveme
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1678,7 +1678,7 @@ CREATE TRIGGER trg_after_insert_user_alchemies AFTER INSERT ON user_alchemies FO
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1710,7 +1710,7 @@ CREATE TRIGGER trg_after_insert_user_architectures AFTER INSERT ON user_architec
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1742,7 +1742,7 @@ CREATE TRIGGER trg_after_insert_user_artifacts AFTER INSERT ON user_artifacts FO
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1774,7 +1774,7 @@ CREATE TRIGGER trg_after_insert_user_artworks AFTER INSERT ON user_artworks FOR 
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1806,7 +1806,7 @@ CREATE TRIGGER trg_after_insert_user_avatars AFTER INSERT ON user_avatars FOR EA
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1838,7 +1838,7 @@ CREATE TRIGGER trg_after_insert_user_badges AFTER INSERT ON user_badges FOR EACH
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1870,7 +1870,7 @@ CREATE TRIGGER trg_after_insert_user_beverages AFTER INSERT ON user_beverages FO
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1902,7 +1902,7 @@ CREATE TRIGGER trg_after_insert_user_books AFTER INSERT ON user_books FOR EACH R
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1934,7 +1934,7 @@ CREATE TRIGGER trg_after_insert_user_borders AFTER INSERT ON user_borders FOR EA
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1966,7 +1966,7 @@ CREATE TRIGGER trg_after_insert_user_buildings AFTER INSERT ON user_buildings FO
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -1998,7 +1998,7 @@ CREATE TRIGGER trg_after_insert_user_card_admirals AFTER INSERT ON user_card_adm
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2030,7 +2030,7 @@ CREATE TRIGGER trg_after_insert_user_card_captains AFTER INSERT ON user_card_cap
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2062,7 +2062,7 @@ CREATE TRIGGER trg_after_insert_user_card_colonels AFTER INSERT ON user_card_col
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2094,7 +2094,7 @@ CREATE TRIGGER trg_after_insert_user_card_generals AFTER INSERT ON user_card_gen
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2126,7 +2126,7 @@ CREATE TRIGGER trg_after_insert_user_card_heroes AFTER INSERT ON user_card_heroe
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2158,7 +2158,7 @@ CREATE TRIGGER trg_after_insert_user_card_lives AFTER INSERT ON user_card_lives 
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2190,7 +2190,7 @@ CREATE TRIGGER trg_after_insert_user_card_militaries AFTER INSERT ON user_card_m
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2222,7 +2222,7 @@ CREATE TRIGGER trg_after_insert_user_card_monsters AFTER INSERT ON user_card_mon
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2254,7 +2254,7 @@ CREATE TRIGGER trg_after_insert_user_card_soldiers AFTER INSERT ON user_card_sol
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2286,7 +2286,7 @@ CREATE TRIGGER trg_after_insert_user_card_spells AFTER INSERT ON user_card_spell
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2318,7 +2318,7 @@ CREATE TRIGGER trg_after_insert_user_collaboration_equipments AFTER INSERT ON us
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2350,7 +2350,7 @@ CREATE TRIGGER trg_after_insert_user_collaborations AFTER INSERT ON user_collabo
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2382,7 +2382,7 @@ CREATE TRIGGER trg_after_insert_user_cores AFTER INSERT ON user_cores FOR EACH R
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2414,7 +2414,7 @@ CREATE TRIGGER trg_after_insert_user_emojis AFTER INSERT ON user_emojis FOR EACH
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2446,7 +2446,7 @@ CREATE TRIGGER trg_after_insert_user_equipments AFTER INSERT ON user_equipments 
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2478,7 +2478,7 @@ CREATE TRIGGER trg_after_insert_user_fashions AFTER INSERT ON user_fashions FOR 
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2510,7 +2510,7 @@ CREATE TRIGGER trg_after_insert_user_foods AFTER INSERT ON user_foods FOR EACH R
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2542,7 +2542,7 @@ CREATE TRIGGER trg_after_insert_user_forges AFTER INSERT ON user_forges FOR EACH
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2574,7 +2574,7 @@ CREATE TRIGGER trg_after_insert_user_furnitures AFTER INSERT ON user_furnitures 
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2606,7 +2606,7 @@ CREATE TRIGGER trg_after_insert_user_magic_formation_circles AFTER INSERT ON use
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2638,7 +2638,7 @@ CREATE TRIGGER trg_after_insert_user_mecha_beasts AFTER INSERT ON user_mecha_bea
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2670,7 +2670,7 @@ CREATE TRIGGER trg_after_insert_user_medals AFTER INSERT ON user_medals FOR EACH
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2702,7 +2702,7 @@ CREATE TRIGGER trg_after_insert_user_pets AFTER INSERT ON user_pets FOR EACH ROW
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2734,7 +2734,7 @@ CREATE TRIGGER trg_after_insert_user_plants AFTER INSERT ON user_plants FOR EACH
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2766,7 +2766,7 @@ CREATE TRIGGER trg_after_insert_user_puppets AFTER INSERT ON user_puppets FOR EA
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2798,7 +2798,7 @@ CREATE TRIGGER trg_after_insert_user_relics AFTER INSERT ON user_relics FOR EACH
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2830,7 +2830,7 @@ CREATE TRIGGER trg_after_insert_user_robots AFTER INSERT ON user_robots FOR EACH
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2862,7 +2862,7 @@ CREATE TRIGGER trg_after_insert_user_runes AFTER INSERT ON user_runes FOR EACH R
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2894,7 +2894,7 @@ CREATE TRIGGER trg_after_insert_user_skills AFTER INSERT ON user_skills FOR EACH
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2926,7 +2926,7 @@ CREATE TRIGGER trg_after_insert_user_spirit_beasts AFTER INSERT ON user_spirit_b
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2958,7 +2958,7 @@ CREATE TRIGGER trg_after_insert_user_spirit_cards AFTER INSERT ON user_spirit_ca
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -2990,7 +2990,7 @@ CREATE TRIGGER trg_after_insert_user_symbols AFTER INSERT ON user_symbols FOR EA
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -3022,7 +3022,7 @@ CREATE TRIGGER trg_after_insert_user_talismans AFTER INSERT ON user_talismans FO
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -3054,7 +3054,7 @@ CREATE TRIGGER trg_after_insert_user_technologies AFTER INSERT ON user_technolog
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -3086,7 +3086,7 @@ CREATE TRIGGER trg_after_insert_user_titles AFTER INSERT ON user_titles FOR EACH
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -3118,7 +3118,7 @@ CREATE TRIGGER trg_after_insert_user_vehicles AFTER INSERT ON user_vehicles FOR 
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -3150,7 +3150,7 @@ CREATE TRIGGER trg_after_insert_user_weapons AFTER INSERT ON user_weapons FOR EA
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -3182,7 +3182,7 @@ CREATE TRIGGER trg_after_insert_user_outfits AFTER INSERT ON user_outfits FOR EA
         ignore_damage_absorption_rate, absorbed_damage_rate, vitality_regeneration_rate, vitality_regeneration_resistance_rate,
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
-        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate, damage_to_different_faction_rate,
+        reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy, spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
         resistance_to_different_faction_rate, damage_to_same_faction_rate, resistance_to_same_faction_rate,
         normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -3215,7 +3215,7 @@ CREATE TRIGGER trg_after_insert_user_items AFTER INSERT ON user_items FOR EACH R
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
         reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy,
-        spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
+        spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate,
         damage_to_different_faction_rate, resistance_to_different_faction_rate, damage_to_same_faction_rate,
         resistance_to_same_faction_rate, normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -3230,7 +3230,7 @@ CREATE TRIGGER trg_after_insert_user_items AFTER INSERT ON user_items FOR EACH R
         0, 0, 0, 0, 0,
         0, 0, 0, 0,
         0, 0, 0,
-        0, 0, 0, 0, 0,
+        0, 0, 0, 0,
         NEW.created_at, NEW.updated_at, NEW.is_deleted, NEW.is_active
     );
 END;
@@ -3246,7 +3246,7 @@ CREATE TRIGGER trg_after_insert_user_currencies AFTER INSERT ON user_currencies 
         accuracy_rate, lifesteal_rate, shield_strength, tenacity, resistance_rate, combo_rate, ignore_combo_rate,
         combo_damage_rate, combo_resistance_rate, stun_rate, ignore_stun_rate, reflection_rate, ignore_reflection_rate,
         reflection_damage_rate, reflection_resistance_rate, vital_energy, vital_energy_regeneration_rate, spirit_energy,
-        spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate, damage_to_different_faction_rate,
+        spirit_energy_regeneration_rate, arcane_energy, arcane_energy_regeneration_rate,
         damage_to_different_faction_rate, resistance_to_different_faction_rate, damage_to_same_faction_rate,
         resistance_to_same_faction_rate, normal_damage_rate, normal_resistance_rate, skill_damage_rate, skill_resistance_rate,
         created_at, updated_at, is_deleted, is_active
@@ -3261,7 +3261,7 @@ CREATE TRIGGER trg_after_insert_user_currencies AFTER INSERT ON user_currencies 
         0, 0, 0, 0, 0,
         0, 0, 0, 0,
         0, 0, 0,
-        0, 0, 0, 0, 0,
+        0, 0, 0, 0,
         NEW.created_at, NEW.updated_at, NEW.is_deleted, NEW.is_active
     );
 END;
