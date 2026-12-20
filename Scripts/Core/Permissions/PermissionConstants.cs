@@ -234,6 +234,7 @@ namespace Game.Core.Permissions
         public const string TRAINS = "trains";
         public const string WORLDS = "worlds";
         public const string REALMS = "realms";
+        public const string STATS = "stats";
 
         public const string USER_ANIMES = "user_animes";
         public const string USER_ARCHIVES = "user_archives";

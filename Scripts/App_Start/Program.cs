@@ -367,6 +367,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterSingleton<IPrimordialImprintsService, PrimordialImprintsService>();
         ServiceContainer.RegisterSingleton<IPathOfLordImprintsService, PathOfLordImprintsService>();
         ServiceContainer.RegisterSingleton<ITradingsService, TradingsService>();
+        ServiceContainer.RegisterSingleton<IStatsService, StatsService>();
         ServiceContainer.RegisterSingleton<IRealmsService, RealmsService>();
 
         //Services - Gallery

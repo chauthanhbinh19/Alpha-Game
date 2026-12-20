@@ -60,6 +60,7 @@ public class GameDataCacheConfig
     public List<Vehicles> AllVehicles { get; private set; }
     public List<Weapons> AllWeapons { get; private set; }
     public List<Outfits> AllOutfits { get; private set; }
+    public List<Stats> AllStats { get; private set; }
 
     public Dictionary<string, List<Alchemies>> AlchemiesByType { get; private set; }
     public Dictionary<string, List<Artworks>> ArtworksByType { get; private set; }
@@ -151,6 +152,7 @@ public class GameDataCacheConfig
             // (AppDisplayConstants.Title.VEHICLES, async () => AllVehicles = await VehiclesService.Create().GetVehiclesWithoutLimitAsync()),
             // (AppDisplayConstants.Title.WEAPONS, async () => AllWeapons = await WeaponsService.Create().GetWeaponsWithoutLimitAsync()),
             // (AppDisplayConstants.Title.OUTFITS, async () => AllOutfits = await OutfitsService.Create().GetOutfitsWithoutLimitAsync()),
+            (AppDisplayConstants.Title.STATS, async () => AllStats = await StatsService.Create().GetAllStatsAsync()),
             (AppDisplayConstants.Title.OUTFITS, async () => await PowerHelper.InitializeGamePowersAsync(UserSession.CurrentUserId)),
             (AppDisplayConstants.Title.OUTFITS, async () => await TeamsService.Create().InitializeCardAsync(UserSession.CurrentUserId)),
         };

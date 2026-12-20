@@ -624,6 +624,10 @@ INSERT IGNORE INTO `permissions` (`code`, `module`, `description`) VALUES
 ('delete', 'staff', NULL),
 ('update', 'staff', NULL),
 ('view', 'staff', NULL),
+('create', 'stats', NULL),
+('delete', 'stats', NULL),
+('update', 'stats', NULL),
+('view', 'stats', NULL),
 ('create', 'symbols', NULL),
 ('delete', 'symbols', NULL),
 ('update', 'symbols', NULL),
@@ -1257,6 +1261,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'spirit_cards' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'spirit_cards_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'sswns' AND p.code IN ('create', 'delete', 'update', 'view'))
+            OR (p.module = 'stats' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'symbols' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'symbols_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'talismans' AND p.code IN ('create', 'delete', 'update', 'view'))
@@ -1487,6 +1492,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'spirit_cards' AND p.code = 'view')
             OR (p.module = 'spirit_cards_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'sswns' AND p.code = 'view')
+            OR (p.module = 'stats' AND p.code = 'view')
             OR (p.module = 'symbols' AND p.code = 'view')
             OR (p.module = 'symbols_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'talismans' AND p.code = 'view')
