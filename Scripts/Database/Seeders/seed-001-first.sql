@@ -321,6 +321,10 @@ INSERT IGNORE INTO `permissions` (`code`, `module`, `description`) VALUES
 ('delete', 'emojis_gallery', NULL),
 ('update', 'emojis_gallery', NULL),
 ('view', 'emojis_gallery', NULL),
+('create', 'effects', NULL),
+('delete', 'effects', NULL),
+('update', 'effects', NULL),
+('view', 'effects', NULL),
 ('create', 'employees', NULL),
 ('delete', 'employees', NULL),
 ('update', 'employees', NULL),
@@ -1054,6 +1058,10 @@ INSERT IGNORE INTO `permissions` (`code`, `module`, `description`) VALUES
 ('delete', 'user_runes', NULL),
 ('update', 'user_runes', NULL),
 ('view', 'user_runes', NULL),
+('create', 'user_realms', NULL),
+('delete', 'user_realms', NULL),
+('update', 'user_realms', NULL),
+('view', 'user_realms', NULL),
 ('create', 'user_science_fictions', NULL),
 ('delete', 'user_science_fictions', NULL),
 ('update', 'user_science_fictions', NULL),
@@ -1204,6 +1212,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'cores_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'cosmic_imprints' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'currencies' AND p.code IN ('create', 'delete', 'update', 'view'))
+            OR (p.module = 'effects' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'emojis' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'emojis_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'equipments' AND p.code IN ('create', 'delete', 'update', 'view'))
@@ -1334,6 +1343,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'user_researchs' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_robots' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_runes' AND p.code IN ('create', 'delete', 'update', 'view'))
+            OR (p.module = 'user_realms' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_science_fictions' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_skills' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_spirit_beasts' AND p.code IN ('create', 'delete', 'update', 'view'))
@@ -1418,6 +1428,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'currencies' AND p.code = 'view')
             OR (p.module = 'currency' AND p.code = 'view')
             OR (p.module = 'daily_checkin' AND p.code = 'view')
+            OR (p.module = 'effects' AND p.code = 'view')
             OR (p.module = 'emojis' AND p.code = 'view')
             OR (p.module = 'emojis_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'employees' AND p.code = 'view')
@@ -1598,6 +1609,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'user_researchs' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_robots' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_runes' AND p.code IN ('create', 'delete', 'update', 'view'))
+            OR (p.module = 'user_realms' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_science_fictions' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_settings' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'user_shop_purchase' AND p.code IN ('create', 'delete', 'update', 'view'))

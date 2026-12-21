@@ -229,6 +229,56 @@ public static class DataBaseConstants
         public const string USER_VEHICLES_UPGRADE = "user_vehicles_upgrade";
         public const string USER_WEAPONS_UPGRADE = "user_weapons_upgrade";
         public const string USER_OUTFITS_UPGRADE = "user_outfits_upgrade";
+
+        public const string USER_ACHIEVEMENTS_REALM = "user_achievements_realm";
+        public const string USER_ALCHEMIES_REALM = "user_alchemies_realm";
+        public const string USER_ARCHITECTURES_REALM = "user_architectures_realm";
+        public const string USER_ARTIFACTS_REALM = "user_artifacts_realm";
+        public const string USER_ARTWORKS_REALM = "user_artworks_realm";
+        public const string USER_AVATARS_REALM = "user_avatars_realm";
+        public const string USER_BADGES_REALM = "user_badges_realm";
+        public const string USER_BEVERAGES_REALM = "user_beverages_realm";
+        public const string USER_BOOKS_REALM = "user_books_realm";
+        public const string USER_BORDERS_REALM = "user_borders_realm";
+        public const string USER_BUILDINGS_REALM = "user_buildings_realm";
+        public const string USER_CARD_ADMIRALS_REALM = "user_card_admirals_realm";
+        public const string USER_CARD_CAPTAINS_REALM = "user_card_captains_realm";
+        public const string USER_CARD_COLONELS_REALM = "user_card_colonels_realm";
+        public const string USER_CARD_GENERALS_REALM = "user_card_generals_realm";
+        public const string USER_CARD_HEROES_REALM = "user_card_heroes_realm";
+        public const string USER_CARD_LIVES_REALM = "user_card_lives_realm";
+        public const string USER_CARD_MILITARIES_REALM = "user_card_militaries_realm";
+        public const string USER_CARD_MONSTERS_REALM = "user_card_monsters_realm";
+        public const string USER_CARD_SOLDIERS_REALM = "user_card_soldiers_realm";
+        public const string USER_CARD_SPELLS_REALM = "user_card_spells_realm";
+        public const string USER_COLLABORATION_EQUIPMENTS_REALM = "user_collaboration_equipments_realm";
+        public const string USER_COLLABORATIONS_REALM = "user_collaborations_realm";
+        public const string USER_CORES_REALM = "user_cores_realm";
+        public const string USER_EMOJIS_REALM = "user_emojis_realm";
+        public const string USER_EQUIPMENTS_REALM = "user_equipments_realm";
+        public const string USER_FASHIONS_REALM = "user_fashions_realm";
+        public const string USER_FOODS_REALM = "user_foods_realm";
+        public const string USER_FORGES_REALM = "user_forges_realm";
+        public const string USER_FURNITURES_REALM = "user_furnitures_realm";
+        public const string USER_MAGIC_FORMATION_CIRCLES_REALM = "user_magic_formation_circles_realm";
+        public const string USER_MECHA_BEASTS_REALM = "user_mecha_beasts_realm";
+        public const string USER_MEDALS_REALM = "user_medals_realm";
+        public const string USER_PETS_REALM = "user_pets_realm";
+        public const string USER_PLANTS_REALM = "user_plants_realm";
+        public const string USER_PUPPETS_REALM = "user_puppets_realm";
+        public const string USER_RELICS_REALM = "user_relics_realm";
+        public const string USER_ROBOTS_REALM = "user_robots_realm";
+        public const string USER_RUNES_REALM = "user_runes_realm";
+        public const string USER_SKILLS_REALM = "user_skills_realm";
+        public const string USER_SPIRIT_BEASTS_REALM = "user_spirit_beasts_realm";
+        public const string USER_SPIRIT_CARDS_REALM = "user_spirit_cards_realm";
+        public const string USER_SYMBOLS_REALM = "user_symbols_realm";
+        public const string USER_TALISMANS_REALM = "user_talismans_realm";
+        public const string USER_TECHNOLOGIES_REALM = "user_technologies_realm";
+        public const string USER_TITLES_REALM = "user_titles_realm";
+        public const string USER_VEHICLES_REALM = "user_vehicles_realm";
+        public const string USER_WEAPONS_REALM = "user_weapons_realm";
+        public const string USER_OUTFITS_REALM = "user_outfits_realm";
     }
 
     public static class Column

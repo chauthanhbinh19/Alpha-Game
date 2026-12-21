@@ -23,7 +23,9 @@ public static class DatabaseConfig
                 AllowUserVariables = true,
                 Pooling = true,
                 MinimumPoolSize = 10,
-                MaximumPoolSize = 150
+                MaximumPoolSize = 150,
+                ConnectionTimeout = 30,
+                DefaultCommandTimeout = 300 // 5 phút cho file DDL lớn
             };
 
             return builder.ConnectionString;

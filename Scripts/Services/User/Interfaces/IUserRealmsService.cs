@@ -1,0 +1,56 @@
+using System.Threading;
+using System.Threading.Tasks;
+
+public interface IUserRealmsService
+{
+    Task<UserRealmsDTO> SumAchievementsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumAlchemiesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumArchitecturesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumArtifactsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumArtworksAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumAvatarsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumBadgesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumBeveragesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumBooksAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumBordersAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumBuildingsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardAdmiralsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardCaptainsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardColonelsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardGeneralsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardHeroesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardLivesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardMilitariesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardMonstersAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardSoldiersAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCardSpellsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCollaborationEquipmentsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCollaborationsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumCoresAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumEmojisAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumEquipmentsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumFashionsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumFoodsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumForgesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumFurnituresAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumItemsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumMagicFormationCirclesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumMechaBeastsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumMedalsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumOutfitsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumPetsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumPlantsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumPuppetsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumRelicsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumRobotsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumRunesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumSkillsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumSpiritBeastsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumSpiritCardsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumSymbolsAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumTalismansAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumTechnologiesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumTitlesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumVehiclesAsync(string userId, CancellationToken cancellationToken = default);
+    Task<UserRealmsDTO> SumWeaponsAsync(string userId, CancellationToken cancellationToken = default);
+}

@@ -123,6 +123,64 @@ public static class DatabaseHelper
         };
     }
 
+    public static string GetUserRealmTableNameByObjectType(string objectType)
+    {
+        return objectType.ToUpper() switch
+        {
+            AppConstants.ObjectType.ACHIEVEMENTS => DataBaseConstants.Table.USER_ACHIEVEMENTS_REALM,
+            AppConstants.ObjectType.ALCHEMIES => DataBaseConstants.Table.USER_ALCHEMIES_REALM,
+            AppConstants.ObjectType.ARCHITECTURES => DataBaseConstants.Table.USER_ARCHITECTURES_REALM,
+            AppConstants.ObjectType.ARTIFACTS => DataBaseConstants.Table.USER_ARTIFACTS_REALM,
+            AppConstants.ObjectType.ARTWORKS => DataBaseConstants.Table.USER_ARTWORKS_REALM,
+            AppConstants.ObjectType.AVATARS => DataBaseConstants.Table.USER_AVATARS_REALM,
+            AppConstants.ObjectType.BADGES => DataBaseConstants.Table.USER_BADGES_REALM,
+            AppConstants.ObjectType.BEVERAGES => DataBaseConstants.Table.USER_BEVERAGES_REALM,
+            AppConstants.ObjectType.BOOKS => DataBaseConstants.Table.USER_BOOKS_REALM,
+            AppConstants.ObjectType.BORDERS => DataBaseConstants.Table.USER_BORDERS_REALM,
+            AppConstants.ObjectType.BUILDINGS => DataBaseConstants.Table.USER_BUILDINGS_REALM,
+            AppConstants.ObjectType.CARD_ADMIRALS => DataBaseConstants.Table.USER_CARD_ADMIRALS_REALM,
+            AppConstants.ObjectType.CARD_CAPTAINS => DataBaseConstants.Table.USER_CARD_CAPTAINS_REALM,
+            AppConstants.ObjectType.CARD_COLONELS => DataBaseConstants.Table.USER_CARD_COLONELS_REALM,
+            AppConstants.ObjectType.CARD_GENERALS => DataBaseConstants.Table.USER_CARD_GENERALS_REALM,
+            AppConstants.ObjectType.CARD_HEROES => DataBaseConstants.Table.USER_CARD_HEROES_REALM,
+            AppConstants.ObjectType.CARD_LIVES => DataBaseConstants.Table.USER_CARD_LIVES_REALM,
+            AppConstants.ObjectType.CARD_MILITARIES => DataBaseConstants.Table.USER_CARD_MILITARIES_REALM,
+            AppConstants.ObjectType.CARD_MONSTERS => DataBaseConstants.Table.USER_CARD_MONSTERS_REALM,
+            AppConstants.ObjectType.CARD_SOLDIERS => DataBaseConstants.Table.USER_CARD_SOLDIERS_REALM,
+            AppConstants.ObjectType.CARD_SPELLS => DataBaseConstants.Table.USER_CARD_SPELLS_REALM,
+            AppConstants.ObjectType.COLLABORATION_EQUIPMENTS => DataBaseConstants.Table.USER_COLLABORATION_EQUIPMENTS_REALM,
+            AppConstants.ObjectType.COLLABORATIONS => DataBaseConstants.Table.USER_COLLABORATIONS_REALM,
+            AppConstants.ObjectType.CORES => DataBaseConstants.Table.USER_CORES_REALM,
+            AppConstants.ObjectType.EMOJIS => DataBaseConstants.Table.USER_EMOJIS_REALM,
+            AppConstants.ObjectType.EQUIPMENTS => DataBaseConstants.Table.USER_EQUIPMENTS_REALM,
+            AppConstants.ObjectType.FASHIONS => DataBaseConstants.Table.USER_FASHIONS_REALM,
+            AppConstants.ObjectType.FOODS => DataBaseConstants.Table.USER_FOODS_REALM,
+            AppConstants.ObjectType.FORGES => DataBaseConstants.Table.USER_FORGES_REALM,
+            AppConstants.ObjectType.FURNITURES => DataBaseConstants.Table.USER_FURNITURES_REALM,
+            AppConstants.ObjectType.MAGIC_FORMATION_CIRCLES => DataBaseConstants.Table.USER_MAGIC_FORMATION_CIRCLES_REALM,
+            AppConstants.ObjectType.MECHA_BEASTS => DataBaseConstants.Table.USER_MECHA_BEASTS_REALM,
+            AppConstants.ObjectType.MEDALS => DataBaseConstants.Table.USER_MEDALS_REALM,
+            AppConstants.ObjectType.OUTFITS => DataBaseConstants.Table.USER_OUTFITS_REALM,
+            AppConstants.ObjectType.PETS => DataBaseConstants.Table.USER_PETS_REALM,
+            AppConstants.ObjectType.PLANTS => DataBaseConstants.Table.USER_PLANTS_REALM,
+            AppConstants.ObjectType.PUPPETS => DataBaseConstants.Table.USER_PUPPETS_REALM,
+            AppConstants.ObjectType.RELICS => DataBaseConstants.Table.USER_RELICS_REALM,
+            AppConstants.ObjectType.ROBOTS => DataBaseConstants.Table.USER_ROBOTS_REALM,
+            AppConstants.ObjectType.RUNES => DataBaseConstants.Table.USER_RUNES_REALM,
+            AppConstants.ObjectType.SKILLS => DataBaseConstants.Table.USER_SKILLS_REALM,
+            AppConstants.ObjectType.SPIRIT_BEASTS => DataBaseConstants.Table.USER_SPIRIT_BEASTS_REALM,
+            AppConstants.ObjectType.SPIRIT_CARDS => DataBaseConstants.Table.USER_SPIRIT_CARDS_REALM,
+            AppConstants.ObjectType.SYMBOLS => DataBaseConstants.Table.USER_SYMBOLS_REALM,
+            AppConstants.ObjectType.TALISMANS => DataBaseConstants.Table.USER_TALISMANS_REALM,
+            AppConstants.ObjectType.TECHNOLOGIES => DataBaseConstants.Table.USER_TECHNOLOGIES_REALM,
+            AppConstants.ObjectType.TITLES => DataBaseConstants.Table.USER_TITLES_REALM,
+            AppConstants.ObjectType.VEHICLES => DataBaseConstants.Table.USER_VEHICLES_REALM,
+            AppConstants.ObjectType.WEAPONS => DataBaseConstants.Table.USER_WEAPONS_REALM,
+
+            _ => DataBaseConstants.Table.USER_ACHIEVEMENTS_REALM
+        };
+    }
+
     /// <summary>
     /// Ánh xạ Cột ID chính trong bảng kho tương ứng (Sắp xếp A-Z)
     /// </summary>
@@ -183,6 +241,65 @@ public static class DatabaseHelper
             AppConstants.ObjectType.CURRENCIES => DataBaseConstants.Column.CURRENCY_ID,
 
             _ => DataBaseConstants.Column.ITEM_ID
+        };
+    }
+
+    public static string GetUserIdColumnNameByObjectType(string objectType)
+    {
+        return objectType.ToUpper() switch
+        {
+            AppConstants.ObjectType.ACHIEVEMENTS => DataBaseConstants.Column.USER_ACHIEVEMENT_ID,
+            AppConstants.ObjectType.ALCHEMIES => DataBaseConstants.Column.USER_ALCHEMY_ID,
+            AppConstants.ObjectType.ARCHITECTURES => DataBaseConstants.Column.USER_ARCHITECTURE_ID,
+            AppConstants.ObjectType.ARTIFACTS => DataBaseConstants.Column.USER_ARTIFACT_ID,
+            AppConstants.ObjectType.ARTWORKS => DataBaseConstants.Column.USER_ARTWORK_ID,
+            AppConstants.ObjectType.AVATARS => DataBaseConstants.Column.USER_AVATAR_ID,
+            AppConstants.ObjectType.BADGES => DataBaseConstants.Column.USER_BADGE_ID,
+            AppConstants.ObjectType.BEVERAGES => DataBaseConstants.Column.USER_BEVERAGE_ID,
+            AppConstants.ObjectType.BOOKS => DataBaseConstants.Column.USER_BOOK_ID,
+            AppConstants.ObjectType.BORDERS => DataBaseConstants.Column.USER_BORDER_ID,
+            AppConstants.ObjectType.BUILDINGS => DataBaseConstants.Column.USER_BUILDING_ID,
+            AppConstants.ObjectType.CARD_ADMIRALS => DataBaseConstants.Column.USER_CARD_ADMIRAL_ID,
+            AppConstants.ObjectType.CARD_CAPTAINS => DataBaseConstants.Column.USER_CARD_CAPTAIN_ID,
+            AppConstants.ObjectType.CARD_COLONELS => DataBaseConstants.Column.USER_CARD_COLONEL_ID,
+            AppConstants.ObjectType.CARD_GENERALS => DataBaseConstants.Column.USER_CARD_GENERAL_ID,
+            AppConstants.ObjectType.CARD_HEROES => DataBaseConstants.Column.USER_CARD_HERO_ID,
+            AppConstants.ObjectType.CARD_LIVES => DataBaseConstants.Column.USER_CARD_LIFE_ID,
+            AppConstants.ObjectType.CARD_MILITARIES => DataBaseConstants.Column.USER_CARD_MILITARY_ID,
+            AppConstants.ObjectType.CARD_MONSTERS => DataBaseConstants.Column.USER_CARD_MONSTER_ID,
+            AppConstants.ObjectType.CARD_SOLDIERS => DataBaseConstants.Column.USER_CARD_SOLDIER_ID,
+            AppConstants.ObjectType.CARD_SPELLS => DataBaseConstants.Column.USER_CARD_SPELL_ID,
+            AppConstants.ObjectType.COLLABORATION_EQUIPMENTS => DataBaseConstants.Column.USER_COLLABORATION_EQUIPMENT_ID,
+            AppConstants.ObjectType.COLLABORATIONS => DataBaseConstants.Column.USER_COLLABORATION_ID,
+            AppConstants.ObjectType.CORES => DataBaseConstants.Column.USER_CORE_ID,
+            AppConstants.ObjectType.EMOJIS => DataBaseConstants.Column.USER_EMOJI_ID,
+            AppConstants.ObjectType.EQUIPMENTS => DataBaseConstants.Column.USER_EQUIPMENT_ID,
+            AppConstants.ObjectType.FASHIONS => DataBaseConstants.Column.USER_FASHION_ID,
+            AppConstants.ObjectType.FOODS => DataBaseConstants.Column.USER_FOOD_ID,
+            AppConstants.ObjectType.FORGES => DataBaseConstants.Column.USER_FORGE_ID,
+            AppConstants.ObjectType.FURNITURES => DataBaseConstants.Column.USER_FURNITURE_ID,
+            AppConstants.ObjectType.ITEMS => DataBaseConstants.Column.USER_ITEM_ID,
+            AppConstants.ObjectType.MAGIC_FORMATION_CIRCLES => DataBaseConstants.Column.USER_MAGIC_FORMATION_CIRCLE_ID,
+            AppConstants.ObjectType.MECHA_BEASTS => DataBaseConstants.Column.USER_MECHA_BEAST_ID,
+            AppConstants.ObjectType.MEDALS => DataBaseConstants.Column.USER_MEDAL_ID,
+            AppConstants.ObjectType.OUTFITS => DataBaseConstants.Column.USER_OUTFIT_ID,
+            AppConstants.ObjectType.PETS => DataBaseConstants.Column.USER_PET_ID,
+            AppConstants.ObjectType.PLANTS => DataBaseConstants.Column.USER_PLANT_ID,
+            AppConstants.ObjectType.PUPPETS => DataBaseConstants.Column.USER_PUPPET_ID,
+            AppConstants.ObjectType.RELICS => DataBaseConstants.Column.USER_RELIC_ID,
+            AppConstants.ObjectType.ROBOTS => DataBaseConstants.Column.USER_ROBOT_ID,
+            AppConstants.ObjectType.RUNES => DataBaseConstants.Column.USER_RUNE_ID,
+            AppConstants.ObjectType.SKILLS => DataBaseConstants.Column.USER_SKILL_ID,
+            AppConstants.ObjectType.SPIRIT_BEASTS => DataBaseConstants.Column.USER_SPIRIT_BEAST_ID,
+            AppConstants.ObjectType.SPIRIT_CARDS => DataBaseConstants.Column.USER_SPIRIT_CARD_ID,
+            AppConstants.ObjectType.SYMBOLS => DataBaseConstants.Column.USER_SYMBOL_ID,
+            AppConstants.ObjectType.TALISMANS => DataBaseConstants.Column.USER_TALISMAN_ID,
+            AppConstants.ObjectType.TECHNOLOGIES => DataBaseConstants.Column.USER_TECHNOLOGY_ID,
+            AppConstants.ObjectType.TITLES => DataBaseConstants.Column.USER_TITLE_ID,
+            AppConstants.ObjectType.VEHICLES => DataBaseConstants.Column.USER_VEHICLE_ID,
+            AppConstants.ObjectType.WEAPONS => DataBaseConstants.Column.USER_WEAPON_ID,
+
+            _ => DataBaseConstants.Column.USER_ACHIEVEMENT_ID
         };
     }
 }

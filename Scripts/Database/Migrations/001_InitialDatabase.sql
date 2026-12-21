@@ -8399,6 +8399,7 @@ CREATE TABLE user_card_captains_realm(
     
     PRIMARY KEY (id),
     FOREIGN KEY (user_id, user_card_captain_id) REFERENCES user_card_captains(user_id, card_captain_id)
+);
 
 -- Table: user_card_colonels
 CREATE TABLE user_card_colonels(
@@ -11669,6 +11670,7 @@ CREATE TABLE user_avatars_realm(
     
     PRIMARY KEY (id),
     FOREIGN KEY (user_id, user_avatar_id) REFERENCES user_avatars(user_id, avatar_id)
+);
 
 -- Table: user_collaborations
 CREATE TABLE user_collaborations(
@@ -23617,6 +23619,7 @@ CREATE TABLE tradings (
     code_name VARCHAR(100) NOT NULL UNIQUE COMMENT 'Mã định danh giao dịch (VD: TRADE_GOLD_TO_DIAMOND)',
     name VARCHAR(255) NOT NULL COMMENT 'Tên hiển thị giao dịch',
     trading_type VARCHAR(50) NOT NULL DEFAULT 'SPECIFIC_TO_SPECIFIC' COMMENT 'Phân loại chiều giao dịch: SPECIFIC_TO_SPECIFIC, SPECIFIC_TO_GENERAL, GENERAL_TO_SPECIFIC, GENERAL_TO_GENERAL',
+	type VARCHAR(255) NOT NULL COMMENT 'Thể loại',
     description TEXT NULL COMMENT 'Mô tả chi tiết giao dịch',
     min_level INT DEFAULT 0 COMMENT 'Yêu cầu level tối thiểu để thực hiện',
     max_level INT DEFAULT 99999 COMMENT 'Giới hạn level tối đa',

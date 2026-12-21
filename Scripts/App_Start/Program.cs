@@ -266,6 +266,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterInstance<IUserPathOfLordImprintsRepository>(new UserPathOfLordImprintsRepository());
         ServiceContainer.RegisterInstance<IUserGearEquipmentRepository>(new UserGearEquipmentRepository());
         ServiceContainer.RegisterInstance<IUserGameItemCatalogRepository>(new UserGameItemCatalogRepository());
+        ServiceContainer.RegisterInstance<IUserRealmsRepository>(new UserRealmsRepository());
 
         // 2. Đăng ký Service chính 
         // Container sẽ tự soi Constructor của PowerManagerService, 
@@ -526,6 +527,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterSingleton<IUserPathOfLordImprintsService, UserPathOfLordImprintsService>();
         ServiceContainer.RegisterSingleton<IUserGearEquipmentService, UserGearEquipmentService>();
         ServiceContainer.RegisterSingleton<IUserGameItemCatalogService, UserGameItemCatalogService>();
+        ServiceContainer.RegisterSingleton<IUserRealmsService, UserRealmsService>();
 
         // Bọc quyền cho các service cần bảo vệ (phải đặt SAU các đăng ký ở trên)
         GuardRegistration.Register();

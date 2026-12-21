@@ -258,6 +258,7 @@ namespace Game.Core.Permissions
         public const string USER_COSMIC_IMPRINTS = "user_cosmic_imprints";
         public const string USER_PRIMORDIAL_IMPRINTS = "user_primordial_imprints";
         public const string USER_PATH_OF_LORD_IMPRINTS = "user_path_of_lord_imprints";
+        public const string USER_REALMS = "user_realms";
 
         // Kinh tế
         public const string CURRENCY = "currency";

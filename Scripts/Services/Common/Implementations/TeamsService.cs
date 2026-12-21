@@ -46,15 +46,15 @@ public class TeamsService : ITeamsService
         );
 
         // 2. Gán dữ liệu thô vào User
-        UserGameDataCache.CardHeroes = heroesTask.Result;
-        UserGameDataCache.CardCaptains = captainsTask.Result;
-        UserGameDataCache.CardColonels = colonelsTask.Result;
-        UserGameDataCache.CardGenerals = generalsTask.Result;
-        UserGameDataCache.CardAdmirals = admiralsTask.Result;
-        UserGameDataCache.CardMonsters = monstersTask.Result;
-        UserGameDataCache.CardMilitaries = militariesTask.Result;
-        UserGameDataCache.CardSoldiers = soldiersTask.Result;
-        UserGameDataCache.CardSpells = spellsTask.Result;
+        UserGameDataCache.BaseCardHeroes = heroesTask.Result;
+        UserGameDataCache.BaseCardCaptains = captainsTask.Result;
+        UserGameDataCache.BaseCardColonels = colonelsTask.Result;
+        UserGameDataCache.BaseCardGenerals = generalsTask.Result;
+        UserGameDataCache.BaseCardAdmirals = admiralsTask.Result;
+        UserGameDataCache.BaseCardMonsters = monstersTask.Result;
+        UserGameDataCache.BaseCardMilitaries = militariesTask.Result;
+        UserGameDataCache.BaseCardSoldiers = soldiersTask.Result;
+        UserGameDataCache.BaseCardSpells = spellsTask.Result;
 
         // 3. Chạy tính toán lực chiến thẻ bài ngay lần đầu
         RecalculateTeamStats();
@@ -68,15 +68,15 @@ public class TeamsService : ITeamsService
         TotalBuffs totalBuffs = new TotalBuffs();
         totalBuffs.AddBuff(UserGameDataCache.UserPower);
 
-        UserGameDataCache.CardHeroes = EvaluateAndApplyBuffs(UserGameDataCache.CardHeroes, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        UserGameDataCache.CardCaptains = EvaluateAndApplyBuffs(UserGameDataCache.CardCaptains, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        UserGameDataCache.CardColonels = EvaluateAndApplyBuffs(UserGameDataCache.CardColonels, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        UserGameDataCache.CardGenerals = EvaluateAndApplyBuffs(UserGameDataCache.CardGenerals, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        UserGameDataCache.CardAdmirals = EvaluateAndApplyBuffs(UserGameDataCache.CardAdmirals, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        UserGameDataCache.CardMonsters = EvaluateAndApplyBuffs(UserGameDataCache.CardMonsters, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        UserGameDataCache.CardMilitaries = EvaluateAndApplyBuffs(UserGameDataCache.CardMilitaries, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        UserGameDataCache.CardSoldiers = EvaluateAndApplyBuffs(UserGameDataCache.CardSoldiers, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
-        UserGameDataCache.CardSpells = EvaluateAndApplyBuffs(UserGameDataCache.CardSpells, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardHeroes = EvaluateAndApplyBuffs(UserGameDataCache.BaseCardHeroes, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardCaptains = EvaluateAndApplyBuffs(UserGameDataCache.BaseCardCaptains, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardColonels = EvaluateAndApplyBuffs(UserGameDataCache.BaseCardColonels, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardGenerals = EvaluateAndApplyBuffs(UserGameDataCache.BaseCardGenerals, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardAdmirals = EvaluateAndApplyBuffs(UserGameDataCache.BaseCardAdmirals, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardMonsters = EvaluateAndApplyBuffs(UserGameDataCache.BaseCardMonsters, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardMilitaries = EvaluateAndApplyBuffs(UserGameDataCache.BaseCardMilitaries, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardSoldiers = EvaluateAndApplyBuffs(UserGameDataCache.BaseCardSoldiers, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
+        UserGameDataCache.CardSpells = EvaluateAndApplyBuffs(UserGameDataCache.BaseCardSpells, c => { c.ApplyTotalBuffs(totalBuffs); c.RecalculatePower(); });
     }
 
     private List<T> EvaluateAndApplyBuffs<T>(List<T> cards, Action<T> applyBuffAndRecalculate) where T : IStats
