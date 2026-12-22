@@ -168,37 +168,10 @@ public abstract class CardBase
     public HashSet<string> LockedProperties { get; set; } = new HashSet<string>();
     public Team Team;
     public bool hasActedThisturn = false;
+    public bool hasEndedTurnThisturn = false;
+    public bool IsTurnCompleted => hasActedThisturn || hasEndedTurnThisturn;
     public HealthBar healthBar;
     public abstract void Initialize(object data);
-    public virtual void PerformAction(PlayerController opponent)
-    {
-        var target = ChooseTarget(opponent);
-        if (target == null)
-        {
-            Debug.Log($"{Name} has no valid target.");
-            return;
-        }
-
-        // Attack(target);
-    }
-
-    protected virtual CardBase ChooseTarget(PlayerController opponent)
-    {
-        if (opponent == null)
-        {
-            return null;
-        }
-
-        // foreach (var enemyCard in opponent.GetCards())
-        // {
-        //     if (enemyCard != null && enemyCard.IsAlive)
-        //     {
-        //         return enemyCard;
-        //     }
-        // }
-
-        return null;
-    }
 
     public virtual void TakeDamage(double amount)
     {

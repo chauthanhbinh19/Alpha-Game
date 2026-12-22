@@ -2143,6 +2143,13 @@ public static class AppConstants
         public const string NORMAL = "Normal";
         public const string TEAMWORK = "Teamwork";
         public const string TRANSCENDENCE = "Transcendence";
+        public static class TargetType
+        {
+            public const string SELF_POSITION = "SELF_POSITION";
+            public const string ENEMY_POSITION = "ENEMY_POSITION";
+            public const string ALLY_POSITION = "ALLY_POSITION";
+            public const string EMPTY_POSITION = "EMPTY_POSITION";
+        }
     }
     public static class Status
     {

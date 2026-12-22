@@ -56,9 +56,8 @@ public sealed class UserCardMonstersServiceGuard : IUserCardMonstersService
 
     public Task<List<CardMonsters>> GetUserCardMonstersTeamAsync(string userId, string teamId, string position)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_monsters.view.getUserCardMonstersTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_MONSTERS, Action.VIEW),
             () => _inner.GetUserCardMonstersTeamAsync(userId, teamId, position),
             null);
@@ -66,9 +65,8 @@ public sealed class UserCardMonstersServiceGuard : IUserCardMonstersService
 
     public Task<List<CardMonsters>> GetUserCardMonstersTeamWithoutPositionAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_monsters.view.getUserCardMonstersTeamWithoutPositionAsync",
-            userId,
             Perm.Of(Module.USER_CARD_MONSTERS, Action.VIEW),
             () => _inner.GetUserCardMonstersTeamWithoutPositionAsync(userId, teamId),
             null);
@@ -76,9 +74,8 @@ public sealed class UserCardMonstersServiceGuard : IUserCardMonstersService
 
     public Task<List<CardMonsters>> GetUserCardMonstersInTeamAsync(string userId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_monsters.view.getUserCardMonstersInTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_MONSTERS, Action.VIEW),
             () => _inner.GetUserCardMonstersInTeamAsync(userId),
             null);
@@ -86,9 +83,8 @@ public sealed class UserCardMonstersServiceGuard : IUserCardMonstersService
 
     public Task<List<CardMonsters>> GetUserCardMonstersInTeamSimpleAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_monsters.view.getUserCardMonstersInTeamSimpleAsync",
-            userId,
             Perm.Of(Module.USER_CARD_MONSTERS, Action.VIEW),
             () => _inner.GetUserCardMonstersInTeamSimpleAsync(userId, teamId),
             null);

@@ -56,9 +56,8 @@ public sealed class UserCardAdmiralsServiceGuard : IUserCardAdmiralsService
 
     public Task<List<CardAdmirals>> GetUserCardAdmiralsTeamAsync(string userId, string teamId, string position)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_admirals.view.getUserCardAdmiralsTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_ADMIRALS, Action.VIEW),
             () => _inner.GetUserCardAdmiralsTeamAsync(userId, teamId, position),
             null);
@@ -66,9 +65,8 @@ public sealed class UserCardAdmiralsServiceGuard : IUserCardAdmiralsService
 
     public Task<List<CardAdmirals>> GetUserCardAdmiralsTeamWithoutPositionAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_admirals.view.getUserCardAdmiralsTeamWithoutPositionAsync",
-            userId,
             Perm.Of(Module.USER_CARD_ADMIRALS, Action.VIEW),
             () => _inner.GetUserCardAdmiralsTeamWithoutPositionAsync(userId, teamId),
             null);
@@ -76,9 +74,8 @@ public sealed class UserCardAdmiralsServiceGuard : IUserCardAdmiralsService
 
     public Task<List<CardAdmirals>> GetUserCardAdmiralsInTeamAsync(string userId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_admirals.view.getUserCardAdmiralsInTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_ADMIRALS, Action.VIEW),
             () => _inner.GetUserCardAdmiralsInTeamAsync(userId),
             null);
@@ -86,9 +83,8 @@ public sealed class UserCardAdmiralsServiceGuard : IUserCardAdmiralsService
 
     public Task<List<CardAdmirals>> GetUserCardAdmiralsInTeamSimpleAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_admirals.view.getUserCardAdmiralsInTeamSimpleAsync",
-            userId,
             Perm.Of(Module.USER_CARD_ADMIRALS, Action.VIEW),
             () => _inner.GetUserCardAdmiralsInTeamSimpleAsync(userId, teamId),
             null);

@@ -91,15 +91,15 @@ public class MainMenuManager : MonoBehaviour
         {
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
 
-            BattleSpawnController battleSpawnController = FindObjectOfType<BattleSpawnController>();
-            if (battleSpawnController != null)
-            {
-                battleSpawnController.StartBattle("639186151469501545", "639186151625575788");
-            }
-            else
-            {
-                Debug.LogWarning("[MainMenuManager] BattleSpawnController not found in scene.");
-            }
+            // BattleSpawnController battleSpawnController = FindObjectOfType<BattleSpawnController>();
+            // if (battleSpawnController != null)
+            // {
+            //     battleSpawnController.StartBattle("639186151469501545", "639186151625575788");
+            // }
+            // else
+            // {
+            //     Debug.LogWarning("[MainMenuManager] BattleSpawnController not found in scene.");
+            // }
         });
 
         Transform content = transform.Find("MainPanel/MainButtonGroup/SecondCircleImage");

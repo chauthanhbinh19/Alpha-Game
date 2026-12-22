@@ -2498,7 +2498,7 @@ CREATE TABLE skills(
     type VARCHAR(100) NOT NULL,
     skill_type VARCHAR(100) NOT NULL,
     skill_sub_type VARCHAR(50) DEFAULT 'DAMAGE',
-    target_type VARCHAR(50) NOT NULL DEFAULT 'self',  -- chỉ định đối tượng (self, enemy, allies_exclude_self, allies_include_self, enemy_team)
+    target_type VARCHAR(50) NOT NULL DEFAULT 'SELF_POSITION',  -- chỉ định đối tượng (SELF_POSITION, ENEMY_POSITION, ALLY_POSITION, EMPTY_POSITION)
 	target_count INT DEFAULT 1 DEFAULT 1,         -- số lượng đối tượng bị ảnh hưởng
     power DOUBLE DEFAULT 0,
     health DOUBLE DEFAULT 0,

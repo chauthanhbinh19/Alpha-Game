@@ -56,9 +56,8 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
 
     public Task<List<CardColonels>> GetUserCardColonelsTeamAsync(string userId, string teamId, string position)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_colonels.view.getUserCardColonelsTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_COLONELS, Action.VIEW),
             () => _inner.GetUserCardColonelsTeamAsync(userId, teamId, position),
             null);
@@ -66,9 +65,8 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
 
     public Task<List<CardColonels>> GetUserCardColonelsTeamWithoutPositionAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_colonels.view.getUserCardColonelsTeamWithoutPositionAsync",
-            userId,
             Perm.Of(Module.USER_CARD_COLONELS, Action.VIEW),
             () => _inner.GetUserCardColonelsTeamWithoutPositionAsync(userId, teamId),
             null);
@@ -76,9 +74,8 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
 
     public Task<List<CardColonels>> GetUserCardColonelsInTeamAsync(string userId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_colonels.view.getUserCardColonelsInTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_COLONELS, Action.VIEW),
             () => _inner.GetUserCardColonelsInTeamAsync(userId),
             null);
@@ -86,9 +83,8 @@ public sealed class UserCardColonelsServiceGuard : IUserCardColonelsService
 
     public Task<List<CardColonels>> GetUserCardColonelsInTeamSimpleAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_colonels.view.getUserCardColonelsInTeamSimpleAsync",
-            userId,
             Perm.Of(Module.USER_CARD_COLONELS, Action.VIEW),
             () => _inner.GetUserCardColonelsInTeamSimpleAsync(userId, teamId),
             null);

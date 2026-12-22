@@ -56,9 +56,8 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
 
     public Task<List<CardMilitaries>> GetUserCardMilitariesTeamAsync(string userId, string teamId, string position)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_militaries.view.getUserCardMilitariesTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_MILITARIES, Action.VIEW),
             () => _inner.GetUserCardMilitariesTeamAsync(userId, teamId, position),
             null);
@@ -66,9 +65,8 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
 
     public Task<List<CardMilitaries>> GetUserCardMilitariesTeamWithoutPositionAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_militaries.view.getUserCardMilitariesTeamWithoutPositionAsync",
-            userId,
             Perm.Of(Module.USER_CARD_MILITARIES, Action.VIEW),
             () => _inner.GetUserCardMilitariesTeamWithoutPositionAsync(userId, teamId),
             null);
@@ -76,9 +74,8 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
 
     public Task<List<CardMilitaries>> GetUserCardMilitariesInTeamAsync(string userId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_militaries.view.getUserCardMilitariesInTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_MILITARIES, Action.VIEW),
             () => _inner.GetUserCardMilitariesInTeamAsync(userId),
             null);
@@ -86,9 +83,8 @@ public sealed class UserCardMilitariesServiceGuard : IUserCardMilitariesService
 
     public Task<List<CardMilitaries>> GetUserCardMilitariesInTeamSimpleAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_militaries.view.getUserCardMilitariesInTeamSimpleAsync",
-            userId,
             Perm.Of(Module.USER_CARD_MILITARIES, Action.VIEW),
             () => _inner.GetUserCardMilitariesInTeamSimpleAsync(userId, teamId),
             null);

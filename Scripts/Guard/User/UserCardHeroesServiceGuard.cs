@@ -46,9 +46,8 @@ public sealed class UserCardHeroesServiceGuard : IUserCardHeroesService
 
     public Task<List<CardHeroes>> GetUserCardHeroesTeamAsync(string userId, string teamId, string position)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_heroes.view.getUserCardHeroesTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_HEROES, Action.VIEW),
             () => _inner.GetUserCardHeroesTeamAsync(userId, teamId, position),
             null);
@@ -56,9 +55,8 @@ public sealed class UserCardHeroesServiceGuard : IUserCardHeroesService
 
     public Task<List<CardHeroes>> GetUserCardHeroesTeamWithoutPositionAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_heroes.view.getUserCardHeroesTeamWithoutPositionAsync",
-            userId,
             Perm.Of(Module.USER_CARD_HEROES, Action.VIEW),
             () => _inner.GetUserCardHeroesTeamWithoutPositionAsync(userId, teamId),
             null);
@@ -66,9 +64,8 @@ public sealed class UserCardHeroesServiceGuard : IUserCardHeroesService
 
     public Task<List<CardHeroes>> GetUserCardHeroesInTeamAsync(string userId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_heroes.view.getUserCardHeroesInTeamAsync",
-            userId,
             Perm.Of(Module.USER_CARD_HEROES, Action.VIEW),
             () => _inner.GetUserCardHeroesInTeamAsync(userId),
             null);
@@ -76,9 +73,8 @@ public sealed class UserCardHeroesServiceGuard : IUserCardHeroesService
 
     public Task<List<CardHeroes>> GetUserCardHeroesInTeamSimpleAsync(string userId, string teamId)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_card_heroes.view.getUserCardHeroesInTeamSimpleAsync",
-            userId,
             Perm.Of(Module.USER_CARD_HEROES, Action.VIEW),
             () => _inner.GetUserCardHeroesInTeamSimpleAsync(userId, teamId),
             null);

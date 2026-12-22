@@ -136,64 +136,64 @@ public class UserRealmsRepository : IUserRealmsRepository
 
         // Lưu ý: nếu bảng có cột objectColumnName (vd user_card_hero_id) thì có thể dùng ở JOIN/FILTER mở rộng
         string sql = $@"
-SELECT
-    COALESCE(SUM(
-        COALESCE(vp.stat_multiplier, 1) * COALESCE(vb.stat_multiplier, 1) *
-        COALESCE(vs.stat_multiplier, 1) * COALESCE(va.stat_multiplier, 1) *
-        COALESCE(vm.stat_multiplier, 1)
-    ), 1) AS sum_v_stat_mult,
+        SELECT
+            COALESCE(SUM(
+                COALESCE(vp.stat_multiplier, 1) * COALESCE(vb.stat_multiplier, 1) *
+                COALESCE(vs.stat_multiplier, 1) * COALESCE(va.stat_multiplier, 1) *
+                COALESCE(vm.stat_multiplier, 1)
+            ), 1) AS sum_v_stat_mult,
 
-    COALESCE(SUM(
-        COALESCE(sp.stat_multiplier, 1) * COALESCE(sb.stat_multiplier, 1) *
-        COALESCE(ss.stat_multiplier, 1) * COALESCE(sa.stat_multiplier, 1) *
-        COALESCE(sm.stat_multiplier, 1)
-    ), 1) AS sum_s_stat_mult,
+            COALESCE(SUM(
+                COALESCE(sp.stat_multiplier, 1) * COALESCE(sb.stat_multiplier, 1) *
+                COALESCE(ss.stat_multiplier, 1) * COALESCE(sa.stat_multiplier, 1) *
+                COALESCE(sm.stat_multiplier, 1)
+            ), 1) AS sum_s_stat_mult,
 
-    COALESCE(SUM(
-        COALESCE(ap.stat_multiplier, 1) * COALESCE(ab.stat_multiplier, 1) *
-        COALESCE(as_t.stat_multiplier, 1) * COALESCE(aa.stat_multiplier, 1) *
-        COALESCE(am.stat_multiplier, 1)
-    ), 1) AS sum_a_stat_mult,
+            COALESCE(SUM(
+                COALESCE(ap.stat_multiplier, 1) * COALESCE(ab.stat_multiplier, 1) *
+                COALESCE(as_t.stat_multiplier, 1) * COALESCE(aa.stat_multiplier, 1) *
+                COALESCE(am.stat_multiplier, 1)
+            ), 1) AS sum_a_stat_mult,
 
-    COALESCE(SUM(
-        COALESCE(r.v_current_experience, 0) *
-        COALESCE(vp.exp_multiplier, 1) * COALESCE(vb.exp_multiplier, 1) *
-        COALESCE(vs.exp_multiplier, 1) * COALESCE(va.exp_multiplier, 1) *
-        COALESCE(vm.exp_multiplier, 1)
-    ), 0) AS sum_v_weighted_exp,
+            COALESCE(SUM(
+                COALESCE(r.v_current_experience, 0) *
+                COALESCE(vp.exp_multiplier, 1) * COALESCE(vb.exp_multiplier, 1) *
+                COALESCE(vs.exp_multiplier, 1) * COALESCE(va.exp_multiplier, 1) *
+                COALESCE(vm.exp_multiplier, 1)
+            ), 0) AS sum_v_weighted_exp,
 
-    COALESCE(SUM(
-        COALESCE(r.s_current_experience, 0) *
-        COALESCE(sp.exp_multiplier, 1) * COALESCE(sb.exp_multiplier, 1) *
-        COALESCE(ss.exp_multiplier, 1) * COALESCE(sa.exp_multiplier, 1) *
-        COALESCE(sm.exp_multiplier, 1)
-    ), 0) AS sum_s_weighted_exp,
+            COALESCE(SUM(
+                COALESCE(r.s_current_experience, 0) *
+                COALESCE(sp.exp_multiplier, 1) * COALESCE(sb.exp_multiplier, 1) *
+                COALESCE(ss.exp_multiplier, 1) * COALESCE(sa.exp_multiplier, 1) *
+                COALESCE(sm.exp_multiplier, 1)
+            ), 0) AS sum_s_weighted_exp,
 
-    COALESCE(SUM(
-        COALESCE(r.a_current_experience, 0) *
-        COALESCE(ap.exp_multiplier, 1) * COALESCE(ab.exp_multiplier, 1) *
-        COALESCE(as_t.exp_multiplier, 1) * COALESCE(aa.exp_multiplier, 1) *
-        COALESCE(am.exp_multiplier, 1)
-    ), 0) AS sum_a_weighted_exp
-FROM `{tableName}` r
-LEFT JOIN `realm_paths` vp ON vp.id = r.v_realm_path_id
-LEFT JOIN `realm_branches` vb ON vb.id = r.v_realm_branch_id
-LEFT JOIN `realm_steps` vs ON vs.id = r.v_realm_step_id
-LEFT JOIN `realm_ascensions` va ON va.id = r.v_realm_ascension_id
-LEFT JOIN `realm_majors` vm ON vm.id = r.v_realm_major_id
+            COALESCE(SUM(
+                COALESCE(r.a_current_experience, 0) *
+                COALESCE(ap.exp_multiplier, 1) * COALESCE(ab.exp_multiplier, 1) *
+                COALESCE(as_t.exp_multiplier, 1) * COALESCE(aa.exp_multiplier, 1) *
+                COALESCE(am.exp_multiplier, 1)
+            ), 0) AS sum_a_weighted_exp
+        FROM `{tableName}` r
+        LEFT JOIN `realm_paths` vp ON vp.id = r.v_realm_path_id
+        LEFT JOIN `realm_branches` vb ON vb.id = r.v_realm_branch_id
+        LEFT JOIN `realm_steps` vs ON vs.id = r.v_realm_step_id
+        LEFT JOIN `realm_ascensions` va ON va.id = r.v_realm_ascension_id
+        LEFT JOIN `realm_majors` vm ON vm.id = r.v_realm_major_id
 
-LEFT JOIN `realm_paths` sp ON sp.id = r.s_realm_path_id
-LEFT JOIN `realm_branches` sb ON sb.id = r.s_realm_branch_id
-LEFT JOIN `realm_steps` ss ON ss.id = r.s_realm_step_id
-LEFT JOIN `realm_ascensions` sa ON sa.id = r.s_realm_ascension_id
-LEFT JOIN `realm_majors` sm ON sm.id = r.s_realm_major_id
+        LEFT JOIN `realm_paths` sp ON sp.id = r.s_realm_path_id
+        LEFT JOIN `realm_branches` sb ON sb.id = r.s_realm_branch_id
+        LEFT JOIN `realm_steps` ss ON ss.id = r.s_realm_step_id
+        LEFT JOIN `realm_ascensions` sa ON sa.id = r.s_realm_ascension_id
+        LEFT JOIN `realm_majors` sm ON sm.id = r.s_realm_major_id
 
-LEFT JOIN `realm_paths` ap ON ap.id = r.a_realm_path_id
-LEFT JOIN `realm_branches` ab ON ab.id = r.a_realm_branch_id
-LEFT JOIN `realm_steps` as_t ON as_t.id = r.a_realm_step_id
-LEFT JOIN `realm_ascensions` aa ON aa.id = r.a_realm_ascension_id
-LEFT JOIN `realm_majors` am ON am.id = r.a_realm_major_id
-WHERE r.user_id = @userId;";
+        LEFT JOIN `realm_paths` ap ON ap.id = r.a_realm_path_id
+        LEFT JOIN `realm_branches` ab ON ab.id = r.a_realm_branch_id
+        LEFT JOIN `realm_steps` as_t ON as_t.id = r.a_realm_step_id
+        LEFT JOIN `realm_ascensions` aa ON aa.id = r.a_realm_ascension_id
+        LEFT JOIN `realm_majors` am ON am.id = r.a_realm_major_id
+        WHERE r.user_id = @userId;";
 
         await using var connection = new MySqlConnection(connectionString);
         await connection.OpenAsync(cancellationToken);
