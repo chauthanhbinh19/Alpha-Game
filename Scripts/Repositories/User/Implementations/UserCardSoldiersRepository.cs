@@ -569,7 +569,7 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                         Star = reader.GetIntSafe("star"),
                         Level = reader.GetIntSafe("level"),
                         Experience = reader.GetDoubleSafe("experience"),
-                        Quantity = reader.GetIntSafe("quantity"),
+                        // Quantity = reader.GetIntSafe("quantity"),
                         Block = reader.GetBoolean("block"),
                         TeamId = reader.IsDBNull(reader.GetOrdinal("team_id")) ? null : reader.GetStringSafe("team_id"),
                         Position = reader.IsDBNull(reader.GetOrdinal("position")) ? null : reader.GetStringSafe("position"),

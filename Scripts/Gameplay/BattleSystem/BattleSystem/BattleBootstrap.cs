@@ -12,26 +12,38 @@ public class BattleBootstrap : MonoBehaviour
     [SerializeField] private string enemyTeamId;
 
     private readonly LoadTeams _loadTeams = new LoadTeams();
-    private bool _isLoading;
+    private bool _isStarting;
 
     private async void Start()
     {
-        await StartBattleFromTeamsAsync(playerUserId, playerTeamId, enemyUserId, enemyTeamId);
+        await StartBattleAsync(playerUserId, playerTeamId, enemyUserId, enemyTeamId);
     }
 
-    public async Task StartBattleFromTeamsAsync(
+    public async Task StartBattleAsync(
         string pUserId, string pTeamId,
         string eUserId, string eTeamId)
     {
-        if (_isLoading) return;
-        _isLoading = true;
+        if (_isStarting) return;
+        _isStarting = true;
 
         try
         {
+            // 1. Load & khởi tạo Grid trước
+            bool gridReady = await WaitForGridReadyAsync();
+            if (this == null) return;
+
+            if (!gridReady)
+            {
+                Debug.LogError("[BattleBootstrap] Grid initialization failed; skipping team loading.");
+                return;
+            }
+
+            // 2. Sau khi Grid đã sẵn sàng mới gọi LoadTeams
             Task<TeamDeploymentResult> playerTask = _loadTeams.LoadAndSortTeamAsync(pUserId, pTeamId);
             Task<TeamDeploymentResult> enemyTask = _loadTeams.LoadAndSortTeamAsync(eUserId, eTeamId);
 
             await Task.WhenAll(playerTask, enemyTask);
+            if (this == null) return;
 
             List<CardBase> playerCards = OrderFieldCards(playerTask.Result);
             List<CardBase> enemyCards = OrderFieldCards(enemyTask.Result);
@@ -42,13 +54,34 @@ public class BattleBootstrap : MonoBehaviour
                 return;
             }
 
-            // Nếu muốn giữ bench để đổi quân sau này, lưu lại ở tầng game/session riêng
             BattleManager.Instance.StartBattle(playerCards, enemyCards);
         }
         finally
         {
-            _isLoading = false;
+            if (this != null)
+            {
+                _isStarting = false;
+            }
         }
+    }
+
+    private static Task<bool> WaitForGridReadyAsync()
+    {
+        var tcs = new TaskCompletionSource<bool>();
+
+        if (GridManager.Instance == null)
+        {
+            Debug.LogError("[BattleBootstrap] GridManager.Instance is null.");
+            tcs.SetResult(false);
+            return tcs.Task;
+        }
+
+        GridManager.Instance.InitializeGridAsync(() =>
+        {
+            tcs.TrySetResult(GridManager.Instance != null && GridManager.Instance.IsGridReady());
+        });
+
+        return tcs.Task;
     }
 
     private static List<CardBase> OrderFieldCards(TeamDeploymentResult result)

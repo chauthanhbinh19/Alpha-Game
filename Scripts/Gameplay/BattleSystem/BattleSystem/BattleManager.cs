@@ -8,8 +8,11 @@ public class BattleManager : MonoBehaviour
 
     public event Action<BattleState> OnBattleStateChanged;
     public event Action<CardBase, GridCell> OnCardDeployed;
+    public event Action OnBattleReset;
 
     private readonly BattleRoster _roster = new BattleRoster();
+    private readonly List<(CardBase Card, GridCell Cell)> _deployedCards = new List<(CardBase, GridCell)>();
+
     private IBattleBoardInitializer _boardInitializer;
     private IBattleTurnController _turnController;
     private IBattleResultEvaluator _resultEvaluator;
@@ -47,9 +50,14 @@ public class BattleManager : MonoBehaviour
 
     public void StartBattle(IEnumerable<CardBase> playerCards, IEnumerable<CardBase> enemyCards)
     {
+        _deployedCards.Clear();
+        OnBattleReset?.Invoke();
+
         _roster.Clear();
         AddRange(_roster.PlayerCards, playerCards);
         AddRange(_roster.EnemyCards, enemyCards);
+
+        Debug.Log($"[BattleManager] StartBattle: Player={_roster.PlayerCards.Count}, Enemy={_roster.EnemyCards.Count}");
 
         SetState(BattleState.InitializingBoard);
         _boardInitializer.InitializeBoard(OnBoardReady);
@@ -60,13 +68,30 @@ public class BattleManager : MonoBehaviour
         SetState(BattleState.DeployingUnits);
         _boardInitializer.DeployCards(_roster.PlayerCards, _roster.EnemyCards, (card, cell) =>
         {
+            _deployedCards.Add((card, cell));
             OnCardDeployed?.Invoke(card, cell);
         });
+
+        Debug.Log($"[BattleManager] Deployed {_deployedCards.Count} cards.");
 
         SetState(BattleState.BattleStart);
         SetState(BattleState.InProgress);
         _turnController.StartBattle(_roster.AllCards);
         EvaluateBattleResult();
+    }
+
+    public void ReplayDeployedCards(Action<CardBase, GridCell> receiver)
+    {
+        if (receiver == null) return;
+
+        for (int i = 0; i < _deployedCards.Count; i++)
+        {
+            var entry = _deployedCards[i];
+            if (entry.Card != null && entry.Cell != null)
+            {
+                receiver(entry.Card, entry.Cell);
+            }
+        }
     }
 
     public void RequestEndTurn()

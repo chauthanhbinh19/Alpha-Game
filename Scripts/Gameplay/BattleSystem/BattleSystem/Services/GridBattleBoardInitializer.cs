@@ -29,11 +29,15 @@ public class GridBattleBoardInitializer : IBattleBoardInitializer
     }
 
     private static void DeployTeam(
-        IReadOnlyList<CardBase> cards,
-        IReadOnlyList<GridCell> spawnCells,
-        Action<CardBase, GridCell> onCardDeployed)
+    IReadOnlyList<CardBase> cards,
+    IReadOnlyList<GridCell> spawnCells,
+    Action<CardBase, GridCell> onCardDeployed)
     {
-        if (cards == null || spawnCells == null) return;
+        if (cards == null || spawnCells == null || spawnCells.Count == 0)
+        {
+            Debug.LogWarning("[GridBattleBoardInitializer] Cards hoặc SpawnCells rỗng.");
+            return;
+        }
 
         int count = Mathf.Min(cards.Count, spawnCells.Count);
         for (int i = 0; i < count; i++)

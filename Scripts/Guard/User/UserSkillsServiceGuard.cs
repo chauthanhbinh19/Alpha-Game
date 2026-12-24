@@ -305,12 +305,12 @@ public sealed class UserSkillsServiceGuard : IUserSkillsService
         List<string> spellIds,
         List<string> soldierIds)
     {
-        return _guard.RunForUserAsync(
+        return _guard.RunAsync(
             "user_skills.view.getUserSkillsWithCardsAsync",
-            userId,
             Perm.Of(Module.USER_SKILLS, Action.VIEW),
             () => _inner.GetUserSkillsWithCardsAsync(userId, heroIds, captainIds, colonelIds, generalIds, admiralIds, monsterIds, militaryIds, spellIds, soldierIds),
-            null);
+            null,
+            true);
     }
 
     public Task<List<Skills>> GetUserCardsSkillsAsync(string userId, List<string> allCardIds)

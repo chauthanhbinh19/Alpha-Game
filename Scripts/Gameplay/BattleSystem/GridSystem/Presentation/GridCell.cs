@@ -17,7 +17,23 @@ public class GridCell : MonoBehaviour
     public TextMeshProUGUI GridNumberText;
     public Transform DisplayCardPanel;
     public Transform DamagePopupAnchor;
-    public CardBase OccupiedCard;
+    private CardBase _occupiedCard;
+
+    public CardBase OccupiedCard
+    {
+        get => _occupiedCard;
+        set
+        {
+            _occupiedCard = value;
+            UpdateBorderRayVFX();
+        }
+    }
+
+    [Header("VFX")]
+    public Transform borderRayVFX;
+    [SerializeField] private BorderRayTheme playerBorderTheme = BorderRayTheme.Sapphire;
+    [SerializeField] private BorderRayTheme enemyBorderTheme = BorderRayTheme.Blood;
+    private BorderRayVFX _borderRayComponent;
 
     [HideInInspector] public GridCell ParentNode;
 
@@ -29,6 +45,7 @@ public class GridCell : MonoBehaviour
     private void Awake()
     {
         if (GridNumberText != null) GridNumberText.gameObject.SetActive(false);
+        UpdateBorderRayVFX();
     }
 
     public void Setup(int id, Vector2Int position)
@@ -37,6 +54,31 @@ public class GridCell : MonoBehaviour
         GridPosition = position;
         HideMovementRange();
         HideAttackRange();
+        UpdateBorderRayVFX();
+    }
+
+    private void CacheBorderRayVFX()
+    {
+        if (_borderRayComponent == null && borderRayVFX != null)
+        {
+            _borderRayComponent = borderRayVFX.GetComponent<BorderRayVFX>();
+        }
+    }
+
+    public void UpdateBorderRayVFX()
+    {
+        if (borderRayVFX == null) return;
+
+        bool hasCard = _occupiedCard != null;
+        borderRayVFX.gameObject.SetActive(hasCard);
+
+        if (!hasCard) return;
+
+        CacheBorderRayVFX();
+        if (_borderRayComponent != null)
+        {
+            _borderRayComponent.Theme = IsPlayerSpawnCell ? playerBorderTheme : enemyBorderTheme;
+        }
     }
 
     public void SetDefaultMaterial(Material defaultMat)

@@ -59,7 +59,8 @@ public sealed class UserCardHeroesServiceGuard : IUserCardHeroesService
             "user_card_heroes.view.getUserCardHeroesTeamWithoutPositionAsync",
             Perm.Of(Module.USER_CARD_HEROES, Action.VIEW),
             () => _inner.GetUserCardHeroesTeamWithoutPositionAsync(userId, teamId),
-            null);
+            null,
+            true);
     }
 
     public Task<List<CardHeroes>> GetUserCardHeroesInTeamAsync(string userId)

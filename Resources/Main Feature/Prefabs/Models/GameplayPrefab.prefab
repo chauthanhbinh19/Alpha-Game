@@ -94,6 +94,7 @@ GameObject:
   - component: {fileID: 5296138188059937776}
   - component: {fileID: 6135064031067113147}
   - component: {fileID: 1440590354266447454}
+  - component: {fileID: 532191972102440599}
   m_Layer: 0
   m_Name: BattleManager
   m_TagString: Untagged
@@ -144,6 +145,21 @@ MonoBehaviour:
   playerTeamId: 1
   enemyUserId: d79f7b97496e4943aed0b005167441be
   enemyTeamId: 1
+--- !u!114 &532191972102440599
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5296138188059937779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 455e0e8da954c6545a5887b00e09a9e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cardVisualPrefab: {fileID: 1227526592903495142, guid: 5abec327994203a4789df9b6b35435f1, type: 3}
+  playerCardPrefab: {fileID: 1227526592903495142, guid: 5abec327994203a4789df9b6b35435f1, type: 3}
+  enemyCardPrefab: {fileID: 1227526592903495142, guid: 5abec327994203a4789df9b6b35435f1, type: 3}
 --- !u!1 &5296138188100535222
 GameObject:
   m_ObjectHideFlags: 0
@@ -356,6 +372,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5727728570926995112}
+  - component: {fileID: 1118710636380189738}
   m_Layer: 0
   m_Name: GridTransform
   m_TagString: Untagged
@@ -371,13 +388,29 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5882299671268118670}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 26.5, z: 0}
+  m_LocalPosition: {x: 0, y: 26.1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5296138187176998705}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1118710636380189738
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5882299671268118670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec99bf43fd039d84ea5c519d182a0148, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Columns: 12
+  SpacingX: 1
+  SpacingZ: 1
+  Center: 1
 --- !u!1001 &928329511811918540
 PrefabInstance:
   m_ObjectHideFlags: 0

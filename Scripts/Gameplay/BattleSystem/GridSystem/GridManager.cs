@@ -75,12 +75,30 @@ public class GridManager : MonoBehaviour
     public GridCell GetCellAt(int x, int z)
         => _gridDict.TryGetValue(new Vector2Int(x, z), out GridCell cell) ? cell : null;
 
-    public GridCell GetCellOfCard(CardBase card)
+    public bool TryGetCellOfCard(CardBase card, out GridCell cell)
     {
-        if (card == null) return null;
-        foreach (var cell in _gridDict.Values)
-            if (cell.OccupiedCard == card) return cell;
-        Debug.LogWarning($"[GridManager] Card {card.Name} not found on grid.");
+        cell = null;
+        if (card == null || _gridDict == null) return false;
+
+        foreach (var candidate in _gridDict.Values)
+        {
+            if (candidate != null && candidate.OccupiedCard == card)
+            {
+                cell = candidate;
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public GridCell GetCellOfCard(CardBase card, bool logIfMissing = false)
+    {
+        if (TryGetCellOfCard(card, out GridCell cell))
+            return cell;
+
+        if (logIfMissing && card != null)
+            Debug.LogWarning($"[GridManager] Card {card.Name} (Id={card.Id}) not found on grid (cells={_gridDict?.Count ?? 0}).");
+
         return null;
     }
 

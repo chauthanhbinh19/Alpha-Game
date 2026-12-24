@@ -6275,59 +6275,58 @@ public class UserSkillsRepository : IUserSkillsRepository
             // 3. Khởi tạo câu truy vấn gốc sử dụng các chuỗi IN clause đã build động an toàn
             string query = $@"
                 WITH TargetSkillsRaw AS (
-                    -- Gom tất cả card_id, position và loại card tương ứng về một mối ngay từ đầu
                     SELECT us.skill_id, c.card_hero_id AS card_id, 'hero' AS card_type, c.position
-                    FROM user_skills us 
+                    FROM user_skills us
                     JOIN card_heroes_skills c ON us.skill_id = c.skill_id AND us.user_id = c.user_id
-                    WHERE us.user_id = @UserId AND c.card_hero_id IN ({heroIn}) AND 
-                    
+                    WHERE us.user_id = @UserId AND c.card_hero_id IN ({heroIn})
+
                     UNION ALL
                     SELECT us.skill_id, c.card_captain_id, 'captain', c.position
-                    FROM user_skills us 
+                    FROM user_skills us
                     JOIN card_captains_skills c ON us.skill_id = c.skill_id AND us.user_id = c.user_id
-                    WHERE us.user_id = @UserId AND c.card_captain_id IN ({captainIn}) AND 
-                    
+                    WHERE us.user_id = @UserId AND c.card_captain_id IN ({captainIn})
+
                     UNION ALL
                     SELECT us.skill_id, c.card_colonel_id, 'colonel', c.position
-                    FROM user_skills us 
+                    FROM user_skills us
                     JOIN card_colonels_skills c ON us.skill_id = c.skill_id AND us.user_id = c.user_id
-                    WHERE us.user_id = @UserId AND c.card_colonel_id IN ({colonelIn}) AND 
-                    
+                    WHERE us.user_id = @UserId AND c.card_colonel_id IN ({colonelIn})
+
                     UNION ALL
                     SELECT us.skill_id, c.card_general_id, 'general', c.position
-                    FROM user_skills us 
+                    FROM user_skills us
                     JOIN card_generals_skills c ON us.skill_id = c.skill_id AND us.user_id = c.user_id
-                    WHERE us.user_id = @UserId AND c.card_general_id IN ({generalIn}) AND 
-                    
+                    WHERE us.user_id = @UserId AND c.card_general_id IN ({generalIn})
+
                     UNION ALL
                     SELECT us.skill_id, c.card_admiral_id, 'admiral', c.position
-                    FROM user_skills us 
+                    FROM user_skills us
                     JOIN card_admirals_skills c ON us.skill_id = c.skill_id AND us.user_id = c.user_id
-                    WHERE us.user_id = @UserId AND c.card_admiral_id IN ({admiralIn}) AND 
-                    
+                    WHERE us.user_id = @UserId AND c.card_admiral_id IN ({admiralIn})
+
                     UNION ALL
                     SELECT us.skill_id, c.card_monster_id, 'monster', c.position
-                    FROM user_skills us 
+                    FROM user_skills us
                     JOIN card_monsters_skills c ON us.skill_id = c.skill_id AND us.user_id = c.user_id
-                    WHERE us.user_id = @UserId AND c.card_monster_id IN ({monsterIn}) AND 
-                    
+                    WHERE us.user_id = @UserId AND c.card_monster_id IN ({monsterIn})
+
                     UNION ALL
                     SELECT us.skill_id, c.card_military_id, 'military', c.position
-                    FROM user_skills us 
+                    FROM user_skills us
                     JOIN card_militaries_skills c ON us.skill_id = c.skill_id AND us.user_id = c.user_id
-                    WHERE us.user_id = @UserId AND c.card_military_id IN ({militaryIn}) AND 
-                    
+                    WHERE us.user_id = @UserId AND c.card_military_id IN ({militaryIn})
+
                     UNION ALL
                     SELECT us.skill_id, c.card_spell_id, 'spell', c.position
-                    FROM user_skills us 
+                    FROM user_skills us
                     JOIN card_spells_skills c ON us.skill_id = c.skill_id AND us.user_id = c.user_id
-                    WHERE us.user_id = @UserId AND c.card_spell_id IN ({spellIn}) AND 
-                    
+                    WHERE us.user_id = @UserId AND c.card_spell_id IN ({spellIn})
+
                     UNION ALL
                     SELECT us.skill_id, c.card_soldier_id, 'soldier', c.position
-                    FROM user_skills us 
+                    FROM user_skills us
                     JOIN card_soldiers_skills c ON us.skill_id = c.skill_id AND us.user_id = c.user_id
-                    WHERE us.user_id = @UserId AND c.card_soldier_id IN ({soldierIn}) AND 
+                    WHERE us.user_id = @UserId AND c.card_soldier_id IN ({soldierIn})
                 ),
                 UniqueTargetSkills AS (
                     SELECT DISTINCT skill_id FROM TargetSkillsRaw
