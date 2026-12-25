@@ -778,3 +778,16 @@ BEGIN
         SET NEW.shop_code_name = LOWER(REPLACE(NEW.shop_name, ' ', '_'));
     END IF;
 END;
+
+-- Trigger: trg_recipes_before_insert
+
+DROP TRIGGER IF EXISTS `trg_recipes_before_insert`;
+
+CREATE TRIGGER trg_recipes_before_insert
+BEFORE INSERT ON recipes
+FOR EACH ROW
+BEGIN
+    IF NEW.code_name IS NULL OR TRIM(NEW.code_name) = '' THEN
+        SET NEW.code_name = LOWER(REPLACE(NEW.name, ' ', '_'));
+    END IF;
+END;

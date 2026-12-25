@@ -23572,7 +23572,9 @@ CREATE TABLE user_daily_checkin(
 -- Table: recipes
 CREATE TABLE recipes (
     id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
-    name VARCHAR(100) NOT NULL
+    name VARCHAR(255) NOT NULL,
+	code_name VARCHAR(255) DEFAULT NULL,
+	type VARCHAR(255) DEFAULT NULL
 );
 
 -- Table: recipe_levels

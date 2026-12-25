@@ -20,6 +20,7 @@ public class RecipeRepository : IRecipeRepository
         const string selectSQL = @"
             SELECT 
                 r.id AS recipe_id,
+                r.code_name AS code_name,
                 rl.id AS recipe_level_id,
                 rl.min_level AS recipe_min_level,
                 rl.max_level AS recipe_max_level,
@@ -61,6 +62,7 @@ public class RecipeRepository : IRecipeRepository
                         {
                             RecipeId = recipeId,
                             RecipeLevelId = recipeLevelId,
+                            CodeName = reader.GetStringSafe("code_name"),
                             MinLevel = reader.GetDoubleSafe("recipe_min_level"),
                             MaxLevel = reader.GetDoubleSafe("recipe_max_level"),
                             RecipeItemDetails = new List<RecipeItemDetailDTO>()
@@ -104,6 +106,7 @@ public class RecipeRepository : IRecipeRepository
         const string selectSQL = @"
             SELECT 
                 r.id AS recipe_id,
+                r.code_name AS code_name,
                 rl.id AS recipe_level_id,
                 rl.min_level AS recipe_min_level,
                 rl.max_level AS recipe_max_level,
@@ -145,6 +148,93 @@ public class RecipeRepository : IRecipeRepository
                         {
                             RecipeId = recipeId,
                             RecipeLevelId = recipeLevelId,
+                            CodeName = reader.GetStringSafe("code_name"),
+                            MinLevel = reader.GetDoubleSafe("recipe_min_level"),
+                            MaxLevel = reader.GetDoubleSafe("recipe_max_level"),
+                            RecipeItemDetails = new List<RecipeItemDetailDTO>()
+                        };
+                        recipeMap.Add(mapKey, recipeDto);
+                    }
+
+                    recipeDto.RecipeItemDetails.Add(new RecipeItemDetailDTO
+                    {
+                        ObjectId = reader.GetStringSafe("object_id"),
+                        ObjectType = reader.GetStringSafe("object_type"),
+                        ObjectImage = reader.GetStringSafe("object_image"),
+                        RequiredQuantity = reader.GetDoubleSafe("required_quantity"),
+                        ObjectValue = reader.GetDoubleSafe("object_value")
+                    });
+                }
+            }
+
+            response.Recipes = recipeMap.Values.ToList();
+
+            // Đọc kho đồ duy nhất 1 lần cho tất cả nguyên liệu xuất hiện trong danh sách
+            var allDetails = response.Recipes.SelectMany(r => r.RecipeItemDetails).ToList();
+            if (allDetails.Count > 0)
+            {
+                response.UserInventory = await GetUserInventoryDictAsync(connection, userId, allDetails);
+            }
+        }
+        catch (Exception ex)
+        {
+            Debug.LogError("Error GetRecipeItemsAsync (Level): " + ex.Message);
+        }
+
+        return response;
+    }
+    public async Task<RecipeResponseDTO> GetRecipeItemsByRecipeCodeNameAsync(string recipeCodeName, int level, string userId)
+    {
+        var response = new RecipeResponseDTO();
+        var recipeMap = new Dictionary<string, RecipeItemDTO>();
+        string connectionString = DatabaseConfig.ConnectionString;
+
+        const string selectSQL = @"
+            SELECT 
+                r.id AS recipe_id,
+                r.code_name AS code_name,
+                rl.id AS recipe_level_id,
+                rl.min_level AS recipe_min_level,
+                rl.max_level AS recipe_max_level,
+                rli.item_id AS object_id,
+                rli.object_type AS object_type,
+                COALESCE(cat.image, '') AS object_image,
+                rli.quantity AS required_quantity,
+                rli.item_value AS object_value
+            FROM features f
+            JOIN feature_recipe fr ON f.id = fr.feature_id
+            JOIN recipes r ON fr.recipe_id = r.id
+            JOIN recipe_level_items rli ON r.id = rli.recipe_id
+            JOIN recipe_levels rl ON rli.recipe_level_id = rl.id
+            LEFT JOIN game_item_catalog cat ON rli.item_id = cat.object_id AND rli.object_type = cat.object_type
+            WHERE r.code_name = @recipeCodeName
+              AND @level BETWEEN rl.min_level AND rl.max_level;";
+
+        try
+        {
+            await using var connection = new MySqlConnection(connectionString);
+            await connection.OpenAsync();
+
+            await using (var selectCommand = new MySqlCommand(selectSQL, connection))
+            {
+                selectCommand.Parameters.AddWithValue("@recipeCodeName", recipeCodeName);
+                selectCommand.Parameters.AddWithValue("@level", level);
+
+                await using var reader = await selectCommand.ExecuteReaderAsync();
+
+                while (await reader.ReadAsync())
+                {
+                    string recipeId = reader.GetStringSafe("recipe_id");
+                    string recipeLevelId = reader.GetStringSafe("recipe_level_id");
+                    string mapKey = $"{recipeId}_{recipeLevelId}";
+
+                    if (!recipeMap.TryGetValue(mapKey, out var recipeDto))
+                    {
+                        recipeDto = new RecipeItemDTO
+                        {
+                            RecipeId = recipeId,
+                            RecipeLevelId = recipeLevelId,
+                            CodeName = reader.GetStringSafe("code_name"),
                             MinLevel = reader.GetDoubleSafe("recipe_min_level"),
                             MaxLevel = reader.GetDoubleSafe("recipe_max_level"),
                             RecipeItemDetails = new List<RecipeItemDetailDTO>()
@@ -192,6 +282,7 @@ public class RecipeRepository : IRecipeRepository
         const string selectSQL = @"
             SELECT 
                 r.id AS recipe_id,
+                r.code_name AS code_name,
                 rl.id AS recipe_level_id,
                 rl.min_level AS recipe_min_level,
                 rl.max_level AS recipe_max_level,
@@ -231,6 +322,7 @@ public class RecipeRepository : IRecipeRepository
                         {
                             RecipeId = recipeId,
                             RecipeLevelId = recipeLevelId,
+                            CodeName = reader.GetStringSafe("code_name"),
                             MinLevel = reader.GetDoubleSafe("recipe_min_level"),
                             MaxLevel = reader.GetDoubleSafe("recipe_max_level"),
                             RecipeItemDetails = new List<RecipeItemDetailDTO>()
@@ -277,6 +369,7 @@ public class RecipeRepository : IRecipeRepository
         const string selectSQL = @"
             SELECT 
                 r.id AS recipe_id,
+                r.code_name AS code_name,
                 rl.id AS recipe_level_id,
                 rl.min_level AS recipe_min_level,
                 rl.max_level AS recipe_max_level,
@@ -322,6 +415,7 @@ public class RecipeRepository : IRecipeRepository
                         {
                             RecipeId = recipeId,
                             RecipeLevelId = recipeLevelId,
+                            CodeName = reader.GetStringSafe("code_name"),
                             MinLevel = reader.GetDoubleSafe("recipe_min_level"),
                             MaxLevel = reader.GetDoubleSafe("recipe_max_level"),
                             RecipeItemDetails = new List<RecipeItemDetailDTO>()

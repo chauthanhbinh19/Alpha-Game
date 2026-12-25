@@ -6,18 +6,20 @@ using System.Threading.Tasks;
 
 public class RealmsService : IRealmsService
 {
-    private readonly IRealmsRepository _realmRepository;
+    private readonly IRealmsRepository _realmsRepository;
 
-    public RealmsService(IRealmsRepository realmRepository)
+    public RealmsService(IRealmsRepository realmsRepository)
     {
-        _realmRepository = realmRepository;
+        _realmsRepository = realmsRepository;
     }
+
+    public static IRealmsService Create() => ServiceContainer.GetService<IRealmsService>();
 
     // =========================================================
     // 1. REALM PATH
     // =========================================================
     public async Task<List<RealmPath>> GetAllPathsAsync(CancellationToken ct = default)
-        => await _realmRepository.GetAllPathsAsync(ct);
+        => await _realmsRepository.GetAllPathsAsync(ct);
 
     public async Task<DatabaseResponseResultDTO<bool>> CreatePathAsync(RealmPathCreateDTO dto, CancellationToken ct = default)
     {
@@ -30,7 +32,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmPath entity = RealmMapperHelper.ToEntity(dto);
-        var repoResult = await _realmRepository.InsertPathAsync(entity, ct);
+        var repoResult = await _realmsRepository.InsertPathAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Inserted(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -47,7 +49,7 @@ public class RealmsService : IRealmsService
             );
         }
 
-        var all = await _realmRepository.GetAllPathsAsync(ct);
+        var all = await _realmsRepository.GetAllPathsAsync(ct);
         RealmPath current = all.FirstOrDefault(x => x.Id == dto.Id);
         if (current == null)
         {
@@ -55,7 +57,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmPath entity = RealmMapperHelper.UpdateEntity(current, dto);
-        var repoResult = await _realmRepository.UpdatePathAsync(entity, ct);
+        var repoResult = await _realmsRepository.UpdatePathAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Updated(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -66,7 +68,7 @@ public class RealmsService : IRealmsService
     {
         try
         {
-            int affected = await _realmRepository.DeletePathAsync(id, ct);
+            int affected = await _realmsRepository.DeletePathAsync(id, ct);
             if (affected <= 0)
             {
                 return DatabaseResponseResultDTO<bool>.Failure("Không tìm thấy bản ghi realm_paths để xóa.");
@@ -84,7 +86,7 @@ public class RealmsService : IRealmsService
     // 2. REALM BRANCH
     // =========================================================
     public async Task<List<RealmBranch>> GetAllBranchesAsync(CancellationToken ct = default)
-        => await _realmRepository.GetAllBranchesAsync(ct);
+        => await _realmsRepository.GetAllBranchesAsync(ct);
 
     public async Task<DatabaseResponseResultDTO<bool>> CreateBranchAsync(RealmBranchCreateDTO dto, CancellationToken ct = default)
     {
@@ -97,7 +99,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmBranch entity = RealmMapperHelper.ToEntity(dto);
-        var repoResult = await _realmRepository.InsertBranchAsync(entity, ct);
+        var repoResult = await _realmsRepository.InsertBranchAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Inserted(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -114,7 +116,7 @@ public class RealmsService : IRealmsService
             );
         }
 
-        var all = await _realmRepository.GetAllBranchesAsync(ct);
+        var all = await _realmsRepository.GetAllBranchesAsync(ct);
         RealmBranch current = all.FirstOrDefault(x => x.Id == dto.Id);
         if (current == null)
         {
@@ -122,7 +124,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmBranch entity = RealmMapperHelper.UpdateEntity(current, dto);
-        var repoResult = await _realmRepository.UpdateBranchAsync(entity, ct);
+        var repoResult = await _realmsRepository.UpdateBranchAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Updated(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -133,7 +135,7 @@ public class RealmsService : IRealmsService
     {
         try
         {
-            int affected = await _realmRepository.DeleteBranchAsync(id, ct);
+            int affected = await _realmsRepository.DeleteBranchAsync(id, ct);
             if (affected <= 0)
             {
                 return DatabaseResponseResultDTO<bool>.Failure("Không tìm thấy bản ghi realm_branches để xóa.");
@@ -151,7 +153,7 @@ public class RealmsService : IRealmsService
     // 3. REALM STEP
     // =========================================================
     public async Task<List<RealmStep>> GetAllStepsAsync(CancellationToken ct = default)
-        => await _realmRepository.GetAllStepsAsync(ct);
+        => await _realmsRepository.GetAllStepsAsync(ct);
 
     public async Task<DatabaseResponseResultDTO<bool>> CreateStepAsync(RealmStepCreateDTO dto, CancellationToken ct = default)
     {
@@ -164,7 +166,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmStep entity = RealmMapperHelper.ToEntity(dto);
-        var repoResult = await _realmRepository.InsertStepAsync(entity, ct);
+        var repoResult = await _realmsRepository.InsertStepAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Inserted(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -181,7 +183,7 @@ public class RealmsService : IRealmsService
             );
         }
 
-        var all = await _realmRepository.GetAllStepsAsync(ct);
+        var all = await _realmsRepository.GetAllStepsAsync(ct);
         RealmStep current = all.FirstOrDefault(x => x.Id == dto.Id);
         if (current == null)
         {
@@ -189,7 +191,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmStep entity = RealmMapperHelper.UpdateEntity(current, dto);
-        var repoResult = await _realmRepository.UpdateStepAsync(entity, ct);
+        var repoResult = await _realmsRepository.UpdateStepAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Updated(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -200,7 +202,7 @@ public class RealmsService : IRealmsService
     {
         try
         {
-            int affected = await _realmRepository.DeleteStepAsync(id, ct);
+            int affected = await _realmsRepository.DeleteStepAsync(id, ct);
             if (affected <= 0)
             {
                 return DatabaseResponseResultDTO<bool>.Failure("Không tìm thấy bản ghi realm_steps để xóa.");
@@ -218,7 +220,7 @@ public class RealmsService : IRealmsService
     // 4. REALM ASCENSION
     // =========================================================
     public async Task<List<RealmAscension>> GetAllAscensionsAsync(CancellationToken ct = default)
-        => await _realmRepository.GetAllAscensionsAsync(ct);
+        => await _realmsRepository.GetAllAscensionsAsync(ct);
 
     public async Task<DatabaseResponseResultDTO<bool>> CreateAscensionAsync(RealmAscensionCreateDTO dto, CancellationToken ct = default)
     {
@@ -231,7 +233,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmAscension entity = RealmMapperHelper.ToEntity(dto);
-        var repoResult = await _realmRepository.InsertAscensionAsync(entity, ct);
+        var repoResult = await _realmsRepository.InsertAscensionAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Inserted(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -248,7 +250,7 @@ public class RealmsService : IRealmsService
             );
         }
 
-        var all = await _realmRepository.GetAllAscensionsAsync(ct);
+        var all = await _realmsRepository.GetAllAscensionsAsync(ct);
         RealmAscension current = all.FirstOrDefault(x => x.Id == dto.Id);
         if (current == null)
         {
@@ -256,7 +258,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmAscension entity = RealmMapperHelper.UpdateEntity(current, dto);
-        var repoResult = await _realmRepository.UpdateAscensionAsync(entity, ct);
+        var repoResult = await _realmsRepository.UpdateAscensionAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Updated(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -267,7 +269,7 @@ public class RealmsService : IRealmsService
     {
         try
         {
-            int affected = await _realmRepository.DeleteAscensionAsync(id, ct);
+            int affected = await _realmsRepository.DeleteAscensionAsync(id, ct);
             if (affected <= 0)
             {
                 return DatabaseResponseResultDTO<bool>.Failure("Không tìm thấy bản ghi realm_ascensions để xóa.");
@@ -285,7 +287,7 @@ public class RealmsService : IRealmsService
     // 5. REALM MAJOR
     // =========================================================
     public async Task<List<RealmMajor>> GetAllMajorsAsync(CancellationToken ct = default)
-        => await _realmRepository.GetAllMajorsAsync(ct);
+        => await _realmsRepository.GetAllMajorsAsync(ct);
 
     public async Task<DatabaseResponseResultDTO<bool>> CreateMajorAsync(RealmMajorCreateDTO dto, CancellationToken ct = default)
     {
@@ -298,7 +300,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmMajor entity = RealmMapperHelper.ToEntity(dto);
-        var repoResult = await _realmRepository.InsertMajorAsync(entity, ct);
+        var repoResult = await _realmsRepository.InsertMajorAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Inserted(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -315,7 +317,7 @@ public class RealmsService : IRealmsService
             );
         }
 
-        var all = await _realmRepository.GetAllMajorsAsync(ct);
+        var all = await _realmsRepository.GetAllMajorsAsync(ct);
         RealmMajor current = all.FirstOrDefault(x => x.Id == dto.Id);
         if (current == null)
         {
@@ -323,7 +325,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmMajor entity = RealmMapperHelper.UpdateEntity(current, dto);
-        var repoResult = await _realmRepository.UpdateMajorAsync(entity, ct);
+        var repoResult = await _realmsRepository.UpdateMajorAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Updated(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -334,7 +336,7 @@ public class RealmsService : IRealmsService
     {
         try
         {
-            int affected = await _realmRepository.DeleteMajorAsync(id, ct);
+            int affected = await _realmsRepository.DeleteMajorAsync(id, ct);
             if (affected <= 0)
             {
                 return DatabaseResponseResultDTO<bool>.Failure("Không tìm thấy bản ghi realm_majors để xóa.");
@@ -352,7 +354,7 @@ public class RealmsService : IRealmsService
     // 6. REALM PATH BRANCH
     // =========================================================
     public async Task<List<RealmPathBranch>> GetAllPathBranchesAsync(CancellationToken ct = default)
-        => await _realmRepository.GetAllPathBranchesAsync(ct);
+        => await _realmsRepository.GetAllPathBranchesAsync(ct);
 
     public async Task<DatabaseResponseResultDTO<bool>> CreatePathBranchAsync(RealmPathBranchCreateDTO dto, CancellationToken ct = default)
     {
@@ -365,7 +367,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmPathBranch entity = RealmMapperHelper.ToEntity(dto);
-        var repoResult = await _realmRepository.InsertPathBranchAsync(entity, ct);
+        var repoResult = await _realmsRepository.InsertPathBranchAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Inserted(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -382,7 +384,7 @@ public class RealmsService : IRealmsService
             );
         }
 
-        var all = await _realmRepository.GetAllPathBranchesAsync(ct);
+        var all = await _realmsRepository.GetAllPathBranchesAsync(ct);
         RealmPathBranch current = all.FirstOrDefault(x => x.Id == dto.Id);
         if (current == null)
         {
@@ -390,7 +392,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmPathBranch entity = RealmMapperHelper.UpdateEntity(current, dto);
-        var repoResult = await _realmRepository.UpdatePathBranchAsync(entity, ct);
+        var repoResult = await _realmsRepository.UpdatePathBranchAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Updated(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -401,7 +403,7 @@ public class RealmsService : IRealmsService
     {
         try
         {
-            int affected = await _realmRepository.DeletePathBranchAsync(id, ct);
+            int affected = await _realmsRepository.DeletePathBranchAsync(id, ct);
             if (affected <= 0)
             {
                 return DatabaseResponseResultDTO<bool>.Failure("Không tìm thấy bản ghi realm_path_branch để xóa.");
@@ -419,7 +421,7 @@ public class RealmsService : IRealmsService
     // 7. REALM STEP ASCENSION
     // =========================================================
     public async Task<List<RealmStepAscension>> GetAllStepAscensionsAsync(CancellationToken ct = default)
-        => await _realmRepository.GetAllStepAscensionsAsync(ct);
+        => await _realmsRepository.GetAllStepAscensionsAsync(ct);
 
     public async Task<DatabaseResponseResultDTO<bool>> CreateStepAscensionAsync(RealmStepAscensionCreateDTO dto, CancellationToken ct = default)
     {
@@ -432,7 +434,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmStepAscension entity = RealmMapperHelper.ToEntity(dto);
-        var repoResult = await _realmRepository.InsertStepAscensionAsync(entity, ct);
+        var repoResult = await _realmsRepository.InsertStepAscensionAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Inserted(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -449,7 +451,7 @@ public class RealmsService : IRealmsService
             );
         }
 
-        var all = await _realmRepository.GetAllStepAscensionsAsync(ct);
+        var all = await _realmsRepository.GetAllStepAscensionsAsync(ct);
         RealmStepAscension current = all.FirstOrDefault(x => x.Id == dto.Id);
         if (current == null)
         {
@@ -457,7 +459,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmStepAscension entity = RealmMapperHelper.UpdateEntity(current, dto);
-        var repoResult = await _realmRepository.UpdateStepAscensionAsync(entity, ct);
+        var repoResult = await _realmsRepository.UpdateStepAscensionAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Updated(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -468,7 +470,7 @@ public class RealmsService : IRealmsService
     {
         try
         {
-            int affected = await _realmRepository.DeleteStepAscensionAsync(id, ct);
+            int affected = await _realmsRepository.DeleteStepAscensionAsync(id, ct);
             if (affected <= 0)
             {
                 return DatabaseResponseResultDTO<bool>.Failure("Không tìm thấy bản ghi realm_step_ascension để xóa.");
@@ -486,7 +488,7 @@ public class RealmsService : IRealmsService
     // 8. REALM ASCENSION MAJOR
     // =========================================================
     public async Task<List<RealmAscensionMajor>> GetAllAscensionMajorsAsync(CancellationToken ct = default)
-        => await _realmRepository.GetAllAscensionMajorsAsync(ct);
+        => await _realmsRepository.GetAllAscensionMajorsAsync(ct);
 
     public async Task<DatabaseResponseResultDTO<bool>> CreateAscensionMajorAsync(RealmAscensionMajorCreateDTO dto, CancellationToken ct = default)
     {
@@ -499,7 +501,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmAscensionMajor entity = RealmMapperHelper.ToEntity(dto);
-        var repoResult = await _realmRepository.InsertAscensionMajorAsync(entity, ct);
+        var repoResult = await _realmsRepository.InsertAscensionMajorAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Inserted(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -516,7 +518,7 @@ public class RealmsService : IRealmsService
             );
         }
 
-        var all = await _realmRepository.GetAllAscensionMajorsAsync(ct);
+        var all = await _realmsRepository.GetAllAscensionMajorsAsync(ct);
         RealmAscensionMajor current = all.FirstOrDefault(x => x.Id == dto.Id);
         if (current == null)
         {
@@ -524,7 +526,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmAscensionMajor entity = RealmMapperHelper.UpdateEntity(current, dto);
-        var repoResult = await _realmRepository.UpdateAscensionMajorAsync(entity, ct);
+        var repoResult = await _realmsRepository.UpdateAscensionMajorAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Updated(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -535,7 +537,7 @@ public class RealmsService : IRealmsService
     {
         try
         {
-            int affected = await _realmRepository.DeleteAscensionMajorAsync(id, ct);
+            int affected = await _realmsRepository.DeleteAscensionMajorAsync(id, ct);
             if (affected <= 0)
             {
                 return DatabaseResponseResultDTO<bool>.Failure("Không tìm thấy bản ghi realm_ascension_major để xóa.");
@@ -553,7 +555,7 @@ public class RealmsService : IRealmsService
     // 9. REALM BRANCH STEP
     // =========================================================
     public async Task<List<RealmBranchStep>> GetAllBranchStepsAsync(CancellationToken ct = default)
-        => await _realmRepository.GetAllBranchStepsAsync(ct);
+        => await _realmsRepository.GetAllBranchStepsAsync(ct);
 
     public async Task<DatabaseResponseResultDTO<bool>> CreateBranchStepAsync(RealmBranchStepCreateDTO dto, CancellationToken ct = default)
     {
@@ -566,7 +568,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmBranchStep entity = RealmMapperHelper.ToEntity(dto);
-        var repoResult = await _realmRepository.InsertBranchStepAsync(entity, ct);
+        var repoResult = await _realmsRepository.InsertBranchStepAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Inserted(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -583,7 +585,7 @@ public class RealmsService : IRealmsService
             );
         }
 
-        var all = await _realmRepository.GetAllBranchStepsAsync(ct);
+        var all = await _realmsRepository.GetAllBranchStepsAsync(ct);
         RealmBranchStep current = all.FirstOrDefault(x => x.Id == dto.Id);
         if (current == null)
         {
@@ -591,7 +593,7 @@ public class RealmsService : IRealmsService
         }
 
         RealmBranchStep entity = RealmMapperHelper.UpdateEntity(current, dto);
-        var repoResult = await _realmRepository.UpdateBranchStepAsync(entity, ct);
+        var repoResult = await _realmsRepository.UpdateBranchStepAsync(entity, ct);
 
         return repoResult.IsSuccess
             ? DatabaseResponseResultDTO<bool>.Updated(true, repoResult.Message, repoResult.IsChangePower, repoResult.AffectedRows)
@@ -602,7 +604,7 @@ public class RealmsService : IRealmsService
     {
         try
         {
-            int affected = await _realmRepository.DeleteBranchStepAsync(id, ct);
+            int affected = await _realmsRepository.DeleteBranchStepAsync(id, ct);
             if (affected <= 0)
             {
                 return DatabaseResponseResultDTO<bool>.Failure("Không tìm thấy bản ghi realm_branch_step để xóa.");

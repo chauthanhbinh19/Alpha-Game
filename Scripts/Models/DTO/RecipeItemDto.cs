@@ -4,6 +4,7 @@ public class RecipeItemDTO
 {
     public string RecipeId { get; set; }
     public string RecipeLevelId { get; set; }
+    public string CodeName { get; set; }
     public string ItemId { get; set; }
     public string ItemImage { get; set; }
     public double RequiredQuantity { get; set; }
