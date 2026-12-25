@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Game.Core;
@@ -14,6 +15,20 @@ public sealed class UserRealmsServiceGuard : IUserRealmsService
         _guard = guard;
     }
 
+    private Task<List<UserRealms>> GuardUserAsync(
+        string operation,
+        string userId,
+        System.Func<CancellationToken, Task<List<UserRealms>>> action,
+        CancellationToken cancellationToken)
+    {
+        return _guard.RunForUserAsync(
+            operation,
+            userId,
+            _guard.IsCurrentUser(userId) ? null : Perm.View(Module.USER),
+            () => action(cancellationToken),
+            null);
+    }
+
     private Task<UserRealmsDTO> GuardUserSumAsync(
         string operation,
         string userId,
@@ -27,6 +42,156 @@ public sealed class UserRealmsServiceGuard : IUserRealmsService
             () => action(cancellationToken),
             null);
     }
+
+    public Task<List<UserRealms>> GetAllAchievementsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllAchievementsAsync", userId, ct => _inner.GetAllAchievementsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllAlchemiesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllAlchemiesAsync", userId, ct => _inner.GetAllAlchemiesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllArchitecturesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllArchitecturesAsync", userId, ct => _inner.GetAllArchitecturesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllArtifactsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllArtifactsAsync", userId, ct => _inner.GetAllArtifactsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllArtworksAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllArtworksAsync", userId, ct => _inner.GetAllArtworksAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllAvatarsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllAvatarsAsync", userId, ct => _inner.GetAllAvatarsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllBadgesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllBadgesAsync", userId, ct => _inner.GetAllBadgesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllBeveragesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllBeveragesAsync", userId, ct => _inner.GetAllBeveragesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllBooksAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllBooksAsync", userId, ct => _inner.GetAllBooksAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllBordersAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllBordersAsync", userId, ct => _inner.GetAllBordersAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllBuildingsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllBuildingsAsync", userId, ct => _inner.GetAllBuildingsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardAdmiralsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardAdmiralsAsync", userId, ct => _inner.GetAllCardAdmiralsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardCaptainsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardCaptainsAsync", userId, ct => _inner.GetAllCardCaptainsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardColonelsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardColonelsAsync", userId, ct => _inner.GetAllCardColonelsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardGeneralsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardGeneralsAsync", userId, ct => _inner.GetAllCardGeneralsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardHeroesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardHeroesAsync", userId, ct => _inner.GetAllCardHeroesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardLivesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardLivesAsync", userId, ct => _inner.GetAllCardLivesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardMilitariesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardMilitariesAsync", userId, ct => _inner.GetAllCardMilitariesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardMonstersAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardMonstersAsync", userId, ct => _inner.GetAllCardMonstersAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardSoldiersAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardSoldiersAsync", userId, ct => _inner.GetAllCardSoldiersAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCardSpellsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCardSpellsAsync", userId, ct => _inner.GetAllCardSpellsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCollaborationEquipmentsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCollaborationEquipmentsAsync", userId, ct => _inner.GetAllCollaborationEquipmentsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCollaborationsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCollaborationsAsync", userId, ct => _inner.GetAllCollaborationsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllCoresAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllCoresAsync", userId, ct => _inner.GetAllCoresAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllEmojisAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllEmojisAsync", userId, ct => _inner.GetAllEmojisAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllEquipmentsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllEquipmentsAsync", userId, ct => _inner.GetAllEquipmentsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllFashionsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllFashionsAsync", userId, ct => _inner.GetAllFashionsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllFoodsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllFoodsAsync", userId, ct => _inner.GetAllFoodsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllForgesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllForgesAsync", userId, ct => _inner.GetAllForgesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllFurnituresAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllFurnituresAsync", userId, ct => _inner.GetAllFurnituresAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllItemsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllItemsAsync", userId, ct => _inner.GetAllItemsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllMagicFormationCirclesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllMagicFormationCirclesAsync", userId, ct => _inner.GetAllMagicFormationCirclesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllMechaBeastsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllMechaBeastsAsync", userId, ct => _inner.GetAllMechaBeastsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllMedalsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllMedalsAsync", userId, ct => _inner.GetAllMedalsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllOutfitsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllOutfitsAsync", userId, ct => _inner.GetAllOutfitsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllPetsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllPetsAsync", userId, ct => _inner.GetAllPetsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllPlantsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllPlantsAsync", userId, ct => _inner.GetAllPlantsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllPuppetsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllPuppetsAsync", userId, ct => _inner.GetAllPuppetsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllRelicsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllRelicsAsync", userId, ct => _inner.GetAllRelicsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllRobotsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllRobotsAsync", userId, ct => _inner.GetAllRobotsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllRunesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllRunesAsync", userId, ct => _inner.GetAllRunesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllSkillsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllSkillsAsync", userId, ct => _inner.GetAllSkillsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllSpiritBeastsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllSpiritBeastsAsync", userId, ct => _inner.GetAllSpiritBeastsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllSpiritCardsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllSpiritCardsAsync", userId, ct => _inner.GetAllSpiritCardsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllSymbolsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllSymbolsAsync", userId, ct => _inner.GetAllSymbolsAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllTalismansAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllTalismansAsync", userId, ct => _inner.GetAllTalismansAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllTechnologiesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllTechnologiesAsync", userId, ct => _inner.GetAllTechnologiesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllTitlesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllTitlesAsync", userId, ct => _inner.GetAllTitlesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllVehiclesAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllVehiclesAsync", userId, ct => _inner.GetAllVehiclesAsync(userId, ct), cancellationToken);
+
+    public Task<List<UserRealms>> GetAllWeaponsAsync(string userId, CancellationToken cancellationToken = default)
+        => GuardUserAsync("userRealms.view.getAllWeaponsAsync", userId, ct => _inner.GetAllWeaponsAsync(userId, ct), cancellationToken);
 
     public Task<UserRealmsDTO> SumAchievementsAsync(string userId, CancellationToken cancellationToken = default)
         => GuardUserSumAsync("userRealms.view.sumAchievementsAsync", userId, ct => _inner.SumAchievementsAsync(userId, ct), cancellationToken);

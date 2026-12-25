@@ -115,6 +115,114 @@ public class UserRealmsRepository : IUserRealmsRepository
         DataBaseConstants.Column.USER_WEAPON_ID
     };
 
+    public async Task<List<UserRealms>> GetAllAsync(
+    string userId,
+    string objectType,
+    CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(userId))
+            throw new ArgumentException("userId is required.", nameof(userId));
+        if (string.IsNullOrWhiteSpace(objectType))
+            throw new ArgumentException("objectType is required.", nameof(objectType));
+
+        string connectionString = DatabaseConfig.ConnectionString;
+        string tableName = DatabaseHelper.GetUserRealmTableNameByObjectType(objectType);
+        string objectColumnName = DatabaseHelper.GetUserIdColumnNameByObjectType(objectType);
+
+        if (!AllowedTables.Contains(tableName))
+            throw new InvalidOperationException($"Unsupported realm table: {tableName}");
+        if (!AllowedColumns.Contains(objectColumnName))
+            throw new InvalidOperationException($"Unsupported object column: {objectColumnName}");
+
+        string sql = $@"
+    SELECT
+        id,
+        user_id,
+        `{objectColumnName}` AS object_id,
+        v_realm_path_id,
+        v_realm_branch_id,
+        v_realm_step_id,
+        v_realm_ascension_id,
+        v_realm_major_id,
+        s_realm_path_id,
+        s_realm_branch_id,
+        s_realm_step_id,
+        s_realm_ascension_id,
+        s_realm_major_id,
+        a_realm_path_id,
+        a_realm_branch_id,
+        a_realm_step_id,
+        a_realm_ascension_id,
+        a_realm_major_id,
+        v_current_experience,
+        s_current_experience,
+        a_current_experience
+    FROM `{tableName}`
+    WHERE user_id = @userId;";
+
+        var results = new List<UserRealms>();
+
+        await using var connection = new MySqlConnection(connectionString);
+        await connection.OpenAsync(cancellationToken);
+
+        await using var command = new MySqlCommand(sql, connection);
+        command.Parameters.Add("@userId", MySqlDbType.VarChar, 36).Value = userId;
+
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+
+        int ordId = reader.GetOrdinal("id");
+        int ordUserId = reader.GetOrdinal("user_id");
+        int ordObjectId = reader.GetOrdinal("object_id");
+        int ordVPath = reader.GetOrdinal("v_realm_path_id");
+        int ordVBranch = reader.GetOrdinal("v_realm_branch_id");
+        int ordVStep = reader.GetOrdinal("v_realm_step_id");
+        int ordVAsc = reader.GetOrdinal("v_realm_ascension_id");
+        int ordVMajor = reader.GetOrdinal("v_realm_major_id");
+        int ordSPath = reader.GetOrdinal("s_realm_path_id");
+        int ordSBranch = reader.GetOrdinal("s_realm_branch_id");
+        int ordSStep = reader.GetOrdinal("s_realm_step_id");
+        int ordSAsc = reader.GetOrdinal("s_realm_ascension_id");
+        int ordSMajor = reader.GetOrdinal("s_realm_major_id");
+        int ordAPath = reader.GetOrdinal("a_realm_path_id");
+        int ordABranch = reader.GetOrdinal("a_realm_branch_id");
+        int ordAStep = reader.GetOrdinal("a_realm_step_id");
+        int ordAAsc = reader.GetOrdinal("a_realm_ascension_id");
+        int ordAMajor = reader.GetOrdinal("a_realm_major_id");
+        int ordVExp = reader.GetOrdinal("v_current_experience");
+        int ordSExp = reader.GetOrdinal("s_current_experience");
+        int ordAExp = reader.GetOrdinal("a_current_experience");
+
+        while (await reader.ReadAsync(cancellationToken))
+        {
+            results.Add(new UserRealms
+            {
+                Id = reader.IsDBNull(ordId) ? null : reader.GetString(ordId),
+                UserId = reader.IsDBNull(ordUserId) ? null : reader.GetString(ordUserId),
+                ObjectId = reader.IsDBNull(ordObjectId) ? null : reader.GetString(ordObjectId),
+                VRealmPathId = reader.IsDBNull(ordVPath) ? 0 : reader.GetInt32(ordVPath),
+                VRealmBranchId = reader.IsDBNull(ordVBranch) ? 0 : reader.GetInt32(ordVBranch),
+                VRealmStepId = reader.IsDBNull(ordVStep) ? 0 : reader.GetInt32(ordVStep),
+                VRealmAscensionId = reader.IsDBNull(ordVAsc) ? 0 : reader.GetInt32(ordVAsc),
+                VRealmMajorId = reader.IsDBNull(ordVMajor) ? 0 : reader.GetInt32(ordVMajor),
+                SRealmPathId = reader.IsDBNull(ordSPath) ? 0 : reader.GetInt32(ordSPath),
+                SRealmBranchId = reader.IsDBNull(ordSBranch) ? 0 : reader.GetInt32(ordSBranch),
+                SRealmStepId = reader.IsDBNull(ordSStep) ? 0 : reader.GetInt32(ordSStep),
+                SRealmAscensionId = reader.IsDBNull(ordSAsc) ? 0 : reader.GetInt32(ordSAsc),
+                SRealmMajorId = reader.IsDBNull(ordSMajor) ? 0 : reader.GetInt32(ordSMajor),
+                ARealmPathId = reader.IsDBNull(ordAPath) ? 0 : reader.GetInt32(ordAPath),
+                ARealmBranchId = reader.IsDBNull(ordABranch) ? 0 : reader.GetInt32(ordABranch),
+                ARealmStepId = reader.IsDBNull(ordAStep) ? 0 : reader.GetInt32(ordAStep),
+                ARealmAscensionId = reader.IsDBNull(ordAAsc) ? 0 : reader.GetInt32(ordAAsc),
+                ARealmMajorId = reader.IsDBNull(ordAMajor) ? 0 : reader.GetInt32(ordAMajor),
+                VCurrentExperience = reader.IsDBNull(ordVExp) ? 0 : reader.GetInt64(ordVExp),
+                SCurrentExperience = reader.IsDBNull(ordSExp) ? 0 : reader.GetInt64(ordSExp),
+                ACurrentExperience = reader.IsDBNull(ordAExp) ? 0 : reader.GetInt64(ordAExp)
+            });
+        }
+
+        return results;
+    }
+
     public async Task<UserRealmsDTO> SumAsync(
         string userId,
         string objectType,
