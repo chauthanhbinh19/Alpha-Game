@@ -3242,6 +3242,12 @@ public static class AppConstants
     }
     public static class Realm
     {
+        public static class Type
+        {
+            public const string VITAL = "vital";
+            public const string SPIRIT = "spirit";
+            public const string ARCANE = "arcane";
+        }
         public static class Step
         {
             public const string TRANSCENDENT = "TRANSCENDENT";

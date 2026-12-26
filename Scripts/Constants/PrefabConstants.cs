@@ -462,6 +462,8 @@ public static class PrefabConstants
         public const string RANK_ITEM_PREFAB = "RankItemPrefab";
         public const string RANK_ITEM_POPUP_PREFAB = "RankItemPopupPrefab";
         public const string SET_RANK_BUTTON_PREFAB = "SetRankButtonPrefab";
+        public const string REALM_TYPE_PANEL_PREFAB = "RealmTypePanelPrefab";
+        public const string REALM_TYPE_BUTTON_PREFAB = "RealmTypeButtonPrefab";
         public const string REALM_PATH_PANEL_PREFAB = "RealmPathPanelPrefab";
         public const string REALM_PATH_BUTTON_PREFAB = "RealmPathButtonPrefab";
         public const string REALM_BRANCH_PANEL_PREFAB = "RealmBranchPanelPrefab";

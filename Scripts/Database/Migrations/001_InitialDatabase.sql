@@ -23574,7 +23574,7 @@ CREATE TABLE recipes (
     id VARCHAR(36) DEFAULT (REPLACE(UUID(), '-', '')) PRIMARY KEY,
     name VARCHAR(255) NOT NULL,
 	code_name VARCHAR(255) DEFAULT NULL,
-	type VARCHAR(255) DEFAULT NULL
+	type VARCHAR(255) DEFAULT 'Normal'
 );
 
 -- Table: recipe_levels

@@ -79,6 +79,7 @@ public class UIManager : MonoBehaviour
         prefabs.AddRange(Resources.LoadAll<GameObject>("Main Feature/Prefabs/PrimordialImprint"));
         prefabs.AddRange(Resources.LoadAll<GameObject>("Main Feature/Prefabs/PathOfLordImprint"));
         prefabs.AddRange(Resources.LoadAll<GameObject>("Main Feature/Prefabs/Notification"));
+        prefabs.AddRange(Resources.LoadAll<GameObject>("Main Feature/Prefabs/Realm"));
 
         foreach (var prefab in prefabs)
         {

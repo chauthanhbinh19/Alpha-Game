@@ -20,6 +20,7 @@ public class RealmPathController : MonoBehaviour
     // private GameObject MainResearchPanelPrefab;
     // private GameObject ResearchItemPrefab;
     // private GameObject ResearchItemPopupPrefab;
+    private Transform ContentPanel;
     private void Awake()
     {
         // Ensure there's only one instance of PanelManager
@@ -48,5 +49,39 @@ public class RealmPathController : MonoBehaviour
         // MainResearchPanelPrefab = UIManager.Instance.Get(PrefabConstants.Research.MAIN_RESEARCH_PANEL_PREFAB);
         // ResearchItemPrefab = UIManager.Instance.Get(PrefabConstants.Research.RESEARCH_ITEM_PREFAB);
         // ResearchItemPopupPrefab = UIManager.Instance.Get(PrefabConstants.Research.RESEARCH_ITEM_POPUP_PREFAB);
+    }
+    public void CreateRealmPathPanel(string objectType, IStats stat, string realmType = null)
+    {
+        GameObject currentObject = Instantiate(RealmPathPanelPrefab, MainPanel);
+        Transform transform = currentObject.transform;
+        ContentPanel = transform.Find("Scroll View/Viewport/Content");
+        Button CloseButton = transform.Find("CloseButton").GetComponent<Button>();
+        CloseButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+            Destroy(currentObject);
+        });
+        Button HomeButton = transform.Find("HomeButton").GetComponent<Button>();
+        HomeButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+            ButtonEvent.Instance.Close(MainPanel);
+        });
+
+        foreach (var realmPath in UserGameDataCache.RealmPath)
+        {
+            GameObject realmObject = Instantiate(RealmPathButtonPrefab, ContentPanel);
+
+            TextMeshProUGUI titleText = realmObject.transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
+            titleText.text = realmPath.DisplayName;
+
+            string realmPathCodeName = realmPath.CodeName;
+
+            Button button = realmObject.transform.GetComponent<Button>();
+            button.onClick.AddListener(async () =>
+            {
+                await RealmBranchController.Instance.CreateRealmBranchPanelAsync(objectType, stat, realmType, realmPathCodeName);
+            });
+        }
     }
 }

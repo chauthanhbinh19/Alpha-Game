@@ -303,6 +303,13 @@ public class UserCardCaptainsController : MonoBehaviour
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
             await MainMenuEquipmentManager.Instance.CreateMainMenuEquipmentManagerAsync(cardCaptain);
         });
+
+        Button realmButton = transform.Find("DictionaryCards/RealmButton").GetComponent<Button>();
+        realmButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+            RealmTypeController.Instance.CreateRealmTypePanel(AppConstants.ObjectType.CARD_CAPTAINS, cardCaptain);
+        });
     }
     public void RefreshCurrentDetailsUI(CardCaptains cardCaptain)
     {

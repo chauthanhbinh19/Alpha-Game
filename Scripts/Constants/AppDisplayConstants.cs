@@ -1321,6 +1321,12 @@ public static class AppDisplayConstants
         public const string UPGRADE_SYNCHRONIZATION = "Upgrade.UpgradeSynchronization";
         public const string UPGRADE_INTEGRATION = "Upgrade.UpgradeIntegration";
     }
+    public static class Realm
+    {
+        public const string VITAL = "Realm.Vital";
+        public const string SPIRIT = "Realm.Spirit";
+        public const string ARCANE = "Realm.Arcane";
+    }
     public static class Message
     {
         public const string PURCHASE_FAILED = "Purchase Failed!";

@@ -238,6 +238,13 @@ public class UserArtworksController : MonoBehaviour
         {
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.REJECT_SOUND);
         });
+
+        Button realmButton = transform.Find("DictionaryCards/RealmButton").GetComponent<Button>();
+        realmButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+            RealmTypeController.Instance.CreateRealmTypePanel(AppConstants.ObjectType.ARTWORKS, artwork);
+        });
     }
     public void RefreshCurrentDetailsUI(Artworks artwork)
     {

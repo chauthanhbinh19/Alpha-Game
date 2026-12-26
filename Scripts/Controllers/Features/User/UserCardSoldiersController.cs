@@ -298,6 +298,13 @@ public class UserCardSoldiersController : MonoBehaviour
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
             await MainMenuEquipmentManager.Instance.CreateMainMenuEquipmentManagerAsync(cardSoldier);
         });
+
+        Button realmButton = transform.Find("DictionaryCards/RealmButton").GetComponent<Button>();
+        realmButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+            RealmTypeController.Instance.CreateRealmTypePanel(AppConstants.ObjectType.CARD_SOLDIERS, cardSoldier);
+        });
     }
     public void RefreshCurrentDetailsUI(CardSoldiers cardSoldier)
     {

@@ -237,6 +237,13 @@ public class UserPlantsController : MonoBehaviour
         {
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.REJECT_SOUND);
         });
+
+        Button realmButton = transform.Find("DictionaryCards/RealmButton").GetComponent<Button>();
+        realmButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+            RealmTypeController.Instance.CreateRealmTypePanel(AppConstants.ObjectType.PLANTS, plant);
+        });
     }
     public void RefreshCurrentDetailsUI(Plants plant)
     {

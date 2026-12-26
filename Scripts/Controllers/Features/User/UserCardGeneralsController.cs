@@ -299,6 +299,13 @@ public class UserCardGeneralsController : MonoBehaviour
             AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
             await MainMenuEquipmentManager.Instance.CreateMainMenuEquipmentManagerAsync(cardGeneral);
         });
+
+        Button realmButton = transform.Find("DictionaryCards/RealmButton").GetComponent<Button>();
+        realmButton.onClick.AddListener(() =>
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+            RealmTypeController.Instance.CreateRealmTypePanel(AppConstants.ObjectType.CARD_GENERALS, cardGeneral);
+        });
     }
     public void RefreshCurrentDetailsUI(CardGenerals cardGeneral)
     {

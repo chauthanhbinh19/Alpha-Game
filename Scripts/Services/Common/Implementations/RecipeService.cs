@@ -26,6 +26,11 @@ public class RecipeService : IRecipeService
         return await _recipeRepository.GetRecipeItemsByRecipeCodeNameAsync(recipeCodeName, level, userId);
     }
 
+    public async Task<RecipeResponseDTO> GetRecipeItemsByRecipeTypeAsync(string recipeType, int level, string userId)
+    {
+        return await _recipeRepository.GetRecipeItemsByRecipeTypeAsync(recipeType, level, userId);
+    }
+
     public async Task<RecipeResponseDTO> GetRecipeItemsAsync(string featureName, string userId)
     {
         return await _recipeRepository.GetRecipeItemsAsync(featureName, userId);

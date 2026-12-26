@@ -44,6 +44,16 @@ public sealed class RecipeServiceGuard : IRecipeService
             null);
     }
 
+    public Task<RecipeResponseDTO> GetRecipeItemsByRecipeTypeAsync(string recipeType, int level, string userId)
+    {
+        return _guard.RunForUserAsync(
+            "recipe.view.getRecipeItemsByRecipeTypeAsync",
+            userId,
+            Perm.Of(Module.RECIPE, Action.VIEW),
+            () => _inner.GetRecipeItemsByRecipeTypeAsync(recipeType, level, userId),
+            null);
+    }
+
     public Task<RecipeResponseDTO> GetRecipeItemsAsync(string featureName, string userId)
     {
         return _guard.RunForUserAsync(

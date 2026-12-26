@@ -42,7 +42,7 @@ public class UserCardSpellsRepository : IUserCardSpellsRepository
                 INNER JOIN card_spells c ON uc.card_spell_id = c.id
                 LEFT JOIN AggregatedModules am ON uc.card_spell_id = am.user_card_spell_id
                 LEFT JOIN AggregatedUpgrades au ON uc.card_spell_id = au.user_card_spell_id
-                LEFT JOIN teams t ON t.team_id = uc.team_id
+                LEFT JOIN teams t ON t.team_id = uc.team_id AND t.user_id = uc.user_id
             WHERE uc.user_id = @userId  AND c.is_active = TRUE AND c.is_deleted = FALSE
         ";
             if (!string.IsNullOrEmpty(type) && type != "All")
