@@ -5891,8 +5891,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 200, y: 0}
-  m_SizeDelta: {x: 850, y: 450}
+  m_AnchoredPosition: {x: 180, y: 0}
+  m_SizeDelta: {x: 890, y: 470}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &950085966494229331
 CanvasRenderer:
@@ -5948,8 +5948,9 @@ MonoBehaviour:
   currentLevel: 4
   constraint: 0
   constraintCount: 8
-  width: 800
-  viewHeight: 450
+  scrollDirection: 0
+  width: 890
+  viewHeight: 470
   minCellSize: 90
   maxCellSize: 200
   gap: 20
@@ -8111,8 +8112,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 200, y: 0}
-  m_SizeDelta: {x: 850, y: 450}
+  m_AnchoredPosition: {x: 180, y: 0}
+  m_SizeDelta: {x: 890, y: 470}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2047900940353633638
 CanvasRenderer:
@@ -8168,8 +8169,9 @@ MonoBehaviour:
   currentLevel: 4
   constraint: 0
   constraintCount: 8
-  width: 800
-  viewHeight: 450
+  scrollDirection: 0
+  width: 890
+  viewHeight: 470
   minCellSize: 90
   maxCellSize: 200
   gap: 20
@@ -12934,8 +12936,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 200, y: 0}
-  m_SizeDelta: {x: 850, y: 450}
+  m_AnchoredPosition: {x: 180, y: 0}
+  m_SizeDelta: {x: 890, y: 470}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &5236593964560650677
 CanvasRenderer:
@@ -12991,8 +12993,9 @@ MonoBehaviour:
   currentLevel: 4
   constraint: 0
   constraintCount: 8
-  width: 800
-  viewHeight: 450
+  scrollDirection: 0
+  width: 890
+  viewHeight: 470
   minCellSize: 90
   maxCellSize: 200
   gap: 20

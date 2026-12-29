@@ -425,16 +425,17 @@ public class RealmStepAscensionMajorController : MonoBehaviour
         Rect rect = gridRect.rect;
 
         if (!gridTransform.TryGetComponent(out LevelSelectionGrid grid))
-        {
             grid = gridTransform.gameObject.AddComponent<LevelSelectionGrid>();
-            grid.constraint = LevelSelectionGrid.GridConstraint.FixedColumnCount;
-            grid.constraintCount = 8;
-            grid.minCellSize = 70f;
-            grid.maxCellSize = 140f;
-            grid.gap = 14f;
-            grid.padding = 20f;
-            if (state.font != null) grid.font = state.font;
-        }
+
+        // Gán mỗi lần, để giá trị cũ đã lưu trong prefab không ghi đè
+        grid.constraint = LevelSelectionGrid.GridConstraint.FixedColumnCount;
+        grid.constraintCount = 8;
+        grid.minCellSize = 70f;
+        grid.maxCellSize = 140f;
+        grid.gap = 14f;
+        grid.padding = 20f;
+        grid.cornerRadius = 10;
+        if (state.font != null) grid.font = state.font;
 
         grid.width = rect.width;
         grid.viewHeight = rect.height;

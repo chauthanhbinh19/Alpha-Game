@@ -11,6 +11,8 @@ public class LevelSelectionGrid : MonoBehaviour
 
     public enum GridConstraint { FixedColumnCount, FixedRowCount }
 
+    public enum ScrollDirection { Vertical, Horizontal, Both }
+
     public const int MaxLevels = 100;
 
     [Header("Level")]
@@ -20,6 +22,8 @@ public class LevelSelectionGrid : MonoBehaviour
     [Header("Bố cục")]
     public GridConstraint constraint = GridConstraint.FixedColumnCount;
     [Range(1, MaxLevels)] public int constraintCount = 8;  // số cột hoặc số dòng
+
+    public ScrollDirection scrollDirection = ScrollDirection.Vertical;   // hướng được cuộn
 
     [Header("Kích thước (px)")]
     [Min(200f)] public float width = 1920f;
@@ -138,13 +142,30 @@ public class LevelSelectionGrid : MonoBehaviour
         int rows = byColumn ? otherCount : fixedCount;
 
         float bar = ScrollbarWidth + 8f;
-        bool rightBar = byColumn;
-        bool bottomBar = !byColumn;
+        bool allowVertical = scrollDirection != ScrollDirection.Horizontal;
+        bool allowHorizontal = scrollDirection != ScrollDirection.Vertical;
+        bool rightBar = allowVertical && byColumn;
+        bool bottomBar = allowHorizontal && !byColumn;
 
         // Cạnh ô vuông tính theo chiều được cố định, rồi giới hạn min / max
-        float available = byColumn ? width - bar : viewHeight - bar;
+        float available = byColumn
+            ? width - (rightBar ? bar : 0f)
+            : viewHeight - (bottomBar ? bar : 0f);
         float cellSize = (available - padding * 2f - gap * (constraintCount - 1)) / constraintCount;
         cellSize = Mathf.Clamp(cellSize, minCellSize, maxCellSize);
+
+        // Chiều không được cuộn thì ô buộc phải thu lại cho vừa (kể cả nhỏ hơn min)
+        if (!allowHorizontal)
+        {
+            float room = width - (allowVertical ? bar : 0f) - padding * 2f - gap * (columns - 1);
+            cellSize = Mathf.Min(cellSize, room / columns);
+        }
+        if (!allowVertical)
+        {
+            float room = viewHeight - (allowHorizontal ? bar : 0f) - padding * 2f - gap * (rows - 1);
+            cellSize = Mathf.Min(cellSize, room / rows);
+        }
+        cellSize = Mathf.Max(1f, cellSize);
 
         // Bo góc không vượt quá nửa ô
         int radius = Mathf.Min(cornerRadius, Mathf.FloorToInt((cellSize - buttonDepth) * 0.5f) - 1);
@@ -156,8 +177,10 @@ public class LevelSelectionGrid : MonoBehaviour
         float gridHeight = rows * cellSize + (rows - 1) * gap;
 
         // Nếu chạm min mà vẫn tràn thì bật thêm thanh cuộn chiều còn lại
-        if (gridWidth + padding * 2f > width - (rightBar ? bar : 0f)) bottomBar = true;
-        if (gridHeight + padding * 2f > viewHeight - (bottomBar ? bar : 0f)) rightBar = true;
+        if (allowHorizontal && gridWidth + padding * 2f > width - (rightBar ? bar : 0f))
+            bottomBar = true;
+        if (allowVertical && gridHeight + padding * 2f > viewHeight - (bottomBar ? bar : 0f))
+            rightBar = true;
 
         float viewW = width - (rightBar ? bar : 0f);
         float viewH = viewHeight - (bottomBar ? bar : 0f);
@@ -190,8 +213,8 @@ public class LevelSelectionGrid : MonoBehaviour
         ScrollRect scroll = panel.gameObject.AddComponent<ScrollRect>();
         scroll.viewport = viewport;
         scroll.content = content;
-        scroll.horizontal = contentW > viewW + 0.5f;
-        scroll.vertical = contentH > viewH + 0.5f;
+        scroll.horizontal = allowHorizontal && contentW > viewW + 0.5f;
+        scroll.vertical = allowVertical && contentH > viewH + 0.5f;
         scroll.movementType = ScrollRect.MovementType.Elastic;
         scroll.scrollSensitivity = 40f;
 
