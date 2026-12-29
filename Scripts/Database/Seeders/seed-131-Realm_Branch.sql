@@ -1,7 +1,8 @@
 -- -------------------------------------------------------
 -- Seed Mage Stone Recipes (12936 Objects)
 -- -------------------------------------------------------
-SET @recipeType = 'Realm Path Branch Recipe'
+SET @recipeType = 'Realm Path Branch Achievement Recipe';
+
 -- Achievement Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-AV-R';
 SET @recipeName = 'Alpha B01 Achievement Recipe';
@@ -1585,6 +1586,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-AV-R';
 SET @recipeName = 'Omega B11 Achievement Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 20');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Card Hero Recipe';
 
 -- Card Hero Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CH-R';
@@ -3170,6 +3173,8 @@ SET @recipeName = 'Omega B11 Card Hero Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 19');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Book Recipe';
+
 -- Book Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-BO-R';
 SET @recipeName = 'Alpha B01 Book Recipe';
@@ -4753,6 +4758,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-BO-R';
 SET @recipeName = 'Omega B11 Book Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 2');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Pet Recipe';
 
 -- Pet Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-PE-R';
@@ -6338,6 +6345,8 @@ SET @recipeName = 'Omega B11 Pet Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 6');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Card Captain Recipe';
+
 -- Card Captain Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CC-R';
 SET @recipeName = 'Alpha B01 Card Captain Recipe';
@@ -7921,6 +7930,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-CC-R';
 SET @recipeName = 'Omega B11 Card Captain Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 10');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Collaboration Equipment Recipe';
 
 -- Collaboration Equipment Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CE-R';
@@ -9506,6 +9517,8 @@ SET @recipeName = 'Omega B11 Collaboration Equipment Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 14');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Card Military Recipe';
+
 -- Card Military Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CI-R';
 SET @recipeName = 'Alpha B01 Card Military Recipe';
@@ -11089,6 +11102,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-CI-R';
 SET @recipeName = 'Omega B11 Card Military Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 2');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Card Spell Recipe';
 
 -- Card Spell Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CS-R';
@@ -12674,6 +12689,8 @@ SET @recipeName = 'Omega B11 Card Spell Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 1');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Collaboration Recipe';
+
 -- Collaboration Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CO-R';
 SET @recipeName = 'Alpha B01 Collaboration Recipe';
@@ -14257,6 +14274,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-CO-R';
 SET @recipeName = 'Omega B11 Collaboration Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 11');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Card Monster Recipe';
 
 -- Card Monster Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CM-R';
@@ -15842,6 +15861,8 @@ SET @recipeName = 'Omega B11 Card Monster Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 13');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Equipment Recipe';
+
 -- Equipment Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-EQ-R';
 SET @recipeName = 'Alpha B01 Equipment Recipe';
@@ -17425,6 +17446,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-EQ-R';
 SET @recipeName = 'Omega B11 Equipment Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 6');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Medal Recipe';
 
 -- Medal Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-MA-R';
@@ -19010,6 +19033,8 @@ SET @recipeName = 'Omega B11 Medal Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 24');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Skill Recipe';
+
 -- Skill Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-SK-R';
 SET @recipeName = 'Alpha B01 Skill Recipe';
@@ -20593,6 +20618,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-SK-R';
 SET @recipeName = 'Omega B11 Skill Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 23');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Symbol Recipe';
 
 -- Symbol Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-SY-R';
@@ -22178,6 +22205,8 @@ SET @recipeName = 'Omega B11 Symbol Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 5');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Title Recipe';
+
 -- Title Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-TL-R';
 SET @recipeName = 'Alpha B01 Title Recipe';
@@ -23761,6 +23790,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-TL-R';
 SET @recipeName = 'Omega B11 Title Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 22');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Magic Formation Circle Recipe';
 
 -- Magic Formation Circle Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-MF-R';
@@ -25346,6 +25377,8 @@ SET @recipeName = 'Omega B11 Magic Formation Circle Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 4');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Relic Recipe';
+
 -- Relic Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-RL-R';
 SET @recipeName = 'Alpha B01 Relic Recipe';
@@ -26929,6 +26962,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-RL-R';
 SET @recipeName = 'Omega B11 Relic Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 22');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Card Colonel Recipe';
 
 -- Card Colonel Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CL-R';
@@ -28514,6 +28549,8 @@ SET @recipeName = 'Omega B11 Card Colonel Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 16');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Card General Recipe';
+
 -- Card General Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CG-R';
 SET @recipeName = 'Alpha B01 Card General Recipe';
@@ -30097,6 +30134,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-CG-R';
 SET @recipeName = 'Omega B11 Card General Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 14');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Card Admiral Recipe';
 
 -- Card Admiral Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CA-R';
@@ -31682,6 +31721,8 @@ SET @recipeName = 'Omega B11 Card Admiral Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 11');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Card Soldier Recipe';
+
 -- Card Soldier Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CD-R';
 SET @recipeName = 'Alpha B01 Card Soldier Recipe';
@@ -33265,6 +33306,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-CD-R';
 SET @recipeName = 'Omega B11 Card Soldier Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 23');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Border Recipe';
 
 -- Border Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-BD-R';
@@ -34850,6 +34893,8 @@ SET @recipeName = 'Omega B11 Border Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 11');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Talisman Recipe';
+
 -- Talisman Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-TA-R';
 SET @recipeName = 'Alpha B01 Talisman Recipe';
@@ -36433,6 +36478,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-TA-R';
 SET @recipeName = 'Omega B11 Talisman Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 25');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Puppet Recipe';
 
 -- Puppet Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-PP-R';
@@ -38018,6 +38065,8 @@ SET @recipeName = 'Omega B11 Puppet Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 11');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Alchemy Recipe';
+
 -- Alchemy Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-AY-R';
 SET @recipeName = 'Alpha B01 Alchemy Recipe';
@@ -39601,6 +39650,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-AY-R';
 SET @recipeName = 'Omega B11 Alchemy Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 14');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Forge Recipe';
 
 -- Forge Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-FG-R';
@@ -41186,6 +41237,8 @@ SET @recipeName = 'Omega B11 Forge Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 6');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Card Life Recipe';
+
 -- Card Life Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CF-R';
 SET @recipeName = 'Alpha B01 Card Life Recipe';
@@ -42769,6 +42822,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-CF-R';
 SET @recipeName = 'Omega B11 Card Life Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 3');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Artwork Recipe';
 
 -- Artwork Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-AR-R';
@@ -44354,6 +44409,8 @@ SET @recipeName = 'Omega B11 Artwork Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 15');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Spirit Beast Recipe';
+
 -- Spirit Beast Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-SB-R';
 SET @recipeName = 'Alpha B01 Spirit Beast Recipe';
@@ -45937,6 +45994,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-SB-R';
 SET @recipeName = 'Omega B11 Spirit Beast Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 20');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Spirit Card Recipe';
 
 -- Spirit Card Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-SC-R';
@@ -47522,6 +47581,8 @@ SET @recipeName = 'Omega B11 Spirit Card Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 15');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Avatar Recipe';
+
 -- Avatar Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-AT-R';
 SET @recipeName = 'Alpha B01 Avatar Recipe';
@@ -49105,6 +49166,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-AT-R';
 SET @recipeName = 'Omega B11 Avatar Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 15');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Artifact Recipe';
 
 -- Artifact Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-AF-R';
@@ -50690,6 +50753,8 @@ SET @recipeName = 'Omega B11 Artifact Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 24');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Architecture Recipe';
+
 -- Architecture Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-AH-R';
 SET @recipeName = 'Alpha B01 Architecture Recipe';
@@ -52273,6 +52338,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-AH-R';
 SET @recipeName = 'Omega B11 Architecture Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 12');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Technology Recipe';
 
 -- Technology Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-TE-R';
@@ -53858,6 +53925,8 @@ SET @recipeName = 'Omega B11 Technology Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 1');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Vehicle Recipe';
+
 -- Vehicle Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-VE-R';
 SET @recipeName = 'Alpha B01 Vehicle Recipe';
@@ -55441,6 +55510,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-VE-R';
 SET @recipeName = 'Omega B11 Vehicle Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 5');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Core Recipe';
 
 -- Core Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-CR-R';
@@ -57026,6 +57097,8 @@ SET @recipeName = 'Omega B11 Core Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 16');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Weapon Recipe';
+
 -- Weapon Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-WE-R';
 SET @recipeName = 'Alpha B01 Weapon Recipe';
@@ -58609,6 +58682,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-WE-R';
 SET @recipeName = 'Omega B11 Weapon Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 13');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Robot Recipe';
 
 -- Robot Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-RT-R';
@@ -60194,6 +60269,8 @@ SET @recipeName = 'Omega B11 Robot Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 7');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Badge Recipe';
+
 -- Badge Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-BA-R';
 SET @recipeName = 'Alpha B01 Badge Recipe';
@@ -61777,6 +61854,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-BA-R';
 SET @recipeName = 'Omega B11 Badge Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 22');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Mecha Beast Recipe';
 
 -- Mecha Beast Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-MB-R';
@@ -63362,6 +63441,8 @@ SET @recipeName = 'Omega B11 Mecha Beast Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 14');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Rune Recipe';
+
 -- Rune Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-RU-R';
 SET @recipeName = 'Alpha B01 Rune Recipe';
@@ -64945,6 +65026,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-RU-R';
 SET @recipeName = 'Omega B11 Rune Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 20');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Furniture Recipe';
 
 -- Furniture Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-FR-R';
@@ -66530,6 +66613,8 @@ SET @recipeName = 'Omega B11 Furniture Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 8');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Food Recipe';
+
 -- Food Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-FD-R';
 SET @recipeName = 'Alpha B01 Food Recipe';
@@ -68113,6 +68198,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-FD-R';
 SET @recipeName = 'Omega B11 Food Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 18');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Beverage Recipe';
 
 -- Beverage Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-BV-R';
@@ -69698,6 +69785,8 @@ SET @recipeName = 'Omega B11 Beverage Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 23');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Building Recipe';
+
 -- Building Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-BL-R';
 SET @recipeName = 'Alpha B01 Building Recipe';
@@ -71281,6 +71370,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-BL-R';
 SET @recipeName = 'Omega B11 Building Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 4');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Plant Recipe';
 
 -- Plant Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-PL-R';
@@ -72866,6 +72957,8 @@ SET @recipeName = 'Omega B11 Plant Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 16');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Fashion Recipe';
+
 -- Fashion Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-FS-R';
 SET @recipeName = 'Alpha B01 Fashion Recipe';
@@ -74450,6 +74543,8 @@ SET @recipeName = 'Omega B11 Fashion Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 22');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
 
+SET @recipeType = 'Realm Path Branch Emoji Recipe';
+
 -- Emoji Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-EM-R';
 SET @recipeName = 'Alpha B01 Emoji Recipe';
@@ -76033,6 +76128,8 @@ SET @recipeId   = 'REALM-B11-OMEGA-EM-R';
 SET @recipeName = 'Omega B11 Emoji Recipe';
 SET @items      = JSON_ARRAY('Black Mage Stone Omega Material', 'Cyan Mage Stone Omega Material', 'Gray Mage Stone Omega Material', 'Green Mage Stone Omega Material', 'Orange Mage Stone Omega Material', 'Pink Mage Stone Omega Material', 'Purple Mage Stone Omega Material', 'Red Mage Stone Omega Material', 'White Mage Stone Omega Material', 'Yellow Mage Stone Omega Material', 'Special Crystal Number 20');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 10000, 0);
+
+SET @recipeType = 'Realm Path Branch Outfit Recipe';
 
 -- Outfit Alpha B1
 SET @recipeId   = 'REALM-B01-ALPHA-OF-R';

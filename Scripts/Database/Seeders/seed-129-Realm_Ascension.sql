@@ -1,7 +1,8 @@
 -- -------------------------------------------------------
 -- Seed Upgrade Realm Ascension Recipes (49 Objects)
 -- -------------------------------------------------------
-SET @recipeType = 'Realm Ascension Recipe'
+SET @recipeType = 'Realm Ascension Achievement Recipe';
+
 -- Achievement Realm Ascension 1
 SET @recipeId   = 'REALM-A01-AV-R';
 SET @recipeName = 'A01 Realm Achievement Recipe';
@@ -157,6 +158,8 @@ SET @recipeId   = 'REALM-A26-AV-R';
 SET @recipeName = 'A26 Realm Achievement Recipe';
 SET @items      = JSON_ARRAY('Achievement Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Card Hero Recipe';
 
 -- Card Hero Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CH-R';
@@ -314,6 +317,8 @@ SET @recipeName = 'A26 Realm Card Hero Recipe';
 SET @items      = JSON_ARRAY('Card Hero Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Book Recipe';
+
 -- Book Realm Ascension 1
 SET @recipeId   = 'REALM-A01-BO-R';
 SET @recipeName = 'A01 Realm Book Recipe';
@@ -469,6 +474,8 @@ SET @recipeId   = 'REALM-A26-BO-R';
 SET @recipeName = 'A26 Realm Book Recipe';
 SET @items      = JSON_ARRAY('Book Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Pet Recipe';
 
 -- Pet Realm Ascension 1
 SET @recipeId   = 'REALM-A01-PE-R';
@@ -626,6 +633,8 @@ SET @recipeName = 'A26 Realm Pet Recipe';
 SET @items      = JSON_ARRAY('Pet Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Card Captain Recipe';
+
 -- Card Captain Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CC-R';
 SET @recipeName = 'A01 Realm Card Captain Recipe';
@@ -781,6 +790,8 @@ SET @recipeId   = 'REALM-A26-CC-R';
 SET @recipeName = 'A26 Realm Card Captain Recipe';
 SET @items      = JSON_ARRAY('Card Captain Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Collaboration Equipment Recipe';
 
 -- Collaboration Equipment Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CE-R';
@@ -938,6 +949,8 @@ SET @recipeName = 'A26 Realm Collaboration Equipment Recipe';
 SET @items      = JSON_ARRAY('Collaboration Equipment Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Card Military Recipe';
+
 -- Card Military Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CI-R';
 SET @recipeName = 'A01 Realm Card Military Recipe';
@@ -1093,6 +1106,8 @@ SET @recipeId   = 'REALM-A26-CI-R';
 SET @recipeName = 'A26 Realm Card Military Recipe';
 SET @items      = JSON_ARRAY('Card Military Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Card Spell Recipe';
 
 -- Card Spell Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CS-R';
@@ -1250,6 +1265,8 @@ SET @recipeName = 'A26 Realm Card Spell Recipe';
 SET @items      = JSON_ARRAY('Card Spell Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Collaboration Recipe';
+
 -- Collaboration Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CO-R';
 SET @recipeName = 'A01 Realm Collaboration Recipe';
@@ -1405,6 +1422,8 @@ SET @recipeId   = 'REALM-A26-CO-R';
 SET @recipeName = 'A26 Realm Collaboration Recipe';
 SET @items      = JSON_ARRAY('Collaboration Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Card Monster Recipe';
 
 -- Card Monster Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CM-R';
@@ -1562,6 +1581,8 @@ SET @recipeName = 'A26 Realm Card Monster Recipe';
 SET @items      = JSON_ARRAY('Card Monster Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Equipment Recipe';
+
 -- Equipment Realm Ascension 1
 SET @recipeId   = 'REALM-A01-EQ-R';
 SET @recipeName = 'A01 Realm Equipment Recipe';
@@ -1717,6 +1738,8 @@ SET @recipeId   = 'REALM-A26-EQ-R';
 SET @recipeName = 'A26 Realm Equipment Recipe';
 SET @items      = JSON_ARRAY('Equipment Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Medal Recipe';
 
 -- Medal Realm Ascension 1
 SET @recipeId   = 'REALM-A01-MA-R';
@@ -1874,6 +1897,8 @@ SET @recipeName = 'A26 Realm Medal Recipe';
 SET @items      = JSON_ARRAY('Medal Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Skill Recipe';
+
 -- Skill Realm Ascension 1
 SET @recipeId   = 'REALM-A01-SK-R';
 SET @recipeName = 'A01 Realm Skill Recipe';
@@ -2029,6 +2054,8 @@ SET @recipeId   = 'REALM-A26-SK-R';
 SET @recipeName = 'A26 Realm Skill Recipe';
 SET @items      = JSON_ARRAY('Skill Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Symbol Recipe';
 
 -- Symbol Realm Ascension 1
 SET @recipeId   = 'REALM-A01-SY-R';
@@ -2186,6 +2213,8 @@ SET @recipeName = 'A26 Realm Symbol Recipe';
 SET @items      = JSON_ARRAY('Symbol Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Title Recipe';
+
 -- Title Realm Ascension 1
 SET @recipeId   = 'REALM-A01-TL-R';
 SET @recipeName = 'A01 Realm Title Recipe';
@@ -2341,6 +2370,8 @@ SET @recipeId   = 'REALM-A26-TL-R';
 SET @recipeName = 'A26 Realm Title Recipe';
 SET @items      = JSON_ARRAY('Title Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Magic Formation Circle Recipe';
 
 -- Magic Formation Circle Realm Ascension 1
 SET @recipeId   = 'REALM-A01-MF-R';
@@ -2498,6 +2529,8 @@ SET @recipeName = 'A26 Realm Magic Formation Circle Recipe';
 SET @items      = JSON_ARRAY('Magic Formation Circle Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Relic Recipe';
+
 -- Relic Realm Ascension 1
 SET @recipeId   = 'REALM-A01-RL-R';
 SET @recipeName = 'A01 Realm Relic Recipe';
@@ -2653,6 +2686,8 @@ SET @recipeId   = 'REALM-A26-RL-R';
 SET @recipeName = 'A26 Realm Relic Recipe';
 SET @items      = JSON_ARRAY('Relic Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Card Colonel Recipe';
 
 -- Card Colonel Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CL-R';
@@ -2810,6 +2845,8 @@ SET @recipeName = 'A26 Realm Card Colonel Recipe';
 SET @items      = JSON_ARRAY('Card Colonel Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Card General Recipe';
+
 -- Card General Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CG-R';
 SET @recipeName = 'A01 Realm Card General Recipe';
@@ -2965,6 +3002,8 @@ SET @recipeId   = 'REALM-A26-CG-R';
 SET @recipeName = 'A26 Realm Card General Recipe';
 SET @items      = JSON_ARRAY('Card General Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Card Admiral Recipe';
 
 -- Card Admiral Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CA-R';
@@ -3122,6 +3161,8 @@ SET @recipeName = 'A26 Realm Card Admiral Recipe';
 SET @items      = JSON_ARRAY('Card Admiral Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Card Soldier Recipe';
+
 -- Card Soldier Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CD-R';
 SET @recipeName = 'A01 Realm Card Soldier Recipe';
@@ -3277,6 +3318,8 @@ SET @recipeId   = 'REALM-A26-CD-R';
 SET @recipeName = 'A26 Realm Card Soldier Recipe';
 SET @items      = JSON_ARRAY('Card Soldier Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Border Recipe';
 
 -- Border Realm Ascension 1
 SET @recipeId   = 'REALM-A01-BD-R';
@@ -3434,6 +3477,8 @@ SET @recipeName = 'A26 Realm Border Recipe';
 SET @items      = JSON_ARRAY('Border Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Talisman Recipe';
+
 -- Talisman Realm Ascension 1
 SET @recipeId   = 'REALM-A01-TA-R';
 SET @recipeName = 'A01 Realm Talisman Recipe';
@@ -3589,6 +3634,8 @@ SET @recipeId   = 'REALM-A26-TA-R';
 SET @recipeName = 'A26 Realm Talisman Recipe';
 SET @items      = JSON_ARRAY('Talisman Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Puppet Recipe';
 
 -- Puppet Realm Ascension 1
 SET @recipeId   = 'REALM-A01-PP-R';
@@ -3746,6 +3793,8 @@ SET @recipeName = 'A26 Realm Puppet Recipe';
 SET @items      = JSON_ARRAY('Puppet Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Alchemy Recipe';
+
 -- Alchemy Realm Ascension 1
 SET @recipeId   = 'REALM-A01-AY-R';
 SET @recipeName = 'A01 Realm Alchemy Recipe';
@@ -3901,6 +3950,8 @@ SET @recipeId   = 'REALM-A26-AY-R';
 SET @recipeName = 'A26 Realm Alchemy Recipe';
 SET @items      = JSON_ARRAY('Alchemy Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Forge Recipe';
 
 -- Forge Realm Ascension 1
 SET @recipeId   = 'REALM-A01-FG-R';
@@ -4058,6 +4109,8 @@ SET @recipeName = 'A26 Realm Forge Recipe';
 SET @items      = JSON_ARRAY('Forge Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Card Life Recipe';
+
 -- Card Life Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CF-R';
 SET @recipeName = 'A01 Realm Card Life Recipe';
@@ -4213,6 +4266,8 @@ SET @recipeId   = 'REALM-A26-CF-R';
 SET @recipeName = 'A26 Realm Card Life Recipe';
 SET @items      = JSON_ARRAY('Card Life Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Artwork Recipe';
 
 -- Artwork Realm Ascension 1
 SET @recipeId   = 'REALM-A01-AR-R';
@@ -4370,6 +4425,8 @@ SET @recipeName = 'A26 Realm Artwork Recipe';
 SET @items      = JSON_ARRAY('Artwork Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Spirit Beast Recipe';
+
 -- Spirit Beast Realm Ascension 1
 SET @recipeId   = 'REALM-A01-SB-R';
 SET @recipeName = 'A01 Realm Spirit Beast Recipe';
@@ -4525,6 +4582,8 @@ SET @recipeId   = 'REALM-A26-SB-R';
 SET @recipeName = 'A26 Realm Spirit Beast Recipe';
 SET @items      = JSON_ARRAY('Spirit Beast Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Spirit Card Recipe';
 
 -- Spirit Card Realm Ascension 1
 SET @recipeId   = 'REALM-A01-SC-R';
@@ -4682,6 +4741,8 @@ SET @recipeName = 'A26 Realm Spirit Card Recipe';
 SET @items      = JSON_ARRAY('Spirit Card Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Avatar Recipe';
+
 -- Avatar Realm Ascension 1
 SET @recipeId   = 'REALM-A01-AT-R';
 SET @recipeName = 'A01 Realm Avatar Recipe';
@@ -4837,6 +4898,8 @@ SET @recipeId   = 'REALM-A26-AT-R';
 SET @recipeName = 'A26 Realm Avatar Recipe';
 SET @items      = JSON_ARRAY('Avatar Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Artifact Recipe';
 
 -- Artifact Realm Ascension 1
 SET @recipeId   = 'REALM-A01-AF-R';
@@ -4994,6 +5057,8 @@ SET @recipeName = 'A26 Realm Artifact Recipe';
 SET @items      = JSON_ARRAY('Artifact Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Architecture Recipe';
+
 -- Architecture Realm Ascension 1
 SET @recipeId   = 'REALM-A01-AH-R';
 SET @recipeName = 'A01 Realm Architecture Recipe';
@@ -5149,6 +5214,8 @@ SET @recipeId   = 'REALM-A26-AH-R';
 SET @recipeName = 'A26 Realm Architecture Recipe';
 SET @items      = JSON_ARRAY('Architecture Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Technology Recipe';
 
 -- Technology Realm Ascension 1
 SET @recipeId   = 'REALM-A01-TE-R';
@@ -5306,6 +5373,8 @@ SET @recipeName = 'A26 Realm Technology Recipe';
 SET @items      = JSON_ARRAY('Technology Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Vehicle Recipe';
+
 -- Vehicle Realm Ascension 1
 SET @recipeId   = 'REALM-A01-VE-R';
 SET @recipeName = 'A01 Realm Vehicle Recipe';
@@ -5461,6 +5530,8 @@ SET @recipeId   = 'REALM-A26-VE-R';
 SET @recipeName = 'A26 Realm Vehicle Recipe';
 SET @items      = JSON_ARRAY('Vehicle Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Core Recipe';
 
 -- Core Realm Ascension 1
 SET @recipeId   = 'REALM-A01-CR-R';
@@ -5618,6 +5689,8 @@ SET @recipeName = 'A26 Realm Core Recipe';
 SET @items      = JSON_ARRAY('Core Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Weapon Recipe';
+
 -- Weapon Realm Ascension 1
 SET @recipeId   = 'REALM-A01-WE-R';
 SET @recipeName = 'A01 Realm Weapon Recipe';
@@ -5773,6 +5846,8 @@ SET @recipeId   = 'REALM-A26-WE-R';
 SET @recipeName = 'A26 Realm Weapon Recipe';
 SET @items      = JSON_ARRAY('Weapon Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Robot Recipe';
 
 -- Robot Realm Ascension 1
 SET @recipeId   = 'REALM-A01-RT-R';
@@ -5930,6 +6005,8 @@ SET @recipeName = 'A26 Realm Robot Recipe';
 SET @items      = JSON_ARRAY('Robot Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Badge Recipe';
+
 -- Badge Realm Ascension 1
 SET @recipeId   = 'REALM-A01-BA-R';
 SET @recipeName = 'A01 Realm Badge Recipe';
@@ -6085,6 +6162,8 @@ SET @recipeId   = 'REALM-A26-BA-R';
 SET @recipeName = 'A26 Realm Badge Recipe';
 SET @items      = JSON_ARRAY('Badge Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Mecha Beast Recipe';
 
 -- Mecha Beast Realm Ascension 1
 SET @recipeId   = 'REALM-A01-MB-R';
@@ -6242,6 +6321,8 @@ SET @recipeName = 'A26 Realm Mecha Beast Recipe';
 SET @items      = JSON_ARRAY('Mecha Beast Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Rune Recipe';
+
 -- Rune Realm Ascension 1
 SET @recipeId   = 'REALM-A01-RU-R';
 SET @recipeName = 'A01 Realm Rune Recipe';
@@ -6397,6 +6478,8 @@ SET @recipeId   = 'REALM-A26-RU-R';
 SET @recipeName = 'A26 Realm Rune Recipe';
 SET @items      = JSON_ARRAY('Rune Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Furniture Recipe';
 
 -- Furniture Realm Ascension 1
 SET @recipeId   = 'REALM-A01-FR-R';
@@ -6554,6 +6637,8 @@ SET @recipeName = 'A26 Realm Furniture Recipe';
 SET @items      = JSON_ARRAY('Furniture Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Food Recipe';
+
 -- Food Realm Ascension 1
 SET @recipeId   = 'REALM-A01-FD-R';
 SET @recipeName = 'A01 Realm Food Recipe';
@@ -6709,6 +6794,8 @@ SET @recipeId   = 'REALM-A26-FD-R';
 SET @recipeName = 'A26 Realm Food Recipe';
 SET @items      = JSON_ARRAY('Food Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Beverage Recipe';
 
 -- Beverage Realm Ascension 1
 SET @recipeId   = 'REALM-A01-BV-R';
@@ -6866,6 +6953,8 @@ SET @recipeName = 'A26 Realm Beverage Recipe';
 SET @items      = JSON_ARRAY('Beverage Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Building Recipe';
+
 -- Building Realm Ascension 1
 SET @recipeId   = 'REALM-A01-BL-R';
 SET @recipeName = 'A01 Realm Building Recipe';
@@ -7021,6 +7110,8 @@ SET @recipeId   = 'REALM-A26-BL-R';
 SET @recipeName = 'A26 Realm Building Recipe';
 SET @items      = JSON_ARRAY('Building Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Plant Recipe';
 
 -- Plant Realm Ascension 1
 SET @recipeId   = 'REALM-A01-PL-R';
@@ -7178,6 +7269,8 @@ SET @recipeName = 'A26 Realm Plant Recipe';
 SET @items      = JSON_ARRAY('Plant Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Fashion Recipe';
+
 -- Fashion Realm Ascension 1
 SET @recipeId   = 'REALM-A01-FS-R';
 SET @recipeName = 'A01 Realm Fashion Recipe';
@@ -7334,6 +7427,8 @@ SET @recipeName = 'A26 Realm Fashion Recipe';
 SET @items      = JSON_ARRAY('Fashion Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Ascension Emoji Recipe';
+
 -- Emoji Realm Ascension 1
 SET @recipeId   = 'REALM-A01-EM-R';
 SET @recipeName = 'A01 Realm Emoji Recipe';
@@ -7489,6 +7584,8 @@ SET @recipeId   = 'REALM-A26-EM-R';
 SET @recipeName = 'A26 Realm Emoji Recipe';
 SET @items      = JSON_ARRAY('Emoji Herbal Medicine Realm Ascension 26 Finality', 'Mage Stone Realm Ascension 26 Finality');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Ascension Outfit Recipe';
 
 -- Outfit Realm Ascension 1
 SET @recipeId   = 'REALM-A01-OF-R';

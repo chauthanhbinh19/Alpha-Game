@@ -43,6 +43,16 @@ public sealed class UserRealmsServiceGuard : IUserRealmsService
             null);
     }
 
+    public Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateAsync(string userId, string objectType, string objectId, string realmType, uint pathId, uint branchId, uint stepId, uint ascensionId, uint majorId, List<RecipeItemDetailDTO> totalDeductions)
+    {
+        return _guard.RunForUserAsync(
+            "user_realms.create.insertOrUpdateAsync",
+            userId,
+            Perm.Of(Module.USER_REALMS, Action.CREATE),
+            () => _inner.InsertOrUpdateAsync(userId, objectType, objectId, realmType, pathId, branchId, stepId, ascensionId, majorId, totalDeductions),
+            null);
+    }
+
     public Task<List<UserRealms>> GetAllAchievementsAsync(string userId, CancellationToken cancellationToken = default)
         => GuardUserAsync("userRealms.view.getAllAchievementsAsync", userId, ct => _inner.GetAllAchievementsAsync(userId, ct), cancellationToken);
 

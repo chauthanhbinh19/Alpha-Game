@@ -4,6 +4,7 @@ using System.Data;
 using System.Threading;
 using System.Threading.Tasks;
 using MySqlConnector;
+using System.Linq;
 
 public class UserRealmsRepository : IUserRealmsRepository
 {
@@ -199,21 +200,21 @@ public class UserRealmsRepository : IUserRealmsRepository
                 Id = reader.IsDBNull(ordId) ? null : reader.GetString(ordId),
                 UserId = reader.IsDBNull(ordUserId) ? null : reader.GetString(ordUserId),
                 ObjectId = reader.IsDBNull(ordObjectId) ? null : reader.GetString(ordObjectId),
-                VRealmPathId = reader.IsDBNull(ordVPath) ? 0 : reader.GetInt32(ordVPath),
-                VRealmBranchId = reader.IsDBNull(ordVBranch) ? 0 : reader.GetInt32(ordVBranch),
-                VRealmStepId = reader.IsDBNull(ordVStep) ? 0 : reader.GetInt32(ordVStep),
-                VRealmAscensionId = reader.IsDBNull(ordVAsc) ? 0 : reader.GetInt32(ordVAsc),
-                VRealmMajorId = reader.IsDBNull(ordVMajor) ? 0 : reader.GetInt32(ordVMajor),
-                SRealmPathId = reader.IsDBNull(ordSPath) ? 0 : reader.GetInt32(ordSPath),
-                SRealmBranchId = reader.IsDBNull(ordSBranch) ? 0 : reader.GetInt32(ordSBranch),
-                SRealmStepId = reader.IsDBNull(ordSStep) ? 0 : reader.GetInt32(ordSStep),
-                SRealmAscensionId = reader.IsDBNull(ordSAsc) ? 0 : reader.GetInt32(ordSAsc),
-                SRealmMajorId = reader.IsDBNull(ordSMajor) ? 0 : reader.GetInt32(ordSMajor),
-                ARealmPathId = reader.IsDBNull(ordAPath) ? 0 : reader.GetInt32(ordAPath),
-                ARealmBranchId = reader.IsDBNull(ordABranch) ? 0 : reader.GetInt32(ordABranch),
-                ARealmStepId = reader.IsDBNull(ordAStep) ? 0 : reader.GetInt32(ordAStep),
-                ARealmAscensionId = reader.IsDBNull(ordAAsc) ? 0 : reader.GetInt32(ordAAsc),
-                ARealmMajorId = reader.IsDBNull(ordAMajor) ? 0 : reader.GetInt32(ordAMajor),
+                VRealmPathId = reader.IsDBNull(ordVPath) ? 0 : reader.GetUInt32(ordVPath),
+                VRealmBranchId = reader.IsDBNull(ordVBranch) ? 0 : reader.GetUInt32(ordVBranch),
+                VRealmStepId = reader.IsDBNull(ordVStep) ? 0 : reader.GetUInt32(ordVStep),
+                VRealmAscensionId = reader.IsDBNull(ordVAsc) ? 0 : reader.GetUInt32(ordVAsc),
+                VRealmMajorId = reader.IsDBNull(ordVMajor) ? 0 : reader.GetUInt32(ordVMajor),
+                SRealmPathId = reader.IsDBNull(ordSPath) ? 0 : reader.GetUInt32(ordSPath),
+                SRealmBranchId = reader.IsDBNull(ordSBranch) ? 0 : reader.GetUInt32(ordSBranch),
+                SRealmStepId = reader.IsDBNull(ordSStep) ? 0 : reader.GetUInt32(ordSStep),
+                SRealmAscensionId = reader.IsDBNull(ordSAsc) ? 0 : reader.GetUInt32(ordSAsc),
+                SRealmMajorId = reader.IsDBNull(ordSMajor) ? 0 : reader.GetUInt32(ordSMajor),
+                ARealmPathId = reader.IsDBNull(ordAPath) ? 0 : reader.GetUInt32(ordAPath),
+                ARealmBranchId = reader.IsDBNull(ordABranch) ? 0 : reader.GetUInt32(ordABranch),
+                ARealmStepId = reader.IsDBNull(ordAStep) ? 0 : reader.GetUInt32(ordAStep),
+                ARealmAscensionId = reader.IsDBNull(ordAAsc) ? 0 : reader.GetUInt32(ordAAsc),
+                ARealmMajorId = reader.IsDBNull(ordAMajor) ? 0 : reader.GetUInt32(ordAMajor),
                 VCurrentExperience = reader.IsDBNull(ordVExp) ? 0 : reader.GetInt64(ordVExp),
                 SCurrentExperience = reader.IsDBNull(ordSExp) ? 0 : reader.GetInt64(ordSExp),
                 ACurrentExperience = reader.IsDBNull(ordAExp) ? 0 : reader.GetInt64(ordAExp)
@@ -333,5 +334,305 @@ public class UserRealmsRepository : IUserRealmsRepository
             SumSWeightedExp = reader.IsDBNull(4) ? 0 : reader.GetDouble(4),
             SumAWeightedExp = reader.IsDBNull(5) ? 0 : reader.GetDouble(5)
         };
+    }
+
+    /// <summary>
+    /// Ghi Path, Branch, Step, Ascension, Major trong một lần. id = 0 nghĩa là giữ nguyên.
+    /// Path + Branch bắt buộc và chỉ chọn một lần. Ascension cần Step, Major cần Ascension.
+    /// </summary>
+    // Cần: using System.Linq;
+    public async Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateAsync(
+        string userId, string objectType, string objectId, string realmType,
+        uint pathId, uint branchId, uint stepId, uint ascensionId, uint majorId,
+        List<RecipeItemDetailDTO> totalDeductions,
+        CancellationToken cancellationToken = default)
+    {
+        if (string.IsNullOrWhiteSpace(userId))
+            throw new ArgumentException("userId is required.", nameof(userId));
+        if (string.IsNullOrWhiteSpace(objectType))
+            throw new ArgumentException("objectType is required.", nameof(objectType));
+        if (string.IsNullOrWhiteSpace(objectId))
+            throw new ArgumentException("objectId is required.", nameof(objectId));
+        if (pathId == 0 || branchId == 0)
+            throw new ArgumentException("pathId và branchId phải khác 0.");
+
+        string p = realmType switch
+        {
+            AppConstants.Realm.Type.VITAL => "v",
+            AppConstants.Realm.Type.SPIRIT => "s",
+            AppConstants.Realm.Type.ARCANE => "a",
+            _ => throw new ArgumentException($"Unsupported realmType: {realmType}", nameof(realmType))
+        };
+
+        string tableName = DatabaseHelper.GetUserRealmTableNameByObjectType(objectType);
+        string objectColumnName = DatabaseHelper.GetUserIdColumnNameByObjectType(objectType);
+
+        if (!AllowedTables.Contains(tableName))
+            throw new InvalidOperationException($"Unsupported realm table: {tableName}");
+        if (!AllowedColumns.Contains(objectColumnName))
+            throw new InvalidOperationException($"Unsupported object column: {objectColumnName}");
+
+        string[] columns =
+        {
+        $"{p}_realm_path_id", $"{p}_realm_branch_id", $"{p}_realm_step_id",
+        $"{p}_realm_ascension_id", $"{p}_realm_major_id"
+    };
+        uint[] requested = { pathId, branchId, stepId, ascensionId, majorId };
+        uint[] current = new uint[columns.Length];
+        string[] prefixes = { "v", "s", "a" };
+
+        // Điều kiện: cặp (path, branch) của realm x trùng với cặp đang gửi lên
+        string PairMatch(string x) =>
+            $"(`{x}_realm_path_id` <=> @pathId AND `{x}_realm_branch_id` <=> @branchId)";
+
+        try
+        {
+            await using var connection = new MySqlConnection(DatabaseConfig.ConnectionString);
+            await connection.OpenAsync(cancellationToken);
+            await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+
+            void AddKeys(MySqlCommand cmd)
+            {
+                cmd.Parameters.Add("@userId", MySqlDbType.VarChar, 36).Value = userId;
+                cmd.Parameters.Add("@objectId", MySqlDbType.VarChar, 36).Value = objectId;
+                cmd.Parameters.Add("@pathId", MySqlDbType.UInt32).Value = pathId;
+                cmd.Parameters.Add("@branchId", MySqlDbType.UInt32).Value = branchId;
+            }
+
+            // 1. Tìm và khóa dòng có cặp (pathId, branchId) ở v, s hoặc a
+            bool exists;
+            string matchedPrefix = null;
+
+            string selectSql = $@"
+            SELECT {string.Join(", ", columns)},
+                   {string.Join(", ", prefixes.Select(x => $"{PairMatch(x)} AS match_{x}"))}
+            FROM `{tableName}`
+            WHERE user_id = @userId AND `{objectColumnName}` = @objectId
+              AND ({string.Join(" OR ", prefixes.Select(PairMatch))})
+            ORDER BY match_{p} DESC
+            LIMIT 1
+            FOR UPDATE;";
+
+            await using (var select = new MySqlCommand(selectSql, connection, transaction))
+            {
+                AddKeys(select);
+                await using var reader = await select.ExecuteReaderAsync(cancellationToken);
+                exists = await reader.ReadAsync(cancellationToken);
+                if (exists)
+                {
+                    for (int i = 0; i < columns.Length; i++)
+                        current[i] = reader.IsDBNull(i) ? 0 : Convert.ToUInt32(reader.GetValue(i));
+
+                    // Ưu tiên realm đang nâng, nếu chưa có thì lấy realm khớp đầu tiên
+                    matchedPrefix = new[] { p, "v", "s", "a" }
+                        .First(x => Convert.ToBoolean(reader[$"match_{x}"]));
+                }
+            }
+
+            // 2. Kiểm tra điều kiện
+            if ((current[0] != 0 && current[0] != pathId) || (current[1] != 0 && current[1] != branchId))
+                return DatabaseResponseResultDTO<bool>.Failure("Vật phẩm này đã chọn Path/Branch khác.");
+
+            if (ascensionId != 0 && stepId == 0 && current[2] == 0)
+                return DatabaseResponseResultDTO<bool>.Failure("Chưa mở Step.");
+
+            if (majorId != 0 && ascensionId == 0 && current[3] == 0)
+                return DatabaseResponseResultDTO<bool>.Failure("Chưa mở Ascension.");
+
+            // 3. Chỉ ghi những cột thực sự thay đổi
+            var names = new List<string>();
+            var values = new List<uint>();
+            for (int i = 0; i < columns.Length; i++)
+            {
+                if (requested[i] == 0 || requested[i] == current[i]) continue;
+                names.Add(columns[i]);
+                values.Add(requested[i]);
+            }
+
+            // Không đổi gì thì không trừ nguyên liệu
+            if (names.Count == 0)
+                return DatabaseResponseResultDTO<bool>.Failure("Không có gì thay đổi.");
+
+            // 4. Trừ nguyên liệu trong cùng transaction
+            if (totalDeductions != null && totalDeductions.Count > 0)
+            {
+                var deductResult = await DeductMaterialsAsync(connection, transaction, userId, totalDeductions, cancellationToken);
+                if (!deductResult.IsSuccess)
+                {
+                    await transaction.RollbackAsync(cancellationToken);
+                    return DatabaseResponseResultDTO<bool>.Failure(deductResult.Message);
+                }
+            }
+
+            // 5. Có dòng thì UPDATE, chưa có thì INSERT
+            string writeSql = exists
+                ? $@"
+                UPDATE `{tableName}`
+                SET {string.Join(", ", names.Select((n, i) => $"`{n}` = @value{i}"))}
+                WHERE user_id = @userId AND `{objectColumnName}` = @objectId
+                  AND {PairMatch(matchedPrefix)};"
+                : $@"
+                INSERT INTO `{tableName}` (user_id, `{objectColumnName}`, {string.Join(", ", names)})
+                VALUES (@userId, @objectId, {string.Join(", ", names.Select((_, i) => $"@value{i}"))});";
+
+            await using (var write = new MySqlCommand(writeSql, connection, transaction))
+            {
+                AddKeys(write);
+                for (int i = 0; i < values.Count; i++)
+                    write.Parameters.Add($"@value{i}", MySqlDbType.UInt32).Value = values[i];
+
+                int affected = await write.ExecuteNonQueryAsync(cancellationToken);
+                if (affected != 1)
+                {
+                    await transaction.RollbackAsync(cancellationToken); // hoàn lại nguyên liệu
+                    return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu realm bị trùng hoặc không cập nhật được.");
+                }
+            }
+
+            await transaction.CommitAsync(cancellationToken);
+
+            return exists
+                ? DatabaseResponseResultDTO<bool>.Updated(true, isChangePower: true, affectedRows: 1)
+                : DatabaseResponseResultDTO<bool>.Inserted(true, isChangePower: true, affectedRows: 1);
+        }
+        catch (MySqlException ex)
+        {
+            return DatabaseResponseResultDTO<bool>.Failure(ex.Message, errorCode: ex.ErrorCode.ToString());
+        }
+    }
+
+    private async Task<(bool IsSuccess, string Message)> DeductMaterialsAsync(
+    MySqlConnection connection,
+    MySqlTransaction transaction,
+    string userId,
+    List<RecipeItemDetailDTO> totalDeductions,
+    CancellationToken cancellationToken)
+    {
+        if (totalDeductions == null || totalDeductions.Count == 0)
+            return (true, string.Empty);
+
+        // Gom theo ObjectType -> (ObjectId -> tổng RequiredQuantity)
+        var groupedMap = new Dictionary<string, Dictionary<string, double>>(StringComparer.OrdinalIgnoreCase);
+
+        for (int i = 0; i < totalDeductions.Count; i++)
+        {
+            RecipeItemDetailDTO item = totalDeductions[i];
+            if (item == null || item.RequiredQuantity <= 0)
+                continue;
+
+            string rawObjectType = item.ObjectType?.Trim();
+            if (string.IsNullOrEmpty(rawObjectType) || string.IsNullOrWhiteSpace(item.ObjectId))
+                continue;
+
+            if (!groupedMap.TryGetValue(rawObjectType, out var itemQtyMap))
+            {
+                itemQtyMap = new Dictionary<string, double>(StringComparer.Ordinal);
+                groupedMap[rawObjectType] = itemQtyMap;
+            }
+
+            if (itemQtyMap.TryGetValue(item.ObjectId, out double currentReq))
+                itemQtyMap[item.ObjectId] = currentReq + item.RequiredQuantity;
+            else
+                itemQtyMap[item.ObjectId] = item.RequiredQuantity;
+        }
+
+        if (groupedMap.Count == 0)
+            return (true, string.Empty);
+
+        foreach (var group in groupedMap)
+        {
+            string rawObjectType = group.Key.ToUpperInvariant();
+            Dictionary<string, double> itemQtyMap = group.Value;
+
+            string stockTableName = DatabaseHelper.GetUserTableNameByObjectType(rawObjectType);
+            string idColumnName = DatabaseHelper.GetIdColumnNameByObjectType(rawObjectType);
+
+            if (string.IsNullOrWhiteSpace(stockTableName) || string.IsNullOrWhiteSpace(idColumnName))
+                continue;
+
+            string safeTableName = stockTableName.Replace("`", "").Trim();
+            string safeIdColumn = idColumnName.Replace("`", "").Trim();
+
+            var objectIds = new List<string>(itemQtyMap.Keys);
+            var checkInParams = new List<string>(objectIds.Count);
+            for (int i = 0; i < objectIds.Count; i++)
+                checkInParams.Add($"@chkId{i}");
+
+            string checkStockSql = $@"
+            SELECT `{safeIdColumn}` AS object_id, quantity
+            FROM `{safeTableName}`
+            WHERE user_id = @userId AND `{safeIdColumn}` IN ({string.Join(", ", checkInParams)})
+            FOR UPDATE;";
+
+            var currentStockMap = new Dictionary<string, double>(StringComparer.Ordinal);
+
+            await using (var checkCommand = new MySqlCommand(checkStockSql, connection, transaction))
+            {
+                checkCommand.Parameters.Add("@userId", MySqlDbType.VarChar, 36).Value = userId;
+                for (int i = 0; i < objectIds.Count; i++)
+                    checkCommand.Parameters.AddWithValue($"@chkId{i}", objectIds[i]);
+
+                await using var reader = await checkCommand.ExecuteReaderAsync(cancellationToken);
+                while (await reader.ReadAsync(cancellationToken))
+                {
+                    string objId = reader.GetStringSafe("object_id");
+                    double qty = reader.GetDoubleSafe("quantity");
+                    currentStockMap[objId] = qty;
+                }
+            }
+
+            foreach (var kvp in itemQtyMap)
+            {
+                string objId = kvp.Key;
+                double requiredQty = kvp.Value;
+                double ownedQty = currentStockMap.TryGetValue(objId, out double qty) ? qty : 0;
+
+                if (ownedQty < requiredQty)
+                {
+                    return (
+                        false,
+                        $"Thất bại: Không đủ nguyên liệu '{objId}' ({rawObjectType}). " +
+                        $"Cần: {requiredQty}, Hiện có: {ownedQty}."
+                    );
+                }
+            }
+
+            var caseStatements = new List<string>(objectIds.Count);
+            var updInParams = new List<string>(objectIds.Count);
+            for (int i = 0; i < objectIds.Count; i++)
+            {
+                caseStatements.Add($"WHEN `{safeIdColumn}` = @updId{i} THEN quantity - @updQty{i}");
+                updInParams.Add($"@updInId{i}");
+            }
+
+            string bulkUpdateSql = $@"
+            UPDATE `{safeTableName}`
+            SET quantity = CASE
+                {string.Join(" ", caseStatements)}
+                ELSE quantity
+            END
+            WHERE user_id = @userId AND `{safeIdColumn}` IN ({string.Join(", ", updInParams)});";
+
+            await using (var updateCommand = new MySqlCommand(bulkUpdateSql, connection, transaction))
+            {
+                updateCommand.Parameters.Add("@userId", MySqlDbType.VarChar, 36).Value = userId;
+
+                for (int i = 0; i < objectIds.Count; i++)
+                {
+                    string objId = objectIds[i];
+                    updateCommand.Parameters.AddWithValue($"@updId{i}", objId);
+                    updateCommand.Parameters.AddWithValue($"@updQty{i}", itemQtyMap[objId]);
+                    updateCommand.Parameters.AddWithValue($"@updInId{i}", objId);
+                }
+
+                int affectedRows = await updateCommand.ExecuteNonQueryAsync(cancellationToken);
+                if (affectedRows == 0)
+                {
+                    return (false, $"Thất bại khi cập nhật số lượng cho loại {rawObjectType}.");
+                }
+            }
+        }
+
+        return (true, string.Empty);
     }
 }

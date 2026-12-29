@@ -4,6 +4,8 @@ using System.Threading.Tasks;
 
 public interface IUserRealmsService
 {
+    // id = 0 nghĩa là không thay đổi cột đó
+    Task<DatabaseResponseResultDTO<bool>> InsertOrUpdateAsync(string userId, string objectType, string objectId, string realmType, uint pathId, uint branchId, uint stepId, uint ascensionId, uint majorId, List<RecipeItemDetailDTO> totalDeductions);
     Task<List<UserRealms>> GetAllAchievementsAsync(string userId, CancellationToken cancellationToken = default);
     Task<List<UserRealms>> GetAllAlchemiesAsync(string userId, CancellationToken cancellationToken = default);
     Task<List<UserRealms>> GetAllArchitecturesAsync(string userId, CancellationToken cancellationToken = default);
@@ -54,7 +56,7 @@ public interface IUserRealmsService
     Task<List<UserRealms>> GetAllTitlesAsync(string userId, CancellationToken cancellationToken = default);
     Task<List<UserRealms>> GetAllVehiclesAsync(string userId, CancellationToken cancellationToken = default);
     Task<List<UserRealms>> GetAllWeaponsAsync(string userId, CancellationToken cancellationToken = default);
-    
+
     Task<UserRealmsDTO> SumAchievementsAsync(string userId, CancellationToken cancellationToken = default);
     Task<UserRealmsDTO> SumAlchemiesAsync(string userId, CancellationToken cancellationToken = default);
     Task<UserRealmsDTO> SumArchitecturesAsync(string userId, CancellationToken cancellationToken = default);

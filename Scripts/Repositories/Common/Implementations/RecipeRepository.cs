@@ -206,12 +206,12 @@ public class RecipeRepository : IRecipeRepository
                 COALESCE(cat.image, '') AS object_image,
                 rli.quantity AS required_quantity,
                 rli.item_value AS object_value
-            FROM features f
-            JOIN feature_recipe fr ON f.id = fr.feature_id
-            JOIN recipes r ON fr.recipe_id = r.id
+            FROM recipes r
             JOIN recipe_level_items rli ON r.id = rli.recipe_id
             JOIN recipe_levels rl ON rli.recipe_level_id = rl.id
-            LEFT JOIN game_item_catalog cat ON rli.item_id = cat.object_id AND rli.object_type = cat.object_type
+            LEFT JOIN game_item_catalog cat
+                ON rli.item_id = cat.object_id
+                AND rli.object_type = cat.object_type
             WHERE r.code_name = @recipeCodeName
               AND @level BETWEEN rl.min_level AND rl.max_level;";
 
@@ -294,12 +294,12 @@ public class RecipeRepository : IRecipeRepository
                 COALESCE(cat.image, '') AS object_image,
                 rli.quantity AS required_quantity,
                 rli.item_value AS object_value
-            FROM features f
-            JOIN feature_recipe fr ON f.id = fr.feature_id
-            JOIN recipes r ON fr.recipe_id = r.id
+            FROM recipes r
             JOIN recipe_level_items rli ON r.id = rli.recipe_id
             JOIN recipe_levels rl ON rli.recipe_level_id = rl.id
-            LEFT JOIN game_item_catalog cat ON rli.item_id = cat.object_id AND rli.object_type = cat.object_type
+            LEFT JOIN game_item_catalog cat
+                ON rli.item_id = cat.object_id
+            AND rli.object_type = cat.object_type
             WHERE r.type = @recipeType
               AND @level BETWEEN rl.min_level AND rl.max_level;";
 

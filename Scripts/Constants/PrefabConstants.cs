@@ -455,13 +455,14 @@ public static class PrefabConstants
     {
         public const string REALM_PANEL_PREFAB = "RealmPanelPrefab";
         public const string RANK_BUTTON_PREFAB = "RankButtonPrefab";
-        public const string POPUP_RANK_PANEL_PREFAB = "PopupRankPanelPrefab";
-        public const string POPUP_RANK_QUANTITY_PANEL_PREFAB = "PopupRankQuantityPanelPrefab";
+        public const string POPUP_REALM_STEP_ASCENSION_MAJOR_PANEL_PREFAB = "PopupRealmStepAscensionMajorPanelPrefab";
+        public const string POPUP_REALM_QUANTITY_PANEL_PREFAB = "PopupRealmQuantityPanelPrefab";
         public const string POPUP_RANK_BUTTON_PREFAB = "PopupRankButtonPrefab";
         public const string MAIN_RANK_PANEL_PREFAB = "MainRankPanelPrefab";
-        public const string RANK_ITEM_PREFAB = "RankItemPrefab";
+        public const string REALM_ITEM_1_PREFAB = "RealmItem1Prefab";
+        public const string REALM_ITEM_2_PREFAB = "RealmItem2Prefab";
         public const string RANK_ITEM_POPUP_PREFAB = "RankItemPopupPrefab";
-        public const string SET_RANK_BUTTON_PREFAB = "SetRankButtonPrefab";
+        public const string REALM_STEP_ASCENSION_MAJOR_PANEL_PREFAB = "RealmStepAscensionMajorPanelPrefab";
         public const string REALM_TYPE_PANEL_PREFAB = "RealmTypePanelPrefab";
         public const string REALM_TYPE_BUTTON_PREFAB = "RealmTypeButtonPrefab";
         public const string REALM_PATH_PANEL_PREFAB = "RealmPathPanelPrefab";

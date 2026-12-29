@@ -75,6 +75,9 @@ public class RealmPathController : MonoBehaviour
             TextMeshProUGUI titleText = realmObject.transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
             titleText.text = realmPath.DisplayName;
 
+            RawImage mainImage = realmObject.transform.Find("Background1").GetComponent<RawImage>();
+            mainImage.texture = TextureHelper.LoadTexture2DCached($"UI/Realm Path/{realmPath.DisplayName}");
+
             string realmPathCodeName = realmPath.CodeName;
 
             Button button = realmObject.transform.GetComponent<Button>();

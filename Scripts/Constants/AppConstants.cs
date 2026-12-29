@@ -118,14 +118,14 @@ public static class AppConstants
             public const string BASE_HIRN = "base_hirn";
             public const string BASE_HISN = "base_hisn";
             public const string BASE_HITN = "base_hitn";
-            public const string BASE_SSWN = "base_ssvn";
+            public const string BASE_SSWN = "base_sswn";
             public const string BASE_RESEARCH = "base_research";
             public const string BASE_SCIENCE_FICTION = "base_science_fiction";
             public const string BASE_UNIVERSE = "base_universe";
             public const string BASE_COSMIC_IMPRINT = "base_cosmic_imprint";
             public const string BASE_PRIMORDIAL_IMPRINT = "base_primordial_imprint";
             public const string BASE_PATH_OF_LORD_IMPRINT = "base_path_of_lord_imprint";
-
+            public const string BASE_REALM = "base_realm";
         }
     }
     public static class Target
@@ -1689,7 +1689,50 @@ public static class AppConstants
         public const string USER_WEAPONS = "User_Weapons";
 
         // ==========================================
-        // 4. Nhóm User Extra
+        // 4. Nhóm User Realm
+        // ==========================================
+        public const string USER_ACHIEVEMENTS_REALM = "User_Achievements_Realm";
+        public const string USER_ALCHEMIES_REALM = "User_Alchemies_Realm";
+        public const string USER_ARCHITECTURES_REALM = "User_Architectures_Realm";
+        public const string USER_ARTIFACTS_REALM = "User_Artifacts_Realm";
+        public const string USER_ARTWORKS_REALM = "User_Artworks_Realm";
+        public const string USER_AVATARS_REALM = "User_Avatars_Realm";
+        public const string USER_BADGES_REALM = "User_Badges_Realm";
+        public const string USER_BEVERAGES_REALM = "User_Beverages_Realm";
+        public const string USER_BOOKS_REALM = "User_Books_Realm";
+        public const string USER_BORDERS_REALM = "User_Borders_Realm";
+        public const string USER_BUILDINGS_REALM = "User_Buildings_Realm";
+        public const string USER_CARD_LIVES_REALM = "User_Card_Lives_Realm";
+        public const string USER_COLLABORATION_EQUIPMENTS_REALM = "User_Collaboration_Equipments_Realm";
+        public const string USER_COLLABORATIONS_REALM = "User_Collaborations_Realm";
+        public const string USER_CORES_REALM = "User_Cores_Realm";
+        public const string USER_EMOJIS_REALM = "User_Emojis_Realm";
+        public const string USER_FASHIONS_REALM = "User_Fashions_Realm";
+        public const string USER_FOODS_REALM = "User_Foods_Realm";
+        public const string USER_FORGES_REALM = "User_Forges_Realm";
+        public const string USER_FURNITURES_REALM = "User_Furnitures_Realm";
+        public const string USER_MAGIC_FORMATION_CIRCLES_REALM = "User_Magic_Formation_Circles_Realm";
+        public const string USER_MECHA_BEASTS_REALM = "User_Mecha_Beasts_Realm";
+        public const string USER_MEDALS_REALM = "User_Medals_Realm";
+        public const string USER_OUTFITS_REALM = "User_Outfits_Realm";
+        public const string USER_PETS_REALM = "User_Pets_Realm";
+        public const string USER_PLANTS_REALM = "User_Plants_Realm";
+        public const string USER_PUPPETS_REALM = "User_Puppets_Realm";
+        public const string USER_RELICS_REALM = "User_Relics_Realm";
+        public const string USER_ROBOTS_REALM = "User_Robots_Realm";
+        public const string USER_RUNES_REALM = "User_Runes_Realm";
+        public const string USER_SKILLS_REALM = "User_Skills_Realm";
+        public const string USER_SPIRIT_BEASTS_REALM = "User_Spirit_Beasts_Realm";
+        public const string USER_SPIRIT_CARDS_REALM = "User_Spirit_Cards_Realm";
+        public const string USER_SYMBOLS_REALM = "User_Symbols_Realm";
+        public const string USER_TALISMANS_REALM = "User_Talismans_Realm";
+        public const string USER_TECHNOLOGIES_REALM = "User_Technologies_Realm";
+        public const string USER_TITLES_REALM = "User_Titles_Realm";
+        public const string USER_VEHICLES_REALM = "User_Vehicles_Realm";
+        public const string USER_WEAPONS_REALM = "User_Weapons_Realm";
+
+        // ==========================================
+        // 5. Nhóm User Extra
         // ==========================================
         public const string USER_EXTRA = "User_Extra";
         public const string ANIME = "Anime";

@@ -103,7 +103,15 @@ public class RealmTypeController : MonoBehaviour
             Button button = realmObject.transform.GetComponent<Button>();
             button.onClick.AddListener(async () =>
             {
-                RealmPathController.Instance.CreateRealmPathPanel(objectType, stat, realmTypeTemp);
+                try
+                {
+                    RealmPathController.Instance.CreateRealmPathPanel(objectType, stat, realmTypeTemp);
+                    // Debug.Log("Ok");
+                }
+                catch (Exception ex)
+                {
+                    Debug.LogException(ex);
+                }
             });
         }
     }

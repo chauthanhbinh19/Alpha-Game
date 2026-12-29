@@ -40,7 +40,7 @@ public sealed class RecipeServiceGuard : IRecipeService
             "recipe.view.getRecipeItemsByRecipeCodeNameAsync",
             userId,
             Perm.Of(Module.RECIPE, Action.VIEW),
-            () => _inner.GetRecipeItemsByFeatureCodeNameAsync(recipeCodeName, level, userId),
+            () => _inner.GetRecipeItemsByRecipeCodeNameAsync(recipeCodeName, level, userId),
             null);
     }
 

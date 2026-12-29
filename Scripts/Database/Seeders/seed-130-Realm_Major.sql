@@ -1,7 +1,8 @@
 -- -------------------------------------------------------
 -- Seed Upgrade Level Recipes (49 Objects)
 -- -------------------------------------------------------
-SET @recipeType = 'Realm Major Recipe'
+SET @recipeType = 'Realm Major Achievement Recipe';
+
 -- Achievement Realm Major 1
 SET @recipeId   = 'REALM-M01-AV-R';
 SET @recipeName = 'M01 Realm Achievement Recipe';
@@ -601,6 +602,8 @@ SET @recipeId   = 'REALM-M100-AV-R';
 SET @recipeName = 'M100 Realm Achievement Recipe';
 SET @items      = JSON_ARRAY('Achievement Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Card Hero Recipe';
 
 -- Card Hero Realm Major 1
 SET @recipeId   = 'REALM-M01-CH-R';
@@ -1202,6 +1205,8 @@ SET @recipeName = 'M100 Realm Card Hero Recipe';
 SET @items      = JSON_ARRAY('Card Hero Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Book Recipe';
+
 -- Book Realm Major 1
 SET @recipeId   = 'REALM-M01-BO-R';
 SET @recipeName = 'M01 Realm Book Recipe';
@@ -1801,6 +1806,8 @@ SET @recipeId   = 'REALM-M100-BO-R';
 SET @recipeName = 'M100 Realm Book Recipe';
 SET @items      = JSON_ARRAY('Book Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Pet Recipe';
 
 -- Pet Realm Major 1
 SET @recipeId   = 'REALM-M01-PE-R';
@@ -2402,6 +2409,8 @@ SET @recipeName = 'M100 Realm Pet Recipe';
 SET @items      = JSON_ARRAY('Pet Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Card Captain Recipe';
+
 -- Card Captain Realm Major 1
 SET @recipeId   = 'REALM-M01-CC-R';
 SET @recipeName = 'M01 Realm Card Captain Recipe';
@@ -3001,6 +3010,8 @@ SET @recipeId   = 'REALM-M100-CC-R';
 SET @recipeName = 'M100 Realm Card Captain Recipe';
 SET @items      = JSON_ARRAY('Card Captain Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Collaboration Equipment Recipe';
 
 -- Collaboration Equipment Realm Major 1
 SET @recipeId   = 'REALM-M01-CE-R';
@@ -3602,6 +3613,8 @@ SET @recipeName = 'M100 Realm Collaboration Equipment Recipe';
 SET @items      = JSON_ARRAY('Collaboration Equipment Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Card Military Recipe';
+
 -- Card Military Realm Major 1
 SET @recipeId   = 'REALM-M01-CI-R';
 SET @recipeName = 'M01 Realm Card Military Recipe';
@@ -4201,6 +4214,8 @@ SET @recipeId   = 'REALM-M100-CI-R';
 SET @recipeName = 'M100 Realm Card Military Recipe';
 SET @items      = JSON_ARRAY('Card Military Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Card Spell Recipe';
 
 -- Card Spell Realm Major 1
 SET @recipeId   = 'REALM-M01-CS-R';
@@ -4802,6 +4817,8 @@ SET @recipeName = 'M100 Realm Card Spell Recipe';
 SET @items      = JSON_ARRAY('Card Spell Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Collaboration Recipe';
+
 -- Collaboration Realm Major 1
 SET @recipeId   = 'REALM-M01-CO-R';
 SET @recipeName = 'M01 Realm Collaboration Recipe';
@@ -5401,6 +5418,8 @@ SET @recipeId   = 'REALM-M100-CO-R';
 SET @recipeName = 'M100 Realm Collaboration Recipe';
 SET @items      = JSON_ARRAY('Collaboration Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Card Monster Recipe';
 
 -- Card Monster Realm Major 1
 SET @recipeId   = 'REALM-M01-CM-R';
@@ -6002,6 +6021,8 @@ SET @recipeName = 'M100 Realm Card Monster Recipe';
 SET @items      = JSON_ARRAY('Card Monster Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Equipment Recipe';
+
 -- Equipment Realm Major 1
 SET @recipeId   = 'REALM-M01-EQ-R';
 SET @recipeName = 'M01 Realm Equipment Recipe';
@@ -6601,6 +6622,8 @@ SET @recipeId   = 'REALM-M100-EQ-R';
 SET @recipeName = 'M100 Realm Equipment Recipe';
 SET @items      = JSON_ARRAY('Equipment Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Medal Recipe';
 
 -- Medal Realm Major 1
 SET @recipeId   = 'REALM-M01-MA-R';
@@ -7202,6 +7225,8 @@ SET @recipeName = 'M100 Realm Medal Recipe';
 SET @items      = JSON_ARRAY('Medal Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Skill Recipe';
+
 -- Skill Realm Major 1
 SET @recipeId   = 'REALM-M01-SK-R';
 SET @recipeName = 'M01 Realm Skill Recipe';
@@ -7801,6 +7826,8 @@ SET @recipeId   = 'REALM-M100-SK-R';
 SET @recipeName = 'M100 Realm Skill Recipe';
 SET @items      = JSON_ARRAY('Skill Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Symbol Recipe';
 
 -- Symbol Realm Major 1
 SET @recipeId   = 'REALM-M01-SY-R';
@@ -8402,6 +8429,8 @@ SET @recipeName = 'M100 Realm Symbol Recipe';
 SET @items      = JSON_ARRAY('Symbol Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Title Recipe';
+
 -- Title Realm Major 1
 SET @recipeId   = 'REALM-M01-TL-R';
 SET @recipeName = 'M01 Realm Title Recipe';
@@ -9001,6 +9030,8 @@ SET @recipeId   = 'REALM-M100-TL-R';
 SET @recipeName = 'M100 Realm Title Recipe';
 SET @items      = JSON_ARRAY('Title Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Magic Formation Circle Recipe';
 
 -- Magic Formation Circle Realm Major 1
 SET @recipeId   = 'REALM-M01-MF-R';
@@ -9602,6 +9633,8 @@ SET @recipeName = 'M100 Realm Magic Formation Circle Recipe';
 SET @items      = JSON_ARRAY('Magic Formation Circle Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Relic Recipe';
+
 -- Relic Realm Major 1
 SET @recipeId   = 'REALM-M01-RL-R';
 SET @recipeName = 'M01 Realm Relic Recipe';
@@ -10201,6 +10234,8 @@ SET @recipeId   = 'REALM-M100-RL-R';
 SET @recipeName = 'M100 Realm Relic Recipe';
 SET @items      = JSON_ARRAY('Relic Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Card Colonel Recipe';
 
 -- Card Colonel Realm Major 1
 SET @recipeId   = 'REALM-M01-CL-R';
@@ -10802,6 +10837,8 @@ SET @recipeName = 'M100 Realm Card Colonel Recipe';
 SET @items      = JSON_ARRAY('Card Colonel Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Card General Recipe';
+
 -- Card General Realm Major 1
 SET @recipeId   = 'REALM-M01-CG-R';
 SET @recipeName = 'M01 Realm Card General Recipe';
@@ -11401,6 +11438,8 @@ SET @recipeId   = 'REALM-M100-CG-R';
 SET @recipeName = 'M100 Realm Card General Recipe';
 SET @items      = JSON_ARRAY('Card General Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Card Admiral Recipe';
 
 -- Card Admiral Realm Major 1
 SET @recipeId   = 'REALM-M01-CA-R';
@@ -12002,6 +12041,8 @@ SET @recipeName = 'M100 Realm Card Admiral Recipe';
 SET @items      = JSON_ARRAY('Card Admiral Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Card Soldier Recipe';
+
 -- Card Soldier Realm Major 1
 SET @recipeId   = 'REALM-M01-CD-R';
 SET @recipeName = 'M01 Realm Card Soldier Recipe';
@@ -12601,6 +12642,8 @@ SET @recipeId   = 'REALM-M100-CD-R';
 SET @recipeName = 'M100 Realm Card Soldier Recipe';
 SET @items      = JSON_ARRAY('Card Soldier Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Border Recipe';
 
 -- Border Realm Major 1
 SET @recipeId   = 'REALM-M01-BD-R';
@@ -13202,6 +13245,8 @@ SET @recipeName = 'M100 Realm Border Recipe';
 SET @items      = JSON_ARRAY('Border Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Talisman Recipe';
+
 -- Talisman Realm Major 1
 SET @recipeId   = 'REALM-M01-TA-R';
 SET @recipeName = 'M01 Realm Talisman Recipe';
@@ -13801,6 +13846,8 @@ SET @recipeId   = 'REALM-M100-TA-R';
 SET @recipeName = 'M100 Realm Talisman Recipe';
 SET @items      = JSON_ARRAY('Talisman Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Puppet Recipe';
 
 -- Puppet Realm Major 1
 SET @recipeId   = 'REALM-M01-PP-R';
@@ -14402,6 +14449,8 @@ SET @recipeName = 'M100 Realm Puppet Recipe';
 SET @items      = JSON_ARRAY('Puppet Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Alchemy Recipe';
+
 -- Alchemy Realm Major 1
 SET @recipeId   = 'REALM-M01-AY-R';
 SET @recipeName = 'M01 Realm Alchemy Recipe';
@@ -15001,6 +15050,8 @@ SET @recipeId   = 'REALM-M100-AY-R';
 SET @recipeName = 'M100 Realm Alchemy Recipe';
 SET @items      = JSON_ARRAY('Alchemy Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Forge Recipe';
 
 -- Forge Realm Major 1
 SET @recipeId   = 'REALM-M01-FG-R';
@@ -15602,6 +15653,8 @@ SET @recipeName = 'M100 Realm Forge Recipe';
 SET @items      = JSON_ARRAY('Forge Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Card Life Recipe';
+
 -- Card Life Realm Major 1
 SET @recipeId   = 'REALM-M01-CF-R';
 SET @recipeName = 'M01 Realm Card Life Recipe';
@@ -16201,6 +16254,8 @@ SET @recipeId   = 'REALM-M100-CF-R';
 SET @recipeName = 'M100 Realm Card Life Recipe';
 SET @items      = JSON_ARRAY('Card Life Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Artwork Recipe';
 
 -- Artwork Realm Major 1
 SET @recipeId   = 'REALM-M01-AR-R';
@@ -16802,6 +16857,8 @@ SET @recipeName = 'M100 Realm Artwork Recipe';
 SET @items      = JSON_ARRAY('Artwork Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Spirit Beast Recipe';
+
 -- Spirit Beast Realm Major 1
 SET @recipeId   = 'REALM-M01-SB-R';
 SET @recipeName = 'M01 Realm Spirit Beast Recipe';
@@ -17401,6 +17458,8 @@ SET @recipeId   = 'REALM-M100-SB-R';
 SET @recipeName = 'M100 Realm Spirit Beast Recipe';
 SET @items      = JSON_ARRAY('Spirit Beast Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Spirit Card Recipe';
 
 -- Spirit Card Realm Major 1
 SET @recipeId   = 'REALM-M01-SC-R';
@@ -18002,6 +18061,8 @@ SET @recipeName = 'M100 Realm Spirit Card Recipe';
 SET @items      = JSON_ARRAY('Spirit Card Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Avatar Recipe';
+
 -- Avatar Realm Major 1
 SET @recipeId   = 'REALM-M01-AT-R';
 SET @recipeName = 'M01 Realm Avatar Recipe';
@@ -18601,6 +18662,8 @@ SET @recipeId   = 'REALM-M100-AT-R';
 SET @recipeName = 'M100 Realm Avatar Recipe';
 SET @items      = JSON_ARRAY('Avatar Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Artifact Recipe';
 
 -- Artifact Realm Major 1
 SET @recipeId   = 'REALM-M01-AF-R';
@@ -19202,6 +19265,8 @@ SET @recipeName = 'M100 Realm Artifact Recipe';
 SET @items      = JSON_ARRAY('Artifact Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Architecture Recipe';
+
 -- Architecture Realm Major 1
 SET @recipeId   = 'REALM-M01-AH-R';
 SET @recipeName = 'M01 Realm Architecture Recipe';
@@ -19801,6 +19866,8 @@ SET @recipeId   = 'REALM-M100-AH-R';
 SET @recipeName = 'M100 Realm Architecture Recipe';
 SET @items      = JSON_ARRAY('Architecture Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Technology Recipe';
 
 -- Technology Realm Major 1
 SET @recipeId   = 'REALM-M01-TE-R';
@@ -20402,6 +20469,8 @@ SET @recipeName = 'M100 Realm Technology Recipe';
 SET @items      = JSON_ARRAY('Technology Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Vehicle Recipe';
+
 -- Vehicle Realm Major 1
 SET @recipeId   = 'REALM-M01-VE-R';
 SET @recipeName = 'M01 Realm Vehicle Recipe';
@@ -21001,6 +21070,8 @@ SET @recipeId   = 'REALM-M100-VE-R';
 SET @recipeName = 'M100 Realm Vehicle Recipe';
 SET @items      = JSON_ARRAY('Vehicle Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Core Recipe';
 
 -- Core Realm Major 1
 SET @recipeId   = 'REALM-M01-CR-R';
@@ -21602,6 +21673,8 @@ SET @recipeName = 'M100 Realm Core Recipe';
 SET @items      = JSON_ARRAY('Core Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Weapon Recipe';
+
 -- Weapon Realm Major 1
 SET @recipeId   = 'REALM-M01-WE-R';
 SET @recipeName = 'M01 Realm Weapon Recipe';
@@ -22201,6 +22274,8 @@ SET @recipeId   = 'REALM-M100-WE-R';
 SET @recipeName = 'M100 Realm Weapon Recipe';
 SET @items      = JSON_ARRAY('Weapon Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Robot Recipe';
 
 -- Robot Realm Major 1
 SET @recipeId   = 'REALM-M01-RT-R';
@@ -22802,6 +22877,8 @@ SET @recipeName = 'M100 Realm Robot Recipe';
 SET @items      = JSON_ARRAY('Robot Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Badge Recipe';
+
 -- Badge Realm Major 1
 SET @recipeId   = 'REALM-M01-BA-R';
 SET @recipeName = 'M01 Realm Badge Recipe';
@@ -23401,6 +23478,8 @@ SET @recipeId   = 'REALM-M100-BA-R';
 SET @recipeName = 'M100 Realm Badge Recipe';
 SET @items      = JSON_ARRAY('Badge Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Mecha Beast Recipe';
 
 -- Mecha Beast Realm Major 1
 SET @recipeId   = 'REALM-M01-MB-R';
@@ -24002,6 +24081,8 @@ SET @recipeName = 'M100 Realm Mecha Beast Recipe';
 SET @items      = JSON_ARRAY('Mecha Beast Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Rune Recipe';
+
 -- Rune Realm Major 1
 SET @recipeId   = 'REALM-M01-RU-R';
 SET @recipeName = 'M01 Realm Rune Recipe';
@@ -24601,6 +24682,8 @@ SET @recipeId   = 'REALM-M100-RU-R';
 SET @recipeName = 'M100 Realm Rune Recipe';
 SET @items      = JSON_ARRAY('Rune Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Furniture Recipe';
 
 -- Furniture Realm Major 1
 SET @recipeId   = 'REALM-M01-FR-R';
@@ -25202,6 +25285,8 @@ SET @recipeName = 'M100 Realm Furniture Recipe';
 SET @items      = JSON_ARRAY('Furniture Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Food Recipe';
+
 -- Food Realm Major 1
 SET @recipeId   = 'REALM-M01-FD-R';
 SET @recipeName = 'M01 Realm Food Recipe';
@@ -25801,6 +25886,8 @@ SET @recipeId   = 'REALM-M100-FD-R';
 SET @recipeName = 'M100 Realm Food Recipe';
 SET @items      = JSON_ARRAY('Food Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Beverage Recipe';
 
 -- Beverage Realm Major 1
 SET @recipeId   = 'REALM-M01-BV-R';
@@ -26402,6 +26489,8 @@ SET @recipeName = 'M100 Realm Beverage Recipe';
 SET @items      = JSON_ARRAY('Beverage Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Building Recipe';
+
 -- Building Realm Major 1
 SET @recipeId   = 'REALM-M01-BL-R';
 SET @recipeName = 'M01 Realm Building Recipe';
@@ -27001,6 +27090,8 @@ SET @recipeId   = 'REALM-M100-BL-R';
 SET @recipeName = 'M100 Realm Building Recipe';
 SET @items      = JSON_ARRAY('Building Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Plant Recipe';
 
 -- Plant Realm Major 1
 SET @recipeId   = 'REALM-M01-PL-R';
@@ -27602,6 +27693,8 @@ SET @recipeName = 'M100 Realm Plant Recipe';
 SET @items      = JSON_ARRAY('Plant Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Fashion Recipe';
+
 -- Fashion Realm Major 1
 SET @recipeId   = 'REALM-M01-FS-R';
 SET @recipeName = 'M01 Realm Fashion Recipe';
@@ -28202,6 +28295,8 @@ SET @recipeName = 'M100 Realm Fashion Recipe';
 SET @items      = JSON_ARRAY('Fashion Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
 
+SET @recipeType = 'Realm Major Emoji Recipe';
+
 -- Emoji Realm Major 1
 SET @recipeId   = 'REALM-M01-EM-R';
 SET @recipeName = 'M01 Realm Emoji Recipe';
@@ -28801,6 +28896,8 @@ SET @recipeId   = 'REALM-M100-EM-R';
 SET @recipeName = 'M100 Realm Emoji Recipe';
 SET @items      = JSON_ARRAY('Emoji Herbal Medicine Realm Major 100 Eterlia', 'Mage Stone Realm Major 100 Eterlia');
 CALL SeedRecipeLevelItems2(@recipeId, @recipeName, @recipeType, 'RL0', @items, 100, 0);
+
+SET @recipeType = 'Realm Major Outfit Recipe';
 
 -- Outfit Realm Major 1
 SET @recipeId   = 'REALM-M01-OF-R';

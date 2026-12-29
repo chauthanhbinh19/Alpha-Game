@@ -72739,7 +72739,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 7636259817807213172}
   m_Direction: 2
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.99736255
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -86432,6 +86432,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2950754259998753670}
   - component: {fileID: 8733203104723430340}
+  - component: {fileID: 1519233869536150134}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -86456,8 +86457,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0.000031171367}
-  m_SizeDelta: {x: 0, y: 300}
+  m_AnchoredPosition: {x: 0, y: 0.0010083934}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &8733203104723430340
 MonoBehaviour:
@@ -86483,6 +86484,20 @@ MonoBehaviour:
   m_Spacing: {x: 0, y: 0}
   m_Constraint: 1
   m_ConstraintCount: 1
+--- !u!114 &1519233869536150134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9102679205356062416}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &9103113292695160887
 GameObject:
   m_ObjectHideFlags: 0
