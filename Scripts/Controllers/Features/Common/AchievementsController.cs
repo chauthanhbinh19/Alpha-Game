@@ -64,48 +64,52 @@ public class AchievementsController : MonoBehaviour
     }
     public void CreateAchievementsGallery(List<Achievements> achievements, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.ACHIEVEMENT_BUTTON_BACKGROUND_URL);
 
-        foreach (var achievement in achievements)
+        // Phải đặt cellSize TRƯỚC khi Show
+        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            GameObject achievementObject = Instantiate(AchievementButtonPrefab, contentPanel);
-            Transform transform = achievementObject.transform;
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, AchievementButtonPrefab); // chỉ gọi 1 lần
+        }
 
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = achievement.Name.Replace("_", " ");
+        // Kích thước ảnh gốc, để ô dùng lại không bị scale chồng
+        Vector2 defaultImageSize = ((RectTransform)AchievementButtonPrefab.transform.Find("Image")).sizeDelta;
 
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(achievement.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
+        list.Show(achievements.Count, (achievementObject, index) =>
+        {
+            Achievements achievement = achievements[index];
+            Transform item = achievementObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = achievement.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(achievement.Image));
             image.texture = texture;
-
+            image.rectTransform.sizeDelta = defaultImageSize;
             ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
 
-            RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-            backgroundImage.texture = bgTexture;
+            item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
 
             Button button = achievementObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
             button.onClick.AddListener(() =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 PopupDetailsManager.Instance.PopupDetails(achievement, MainPanel);
             });
 
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
             rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(achievement.Rarity));
             rareText.text = achievement.Rarity;
-        }
-        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
-        {
-            gridLayout.cellSize = new Vector2(200, 240);
-        }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+        });
     }
     public async Task CreateShopAsync(string shopCodeName)
     {

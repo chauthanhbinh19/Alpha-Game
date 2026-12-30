@@ -59,55 +59,52 @@ public class EquipmentsController : MonoBehaviour
     }
     public void CreateEquipmentsGallery(List<Equipments> equipments, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.EQUIPMENT_BUTTON_BACKGROUND_URL);
 
-        foreach (var equipment in equipments)
-        {
-            try
-            {
-                GameObject equipmentObject = Instantiate(EquipmentButtonPrefab, contentPanel);
-                Transform transform = equipmentObject.transform;
-
-                TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-                titleText.text = equipment.Name.Replace("_", " ");
-
-                RawImage image = transform.Find("Image").GetComponent<RawImage>();
-                string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(equipment.Image);
-                Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
-                image.texture = texture;
-
-                ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
-
-                RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-                backgroundImage.texture = bgTexture;
-
-                Button button = transform.GetComponent<Button>();
-                button.onClick.AddListener(() =>
-                {
-                    AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    PopupDetailsManager.Instance.PopupDetails(equipment, MainPanel);
-                });
-
-                TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-                rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(equipment.Rarity));
-                rareText.text = equipment.Rarity;
-            }
-            catch (Exception ex)
-            {
-                Debug.LogError("Error: " + ex.Message);
-            }
-        }
+        // Phải đặt cellSize TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            gridLayout.cellSize = new Vector2(200, 230);
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, EquipmentButtonPrefab); // chỉ gọi 1 lần
         }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+
+        // Kích thước ảnh gốc, để ô dùng lại không bị scale chồng
+        Vector2 defaultImageSize = ((RectTransform)EquipmentButtonPrefab.transform.Find("Image")).sizeDelta;
+
+        list.Show(equipments.Count, (equipmentObject, index) =>
+        {
+            Equipments equipment = equipments[index];
+            Transform item = equipmentObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = equipment.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(equipment.Image));
+            image.texture = texture;
+            image.rectTransform.sizeDelta = defaultImageSize;
+            ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
+
+            item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
+
+            Button button = equipmentObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
+            button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                PopupDetailsManager.Instance.PopupDetails(equipment, MainPanel);
+            });
+
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(equipment.Rarity));
+            rareText.text = equipment.Rarity;
+        });
     }
     public async Task CreateShopAsync(string shopCodeName)
     {

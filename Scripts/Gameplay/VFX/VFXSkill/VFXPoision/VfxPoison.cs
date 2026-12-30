@@ -9,32 +9,22 @@ namespace GameVfx
 
         protected override void Setup()
         {
-            Add(Flat, 0, 0, tf => Place(tf, Vector3.up * Cell * 0.03f, Vector3.one * Radius * 1.25f));
-            for (int i = 0; i < 12; i++)
+            Add(Flat, 0, 0, tf => Place(tf, Vector3.up * Cell * 0.03f, Vector3.one * Radius * 1.4f));
+            for (int i = 0; i < 16; i++)
             {
                 int n = i;
-                Add(Card, 1, 5, tf =>
+                Add(Card, 4, 3 + n % 4, tf =>
                 {
-                    float k = Mathf.Repeat(Age * (0.4f + (n % 3) * 0.14f) + n * 0.618f, 1f), a = n * 2.4f;
-                    float size = Cell * (0.07f + (n % 4) * 0.035f) * (k < 0.9f ? Mathf.Clamp01(k * 4f) : 1f + (k - 0.9f) * 8f) * (1f - Closing);
-                    var p = new Vector3(Mathf.Cos(a) * Radius * 0.7f + Mathf.Sin(Age * 3f + n) * Cell * 0.05f,
-                                        k * Cell * 1.1f, Mathf.Sin(a) * Radius * 0.7f);
-                    Sprite(tf, p, size, k < 0.9f ? size : size * 0.4f);
-                });
+                    float k = Mathf.Repeat(Age * 0.22f + n * 0.618f, 1f), a = n * 2.4f + Age * 0.5f;
+                    float dist = Radius * (0.95f - 0.45f * k);
+                    float size = Cell * (0.6f + 0.55f * k) * Mathf.Sin(k * Mathf.PI) * Open * (1f + Closing * 0.5f);
+                    Sprite(tf, new Vector3(Mathf.Cos(a) * dist, Cell * (0.15f + k * 1.3f), Mathf.Sin(a) * dist), size, size);
+                }, n * 1.7f);
             }
-            for (int i = 0; i < 6; i++)
+            Add(Card, 3, 9, tf =>
             {
-                int n = i;
-                Add(Card, 2, 3, tf =>
-                {
-                    float a = n * 1.047f + Age * 0.6f, size = Cell * (0.7f + 0.15f * Mathf.Sin(Age * 2f + n)) * Open;
-                    Sprite(tf, new Vector3(Mathf.Cos(a) * Radius * 0.55f, Cell * (0.25f + (n % 3) * 0.18f), Mathf.Sin(a) * Radius * 0.55f), size, size);
-                }, n * 2f);
-            }
-            Add(Card, 3, 8, tf =>
-            {
-                float size = Cell * 0.34f * Open * (1f + 0.08f * Mathf.Sin(Age * 5f));
-                Sprite(tf, Vector3.up * Cell * (1.45f + 0.05f * Mathf.Sin(Age * 2.5f)), size, size, Mathf.Sin(Age * 2f) * 8f);
+                float size = Cell * 0.46f * Open * (1f - Closing) * (1f + 0.08f * Mathf.Sin(Age * 5f));
+                Sprite(tf, Vector3.up * Cell * (1.55f + 0.05f * Mathf.Sin(Age * 2.5f)), size, size, Mathf.Sin(Age * 2f) * 8f);
             });
         }
     }

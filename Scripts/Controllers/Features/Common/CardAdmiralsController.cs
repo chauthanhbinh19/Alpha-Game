@@ -63,53 +63,54 @@ public class CardAdmiralsController : MonoBehaviour
     }
     public void CreateCardAdmiralsGallery(List<CardAdmirals> cardAdmirals, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        foreach (var cardAdmiral in cardAdmirals)
-        {
-            GameObject cardAdmiralObject = Instantiate(CardAdmiralButtonPrefab, contentPanel);
-            Transform transform = cardAdmiralObject.transform;
-
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = cardAdmiral.Name.Replace("_", " ");
-
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(cardAdmiral.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
-            image.texture = texture;
-
-            TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
-            levelText.text = cardAdmiral.Level.ToString().Replace("_", " ");
-
-            TextMeshProUGUI cardText = transform.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>();
-            cardText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
-
-            TextMeshProUGUI typePanel = transform.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>();
-            typePanel.text = cardAdmiral.Type.ToString().Replace("_", " ");
-
-            Image rareBackground = transform.Find("RareBackground").GetComponent<Image>();
-            rareBackground.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardAdmiral.Rarity));
-
-            Button button = transform.GetComponent<Button>();
-            button.onClick.AddListener(() =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                PopupDetailsManager.Instance.PopupDetails(cardAdmiral, MainPanel);
-            });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardAdmiral.Rarity));
-            rareText.text = cardAdmiral.Rarity;
-        }
+        // Phải đặt cellSize, spacing TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
         if (gridLayout != null)
         {
             gridLayout.cellSize = new Vector2(250, 360);
             gridLayout.spacing = new Vector2(23, 10);
         }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
+        {
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, CardAdmiralButtonPrefab);
+        }
+        list.SetPrefab(CardAdmiralButtonPrefab); // phòng khi Content này từng hiện loại ô khác
+
+        list.Show(cardAdmirals.Count, (cardAdmiralObject, index) =>
+        {
+            CardAdmirals cardAdmiral = cardAdmirals[index];
+            Transform item = cardAdmiralObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = cardAdmiral.Name.Replace("_", " ");
+            item.Find("Image").GetComponent<RawImage>().texture =
+                TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(cardAdmiral.Image));
+            item.Find("LevelText").GetComponent<TextMeshProUGUI>().text = cardAdmiral.Level.ToString();
+            item.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
+            item.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                cardAdmiral.Type.ToString().Replace("_", " ");
+
+            Color rareColor = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardAdmiral.Rarity));
+            item.Find("RareBackground").GetComponent<Image>().color = rareColor;
+
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = rareColor;
+            rareText.text = cardAdmiral.Rarity;
+
+            Button button = cardAdmiralObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
+            button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                PopupDetailsManager.Instance.PopupDetails(cardAdmiral, MainPanel);
+            });
+        });
     }
     public async Task CreateShopAsync(string shopCodeName)
     {
@@ -136,7 +137,7 @@ public class CardAdmiralsController : MonoBehaviour
         PaginationManager = transform.Find("PaginationPanelPrefab").GetComponent<PaginationManager>();
         IsSearchingOrFiltering = true;
         ShopCodeName = shopCodeName;
-        
+
         CurrentShopId = await ShopsService.Create().GetShopIdByCodeNameAsync(shopCodeName);
 
         List<int> sequences = await ShopsService.Create().GetDistinctSequencesAsync(CurrentShopId);

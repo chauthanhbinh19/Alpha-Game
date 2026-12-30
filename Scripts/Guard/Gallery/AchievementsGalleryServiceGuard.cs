@@ -113,13 +113,13 @@ public sealed class AchievementsGalleryServiceGuard : IAchievementsGalleryServic
             null);
     }
 
-    public Task<DatabaseResponseResultDTO<bool>> UpdateAchievementGalleryPowerAsync(string userId, string id, Achievements AchievementFromDB)
+    public Task<DatabaseResponseResultDTO<bool>> UpdateAchievementGalleryPowerAsync(string userId, string id)
     {
         return _guard.RunForUserAsync(
             "achievements_gallery.update.updateAchievementGalleryPowerAsync",
             userId,
             Perm.Of(Module.ACHIEVEMENTS_GALLERY, Action.UPDATE),
-            () => _inner.UpdateAchievementGalleryPowerAsync(userId, id, AchievementFromDB),
+            () => _inner.UpdateAchievementGalleryPowerAsync(userId, id),
             null);
     }
 

@@ -1,0 +1,133 @@
+// Shader Built-in cho VfxEmberShell.
+Shader "GameVfx/EmberShell"
+{
+    Properties
+    {
+        _Core ("Core", Color) = (1,1,1,1)
+        _Glow ("Glow", Color) = (1,0.8,0.5,1)
+        _Primary ("Primary", Color) = (1,0.3,0.1,1)
+        _Secondary ("Accent", Color) = (0,0.8,1,1)
+        _Smoke ("Smoke", Color) = (0.2,0.1,0.15,1)
+        _Dark ("Dark", Color) = (0.02,0,0.02,1)
+        _Intensity ("Intensity", Float) = 3
+        _Fade ("Fade", Range(0,1)) = 1
+        _ZWrite ("ZWrite", Float) = 0
+    }
+    SubShader
+    {
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" }
+        Pass
+        {
+            Blend One OneMinusSrcAlpha
+            ZWrite [_ZWrite]
+            Cull Off
+
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #pragma target 3.0
+            #include "UnityCG.cginc"
+
+            float4 _Core, _Glow, _Primary, _Secondary, _Smoke, _Dark;
+            float _Intensity, _Progress, _Fade, _Seed, _Mode;
+
+            struct Varyings { float4 pos : SV_POSITION; float2 uv : TEXCOORD0; float3 viewWS : TEXCOORD1; };
+
+            Varyings vert (appdata_base v)
+            {
+                Varyings o;
+                o.pos = UnityObjectToClipPos(v.vertex);
+                o.uv = v.texcoord.xy;
+                o.viewWS = _WorldSpaceCameraPos - mul(unity_ObjectToWorld, v.vertex).xyz;
+                return o;
+            }
+
+            float hash (float2 p) { return frac(sin(dot(p, float2(127.1, 311.7))) * 43758.5453); }
+            float noise (float2 x)
+            {
+                float2 i = floor(x), f = frac(x);
+                f = f * f * (3 - 2 * f);
+                return lerp(lerp(hash(i), hash(i + float2(1,0)), f.x), lerp(hash(i + float2(0,1)), hash(i + float2(1,1)), f.x), f.y);
+            }
+            float line_ (float d, float w) { return exp(-abs(d) / w); }
+            float4 Out (float3 c, float a) { a = saturate(a * _Fade); return float4(c * a, a); }
+            float4 Add_ (float3 c, float s) { s = saturate(s * _Fade); return float4(c * s, s * 0.45); } // phát sáng cộng dồn
+
+            float halo (float r, float k) { return exp(-r * r * k); }
+            float spark4 (float2 p, float w) { return line_(p.y, w) * saturate(1 - abs(p.x)) + line_(p.x, w) * saturate(1 - abs(p.y)); }
+            float bolt (float x, float s) { return (noise(float2(x * 7, s)) - 0.5) * 2 + (noise(float2(x * 17, s + 5)) - 0.5) * 0.7; }
+            float star5 (float2 p, float k) { return length(p) - k * (0.68 + 0.32 * cos(atan2(p.x, p.y) * 5)); }
+
+            float4 frag (Varyings i) : SV_Target
+            {
+                float t = _Time.y, hot = min(_Intensity, 3.5), u = i.uv.x;
+                float2 p = i.uv * 2 - 1;
+                float r = length(p), turn = atan2(p.y, p.x) / 6.2831853 + 0.5, y = p.y;
+                float3 white = _Core.rgb * hot * 0.6, glow = _Glow.rgb * 1.35, pri = _Primary.rgb * 1.15;
+                float3 acc = _Secondary.rgb * 1.3, dark = _Dark.rgb, smoke = _Smoke.rgb;
+
+                if (_Mode > 4.5 && _Mode < 5.5) // lửa nòng
+                {
+                    float pr = _Progress, k = turn * 9;
+                    float ray = line_((frac(k) - 0.5) * r, 0.025) * step(0.35, hash(float2(floor(k), 3))) * smoothstep(1, 0.1, r);
+                    float s = (ray * 1.4 + spark4(p, 0.03) + halo(r, 18 + pr * 40) * 1.6 + line_(r - pr * 0.8, 0.03)) * (1 - pr) * step(r, 1);
+                    return Add_(lerp(pri, white, saturate(s - 0.5)) * 1.4, s);
+                }
+                if (_Mode > 5.5 && _Mode < 6.5) // vệt sáng và vòng sóng dưới đất
+                {
+                    float pr = _Progress;
+                    float ring = line_(r - (0.2 + pr * 0.7), 0.015) + line_(r - (0.1 + pr * 0.5), 0.008) * 0.6;
+                    float s = (halo(r, 4) * 0.7 + ring * (1 - pr)) * (1 - pr) * step(r, 1);
+                    return Add_(lerp(pri, glow, ring) * 1.2, s);
+                }
+                if (_Mode > 6.5) // khói
+                {
+                    float n = noise(p * 2.6 + float2(_Seed, -t)) * 0.65 + noise(p * 5.5 + float2(t * 0.6, _Seed)) * 0.35;
+                    float a = smoothstep(1, 0.15, r + (n - 0.5) * 0.9) * smoothstep(0.25, 0.7, n) * (1 - _Progress);
+                    return Out(lerp(dark, smoke * 1.9, n), a * 0.7);
+                }
+                if (_Mode < 0.5)
+                {
+float s = halo(r, 20) * 1.8 + halo(r, 5) * 0.6 + spark4(p, 0.02) * 0.6;
+return Add_(lerp(pri, white, saturate(s - 0.8)) * 1.4, s * step(r, 1));
+                }
+                if (_Mode < 1.5)
+                {
+float wob = (noise(float2(u * 5 + t * 3, 1)) - 0.5) * 0.7 * (1 - u);
+float n = noise(float2(u * 12 + t * 5, y * 4));
+float a = smoothstep(0.28 + (1 - u) * 0.18, 0.05, abs(y - wob)) * smoothstep(0, 0.35, u) * (0.35 + n * 0.65);
+float hotc = line_(y - wob, 0.07) * smoothstep(0.75, 1, u);
+float3 col = lerp(smoke * 2.4, white, saturate(hotc));
+return Out(col, saturate(a * 0.65 + hotc));
+                }
+                if (_Mode < 2.5)
+                {
+float s = halo(r, 14) * 1.5 + halo(r, 3.5) * 0.35;
+return Add_(lerp(pri, white, saturate(s - 0.7)) * 1.3, s * step(r, 1));
+                }
+                if (_Mode < 3.5)
+                {
+float w = 0.3 * saturate(1 - p.x * p.x);
+float s = smoothstep(w, 0, abs(p.y)) * 1.3 + line_(p.y, 0.25) * saturate(1 - abs(p.x)) * 0.35;
+return Add_(lerp(pri, white, saturate(s - 0.6)) * 1.35, s);
+                }
+                if (_Mode < 4.5)
+                {
+float pr = _Progress, grow = 1 - pow(1 - pr, 4);
+float k = turn * 9, f = abs(frac(k) - 0.5) * 2;
+float jag = noise(float2(turn * 40, 3)) * 0.2;
+float outer = (0.35 + 0.55 * pow(saturate(1 - f), 1.6) + jag) * grow;
+float inner = grow * (0.2 + pr * 0.75) + noise(float2(turn * 22, t * 4)) * 0.18;
+float flame = step(inner, r) * step(r, outer) * step(0.2, hash(float2(floor(k), 8)));
+float core = halo(r, 14) * (1 - pr) * 2;
+float s = flame * (1 - smoothstep(0.55, 1, pr)) + core + halo(r, 3) * (1 - pr) * 0.5;
+float heat = (r - inner) / max(outer - inner, 0.01);
+return Add_(lerp(heat < 0.2 ? glow : heat < 0.6 ? pri * 1.1 : pri * 0.6, white, saturate(core - 0.5)) * 1.1, s * step(r, 1));
+                }
+
+                return float4(0, 0, 0, 0);
+            }
+            ENDCG
+        }
+    }
+}

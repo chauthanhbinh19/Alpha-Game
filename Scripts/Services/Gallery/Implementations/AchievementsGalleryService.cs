@@ -70,7 +70,7 @@ public class AchievementsGalleryService : IAchievementsGalleryService
         return await _achievementsGalleryRepository.SumPowerAchievementsGalleryAsync(userId);
     }
 
-    public async Task<DatabaseResponseResultDTO<bool>> UpdateAchievementGalleryPowerAsync(string userId, string Id, Achievements AchievementFromDB)
+    public async Task<DatabaseResponseResultDTO<bool>> UpdateAchievementGalleryPowerAsync(string userId, string Id)
     {
         var checkResult = await _achievementsService.IsAchievementDeletedOrInactiveAsync(Id);
         if(checkResult)
@@ -83,8 +83,10 @@ public class AchievementsGalleryService : IAchievementsGalleryService
                 Message = MessageConstants.THE_DATA_WAS_DELETED_OR_INACTIVE
             };
         }
-        
-        await _achievementsGalleryRepository.UpdateAchievementGalleryPowerAsync(userId, Id, AchievementFromDB);
+
+        IAchievementsRepository _repository = new AchievementsRepository();
+        AchievementsService _service = new AchievementsService(_repository);
+        await _achievementsGalleryRepository.UpdateAchievementGalleryPowerAsync(userId, Id, await _service.GetAchievementByIdAsync(Id));
         return new DatabaseResponseResultDTO<bool>{
             Data = true,
             OperationType = DatabaseOperationType.Updated,

@@ -63,53 +63,54 @@ public class CardGeneralsController : MonoBehaviour
     }
     public void CreateCardGeneralsGallery(List<CardGenerals> cardGenerals, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        foreach (var cardGeneral in cardGenerals)
-        {
-            GameObject cardGeneralObject = Instantiate(CardGeneralButtonPrefab, contentPanel);
-            Transform transform = cardGeneralObject.transform;
-
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = cardGeneral.Name.Replace("_", " ");
-
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(cardGeneral.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
-            image.texture = texture;
-
-            TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
-            levelText.text = cardGeneral.Level.ToString().Replace("_", " ");
-
-            TextMeshProUGUI cardText = transform.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>();
-            cardText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_GENERAL);
-
-            TextMeshProUGUI typePanel = transform.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>();
-            typePanel.text = cardGeneral.Type.ToString().Replace("_", " ");
-
-            Image rareBackground = transform.Find("RareBackground").GetComponent<Image>();
-            rareBackground.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardGeneral.Rarity));
-
-            Button button = transform.GetComponent<Button>();
-            button.onClick.AddListener(() =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                PopupDetailsManager.Instance.PopupDetails(cardGeneral, MainPanel);
-            });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardGeneral.Rarity));
-            rareText.text = cardGeneral.Rarity;
-        }
+        // Phải đặt cellSize, spacing TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
         if (gridLayout != null)
         {
             gridLayout.cellSize = new Vector2(250, 360);
             gridLayout.spacing = new Vector2(23, 10);
         }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
+        {
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, CardGeneralButtonPrefab);
+        }
+        list.SetPrefab(CardGeneralButtonPrefab); // phòng khi Content này từng hiện loại ô khác
+
+        list.Show(cardGenerals.Count, (cardGeneralObject, index) =>
+        {
+            CardGenerals cardGeneral = cardGenerals[index];
+            Transform item = cardGeneralObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = cardGeneral.Name.Replace("_", " ");
+            item.Find("Image").GetComponent<RawImage>().texture =
+                TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(cardGeneral.Image));
+            item.Find("LevelText").GetComponent<TextMeshProUGUI>().text = cardGeneral.Level.ToString();
+            item.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
+            item.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                cardGeneral.Type.ToString().Replace("_", " ");
+
+            Color rareColor = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardGeneral.Rarity));
+            item.Find("RareBackground").GetComponent<Image>().color = rareColor;
+
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = rareColor;
+            rareText.text = cardGeneral.Rarity;
+
+            Button button = cardGeneralObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
+            button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                PopupDetailsManager.Instance.PopupDetails(cardGeneral, MainPanel);
+            });
+        });
     }
     public async Task CreateShopAsync(string shopCodeName)
     {

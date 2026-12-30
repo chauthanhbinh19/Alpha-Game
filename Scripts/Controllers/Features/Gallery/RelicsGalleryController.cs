@@ -37,102 +37,93 @@ public class RelicsGalleryController : MonoBehaviour
     }
     public void CreateRelicsGallery(List<Relics> relics, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.RELIC_BUTTON_BACKGROUND_URL);
 
-        foreach (var relic in relics)
+        // Phải đặt cellSize TRƯỚC khi Show
+        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
+        {
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, RelicBlockButtonPrefab);
+        }
+        list.SetPrefab(RelicBlockButtonPrefab);
+
+        // Giá trị gốc của prefab, để trả ô về mặc định khi dùng lại
+        RawImage prefabImage = RelicBlockButtonPrefab.transform.Find("Image").GetComponent<RawImage>();
+        Vector2 defaultImageSize = prefabImage.rectTransform.sizeDelta;
+        Color defaultImageColor = prefabImage.color;
+
+        list.Show(relics.Count, (relicObject, index) =>
         {
             try
             {
-                GameObject relicObject = Instantiate(RelicBlockButtonPrefab, contentPanel);
-                Transform transform = relicObject.transform;
+                Relics relic = relics[index];
+                Transform item = relicObject.transform;
 
-                TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-                titleText.text = relic.Name.Replace("_", " ");
+                item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = relic.Name.Replace("_", " ");
 
-                RawImage image = transform.Find("Image").GetComponent<RawImage>();
-                string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(relic.Image);
-                Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
+                RawImage image = item.Find("Image").GetComponent<RawImage>();
+                Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(relic.Image));
                 image.texture = texture;
-
+                image.rectTransform.sizeDelta = defaultImageSize;
                 ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
 
-                RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-                backgroundImage.texture = bgTexture;
+                item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
 
-                // RawImage frameImage = transform.Find("FrameImage").GetComponent<RawImage>();
-                // frameImage.gameObject.SetActive(true);
-                Button button = transform.GetComponent<Button>();
+                TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+                rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(relic.Rarity));
+                rareText.text = relic.Rarity;
+
+                bool available = relic.Status.Equals(AppConstants.Status.AVAILABLE);
+                bool pending = relic.Status.Equals(AppConstants.Status.PENDING);
+                bool blocked = relic.Status.Equals(AppConstants.Status.BLOCK);
+
+                GameObject block = item.Find("Block").gameObject;
+                block.SetActive(pending || blocked);
+                image.color = available ? Color.white : defaultImageColor;
+
+                Button button = relicObject.GetComponent<Button>();
+                button.onClick.RemoveAllListeners();
                 button.onClick.AddListener(() =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     PopupDetailsManager.Instance.PopupDetails(relic, MainPanel);
                 });
 
-                TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-                rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(relic.Rarity));
-                rareText.text = relic.Rarity;
-
-                RawImage blockImage = transform.Find("Block").GetComponent<RawImage>();
-                Button unlockButton = transform.Find("UnlockButton").GetComponent<Button>();
-                if (relic.Status.Equals(AppConstants.Status.AVAILABLE))
-                {
-                    blockImage.gameObject.SetActive(false);
-                    unlockButton.gameObject.SetActive(false);
-                    image.color = Color.white;
-                }
-                else if (relic.Status.Equals(AppConstants.Status.PENDING))
-                {
-                    blockImage.gameObject.SetActive(true);
-                    unlockButton.gameObject.SetActive(true);
-                }
-                else if (relic.Status.Equals(AppConstants.Status.BLOCK))
-                {
-                    blockImage.gameObject.SetActive(true);
-                    unlockButton.gameObject.SetActive(false);
-                }
-
+                Button unlockButton = item.Find("UnlockButton").GetComponent<Button>();
+                unlockButton.gameObject.SetActive(pending);
+                unlockButton.onClick.RemoveAllListeners();
                 unlockButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    var relicGalleryService = RelicsGalleryService.Create();
-                    await relicGalleryService.UpdateStatusRelicGalleryAsync(UserSession.CurrentUserId, relic.Id);
-                    blockImage.gameObject.SetActive(false);
-                    unlockButton.gameObject.SetActive(false);
-                    image.color = Color.white;
+                    await RelicsGalleryService.Create().UpdateStatusRelicGalleryAsync(UserSession.CurrentUserId, relic.Id);
 
-                    // 1. Gọi helper xử lý ngầm toàn bộ logic dữ liệu & DB
+                    relic.Status = AppConstants.Status.AVAILABLE; // lưu vào dữ liệu
+                    if (list != null) list.RefreshItems();              // vẽ lại, giữ vị trí cuộn
+
                     PowerResultDTO result = await PowerHelper.RefreshAndSyncTotalPowerAsync(
                         AppConstants.Power.GALLERY_RELICS,
                         PowerHelper.GetRelicsGalleryPowerAsync
                     );
 
-                    // 2. Tầng UI tự lo việc hiển thị hiệu ứng dựa trên kết quả nhận được
                     if (result.HasChanged)
                     {
                         double diff = result.Difference;
                         int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
-                        double deltaPower = Math.Abs(diff);
-
-                        PowerController.Instance.ShowPower(result.CurrentPower, deltaPower, status);
+                        PowerController.Instance.ShowPower(result.CurrentPower, Math.Abs(diff), status);
                     }
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UNLOCK_SUCCESSFULLY);
                 });
 
-                Button upgradeButton = transform.Find("UpgradeButton").GetComponent<Button>();
-                if ((relic.CurrentStar < relic.TempStar) && relic.Status.Equals(AppConstants.Status.AVAILABLE))
-                {
-                    upgradeButton.gameObject.SetActive(true);
-                }
-                else
-                {
-                    upgradeButton.gameObject.SetActive(false);
-                }
-
+                Button upgradeButton = item.Find("UpgradeButton").GetComponent<Button>();
+                upgradeButton.gameObject.SetActive(available && relic.CurrentStar < relic.TempStar);
+                upgradeButton.onClick.RemoveAllListeners();
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
@@ -142,14 +133,8 @@ public class RelicsGalleryController : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Error: " + ex.Message);
+                Debug.LogException(ex);
             }
-        }
-        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
-        {
-            gridLayout.cellSize = new Vector2(200, 240);
-        }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+        });
     }
 }

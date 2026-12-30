@@ -37,115 +37,100 @@ public class CardSoldiersGalleryController : MonoBehaviour
     }
     public void CreateCardSoldiersGallery(List<CardSoldiers> cardSoldiers, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        foreach (var cardSoldier in cardSoldiers)
-        {
-            GameObject cardSoldierObject = Instantiate(CardSoldierBlockButtonPrefab, contentPanel);
-            Transform transform = cardSoldierObject.transform;
-
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = cardSoldier.Name.Replace("_", " ");
-
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(cardSoldier.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
-            image.texture = texture;
-
-            TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
-            levelText.text = cardSoldier.Level.ToString().Replace("_", " ");
-
-            TextMeshProUGUI cardText = transform.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>();
-            cardText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
-
-            TextMeshProUGUI typePanel = transform.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>();
-            typePanel.text = cardSoldier.Type.ToString().Replace("_", " ");
-
-            Image rareBackground = transform.Find("RareBackground").GetComponent<Image>();
-            rareBackground.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardSoldier.Rarity));
-
-            Button button = transform.GetComponent<Button>();
-            button.onClick.AddListener(() =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                PopupDetailsManager.Instance.PopupDetails(cardSoldier, MainPanel);
-            });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardSoldier.Rarity));
-            rareText.text = cardSoldier.Rarity;
-
-            RawImage blockImage = transform.Find("Block").GetComponent<RawImage>();
-            Button unlockButton = transform.Find("UnlockButton").GetComponent<Button>();
-            if (cardSoldier.Status.Equals(AppConstants.Status.AVAILABLE))
-            {
-                blockImage.gameObject.SetActive(false);
-                unlockButton.gameObject.SetActive(false);
-                image.color = Color.white;
-            }
-            else if (cardSoldier.Status.Equals(AppConstants.Status.PENDING))
-            {
-                blockImage.gameObject.SetActive(true);
-                unlockButton.gameObject.SetActive(true);
-            }
-            else if (cardSoldier.Status.Equals(AppConstants.Status.BLOCK))
-            {
-                blockImage.gameObject.SetActive(true);
-                unlockButton.gameObject.SetActive(false);
-            }
-
-            unlockButton.onClick.AddListener(async () =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                var cardSoldierGalleryService = CardSoldiersGalleryService.Create();
-                await cardSoldierGalleryService.UpdateStatusCardSoldierGalleryAsync(UserSession.CurrentUserId, cardSoldier.Id);
-                blockImage.gameObject.SetActive(false);
-                unlockButton.gameObject.SetActive(false);
-                image.color = Color.white;
-
-                // 1. Gọi helper xử lý ngầm toàn bộ logic dữ liệu & DB
-                PowerResultDTO result = await PowerHelper.RefreshAndSyncTotalPowerAsync(
-                    AppConstants.Power.GALLERY_CARD_SOLDIERS,
-                    PowerHelper.GetCardSoldiersGalleryPowerAsync
-                );
-
-                // 2. Tầng UI tự lo việc hiển thị hiệu ứng dựa trên kết quả nhận được
-                if (result.HasChanged)
-                {
-                    double diff = result.Difference;
-                    int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
-                    double deltaPower = Math.Abs(diff);
-
-                    PowerController.Instance.ShowPower(result.CurrentPower, deltaPower, status);
-                }
-                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UNLOCK_SUCCESSFULLY);
-            });
-
-            Button upgradeButton = transform.Find("UpgradeButton").GetComponent<Button>();
-            if ((cardSoldier.CurrentStar < cardSoldier.TempStar) && cardSoldier.Status.Equals(AppConstants.Status.AVAILABLE))
-            {
-                upgradeButton.gameObject.SetActive(true);
-            }
-            else
-            {
-                upgradeButton.gameObject.SetActive(false);
-            }
-
-            upgradeButton.onClick.AddListener(async () =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                await CardSoldiersGalleryService.Create().UpdateCardSoldierGalleryPowerAsync(UserSession.CurrentUserId, cardSoldier.Id);
-                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
-            });
-        }
+        // Phải đặt cellSize, spacing TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
         if (gridLayout != null)
         {
             gridLayout.cellSize = new Vector2(250, 360);
             gridLayout.spacing = new Vector2(23, 10);
         }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
+        {
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, CardSoldierBlockButtonPrefab);
+        }
+        list.SetPrefab(CardSoldierBlockButtonPrefab);
+
+        // Màu ảnh gốc của prefab, để trả ô về mặc định khi dùng lại
+        Color defaultImageColor = CardSoldierBlockButtonPrefab.transform.Find("Image").GetComponent<RawImage>().color;
+
+        list.Show(cardSoldiers.Count, (cardSoldierObject, index) =>
+        {
+            CardSoldiers cardSoldier = cardSoldiers[index];
+            Transform item = cardSoldierObject.transform;
+
+            bool available = cardSoldier.Status.Equals(AppConstants.Status.AVAILABLE);
+            bool pending = cardSoldier.Status.Equals(AppConstants.Status.PENDING);
+            bool blocked = cardSoldier.Status.Equals(AppConstants.Status.BLOCK);
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = cardSoldier.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            image.texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(cardSoldier.Image));
+            image.color = available ? Color.white : defaultImageColor;
+
+            item.Find("LevelText").GetComponent<TextMeshProUGUI>().text = cardSoldier.Level.ToString();
+            item.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
+            item.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                cardSoldier.Type.ToString().Replace("_", " ");
+
+            Color rareColor = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardSoldier.Rarity));
+            item.Find("RareBackground").GetComponent<Image>().color = rareColor;
+
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = rareColor;
+            rareText.text = cardSoldier.Rarity;
+
+            item.Find("Block").gameObject.SetActive(pending || blocked);
+
+            Button button = cardSoldierObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                PopupDetailsManager.Instance.PopupDetails(cardSoldier, MainPanel);
+            });
+
+            Button unlockButton = item.Find("UnlockButton").GetComponent<Button>();
+            unlockButton.gameObject.SetActive(pending);
+            unlockButton.onClick.RemoveAllListeners();
+            unlockButton.onClick.AddListener(async () =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                await CardSoldiersGalleryService.Create().UpdateStatusCardSoldierGalleryAsync(UserSession.CurrentUserId, cardSoldier.Id);
+
+                cardSoldier.Status = AppConstants.Status.AVAILABLE; // lưu vào dữ liệu
+                if (list != null) list.RefreshItems();              // vẽ lại, giữ vị trí cuộn
+
+                PowerResultDTO result = await PowerHelper.RefreshAndSyncTotalPowerAsync(
+                    AppConstants.Power.GALLERY_CARD_SOLDIERS,
+                    PowerHelper.GetCardSoldiersGalleryPowerAsync
+                );
+
+                if (result.HasChanged)
+                {
+                    double diff = result.Difference;
+                    int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
+                    PowerController.Instance.ShowPower(result.CurrentPower, Math.Abs(diff), status);
+                }
+                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UNLOCK_SUCCESSFULLY);
+            });
+
+            Button upgradeButton = item.Find("UpgradeButton").GetComponent<Button>();
+            upgradeButton.gameObject.SetActive(available && cardSoldier.CurrentStar < cardSoldier.TempStar);
+            upgradeButton.onClick.RemoveAllListeners();
+            upgradeButton.onClick.AddListener(async () =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                await CardSoldiersGalleryService.Create().UpdateCardSoldierGalleryPowerAsync(UserSession.CurrentUserId, cardSoldier.Id);
+                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
+            });
+        });
     }
 }

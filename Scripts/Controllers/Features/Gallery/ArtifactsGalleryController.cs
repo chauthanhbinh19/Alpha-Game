@@ -37,109 +37,104 @@ public class ArtifactsGalleryController : MonoBehaviour
     }
     public void CreateArtifactsGallery(List<Artifacts> artifacts, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.ARTIFACT_BUTTON_BACKGROUND_URL);
 
-        foreach (var artifact in artifacts)
-        {
-            GameObject artifactObject = Instantiate(ArtifactBlockButtonPrefab, contentPanel);
-            Transform transform = artifactObject.transform;
-
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = artifact.Name.Replace("_", " ");
-
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(artifact.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
-            image.texture = texture;
-
-            ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
-
-            RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-            backgroundImage.texture = bgTexture;
-
-            Button button = transform.GetComponent<Button>();
-            button.onClick.AddListener(() =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                PopupDetailsManager.Instance.PopupDetails(artifact, MainPanel);
-            });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(artifact.Rarity));
-            rareText.text = artifact.Rarity;
-
-            RawImage blockImage = transform.Find("Block").GetComponent<RawImage>();
-            Button unlockButton = transform.Find("UnlockButton").GetComponent<Button>();
-            if (artifact.Status.Equals(AppConstants.Status.AVAILABLE))
-            {
-                blockImage.gameObject.SetActive(false);
-                unlockButton.gameObject.SetActive(false);
-                image.color = Color.white;
-            }
-            else if (artifact.Status.Equals(AppConstants.Status.PENDING))
-            {
-                blockImage.gameObject.SetActive(true);
-                unlockButton.gameObject.SetActive(true);
-            }
-            else if (artifact.Status.Equals(AppConstants.Status.BLOCK))
-            {
-                blockImage.gameObject.SetActive(true);
-                unlockButton.gameObject.SetActive(false);
-            }
-
-            unlockButton.onClick.AddListener(async () =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                await ArtifactsGalleryService.Create().UpdateStatusArtifactGalleryAsync(UserSession.CurrentUserId, artifact.Id);
-                blockImage.gameObject.SetActive(false);
-                unlockButton.gameObject.SetActive(false);
-                image.color = Color.white;
-
-                // 1. Gọi helper xử lý ngầm toàn bộ logic dữ liệu & DB
-                PowerResultDTO result = await PowerHelper.RefreshAndSyncTotalPowerAsync(
-                    AppConstants.Power.GALLERY_ARTIFACTS,
-                    PowerHelper.GetArtifactsGalleryPowerAsync
-                );
-
-                // 2. Tầng UI tự lo việc hiển thị hiệu ứng dựa trên kết quả nhận được
-                if (result.HasChanged)
-                {
-                    double diff = result.Difference;
-                    int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
-                    double deltaPower = Math.Abs(diff);
-
-                    PowerController.Instance.ShowPower(result.CurrentPower, deltaPower, status);
-                }
-                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UNLOCK_SUCCESSFULLY);
-            });
-
-            Button upgradeButton = transform.Find("UpgradeButton").GetComponent<Button>();
-            if ((artifact.CurrentStar < artifact.TempStar) && artifact.Status.Equals(AppConstants.Status.AVAILABLE))
-            {
-                upgradeButton.gameObject.SetActive(true);
-            }
-            else
-            {
-                upgradeButton.gameObject.SetActive(false);
-            }
-
-            upgradeButton.onClick.AddListener(async () =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                await ArtifactsGalleryService.Create().UpdateArtifactGalleryPowerAsync(UserSession.CurrentUserId, artifact.Id);
-                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
-            });
-        }
+        // Phải đặt cellSize TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            gridLayout.cellSize = new Vector2(200, 240);
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, ArtifactBlockButtonPrefab);
         }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+        list.SetPrefab(ArtifactBlockButtonPrefab);
+
+        // Giá trị gốc của prefab, để trả ô về mặc định khi dùng lại
+        RawImage prefabImage = ArtifactBlockButtonPrefab.transform.Find("Image").GetComponent<RawImage>();
+        Vector2 defaultImageSize = prefabImage.rectTransform.sizeDelta;
+        Color defaultImageColor = prefabImage.color;
+
+        list.Show(artifacts.Count, (artifactObject, index) =>
+        {
+            try
+            {
+                Artifacts artifact = artifacts[index];
+                Transform item = artifactObject.transform;
+
+                item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = artifact.Name.Replace("_", " ");
+
+                RawImage image = item.Find("Image").GetComponent<RawImage>();
+                Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(artifact.Image));
+                image.texture = texture;
+                image.rectTransform.sizeDelta = defaultImageSize;
+                ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
+
+                item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
+
+                TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+                rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(artifact.Rarity));
+                rareText.text = artifact.Rarity;
+
+                bool available = artifact.Status.Equals(AppConstants.Status.AVAILABLE);
+                bool pending = artifact.Status.Equals(AppConstants.Status.PENDING);
+                bool blocked = artifact.Status.Equals(AppConstants.Status.BLOCK);
+
+                GameObject block = item.Find("Block").gameObject;
+                block.SetActive(pending || blocked);
+                image.color = available ? Color.white : defaultImageColor;
+
+                Button button = artifactObject.GetComponent<Button>();
+                button.onClick.RemoveAllListeners();
+                button.onClick.AddListener(() =>
+                {
+                    AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                    PopupDetailsManager.Instance.PopupDetails(artifact, MainPanel);
+                });
+
+                Button unlockButton = item.Find("UnlockButton").GetComponent<Button>();
+                unlockButton.gameObject.SetActive(pending);
+                unlockButton.onClick.RemoveAllListeners();
+                unlockButton.onClick.AddListener(async () =>
+                {
+                    AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                    await ArtifactsGalleryService.Create().UpdateStatusArtifactGalleryAsync(UserSession.CurrentUserId, artifact.Id);
+
+                    artifact.Status = AppConstants.Status.AVAILABLE; // lưu vào dữ liệu
+                    if (list != null) list.RefreshItems();              // vẽ lại, giữ vị trí cuộn
+
+                    PowerResultDTO result = await PowerHelper.RefreshAndSyncTotalPowerAsync(
+                        AppConstants.Power.GALLERY_ARTIFACTS,
+                        PowerHelper.GetArtifactsGalleryPowerAsync
+                    );
+
+                    if (result.HasChanged)
+                    {
+                        double diff = result.Difference;
+                        int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
+                        PowerController.Instance.ShowPower(result.CurrentPower, Math.Abs(diff), status);
+                    }
+                    NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UNLOCK_SUCCESSFULLY);
+                });
+
+                Button upgradeButton = item.Find("UpgradeButton").GetComponent<Button>();
+                upgradeButton.gameObject.SetActive(available && artifact.CurrentStar < artifact.TempStar);
+                upgradeButton.onClick.RemoveAllListeners();
+                upgradeButton.onClick.AddListener(async () =>
+                {
+                    AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                    await ArtifactsGalleryService.Create().UpdateArtifactGalleryPowerAsync(UserSession.CurrentUserId, artifact.Id);
+                    NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
+                });
+            }
+            catch (Exception ex)
+            {
+                Debug.LogException(ex);
+            }
+        });
     }
 }

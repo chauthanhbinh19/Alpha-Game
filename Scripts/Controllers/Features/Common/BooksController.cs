@@ -63,71 +63,52 @@ public class BooksController : MonoBehaviour
     }
     public void CreateBooksGallery(List<Books> books, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.BOOK_BUTTON_BACKGROUND_URL);
 
-        foreach (var book in books)
-        {
-            try
-            {
-                GameObject bookObject = Instantiate(BookButtonPrefab, contentPanel);
-                Transform transform = bookObject.transform;
-
-                TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-                titleText.text = book.Name.Replace("_", " ");
-
-                RawImage image = transform.Find("Image").GetComponent<RawImage>();
-                string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(book.Image);
-                Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
-                image.texture = texture;
-
-                // Kích thước của RawImage (khung hiển thị)
-                RectTransform rect = image.GetComponent<RectTransform>();
-                float maxWidth = rect.rect.width;
-                float maxHeight = rect.rect.height;
-
-                // Kích thước thật của texture
-                float texWidth = texture.width;
-                float texHeight = texture.height;
-
-                // Tính scale để texture nằm gọn trong khung
-                float widthRatio = maxWidth / texWidth;
-                float heightRatio = maxHeight / texHeight;
-                float finalScale = Mathf.Min(widthRatio, heightRatio);  // scale nhỏ nhất
-
-                // Áp dụng scale theo tỉ lệ đúng
-                image.SetNativeSize();
-                image.transform.localScale = new Vector3(finalScale, finalScale, 1f);
-
-                RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-                backgroundImage.texture = bgTexture;
-
-                Button button = transform.GetComponent<Button>();
-                button.onClick.AddListener(() =>
-                {
-                    AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    PopupDetailsManager.Instance.PopupDetails(book, MainPanel);
-                });
-
-                TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-                rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(book.Rarity));
-                rareText.text = book.Rarity;
-            }
-            catch (Exception ex)
-            {
-                Debug.Log("Error:" + ex.Message);
-            }
-        }
+        // Phải đặt cellSize TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(260, 320);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            gridLayout.cellSize = new Vector2(260, 320);
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, BookButtonPrefab); // chỉ gọi 1 lần
         }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+
+        // Kích thước ảnh gốc, để ô dùng lại không bị scale chồng
+        Vector2 defaultImageSize = ((RectTransform)BookButtonPrefab.transform.Find("Image")).sizeDelta;
+
+        list.Show(books.Count, (bookObject, index) =>
+        {
+            Books book = books[index];
+            Transform item = bookObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = book.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(book.Image));
+            image.texture = texture;
+            image.rectTransform.sizeDelta = defaultImageSize;
+            ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
+
+            item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
+
+            Button button = bookObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
+            button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                PopupDetailsManager.Instance.PopupDetails(book, MainPanel);
+            });
+
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(book.Rarity));
+            rareText.text = book.Rarity;
+        });
     }
     public async Task CreateShopAsync(string shopCodeName)
     {

@@ -5,7 +5,7 @@ using GameVfx;
 [RequireComponent(typeof(VfxSystem))]
 public class VfxCurseDemo : MonoBehaviour
 {
-    public VfxThemeId theme = VfxThemeId.Curse;
+    public VfxThemeId theme = VfxThemeId.Void;
     public Transform target; // để trống sẽ tạo hình nộm
 
     private VfxCurse current;

@@ -189,12 +189,6 @@ public class RealmBranchController : MonoBehaviour
             .Select(u => GetPathIdByType(u, realmType))
             .FirstOrDefault(id => id != 0);
 
-        // Nhánh đang chọn (0 = chưa chọn). Mỗi vật phẩm chỉ giữ 1 nhánh cho mỗi realmType
-        uint currentBranchId = data
-            .Where(u => u.ObjectId == objectId)
-            .Select(u => GetBranchIdByType(u, realmType))
-            .FirstOrDefault(id => id != 0);
-
         // 4. Lọc UserRealms của đúng đối tượng, rồi theo PathIds tương ứng với realmType
         List<UserRealms> filteredUserRealms = data
             .Where(u => u.ObjectId == objectId)
@@ -239,7 +233,7 @@ public class RealmBranchController : MonoBehaviour
 
             RealmBranch currentBranch = branch;
 
-            // Popup chỉ hiện khi vật phẩm chưa có Branch cho realmType này
+            // Nhánh đã mở: mở panel Step - Ascension - Major. Chưa mở: hiện popup
             Button button = realmObject.transform.GetComponent<Button>();
             button.interactable = true;
             button.onClick.AddListener(async () =>
@@ -262,10 +256,7 @@ public class RealmBranchController : MonoBehaviour
                     return;
                 }
 
-                // Điều kiện 3: đã có Branch thì không hiện popup nữa
-                if (currentBranchId != 0) return;
-
-                // Chưa có Branch: mở popup để ghi Path + Branch cùng lúc
+                // Nhánh này chưa mở: mở popup để ghi Path + Branch cùng lúc
                 await CreatePopupUpgradePanelAsync(
                     objectType, stat, realmType, realmPathCodeName, pathId, currentBranch,
                     () => RenderBranchesAsync(content, handler, objectType, stat, realmType, realmPathCodeName));
@@ -410,14 +401,15 @@ public class RealmBranchController : MonoBehaviour
             SetupUniverseItemUI(itemGO, detail, recipeData.UserInventory);
         }
 
-        confirmButton.interactable = canUnlock;
+        // Thiếu nguyên liệu vẫn cho bấm, bấm Confirm mới cảnh báo
+        confirmButton.interactable = true;
 
         confirmButton.onClick.AddListener(async () =>
         {
             if (!canUnlock)
             {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.REJECT_SOUND);
-                NotificationManager.Instance.ShowErrorNotification(LocalizationManager.Get(MessageConstants.NOT_ENOUGH_MATERIALS));
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.ALERT_SOUND);
+                NotificationManager.Instance.ShowWarningNotification(LocalizationManager.Get(MessageConstants.NOT_ENOUGH_MATERIALS));
                 return;
             }
 
@@ -527,7 +519,7 @@ public class RealmBranchController : MonoBehaviour
         if (ownedText != null)
         {
             ownedText.text = ownedQty.ToString();
-            ownedText.color = statusColor;
+            ownedText.color = isEnough ? statusColor : Color.red;
         }
 
         if (image != null && !string.IsNullOrEmpty(detail.ObjectImage))

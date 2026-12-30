@@ -399,17 +399,34 @@ public class UserRealmsRepository : IUserRealmsRepository
                 cmd.Parameters.Add("@branchId", MySqlDbType.UInt32).Value = branchId;
             }
 
-            // 1. Tìm và khóa dòng có cặp (pathId, branchId) ở v, s hoặc a
+            // 1. Mỗi vật phẩm chỉ theo 1 Path cho mỗi realmType, nhưng được mở nhiều Branch (mỗi Branch 1 dòng)
+            string otherPathSql = $@"
+            SELECT id FROM `{tableName}`
+            WHERE user_id = @userId AND `{objectColumnName}` = @objectId
+              AND `{p}_realm_path_id` <> 0 AND `{p}_realm_path_id` <> @pathId
+            LIMIT 1
+            FOR UPDATE;";
+
+            await using (var check = new MySqlCommand(otherPathSql, connection, transaction))
+            {
+                AddKeys(check);
+                if (await check.ExecuteScalarAsync(cancellationToken) != null)
+                    return DatabaseResponseResultDTO<bool>.Failure("Vật phẩm này đã chọn Path khác.");
+            }
+
+            // 2. Tìm và khóa dòng của đúng cặp (pathId, branchId): ưu tiên dòng đã có cặp này ở realm đang nâng,
+            //    sau đó tới dòng có cặp này ở realm khác mà cột của realm đang nâng còn trống
             bool exists;
-            string matchedPrefix = null;
+            object rowId = null;
+
+            string emptySlot = $"(COALESCE(`{p}_realm_path_id`, 0) = 0 AND COALESCE(`{p}_realm_branch_id`, 0) = 0)";
 
             string selectSql = $@"
-            SELECT {string.Join(", ", columns)},
-                   {string.Join(", ", prefixes.Select(x => $"{PairMatch(x)} AS match_{x}"))}
+            SELECT id, {string.Join(", ", columns)}
             FROM `{tableName}`
             WHERE user_id = @userId AND `{objectColumnName}` = @objectId
-              AND ({string.Join(" OR ", prefixes.Select(PairMatch))})
-            ORDER BY match_{p} DESC
+              AND ({PairMatch(p)} OR ({emptySlot} AND ({string.Join(" OR ", prefixes.Select(PairMatch))})))
+            ORDER BY {PairMatch(p)} DESC
             LIMIT 1
             FOR UPDATE;";
 
@@ -420,31 +437,29 @@ public class UserRealmsRepository : IUserRealmsRepository
                 exists = await reader.ReadAsync(cancellationToken);
                 if (exists)
                 {
+                    rowId = reader.GetValue(0);
                     for (int i = 0; i < columns.Length; i++)
-                        current[i] = reader.IsDBNull(i) ? 0 : Convert.ToUInt32(reader.GetValue(i));
-
-                    // Ưu tiên realm đang nâng, nếu chưa có thì lấy realm khớp đầu tiên
-                    matchedPrefix = new[] { p, "v", "s", "a" }
-                        .First(x => Convert.ToBoolean(reader[$"match_{x}"]));
+                        current[i] = reader.IsDBNull(i + 1) ? 0 : Convert.ToUInt32(reader.GetValue(i + 1));
                 }
             }
 
-            // 2. Kiểm tra điều kiện
-            if ((current[0] != 0 && current[0] != pathId) || (current[1] != 0 && current[1] != branchId))
-                return DatabaseResponseResultDTO<bool>.Failure("Vật phẩm này đã chọn Path/Branch khác.");
-
+            // 3. Kiểm tra điều kiện
             if (ascensionId != 0 && stepId == 0 && current[2] == 0)
                 return DatabaseResponseResultDTO<bool>.Failure("Chưa mở Step.");
 
             if (majorId != 0 && ascensionId == 0 && current[3] == 0)
                 return DatabaseResponseResultDTO<bool>.Failure("Chưa mở Ascension.");
 
-            // 3. Chỉ ghi những cột thực sự thay đổi
+            // 4. Chỉ ghi những cột thực sự thay đổi. Lên Step/Ascension thì cho phép ghi Major = 0
+            bool tierUp = (stepId != 0 && current[2] != 0 && stepId != current[2])
+                || (ascensionId != 0 && current[3] != 0 && ascensionId != current[3]);
+
             var names = new List<string>();
             var values = new List<uint>();
             for (int i = 0; i < columns.Length; i++)
             {
-                if (requested[i] == 0 || requested[i] == current[i]) continue;
+                bool resetMajor = tierUp && i == 4;
+                if ((requested[i] == 0 && !resetMajor) || requested[i] == current[i]) continue;
                 names.Add(columns[i]);
                 values.Add(requested[i]);
             }
@@ -453,7 +468,7 @@ public class UserRealmsRepository : IUserRealmsRepository
             if (names.Count == 0)
                 return DatabaseResponseResultDTO<bool>.Failure("Không có gì thay đổi.");
 
-            // 4. Trừ nguyên liệu trong cùng transaction
+            // 5. Trừ nguyên liệu trong cùng transaction
             if (totalDeductions != null && totalDeductions.Count > 0)
             {
                 var deductResult = await DeductMaterialsAsync(connection, transaction, userId, totalDeductions, cancellationToken);
@@ -464,13 +479,12 @@ public class UserRealmsRepository : IUserRealmsRepository
                 }
             }
 
-            // 5. Có dòng thì UPDATE, chưa có thì INSERT
+            // 6. Có dòng thì UPDATE, chưa có thì INSERT
             string writeSql = exists
                 ? $@"
                 UPDATE `{tableName}`
                 SET {string.Join(", ", names.Select((n, i) => $"`{n}` = @value{i}"))}
-                WHERE user_id = @userId AND `{objectColumnName}` = @objectId
-                  AND {PairMatch(matchedPrefix)};"
+                WHERE id = @rowId AND user_id = @userId;"
                 : $@"
                 INSERT INTO `{tableName}` (user_id, `{objectColumnName}`, {string.Join(", ", names)})
                 VALUES (@userId, @objectId, {string.Join(", ", names.Select((_, i) => $"@value{i}"))});";
@@ -478,6 +492,7 @@ public class UserRealmsRepository : IUserRealmsRepository
             await using (var write = new MySqlCommand(writeSql, connection, transaction))
             {
                 AddKeys(write);
+                if (exists) write.Parameters.AddWithValue("@rowId", rowId);
                 for (int i = 0; i < values.Count; i++)
                     write.Parameters.Add($"@value{i}", MySqlDbType.UInt32).Value = values[i];
 
@@ -485,7 +500,7 @@ public class UserRealmsRepository : IUserRealmsRepository
                 if (affected != 1)
                 {
                     await transaction.RollbackAsync(cancellationToken); // hoàn lại nguyên liệu
-                    return DatabaseResponseResultDTO<bool>.Failure("Dữ liệu realm bị trùng hoặc không cập nhật được.");
+                    return DatabaseResponseResultDTO<bool>.Failure("Không cập nhật được dữ liệu realm.");
                 }
             }
 

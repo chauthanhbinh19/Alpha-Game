@@ -37,102 +37,93 @@ public class SymbolsGalleryController : MonoBehaviour
     }
     public void CreateSymbolsGallery(List<Symbols> symbols, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.SYMBOL_BUTTON_BACKGROUND_URL);
 
-        foreach (var symbol in symbols)
+        // Phải đặt cellSize TRƯỚC khi Show
+        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
+        {
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, SymbolBlockButtonPrefab);
+        }
+        list.SetPrefab(SymbolBlockButtonPrefab);
+
+        // Giá trị gốc của prefab, để trả ô về mặc định khi dùng lại
+        RawImage prefabImage = SymbolBlockButtonPrefab.transform.Find("Image").GetComponent<RawImage>();
+        Vector2 defaultImageSize = prefabImage.rectTransform.sizeDelta;
+        Color defaultImageColor = prefabImage.color;
+
+        list.Show(symbols.Count, (symbolObject, index) =>
         {
             try
             {
-                GameObject symbolObject = Instantiate(SymbolBlockButtonPrefab, contentPanel);
-                Transform transform = symbolObject.transform;
+                Symbols symbol = symbols[index];
+                Transform item = symbolObject.transform;
 
-                TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-                titleText.text = symbol.Name.Replace("_", " ");
+                item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = symbol.Name.Replace("_", " ");
 
-                RawImage image = transform.Find("Image").GetComponent<RawImage>();
-                string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(symbol.Image);
-                Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
+                RawImage image = item.Find("Image").GetComponent<RawImage>();
+                Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(symbol.Image));
                 image.texture = texture;
-
+                image.rectTransform.sizeDelta = defaultImageSize;
                 ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
 
-                RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-                backgroundImage.texture = bgTexture;
+                item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
 
-                Button button = transform.GetComponent<Button>();
+                TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+                rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(symbol.Rarity));
+                rareText.text = symbol.Rarity;
+
+                bool available = symbol.Status.Equals(AppConstants.Status.AVAILABLE);
+                bool pending = symbol.Status.Equals(AppConstants.Status.PENDING);
+                bool blocked = symbol.Status.Equals(AppConstants.Status.BLOCK);
+
+                GameObject block = item.Find("Block").gameObject;
+                block.SetActive(pending || blocked);
+                image.color = available ? Color.white : defaultImageColor;
+
+                Button button = symbolObject.GetComponent<Button>();
+                button.onClick.RemoveAllListeners();
                 button.onClick.AddListener(() =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     PopupDetailsManager.Instance.PopupDetails(symbol, MainPanel);
                 });
-                // cardImage.SetNativeSize();
-                // cardImage.transform.localScale = new Vector3(0.35f, 0.35f, 0.35f);
 
-                TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-                rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(symbol.Rarity));
-                rareText.text = symbol.Rarity;
-
-                RawImage blockImage = transform.Find("Block").GetComponent<RawImage>();
-                Button unlockButton = transform.Find("UnlockButton").GetComponent<Button>();
-                if (symbol.Status.Equals(AppConstants.Status.AVAILABLE))
-                {
-                    blockImage.gameObject.SetActive(false);
-                    unlockButton.gameObject.SetActive(false);
-                    image.color = Color.white;
-                }
-                else if (symbol.Status.Equals(AppConstants.Status.PENDING))
-                {
-                    blockImage.gameObject.SetActive(true);
-                    unlockButton.gameObject.SetActive(true);
-                }
-                else if (symbol.Status.Equals(AppConstants.Status.BLOCK))
-                {
-                    blockImage.gameObject.SetActive(true);
-                    unlockButton.gameObject.SetActive(false);
-                }
-
+                Button unlockButton = item.Find("UnlockButton").GetComponent<Button>();
+                unlockButton.gameObject.SetActive(pending);
+                unlockButton.onClick.RemoveAllListeners();
                 unlockButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    var symbolGalleryService = SymbolsGalleryService.Create();
-                    await symbolGalleryService.UpdateStatusSymbolGalleryAsync(UserSession.CurrentUserId, symbol.Id);
-                    blockImage.gameObject.SetActive(false);
-                    unlockButton.gameObject.SetActive(false);
-                    image.color = Color.white;
+                    await SymbolsGalleryService.Create().UpdateStatusSymbolGalleryAsync(UserSession.CurrentUserId, symbol.Id);
 
-                    // 1. Gọi helper xử lý ngầm toàn bộ logic dữ liệu & DB
+                    symbol.Status = AppConstants.Status.AVAILABLE; // lưu vào dữ liệu
+                    if (list != null) list.RefreshItems();              // vẽ lại, giữ vị trí cuộn
+
                     PowerResultDTO result = await PowerHelper.RefreshAndSyncTotalPowerAsync(
                         AppConstants.Power.GALLERY_SYMBOLS,
                         PowerHelper.GetSymbolsGalleryPowerAsync
                     );
 
-                    // 2. Tầng UI tự lo việc hiển thị hiệu ứng dựa trên kết quả nhận được
                     if (result.HasChanged)
                     {
                         double diff = result.Difference;
                         int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
-                        double deltaPower = Math.Abs(diff);
-
-                        PowerController.Instance.ShowPower(result.CurrentPower, deltaPower, status);
+                        PowerController.Instance.ShowPower(result.CurrentPower, Math.Abs(diff), status);
                     }
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UNLOCK_SUCCESSFULLY);
                 });
 
-                Button upgradeButton = transform.Find("UpgradeButton").GetComponent<Button>();
-                if ((symbol.CurrentStar < symbol.TempStar) && symbol.Status.Equals(AppConstants.Status.AVAILABLE))
-                {
-                    upgradeButton.gameObject.SetActive(true);
-                }
-                else
-                {
-                    upgradeButton.gameObject.SetActive(false);
-                }
-
+                Button upgradeButton = item.Find("UpgradeButton").GetComponent<Button>();
+                upgradeButton.gameObject.SetActive(available && symbol.CurrentStar < symbol.TempStar);
+                upgradeButton.onClick.RemoveAllListeners();
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
@@ -142,14 +133,8 @@ public class SymbolsGalleryController : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Error: " + ex.Message);
+                Debug.LogException(ex);
             }
-        }
-        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
-        {
-            gridLayout.cellSize = new Vector2(200, 240);
-        }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+        });
     }
 }

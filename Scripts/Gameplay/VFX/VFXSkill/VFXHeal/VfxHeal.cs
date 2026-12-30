@@ -9,6 +9,17 @@ namespace GameVfx
 
         protected override void Setup()
         {
+            for (int i = 0; i < 9; i++)
+            {
+                int n = i;
+                float a = n * Mathf.PI * 2f / 9f;
+                Add(Card, 4, n % 2 == 0 ? 2 : 4, tf =>
+                {
+                    float h = Cell * (0.85f + (n % 3) * 0.28f) * (1f + 0.12f * Mathf.Sin(Age * 7f + n)) * (1f - Closing * 0.7f);
+                    var p = new Vector3(Mathf.Cos(a) * Radius * 0.72f, h * 0.45f, Mathf.Sin(a) * Radius * 0.72f);
+                    Sprite(tf, p, Cell * 0.46f, h);
+                }, n * 1.7f);
+            }
             Add(Flat, 0, 0, tf => Place(tf, Vector3.up * Cell * 0.03f, Vector3.one * Radius * 1.15f, Age * 25f));
             for (int i = 0; i < 2; i++)
             {

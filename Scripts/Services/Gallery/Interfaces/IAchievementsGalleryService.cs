@@ -12,6 +12,6 @@ public interface IAchievementsGalleryService
     Task<DatabaseResponseResultDTO<bool>> UpdateBatchCurrentStarAchievementsGalleryAsync(string userId);
     Task<DatabaseResponseResultDTO<bool>> InsertBatchAchievementsGalleryAsync(string userId, List<Achievements> achievements);
     Task<Achievements> GetAchievementCollectionByIdAsync(string userId, string objectId);
-    Task<DatabaseResponseResultDTO<bool>> UpdateAchievementGalleryPowerAsync(string userId, string id, Achievements AchievementFromDB);
+    Task<DatabaseResponseResultDTO<bool>> UpdateAchievementGalleryPowerAsync(string userId, string id);
     Task<Achievements> SumPowerAchievementsGalleryAsync(string userId);
 }

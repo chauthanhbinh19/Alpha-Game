@@ -37,100 +37,93 @@ public class RunesGalleryController : MonoBehaviour
     }
     public void CreateRunesGallery(List<Runes> runes, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.RUNE_BUTTON_BACKGROUND_URL);
 
-        foreach (var rune in runes)
+        // Phải đặt cellSize TRƯỚC khi Show
+        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
+        {
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, RuneBlockButtonPrefab);
+        }
+        list.SetPrefab(RuneBlockButtonPrefab);
+
+        // Giá trị gốc của prefab, để trả ô về mặc định khi dùng lại
+        RawImage prefabImage = RuneBlockButtonPrefab.transform.Find("Image").GetComponent<RawImage>();
+        Vector2 defaultImageSize = prefabImage.rectTransform.sizeDelta;
+        Color defaultImageColor = prefabImage.color;
+
+        list.Show(runes.Count, (runeObject, index) =>
         {
             try
             {
-                GameObject runeObject = Instantiate(RuneBlockButtonPrefab, contentPanel);
-                Transform transform = runeObject.transform;
+                Runes rune = runes[index];
+                Transform item = runeObject.transform;
 
-                TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-                titleText.text = rune.Name.Replace("_", " ");
+                item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = rune.Name.Replace("_", " ");
 
-                RawImage image = transform.Find("Image").GetComponent<RawImage>();
-                string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(rune.Image);
-                Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
+                RawImage image = item.Find("Image").GetComponent<RawImage>();
+                Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(rune.Image));
                 image.texture = texture;
-
+                image.rectTransform.sizeDelta = defaultImageSize;
                 ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
 
-                RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-                backgroundImage.texture = bgTexture;
+                item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
 
-                Button button = transform.GetComponent<Button>();
+                TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+                rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(rune.Rarity));
+                rareText.text = rune.Rarity;
+
+                bool available = rune.Status.Equals(AppConstants.Status.AVAILABLE);
+                bool pending = rune.Status.Equals(AppConstants.Status.PENDING);
+                bool blocked = rune.Status.Equals(AppConstants.Status.BLOCK);
+
+                GameObject block = item.Find("Block").gameObject;
+                block.SetActive(pending || blocked);
+                image.color = available ? Color.white : defaultImageColor;
+
+                Button button = runeObject.GetComponent<Button>();
+                button.onClick.RemoveAllListeners();
                 button.onClick.AddListener(() =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                     PopupDetailsManager.Instance.PopupDetails(rune, MainPanel);
                 });
 
-                TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-                rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(rune.Rarity));
-                rareText.text = rune.Rarity;
-
-                RawImage blockImage = transform.Find("Block").GetComponent<RawImage>();
-                Button unlockButton = transform.Find("UnlockButton").GetComponent<Button>();
-                if (rune.Status.Equals(AppConstants.Status.AVAILABLE))
-                {
-                    blockImage.gameObject.SetActive(false);
-                    unlockButton.gameObject.SetActive(false);
-                    image.color = Color.white;
-                }
-                else if (rune.Status.Equals(AppConstants.Status.PENDING))
-                {
-                    blockImage.gameObject.SetActive(true);
-                    unlockButton.gameObject.SetActive(true);
-                }
-                else if (rune.Status.Equals(AppConstants.Status.BLOCK))
-                {
-                    blockImage.gameObject.SetActive(true);
-                    unlockButton.gameObject.SetActive(false);
-                }
-
+                Button unlockButton = item.Find("UnlockButton").GetComponent<Button>();
+                unlockButton.gameObject.SetActive(pending);
+                unlockButton.onClick.RemoveAllListeners();
                 unlockButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                    var runeGalleryService = RunesGalleryService.Create();
-                    await runeGalleryService.UpdateStatusRuneGalleryAsync(UserSession.CurrentUserId, rune.Id);
-                    blockImage.gameObject.SetActive(false);
-                    unlockButton.gameObject.SetActive(false);
-                    image.color = Color.white;
+                    await RunesGalleryService.Create().UpdateStatusRuneGalleryAsync(UserSession.CurrentUserId, rune.Id);
 
-                    // 1. Gọi helper xử lý ngầm toàn bộ logic dữ liệu & DB
+                    rune.Status = AppConstants.Status.AVAILABLE; // lưu vào dữ liệu
+                    if (list != null) list.RefreshItems();              // vẽ lại, giữ vị trí cuộn
+
                     PowerResultDTO result = await PowerHelper.RefreshAndSyncTotalPowerAsync(
                         AppConstants.Power.GALLERY_RUNES,
                         PowerHelper.GetRunesGalleryPowerAsync
                     );
 
-                    // 2. Tầng UI tự lo việc hiển thị hiệu ứng dựa trên kết quả nhận được
                     if (result.HasChanged)
                     {
                         double diff = result.Difference;
                         int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
-                        double deltaPower = Math.Abs(diff);
-
-                        PowerController.Instance.ShowPower(result.CurrentPower, deltaPower, status);
+                        PowerController.Instance.ShowPower(result.CurrentPower, Math.Abs(diff), status);
                     }
                     NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UNLOCK_SUCCESSFULLY);
                 });
 
-                Button upgradeButton = transform.Find("UpgradeButton").GetComponent<Button>();
-                if ((rune.CurrentStar < rune.TempStar) && rune.Status.Equals(AppConstants.Status.AVAILABLE))
-                {
-                    upgradeButton.gameObject.SetActive(true);
-                }
-                else
-                {
-                    upgradeButton.gameObject.SetActive(false);
-                }
-
+                Button upgradeButton = item.Find("UpgradeButton").GetComponent<Button>();
+                upgradeButton.gameObject.SetActive(available && rune.CurrentStar < rune.TempStar);
+                upgradeButton.onClick.RemoveAllListeners();
                 upgradeButton.onClick.AddListener(async () =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
@@ -140,14 +133,8 @@ public class RunesGalleryController : MonoBehaviour
             }
             catch (Exception ex)
             {
-                Debug.LogError("Error: " + ex.Message);
+                Debug.LogException(ex);
             }
-        }
-        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
-        {
-            gridLayout.cellSize = new Vector2(200, 240);
-        }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+        });
     }
 }

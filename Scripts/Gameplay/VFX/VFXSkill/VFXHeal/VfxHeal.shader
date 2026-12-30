@@ -65,7 +65,20 @@ Shader "GameVfx/Heal"
                 float rim = pow(saturate(1 - abs(dot(normalize(i.normalWS + 1e-5), normalize(i.viewWS)))), 2);
                 float3 white = _Core.rgb * hot * 0.65, glow = _Glow.rgb * 1.4, pri = _Primary.rgb * 1.15;
                 float3 acc = _Secondary.rgb * 1.3, dark = _Dark.rgb;
-
+                if (_Mode > 3.5 && _Mode < 4.5) // khối năng lượng lớn bốc lên
+                {
+                    float x = p.x, y = i.uv.y;
+                    float n = noise(float2(x * 2.5 + _Seed, y * 3 - t * 2.4)) * 0.65 + noise(float2(x * 6, y * 7 - t * 2.4 * 1.8 + _Seed)) * 0.35;
+                    float bend = sin(y * 5 - t * 4 + _Seed) * 0.22 * y;
+                    float body = (1 - y) * 1.15 - abs(x - bend) * (1.1 + y) + (n - 0.5) * 0.9 - (1 - _Progress);
+                    clip(body - 0.05);
+                    float streak = line_(frac(x * 3.5 + noise(float2(x * 3, y - t)) + _Seed) - 0.5, 0.07);
+                    float a = saturate(body * 4) * smoothstep(0, 0.1, y);
+                    float3 col = body > 0.92 ? white * 0.7 : body > 0.55 ? glow * 0.65 : pri * 0.6;
+                    col = lerp(col, white * 0.75, streak * 0.7);
+                    if (body < 0.13) col = acc;
+                    return Out(col, a * (0.3 + streak * 0.45));
+                }
                 if (_Mode < 0.5) // hoa sinh khí dưới đất
                 {
                     clip(1 - r);

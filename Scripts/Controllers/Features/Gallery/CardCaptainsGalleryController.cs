@@ -37,114 +37,100 @@ public class CardCaptainsGalleryController : MonoBehaviour
     }
     public void CreateCardCaptainsGallery(List<CardCaptains> cardCaptains, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        foreach (var cardCaptain in cardCaptains)
-        {
-            GameObject cardCaptainObject = Instantiate(CardCaptainBlockButtonPrefab, contentPanel);
-            Transform transform = cardCaptainObject.transform;
-
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = cardCaptain.Name.Replace("_", " ");
-
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(cardCaptain.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
-            image.texture = texture;
-
-            TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
-            levelText.text = cardCaptain.Level.ToString().Replace("_", " ");
-
-            TextMeshProUGUI cardText = transform.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>();
-            cardText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_CAPTAIN);
-
-            TextMeshProUGUI typePanel = transform.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>();
-            typePanel.text = cardCaptain.Type.ToString().Replace("_", " ");
-
-            Image rareBackground = transform.Find("RareBackground").GetComponent<Image>();
-            rareBackground.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardCaptain.Rarity));
-
-            Button button = transform.GetComponent<Button>();
-            button.onClick.AddListener(() =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                PopupDetailsManager.Instance.PopupDetails(cardCaptain, MainPanel);
-            });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardCaptain.Rarity));
-            rareText.text = cardCaptain.Rarity;
-
-            RawImage blockImage = transform.Find("Block").GetComponent<RawImage>();
-            Button unlockButton = transform.Find("UnlockButton").GetComponent<Button>();
-            if (cardCaptain.Status.Equals(AppConstants.Status.AVAILABLE))
-            {
-                blockImage.gameObject.SetActive(false);
-                unlockButton.gameObject.SetActive(false);
-                image.color = Color.white;
-            }
-            else if (cardCaptain.Status.Equals(AppConstants.Status.PENDING))
-            {
-                blockImage.gameObject.SetActive(true);
-                unlockButton.gameObject.SetActive(true);
-            }
-            else if (cardCaptain.Status.Equals(AppConstants.Status.BLOCK))
-            {
-                blockImage.gameObject.SetActive(true);
-                unlockButton.gameObject.SetActive(false);
-            }
-            unlockButton.onClick.AddListener(async () =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                var cardCaptainsGalleryService = CardCaptainsGalleryService.Create();
-                await cardCaptainsGalleryService.UpdateStatusCardCaptainGalleryAsync(UserSession.CurrentUserId, cardCaptain.Id);
-                blockImage.gameObject.SetActive(false);
-                unlockButton.gameObject.SetActive(false);
-                image.color = Color.white;
-
-                // 1. Gọi helper xử lý ngầm toàn bộ logic dữ liệu & DB
-                PowerResultDTO result = await PowerHelper.RefreshAndSyncTotalPowerAsync(
-                    AppConstants.Power.GALLERY_CARD_CAPTAINS,
-                    PowerHelper.GetCardCaptainsGalleryPowerAsync
-                );
-
-                // 2. Tầng UI tự lo việc hiển thị hiệu ứng dựa trên kết quả nhận được
-                if (result.HasChanged)
-                {
-                    double diff = result.Difference;
-                    int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
-                    double deltaPower = Math.Abs(diff);
-
-                    PowerController.Instance.ShowPower(result.CurrentPower, deltaPower, status);
-                }
-                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UNLOCK_SUCCESSFULLY);
-            });
-
-            Button upgradeButton = transform.Find("UpgradeButton").GetComponent<Button>();
-            if ((cardCaptain.CurrentStar < cardCaptain.TempStar) && cardCaptain.Status.Equals(AppConstants.Status.AVAILABLE))
-            {
-                upgradeButton.gameObject.SetActive(true);
-            }
-            else
-            {
-                upgradeButton.gameObject.SetActive(false);
-            }
-
-            upgradeButton.onClick.AddListener(async () =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                await CardCaptainsGalleryService.Create().UpdateCardCaptainGalleryPowerAsync(UserSession.CurrentUserId, cardCaptain.Id);
-                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
-            });
-        }
+        // Phải đặt cellSize, spacing TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
         if (gridLayout != null)
         {
             gridLayout.cellSize = new Vector2(250, 360);
             gridLayout.spacing = new Vector2(23, 10);
         }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
+        {
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, CardCaptainBlockButtonPrefab);
+        }
+        list.SetPrefab(CardCaptainBlockButtonPrefab);
+
+        // Màu ảnh gốc của prefab, để trả ô về mặc định khi dùng lại
+        Color defaultImageColor = CardCaptainBlockButtonPrefab.transform.Find("Image").GetComponent<RawImage>().color;
+
+        list.Show(cardCaptains.Count, (cardCaptainObject, index) =>
+        {
+            CardCaptains cardCaptain = cardCaptains[index];
+            Transform item = cardCaptainObject.transform;
+
+            bool available = cardCaptain.Status.Equals(AppConstants.Status.AVAILABLE);
+            bool pending = cardCaptain.Status.Equals(AppConstants.Status.PENDING);
+            bool blocked = cardCaptain.Status.Equals(AppConstants.Status.BLOCK);
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = cardCaptain.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            image.texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(cardCaptain.Image));
+            image.color = available ? Color.white : defaultImageColor;
+
+            item.Find("LevelText").GetComponent<TextMeshProUGUI>().text = cardCaptain.Level.ToString();
+            item.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
+            item.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                cardCaptain.Type.ToString().Replace("_", " ");
+
+            Color rareColor = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardCaptain.Rarity));
+            item.Find("RareBackground").GetComponent<Image>().color = rareColor;
+
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = rareColor;
+            rareText.text = cardCaptain.Rarity;
+
+            item.Find("Block").gameObject.SetActive(pending || blocked);
+
+            Button button = cardCaptainObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                PopupDetailsManager.Instance.PopupDetails(cardCaptain, MainPanel);
+            });
+
+            Button unlockButton = item.Find("UnlockButton").GetComponent<Button>();
+            unlockButton.gameObject.SetActive(pending);
+            unlockButton.onClick.RemoveAllListeners();
+            unlockButton.onClick.AddListener(async () =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                await CardCaptainsGalleryService.Create().UpdateStatusCardCaptainGalleryAsync(UserSession.CurrentUserId, cardCaptain.Id);
+
+                cardCaptain.Status = AppConstants.Status.AVAILABLE; // lưu vào dữ liệu
+                if (list != null) list.RefreshItems();              // vẽ lại, giữ vị trí cuộn
+
+                PowerResultDTO result = await PowerHelper.RefreshAndSyncTotalPowerAsync(
+                    AppConstants.Power.GALLERY_CARD_CAPTAINS,
+                    PowerHelper.GetCardCaptainsGalleryPowerAsync
+                );
+
+                if (result.HasChanged)
+                {
+                    double diff = result.Difference;
+                    int status = diff > 0 ? 1 : (diff < 0 ? -1 : 0);
+                    PowerController.Instance.ShowPower(result.CurrentPower, Math.Abs(diff), status);
+                }
+                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UNLOCK_SUCCESSFULLY);
+            });
+
+            Button upgradeButton = item.Find("UpgradeButton").GetComponent<Button>();
+            upgradeButton.gameObject.SetActive(available && cardCaptain.CurrentStar < cardCaptain.TempStar);
+            upgradeButton.onClick.RemoveAllListeners();
+            upgradeButton.onClick.AddListener(async () =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                await CardCaptainsGalleryService.Create().UpdateCardCaptainGalleryPowerAsync(UserSession.CurrentUserId, cardCaptain.Id);
+                NotificationManager.Instance.ShowSuccessNotification(MessageConstants.UPGRADED_SUCCESSFULLY);
+            });
+        });
     }
 }

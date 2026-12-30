@@ -13,9 +13,6 @@ public class RealmStepAscensionMajorController : MonoBehaviour
 
     private enum RealmTier { Step, Ascension, Major }
 
-    // true: phải đủ toàn bộ Major mới lên Ascension, đủ toàn bộ Ascension mới lên Step (mỗi lần 1 bậc)
-    private static readonly bool RequireFullLowerTier = true;
-
     private Transform MainPanel;
     private GameObject PopupRealmStepAscensionMajorPanelPrefab;
     private GameObject RealmItem2Prefab;
@@ -29,12 +26,11 @@ public class RealmStepAscensionMajorController : MonoBehaviour
         public RealmBranch branch;
 
         public Button confirmButton, closeButton;
-        public Transform itemContent;
         public TMP_Text message;
         public TMP_FontAsset font;
         public readonly Dictionary<RealmTier, Transform> panels = new Dictionary<RealmTier, Transform>();
 
-        public RealmTier tier = RealmTier.Major; // mặc định mở Major
+        public RealmTier tier = RealmTier.Major; // ReloadAsync chọn lại theo tiến độ
         public int selectedLevel;
         public bool busy;
 
@@ -49,8 +45,9 @@ public class RealmStepAscensionMajorController : MonoBehaviour
         public readonly Dictionary<RealmTier, RecipeResponseDTO> recipes = new Dictionary<RealmTier, RecipeResponseDTO>();
         public List<RecipeItemDetailDTO> materials = new List<RecipeItemDetailDTO>();
 
-        // Mỗi item id chỉ có đúng 1 ô nguyên liệu trên UI
-        public readonly Dictionary<string, GameObject> itemViews = new Dictionary<string, GameObject>();
+        // Right Scroll View: tái sử dụng ô, GridLayout trong prefab vẫn tự xếp
+        public RecyclingScrollList materialList;
+        public LevelSelectionGrid grid;
     }
 
     // Phần giữa của RecipeType, khớp với @recipeType trong file seed
@@ -181,11 +178,20 @@ public class RealmStepAscensionMajorController : MonoBehaviour
         state.confirmButton.interactable = false;
         state.confirmButton.onClick.AddListener(async () => await ConfirmAsync(state));
 
-        state.itemContent = root.Find("Right Scroll View/Viewport/Content");
-        if (state.itemContent == null)
-            Debug.LogError("Không thấy: Right Scroll View/Viewport/Content");
+        Transform scrollTransform = root.Find("Right Scroll View");
+        if (scrollTransform != null && scrollTransform.TryGetComponent(out ScrollRect scroll) && scroll.content != null)
+        {
+            foreach (Transform child in scroll.content) Destroy(child.gameObject); // bỏ ô mẫu trong prefab
+
+            if (!scroll.TryGetComponent(out RecyclingScrollList list))
+                list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, RealmItem2Prefab);
+            state.materialList = list;
+        }
         else
-            foreach (Transform child in state.itemContent) Destroy(child.gameObject); // bỏ ô mẫu trong prefab
+        {
+            Debug.LogError("Không thấy ScrollRect (có Content) ở: Right Scroll View");
+        }
 
         Transform notification = FindDeep(root, "Notification");
         if (notification != null) state.message = notification.GetComponentInChildren<TMP_Text>(true);
@@ -272,7 +278,7 @@ public class RealmStepAscensionMajorController : MonoBehaviour
         });
     }
 
-    // Tải lại tiến độ user + công thức (kho đồ), rồi vẽ lại tab đang mở
+    // Tải lại tiến độ user + công thức (kho đồ), rồi mở tab cần nâng tiếp
     private async Task ReloadAsync(PanelState state)
     {
         state.busy = true;
@@ -283,7 +289,8 @@ public class RealmStepAscensionMajorController : MonoBehaviour
             List<UserRealms> data = await RealmBranchController.GetUserRealmsAsync(state.objectType, UserSession.CurrentUserId);
             if (state.root == null) return;
 
-            LoadProgress(state, data?.FirstOrDefault(u => u.ObjectId == state.objectId));
+            // Một vật phẩm có thể có nhiều dòng: lấy đúng dòng chứa cặp Path/Branch của realm đang mở
+            LoadProgress(state, data?.FirstOrDefault(u => u.ObjectId == state.objectId && HasPair(state, u)));
 
             foreach (RealmTier tier in Enum.GetValues(typeof(RealmTier)))
             {
@@ -304,7 +311,26 @@ public class RealmStepAscensionMajorController : MonoBehaviour
             state.busy = false;
         }
 
-        ShowTier(state, state.tier);
+        ShowTier(state, NextTier(state));
+    }
+
+    // Major chưa max -> Major; Major max -> Ascension; Ascension cũng max -> Step
+    private static RealmTier NextTier(PanelState state)
+    {
+        bool majorsFull = state.majors.Count > 0 && state.majorLevel >= state.majors.Count;
+        if (!majorsFull) return RealmTier.Major;
+
+        bool ascensionsFull = state.ascensions.Count > 0 && state.ascensionLevel >= state.ascensions.Count;
+        return ascensionsFull ? RealmTier.Step : RealmTier.Ascension;
+    }
+
+    private static bool HasPair(PanelState state, UserRealms u)
+    {
+        if (state.realmType == AppConstants.Realm.Type.VITAL)
+            return u.VRealmPathId == state.path.Id && u.VRealmBranchId == state.branch.Id;
+        if (state.realmType == AppConstants.Realm.Type.SPIRIT)
+            return u.SRealmPathId == state.path.Id && u.SRealmBranchId == state.branch.Id;
+        return u.ARealmPathId == state.path.Id && u.ARealmBranchId == state.branch.Id;
     }
 
     // Step -> Ascension -> Major theo các bảng quan hệ
@@ -349,13 +375,9 @@ public class RealmStepAscensionMajorController : MonoBehaviour
         int ascensionIndex = state.ascensions.FindIndex(x => x.Id == ascensionId);
         state.ascensionLevel = Math.Max(0, ascensionIndex) + 1;
 
-        var majorIds = state.ascensions.Count > 0
-            ? UserGameDataCache.RealmAscensionMajor
-                .Where(x => x.RealmAscensionId == state.ascensions[state.ascensionLevel - 1].Id)
-                .Select(x => x.RealmMajorId).ToHashSet()
-            : new HashSet<uint>();
-        state.majors = UserGameDataCache.RealmMajor
-            .Where(x => majorIds.Contains(x.Id)).OrderBy(x => x.OrderIndex).ToList();
+        state.majors = state.ascensions.Count > 0
+            ? MajorsOf(state.ascensions[state.ascensionLevel - 1].Id)
+            : new List<RealmMajor>();
 
         state.majorLevel = state.majors.FindIndex(x => x.Id == majorId) + 1;
     }
@@ -366,6 +388,15 @@ public class RealmStepAscensionMajorController : MonoBehaviour
             .Where(x => x.RealmStepId == stepId)
             .Select(x => x.RealmAscensionId).ToHashSet();
         return UserGameDataCache.RealmAscension
+            .Where(x => ids.Contains(x.Id)).OrderBy(x => x.OrderIndex).ToList();
+    }
+
+    private static List<RealmMajor> MajorsOf(uint ascensionId)
+    {
+        var ids = UserGameDataCache.RealmAscensionMajor
+            .Where(x => x.RealmAscensionId == ascensionId)
+            .Select(x => x.RealmMajorId).ToHashSet();
+        return UserGameDataCache.RealmMajor
             .Where(x => ids.Contains(x.Id)).OrderBy(x => x.OrderIndex).ToList();
     }
 
@@ -430,6 +461,7 @@ public class RealmStepAscensionMajorController : MonoBehaviour
         // Gán mỗi lần, để giá trị cũ đã lưu trong prefab không ghi đè
         grid.constraint = LevelSelectionGrid.GridConstraint.FixedColumnCount;
         grid.constraintCount = 8;
+        grid.scrollDirection = LevelSelectionGrid.ScrollDirection.Vertical;
         grid.minCellSize = 70f;
         grid.maxCellSize = 140f;
         grid.gap = 14f;
@@ -450,6 +482,7 @@ public class RealmStepAscensionMajorController : MonoBehaviour
             .Select((data, i) => i + 1 == current ? string.Empty : ShortName(data.name))
             .ToList();
 
+        state.grid = grid;
         grid.onSelected.RemoveAllListeners();
         grid.onSelected.AddListener(level => OnLevelSelected(state, level));
         grid.Build();
@@ -498,100 +531,54 @@ public class RealmStepAscensionMajorController : MonoBehaviour
         SetMessage(state, string.Empty);
 
         int current = LevelOf(state, state.tier);
-        state.selectedLevel = level > current ? level : 0;
-        if (state.selectedLevel == 0) return;
+        if (level <= current) return;
 
+        state.selectedLevel = level;
         if (!TryBuildMaterials(state, out string error))
         {
             SetMessage(state, error);
             return;
         }
 
-        RecipeResponseDTO recipeData = state.recipes[state.tier];
-        bool enough = true;
-        foreach (var detail in state.materials)
-        {
-            ShowMaterial(state, detail, recipeData.UserInventory);
-            if (OwnedQuantity(recipeData.UserInventory, detail) < detail.RequiredQuantity) enough = false;
-        }
+        Dictionary<string, double> inventory = InventoryOf(state);
+        List<RecipeItemDetailDTO> materials = state.materials;
 
-        string locked = LockReason(state);
-        if (locked != null) SetMessage(state, locked);
-        else if (!enough) SetMessage(state, LocalizationManager.Get(MessageConstants.NOT_ENOUGH_MATERIALS));
+        ShowMaterials(state, materials, inventory);
 
-        state.confirmButton.interactable = enough && locked == null;
+        // Thiếu nguyên liệu chỉ tô đỏ ở ô, bấm Confirm mới cảnh báo
+        state.confirmButton.interactable = true;
     }
 
-    private static string LockReason(PanelState state)
-    {
-        if (!RequireFullLowerTier || state.tier == RealmTier.Major) return null;
-
-        bool majorsFull = state.majorLevel >= state.majors.Count;
-        if (state.tier == RealmTier.Ascension)
-        {
-            if (!majorsFull) return "Cần đạt đủ Major trước khi lên Ascension.";
-        }
-        else if (!majorsFull || state.ascensionLevel < state.ascensions.Count)
-        {
-            return "Cần đạt đủ Ascension và Major trước khi lên Step.";
-        }
-
-        return state.selectedLevel > LevelOf(state, state.tier) + 1 ? "Mỗi lần chỉ lên được 1 bậc." : null;
-    }
-
-    // Cộng dồn nguyên liệu của từng cấp từ (hiện tại + 1) đến cấp được chọn
+    // Nguyên liệu = mọi chặng phải đi qua từ vị trí hiện tại đến bậc được chọn
     private bool TryBuildMaterials(PanelState state, out string error)
     {
         error = null;
-        RecipeResponseDTO response = state.recipes[state.tier];
-        if (response?.Recipes == null || response.Recipes.Count == 0 || response.UserInventory == null)
-        {
-            error = "Không tìm thấy công thức.";
-            return false;
-        }
-
         var total = new Dictionary<string, RecipeItemDetailDTO>();
         double baseMultiplier = Convert.ToDouble(state.path.ExpMultiplier) * Convert.ToDouble(state.branch.ExpMultiplier);
+        string failure = null;
 
-        for (int level = LevelOf(state, state.tier) + 1; level <= state.selectedLevel; level++)
+        // Cộng công thức của một bậc vào tổng
+        bool Add(RealmTier tier, string realmCodeName, double tierMultiplier)
         {
             string codeName;
-            double tierMultiplier;
-            bool found;
+            bool found =
+                tier == RealmTier.Step ? RealmRecipeResolver.TryGetStepRecipe(state.objectType, realmCodeName, out codeName)
+                : tier == RealmTier.Ascension ? RealmRecipeResolver.TryGetAscensionRecipe(state.objectType, realmCodeName, out codeName)
+                : RealmRecipeResolver.TryGetMajorRecipe(state.objectType, realmCodeName, out codeName);
 
-            if (state.tier == RealmTier.Step)
-            {
-                RealmStep step = state.steps[level - 1];
-                tierMultiplier = Convert.ToDouble(step.ExpMultiplier);
-                found = RealmRecipeResolver.TryGetStepRecipe(state.objectType, step.CodeName, out codeName);
-            }
-            else if (state.tier == RealmTier.Ascension)
-            {
-                RealmAscension ascension = state.ascensions[level - 1];
-                tierMultiplier = Convert.ToDouble(ascension.ExpMultiplier);
-                found = RealmRecipeResolver.TryGetAscensionRecipe(state.objectType, ascension.CodeName, out codeName);
-            }
-            else
-            {
-                RealmMajor major = state.majors[level - 1];
-                tierMultiplier = Convert.ToDouble(major.ExpMultiplier);
-                found = RealmRecipeResolver.TryGetMajorRecipe(state.objectType, major.CodeName, out codeName);
-            }
-
-            // Kiểm tra lại: giả định công thức trả về có thuộc tính CodeName
             var recipe = found
-                ? response.Recipes.FirstOrDefault(r => string.Equals(r.CodeName, codeName, StringComparison.OrdinalIgnoreCase))
+                ? state.recipes[tier]?.Recipes?.FirstOrDefault(r => string.Equals(r.CodeName, codeName, StringComparison.OrdinalIgnoreCase))
                 : null;
 
             if (recipe?.RecipeItemDetails == null || recipe.RecipeItemDetails.Count == 0)
             {
-                error = $"Thiếu công thức: {codeName}";
+                failure = $"Thiếu công thức: {codeName ?? realmCodeName}";
                 return false;
             }
 
             foreach (var detail in recipe.RecipeItemDetails)
             {
-                string key = detail.ObjectId; // trùng item id thì cộng dồn
+                string key = $"{detail.ObjectType}_{detail.ObjectId}"; // trùng item thì cộng dồn
                 if (!total.TryGetValue(key, out var sum))
                 {
                     sum = new RecipeItemDetailDTO
@@ -606,10 +593,91 @@ public class RealmStepAscensionMajorController : MonoBehaviour
 
                 sum.RequiredQuantity += Math.Floor(detail.RequiredQuantity * baseMultiplier * tierMultiplier + 1e-6);
             }
+            return true;
+        }
+
+        // Major từ (done + 1) đến target
+        bool AddMajors(List<RealmMajor> majors, int done, int target)
+        {
+            if (majors.Count == 0)
+            {
+                failure = "Không có dữ liệu Major.";
+                return false;
+            }
+            for (int i = done; i < target; i++)
+                if (!Add(RealmTier.Major, majors[i].CodeName, Convert.ToDouble(majors[i].ExpMultiplier))) return false;
+            return true;
+        }
+
+        // Lên tới Ascension thứ target: đủ Major của Ascension đang đứng rồi mới trả phí lên bậc kế
+        bool AddAscensions(List<RealmAscension> ascensions, int level, int majorsDone, int target)
+        {
+            for (int next = level + 1; next <= target; next++)
+            {
+                var majors = MajorsOf(ascensions[next - 2].Id);
+                if (!AddMajors(majors, majorsDone, majors.Count)) return false;
+                if (!Add(RealmTier.Ascension, ascensions[next - 1].CodeName, Convert.ToDouble(ascensions[next - 1].ExpMultiplier))) return false;
+                majorsDone = 0;
+            }
+            return true;
+        }
+
+        // Lên tới Step thứ target: mỗi Step phải đủ mọi Ascension và Major của nó
+        bool AddSteps(int target)
+        {
+            int ascensionLevel = state.ascensionLevel;
+            int majorsDone = state.majorLevel;
+
+            for (int next = state.stepLevel + 1; next <= target; next++)
+            {
+                var ascensions = AscensionsOf(state.steps[next - 2].Id);
+                if (ascensions.Count == 0)
+                {
+                    failure = "Không có dữ liệu Ascension.";
+                    return false;
+                }
+
+                if (!AddAscensions(ascensions, ascensionLevel, majorsDone, ascensions.Count)) return false;
+
+                // Major của Ascension cuối (nếu đang đứng sẵn ở đó thì trừ phần đã có)
+                var lastMajors = MajorsOf(ascensions[ascensions.Count - 1].Id);
+                int done = ascensionLevel == ascensions.Count ? majorsDone : 0;
+                if (!AddMajors(lastMajors, done, lastMajors.Count)) return false;
+
+                if (!Add(RealmTier.Step, state.steps[next - 1].CodeName, Convert.ToDouble(state.steps[next - 1].ExpMultiplier))) return false;
+
+                // Step mới bắt đầu lại từ Ascension 1, chưa có Major
+                ascensionLevel = 1;
+                majorsDone = 0;
+            }
+            return true;
+        }
+
+        bool ok =
+            state.tier == RealmTier.Major ? AddMajors(state.majors, state.majorLevel, state.selectedLevel)
+            : state.tier == RealmTier.Ascension ? AddAscensions(state.ascensions, state.ascensionLevel, state.majorLevel, state.selectedLevel)
+            : AddSteps(state.selectedLevel);
+
+        if (!ok)
+        {
+            error = failure;
+            return false;
         }
 
         state.materials = total.Values.ToList();
         return true;
+    }
+
+    // Gộp kho đồ của cả 3 loại công thức, vì tổng nguyên liệu có thể gồm item của nhiều loại
+    private static Dictionary<string, double> InventoryOf(PanelState state)
+    {
+        var inventory = new Dictionary<string, double>();
+        foreach (var response in state.recipes.Values)
+        {
+            if (response?.UserInventory == null) continue;
+            foreach (var pair in response.UserInventory) inventory[pair.Key] = pair.Value;
+        }
+        return inventory;
     }
 
     private static double OwnedQuantity(Dictionary<string, double> inventory, RecipeItemDetailDTO detail)
@@ -623,6 +691,14 @@ public class RealmStepAscensionMajorController : MonoBehaviour
     private async Task ConfirmAsync(PanelState state)
     {
         if (state.busy || state.selectedLevel == 0 || state.materials.Count == 0) return;
+
+        Dictionary<string, double> inventory = InventoryOf(state);
+        if (state.materials.Any(detail => OwnedQuantity(inventory, detail) < detail.RequiredQuantity))
+        {
+            AudioManager.Instance.PlaySFX(AudioConstants.SFX.ALERT_SOUND);
+            NotificationManager.Instance.ShowWarningNotification(LocalizationManager.Get(MessageConstants.NOT_ENOUGH_MATERIALS));
+            return;
+        }
 
         state.busy = true;
         state.confirmButton.interactable = false;
@@ -705,26 +781,27 @@ public class RealmStepAscensionMajorController : MonoBehaviour
         }
     }
 
-    // Đã có ô cho item id này thì chỉ cập nhật số lượng, chưa có mới tạo
-    private void ShowMaterial(PanelState state, RecipeItemDetailDTO detail, Dictionary<string, double> inventory)
+    private void ShowMaterials(PanelState state, List<RecipeItemDetailDTO> materials, Dictionary<string, double> inventory)
     {
-        if (state.itemContent == null) return;
+        if (state.materialList == null) return;
 
-        if (!state.itemViews.TryGetValue(detail.ObjectId, out GameObject itemGO))
+        // Ô được dùng lại nên phải trả ảnh về mặc định, tránh còn ảnh của item trước
+        Texture defaultTexture = RealmItem2Prefab.transform.Find("Image")?.GetComponent<RawImage>()?.texture;
+
+        state.materialList.Show(materials.Count, (itemGO, index) =>
         {
-            itemGO = Instantiate(RealmItem2Prefab, state.itemContent);
-            state.itemViews.Add(detail.ObjectId, itemGO);
-        }
+            RawImage image = itemGO.transform.Find("Image")?.GetComponent<RawImage>();
+            if (image != null) image.texture = defaultTexture;
 
-        itemGO.SetActive(true);
-        RealmBranchController.Instance.SetupUniverseItemUI(itemGO, detail, inventory); // ghi lại RequiredText
+            RealmBranchController.Instance.SetupUniverseItemUI(itemGO, materials[index], inventory);
+        });
     }
 
     private static void ClearMaterials(PanelState state)
     {
         state.materials = new List<RecipeItemDetailDTO>();
         state.confirmButton.interactable = false;
-        foreach (GameObject itemGO in state.itemViews.Values) itemGO.SetActive(false); // ẩn, không hủy
+        if (state.materialList != null) state.materialList.Clear();
     }
 
     private static void SetMessage(PanelState state, string text)
