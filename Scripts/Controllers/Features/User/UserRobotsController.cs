@@ -43,48 +43,53 @@ public class UserRobotsController : MonoBehaviour
     }
     public void CreateUserRobots(List<Robots> robots, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.ROBOT_BUTTON_BACKGROUND_URL);
 
-        foreach (var robot in robots)
+        // Phải đặt cellSize TRƯỚC khi Show
+        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            GameObject robotObject = Instantiate(RobotButtonPrefab, contentPanel);
-            Transform transform = robotObject.transform;
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, RobotButtonPrefab);
+        }
+        list.SetPrefab(RobotButtonPrefab);
 
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = robot.Name.Replace("_", " ");
+        // Kích thước ảnh gốc của prefab, để trả ô về mặc định khi dùng lại
+        Vector2 defaultImageSize = ((RectTransform)RobotButtonPrefab.transform.Find("Image")).sizeDelta;
 
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(robot.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
+        list.Show(robots.Count, (robotObject, index) =>
+        {
+            Robots robot = robots[index];
+            Transform item = robotObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = robot.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(robot.Image));
             image.texture = texture;
-
+            image.rectTransform.sizeDelta = defaultImageSize;
             ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.ROBOTS, image, texture);
 
-            RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-            backgroundImage.texture = bgTexture;
+            item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
 
-            Button button = transform.GetComponent<Button>();
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(robot.Rarity));
+            rareText.text = robot.Rarity;
+
+            Button button = robotObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
             button.onClick.AddListener(() =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 ShowRobotDetails(robot);
             });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(robot.Rarity));
-            rareText.text = robot.Rarity;
-        }
-        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
-        {
-            gridLayout.cellSize = new Vector2(200, 240);
-        }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+        });
     }
     public void ShowRobotDetails(Robots robot)
     {
@@ -157,10 +162,10 @@ public class UserRobotsController : MonoBehaviour
         TextMeshProUGUI mainClassText = transform.Find("DictionaryCards/Class/MainClassText").GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI subClassText = transform.Find("DictionaryCards/Class/SubClassText").GetComponent<TextMeshProUGUI>();
 
-        // mainClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(achievement.Class.MainImage));
-        // subClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(achievement.Class.SubImage));
-        // mainClassText.text = achievement.Class.MainType;
-        // subClassText.text = achievement.Class.SubType;
+        // mainClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(robot.Class.MainImage));
+        // subClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(robot.Class.SubImage));
+        // mainClassText.text = robot.Class.MainType;
+        // subClassText.text = robot.Class.SubType;
 
         SetupStat(transform, "Health", AppConstants.StatFields.HEALTH, AppDisplayConstants.StatFieldsShort.HEALTH, robot.Health);
         SetupStat(transform, "PhysicalAttack", AppConstants.StatFields.PHYSICAL_ATTACK, AppDisplayConstants.StatFieldsShort.PHYSICAL_ATTACK, robot.PhysicalAttack);

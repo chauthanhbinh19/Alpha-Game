@@ -43,48 +43,53 @@ public class UserBadgesController : MonoBehaviour
     }
     public void CreateUserBadges(List<Badges> badges, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.BADGE_BUTTON_BACKGROUND_URL);
 
-        foreach (var badge in badges)
+        // Phải đặt cellSize TRƯỚC khi Show
+        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            GameObject badgeObject = Instantiate(BadgeButtonPrefab, contentPanel);
-            Transform transform = badgeObject.transform;
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, BadgeButtonPrefab);
+        }
+        list.SetPrefab(BadgeButtonPrefab);
 
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = badge.Name.Replace("_", " ");
+        // Kích thước ảnh gốc của prefab, để trả ô về mặc định khi dùng lại
+        Vector2 defaultImageSize = ((RectTransform)BadgeButtonPrefab.transform.Find("Image")).sizeDelta;
 
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(badge.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
+        list.Show(badges.Count, (badgeObject, index) =>
+        {
+            Badges badge = badges[index];
+            Transform item = badgeObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = badge.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(badge.Image));
             image.texture = texture;
-
+            image.rectTransform.sizeDelta = defaultImageSize;
             ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.BADGES, image, texture);
 
-            RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-            backgroundImage.texture = bgTexture;
+            item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
 
-            Button button = transform.GetComponent<Button>();
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(badge.Rarity));
+            rareText.text = badge.Rarity;
+
+            Button button = badgeObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
             button.onClick.AddListener(() =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 ShowBadgeDetails(badge);
             });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(badge.Rarity));
-            rareText.text = badge.Rarity;
-        }
-        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
-        {
-            gridLayout.cellSize = new Vector2(200, 240);
-        }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+        });
     }
     public void ShowBadgeDetails(Badges badge)
     {
@@ -157,10 +162,10 @@ public class UserBadgesController : MonoBehaviour
         TextMeshProUGUI mainClassText = transform.Find("DictionaryCards/Class/MainClassText").GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI subClassText = transform.Find("DictionaryCards/Class/SubClassText").GetComponent<TextMeshProUGUI>();
 
-        // mainClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(achievement.Class.MainImage));
-        // subClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(achievement.Class.SubImage));
-        // mainClassText.text = achievement.Class.MainType;
-        // subClassText.text = achievement.Class.SubType;
+        // mainClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(badge.Class.MainImage));
+        // subClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(badge.Class.SubImage));
+        // mainClassText.text = badge.Class.MainType;
+        // subClassText.text = badge.Class.SubType;
 
         SetupStat(transform, "Health", AppConstants.StatFields.HEALTH, AppDisplayConstants.StatFieldsShort.HEALTH, badge.Health);
         SetupStat(transform, "PhysicalAttack", AppConstants.StatFields.PHYSICAL_ATTACK, AppDisplayConstants.StatFieldsShort.PHYSICAL_ATTACK, badge.PhysicalAttack);

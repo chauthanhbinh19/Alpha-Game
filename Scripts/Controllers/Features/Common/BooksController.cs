@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
@@ -202,163 +203,120 @@ public class BooksController : MonoBehaviour
     {
         if (shopDTO == null || shopDTO.ShopDetails == null) return;
 
-        // 1. Tắt Component Animation trước khi thao tác trên Content để tránh conflict
         var oldAnim = contentTransform.GetComponent<StaggeredSlideAnimation>();
-        if (oldAnim != null)
+        if (oldAnim != null) Destroy(oldAnim);
+
+        ScrollRect scroll = contentTransform.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            DestroyImmediate(oldAnim); // Dùng DestroyImmediate để xóa ngay lập tức thay vì chờ cuối frame
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, EquipmentShopPrefab);
         }
+        list.SetPrefab(EquipmentShopPrefab);
 
-        // 2. Clear danh sách con cũ an toàn
-        for (int i = contentTransform.childCount - 1; i >= 0; i--)
+        var details = shopDTO.ShopDetails.ToList(); // cần using System.Linq
+
+        // Giá trị gốc của prefab, để trả ô về mặc định khi dùng lại
+        RawImage prefabImage = EquipmentShopPrefab.transform.Find("Image")?.GetComponent<RawImage>();
+        Texture defaultTexture = prefabImage != null ? prefabImage.texture : null;
+        Vector2 defaultImageSize = prefabImage != null ? prefabImage.rectTransform.sizeDelta : Vector2.zero;
+        Texture defaultCurrencyTexture = EquipmentShopPrefab.transform.Find("CurrencyImage")?.GetComponent<RawImage>()?.texture;
+
+        Material topMaterial = MaterialManager.Instance.Get("UI_Blue_Gradient_Radius_Mat_MaskPercent_90");
+        UnityEngine.Color color = ColorHelper.HexToColor(ColorConstants.BLUE_COLOR);
+        string stockLabel = LocalizationManager.Get(AppDisplayConstants.Title.STOCK);
+
+        list.Show(details.Count, (currentObject, index) =>
         {
-            Destroy(contentTransform.GetChild(i).gameObject);
-        }
+            var detail = details[index];
+            Transform item = currentObject.transform;
 
-        foreach (var shopDetail in shopDTO.ShopDetails)
-        {
-            GameObject bookObject = Instantiate(EquipmentShopPrefab, contentTransform);
-            Transform itemTransform = bookObject.transform;
+            TextMeshProUGUI titleText = item.Find("Title")?.GetComponent<TextMeshProUGUI>();
+            if (titleText != null) titleText.text = detail.ObjectName?.Replace("_", " ") ?? "";
 
-            // Title
-            TextMeshProUGUI titleText = itemTransform.Find("Title")?.GetComponent<TextMeshProUGUI>();
-            if (titleText != null && !string.IsNullOrEmpty(shopDetail.ObjectName))
+            RawImage image = item.Find("Image")?.GetComponent<RawImage>();
+            if (image != null)
             {
-                titleText.text = shopDetail.ObjectName.Replace("_", " ");
-            }
+                image.texture = defaultTexture;
+                image.rectTransform.sizeDelta = defaultImageSize;
 
-            // Image Item
-            RawImage image = itemTransform.Find("Image")?.GetComponent<RawImage>();
-            if (image != null && !string.IsNullOrEmpty(shopDetail.ObjectImage))
-            {
-                string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(shopDetail.ObjectImage);
-                Texture texture = TextureHelper.LoadTextureCached(fileNameWithoutExtension);
-                if (texture != null)
+                if (!string.IsNullOrEmpty(detail.ObjectImage))
                 {
-                    image.texture = texture;
-                    ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
-                }
-            }
-
-            // Frame Button & Popup Event
-            Transform frameTransform = itemTransform.Find("Frame");
-            if (frameTransform != null)
-            {
-                Button button = frameTransform.GetComponent<Button>();
-                if (button != null)
-                {
-                    button.onClick.RemoveAllListeners(); // Xóa listener cũ trước khi Add
-                    var currentDetail = shopDetail; // Local copy để tránh lỗi Closure Capture trong C#
-                    button.onClick.AddListener(() =>
+                    Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(detail.ObjectImage));
+                    if (texture != null)
                     {
-                        AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                        PopupDetailsManager.Instance.PopupDetails(currentDetail, MainPanel);
-                    });
+                        image.texture = texture;
+                        ImageManager.Instance.ChangeSizeImageByTextureScale(image, texture);
+                    }
                 }
             }
 
-            // UI Styling (Materials, Colors, Outlines)
-            RawImage topImage = itemTransform.Find("TopImage")?.GetComponent<RawImage>();
-            if (topImage != null) topImage.material = MaterialManager.Instance.Get("UI_Blue_Gradient_Radius_Mat_MaskPercent_90");
-
-            RawImage circleImage = itemTransform.Find("BackgroundContent/CircleImage")?.GetComponent<RawImage>();
-            if (circleImage != null) circleImage.color = ColorHelper.HexToColor(ColorConstants.BLUE_COLOR);
-
-            Outline bottomOutline = itemTransform.Find("BottomImage")?.GetComponent<Outline>();
-            if (bottomOutline != null) bottomOutline.effectColor = ColorHelper.HexToColor(ColorConstants.BLUE_COLOR);
-
-            Outline middleOutline = itemTransform.Find("MiddleImage")?.GetComponent<Outline>();
-            if (middleOutline != null) middleOutline.effectColor = ColorHelper.HexToColor(ColorConstants.BLUE_COLOR);
-
-            // Currency Image & Text
-            RawImage currencyImage = itemTransform.Find("CurrencyImage")?.GetComponent<RawImage>();
-            if (currencyImage != null && !string.IsNullOrEmpty(shopDetail.CurrencyImage))
+            Button frameButton = item.Find("Frame")?.GetComponent<Button>();
+            if (frameButton != null)
             {
-                string currencyFileName = ImageHelper.RemoveImageExtension(shopDetail.CurrencyImage);
-                Texture currencyTexture = TextureHelper.LoadTextureCached(currencyFileName);
-                if (currencyTexture != null) currencyImage.texture = currencyTexture;
-            }
-
-            TextMeshProUGUI currencyText = itemTransform.Find("CurrencyText")?.GetComponent<TextMeshProUGUI>();
-            if (currencyText != null)
-            {
-                currencyText.text = NumberFormatterHelper.FormatNumber(shopDetail.Price, false);
-            }
-
-            TextMeshProUGUI stockTitleText = itemTransform.Find("StockTitleText")?.GetComponent<TextMeshProUGUI>();
-            TextMeshProUGUI stockText = itemTransform.Find("StockText")?.GetComponent<TextMeshProUGUI>();
-            // Tìm Transform của SoldOut (nếu nằm trong Prefab Item)
-            Transform soldOutTransform = itemTransform.Find("SoldOut");
-            if (stockTitleText != null)
-            {
-                stockTitleText.text = LocalizationManager.Get(AppDisplayConstants.Title.STOCK);
-            }
-
-            // Tách riêng hàm cập nhật Stock UI của Item này
-            Transform buyButtonTransform = itemTransform.Find("Buy");
-            Button buyButton = buyButtonTransform?.GetComponent<Button>();
-
-            void UpdateItemStockUI()
-            {
-                int remainingStock = shopDetail.BuyLimitPerUser > 0
-                    ? (shopDetail.BuyLimitPerUser - shopDetail.PurchaseCount)
-                    : 99;
-
-                bool isSoldOut = remainingStock <= 0;
-
-                // 1. Cập nhật text số lượng còn lại
-                if (stockText != null)
-                {
-                    stockText.text = Mathf.Max(0, remainingStock).ToString();
-                }
-
-                // 2. Bật/Tắt Overlay SoldOut
-                if (soldOutTransform != null)
-                {
-                    soldOutTransform.gameObject.SetActive(isSoldOut);
-                }
-
-                // 3. Khóa/Mở tương tác nút Mua
-                if (buyButton != null)
-                {
-                    buyButton.interactable = !isSoldOut;
-                }
-            }
-
-            // Hiển thị Stock ban đầu
-            UpdateItemStockUI();
-
-            // Sự kiện nút Buy
-            if (buyButton != null)
-            {
-                buyButton.onClick.RemoveAllListeners();
-                var currentDetail = shopDetail; // Local copy
-
-                buyButton.onClick.AddListener(() =>
+                frameButton.onClick.RemoveAllListeners();
+                frameButton.onClick.AddListener(() =>
                 {
                     AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-
-                    ShopDTO popupShopDTO = new ShopDTO
-                    {
-                        ShopId = shopDTO.ShopId,
-                        ShopDetail = currentDetail
-                    };
-
-                    // Truyền callback để sau khi mua thành công sẽ cập nhật lại Item này
-                    CreatePopupPanel(popupShopDTO, async (purchasedQuantity) =>
-                    {
-                        // Cập nhật số lượng đã mua vào DTO
-                        currentDetail.PurchaseCount += purchasedQuantity;
-
-                        // Tự động tính lại stock và SetActive(true) cho SoldOut nếu remainingStock <= 0
-                        UpdateItemStockUI();
-
-                        // 3. CẬP NHẬT LẠI SỐ DƯ TIỀN TỆ TRÊN RIGHT_TRANSFORM NGAY LẬP TỨC
-                        await LoadCurrenciesAsync(shopDTO);
-                    });
+                    PopupDetailsManager.Instance.PopupDetails(detail, MainPanel);
                 });
             }
-        }
+
+            RawImage topImage = item.Find("TopImage")?.GetComponent<RawImage>();
+            if (topImage != null) topImage.material = topMaterial;
+
+            RawImage circleImage = item.Find("BackgroundContent/CircleImage")?.GetComponent<RawImage>();
+            if (circleImage != null) circleImage.color = color;
+
+            Outline bottomOutline = item.Find("BottomImage")?.GetComponent<Outline>();
+            if (bottomOutline != null) bottomOutline.effectColor = color;
+
+            Outline middleOutline = item.Find("MiddleImage")?.GetComponent<Outline>();
+            if (middleOutline != null) middleOutline.effectColor = color;
+
+            RawImage currencyImage = item.Find("CurrencyImage")?.GetComponent<RawImage>();
+            if (currencyImage != null)
+            {
+                Texture currencyTexture = string.IsNullOrEmpty(detail.CurrencyImage)
+                    ? null
+                    : TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(detail.CurrencyImage));
+                currencyImage.texture = currencyTexture != null ? currencyTexture : defaultCurrencyTexture;
+            }
+
+            TextMeshProUGUI currencyText = item.Find("CurrencyText")?.GetComponent<TextMeshProUGUI>();
+            if (currencyText != null) currencyText.text = NumberFormatterHelper.FormatNumber(detail.Price, false);
+
+            TextMeshProUGUI stockTitleText = item.Find("StockTitleText")?.GetComponent<TextMeshProUGUI>();
+            if (stockTitleText != null) stockTitleText.text = stockLabel;
+
+            // Tồn kho tính trực tiếp từ dữ liệu mỗi lần vẽ
+            int remainingStock = detail.BuyLimitPerUser > 0 ? detail.BuyLimitPerUser - detail.PurchaseCount : 99;
+            bool isSoldOut = remainingStock <= 0;
+
+            TextMeshProUGUI stockText = item.Find("StockText")?.GetComponent<TextMeshProUGUI>();
+            if (stockText != null) stockText.text = Mathf.Max(0, remainingStock).ToString();
+
+            item.Find("SoldOut")?.gameObject.SetActive(isSoldOut);
+
+            Button buyButton = item.Find("Buy")?.GetComponent<Button>();
+            if (buyButton == null) return;
+
+            buyButton.interactable = !isSoldOut;
+            buyButton.onClick.RemoveAllListeners();
+            buyButton.onClick.AddListener(() =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+
+                ShopDTO popupShopDTO = new ShopDTO { ShopId = shopDTO.ShopId, ShopDetail = detail };
+
+                CreatePopupPanel(popupShopDTO, async (purchasedQuantity) =>
+                {
+                    detail.PurchaseCount += purchasedQuantity; // lưu vào dữ liệu
+                    if (list != null) list.RefreshItems();     // vẽ lại, giữ vị trí cuộn
+                    await LoadCurrenciesAsync(shopDTO);
+                });
+            });
+        });
     }
     public async Task LoadCurrentPageAsync(int sequence = -1)
     {

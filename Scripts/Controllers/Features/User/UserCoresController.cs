@@ -43,48 +43,53 @@ public class UserCoresController : MonoBehaviour
     }
     public void CreateUserCores(List<Cores> cores, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
         Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.CORE_BUTTON_BACKGROUND_URL);
 
-        foreach (var core in cores)
+        // Phải đặt cellSize TRƯỚC khi Show
+        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            GameObject coreObject = Instantiate(CoreButtonPrefab, contentPanel);
-            Transform transform = coreObject.transform;
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, CoreButtonPrefab);
+        }
+        list.SetPrefab(CoreButtonPrefab);
 
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = core.Name.Replace("_", " ");
+        // Kích thước ảnh gốc của prefab, để trả ô về mặc định khi dùng lại
+        Vector2 defaultImageSize = ((RectTransform)CoreButtonPrefab.transform.Find("Image")).sizeDelta;
 
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(core.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
+        list.Show(cores.Count, (coreObject, index) =>
+        {
+            Cores core = cores[index];
+            Transform item = coreObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = core.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(core.Image));
             image.texture = texture;
-
+            image.rectTransform.sizeDelta = defaultImageSize;
             ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.CORES, image, texture);
 
-            RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-            backgroundImage.texture = bgTexture;
+            item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
 
-            Button button = transform.GetComponent<Button>();
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(core.Rarity));
+            rareText.text = core.Rarity;
+
+            Button button = coreObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
             button.onClick.AddListener(() =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 ShowCoreDetails(core);
             });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(core.Rarity));
-            rareText.text = core.Rarity;
-        }
-        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
-        {
-            gridLayout.cellSize = new Vector2(200, 240);
-        }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+        });
     }
     public void ShowCoreDetails(Cores core)
     {
@@ -157,10 +162,10 @@ public class UserCoresController : MonoBehaviour
         TextMeshProUGUI mainClassText = transform.Find("DictionaryCards/Class/MainClassText").GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI subClassText = transform.Find("DictionaryCards/Class/SubClassText").GetComponent<TextMeshProUGUI>();
 
-        // mainClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(achievement.Class.MainImage));
-        // subClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(achievement.Class.SubImage));
-        // mainClassText.text = achievement.Class.MainType;
-        // subClassText.text = achievement.Class.SubType;
+        // mainClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(core.Class.MainImage));
+        // subClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(core.Class.SubImage));
+        // mainClassText.text = core.Class.MainType;
+        // subClassText.text = core.Class.SubType;
 
         SetupStat(transform, "Health", AppConstants.StatFields.HEALTH, AppDisplayConstants.StatFieldsShort.HEALTH, core.Health);
         SetupStat(transform, "PhysicalAttack", AppConstants.StatFields.PHYSICAL_ATTACK, AppDisplayConstants.StatFieldsShort.PHYSICAL_ATTACK, core.PhysicalAttack);

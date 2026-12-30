@@ -44,7 +44,7 @@ public class BooksGalleryController : MonoBehaviour
 
         // Phải đặt cellSize TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(260, 320);
 
         ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
         if (!scroll.TryGetComponent(out RecyclingScrollList list))

@@ -41,48 +41,53 @@ public class UserAvatarsController : MonoBehaviour
     }
     public void CreateUserAvatars(List<Avatars> avatars, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        // Cache texture background dùng chung một lần duy nhất ngoài vòng lặp
-        Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.ARCHITECTURE_BUTTON_BACKGROUND_URL);
+        Texture bgTexture = TextureHelper.LoadTextureCached(ImageConstants.Background.AVATAR_BUTTON_BACKGROUND_URL);
 
-        foreach (var avatar in avatars)
+        // Phải đặt cellSize TRƯỚC khi Show
+        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
+        if (gridLayout != null) gridLayout.cellSize = new Vector2(200, 240);
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            GameObject avatarObject = Instantiate(AvatarButtonPrefab, contentPanel);
-            Transform transform = avatarObject.transform;
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, AvatarButtonPrefab);
+        }
+        list.SetPrefab(AvatarButtonPrefab);
 
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = avatar.Name.Replace("_", " ");
+        // Kích thước ảnh gốc của prefab, để trả ô về mặc định khi dùng lại
+        Vector2 defaultImageSize = ((RectTransform)AvatarButtonPrefab.transform.Find("Image")).sizeDelta;
 
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(avatar.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
+        list.Show(avatars.Count, (avatarObject, index) =>
+        {
+            Avatars avatar = avatars[index];
+            Transform item = avatarObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = avatar.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(avatar.Image));
             image.texture = texture;
-
+            image.rectTransform.sizeDelta = defaultImageSize;
             ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.AVATARS, image, texture);
 
-            RawImage backgroundImage = transform.Find("RectMask2/Background").GetComponent<RawImage>();
-            backgroundImage.texture = bgTexture;
+            item.Find("RectMask2/Background").GetComponent<RawImage>().texture = bgTexture;
 
-            Button button = transform.GetComponent<Button>();
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(avatar.Rarity));
+            rareText.text = avatar.Rarity;
+
+            Button button = avatarObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
             button.onClick.AddListener(() =>
             {
                 AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
                 ShowAvatarDetails(avatar);
             });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(avatar.Rarity));
-            rareText.text = avatar.Rarity;
-        }
-        GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
-        if (gridLayout != null)
-        {
-            gridLayout.cellSize = new Vector2(200, 240);
-        }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+        });
     }
     public void ShowAvatarDetails(Avatars avatar)
     {
@@ -155,10 +160,10 @@ public class UserAvatarsController : MonoBehaviour
         TextMeshProUGUI mainClassText = transform.Find("DictionaryCards/Class/MainClassText").GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI subClassText = transform.Find("DictionaryCards/Class/SubClassText").GetComponent<TextMeshProUGUI>();
 
-        // mainClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(achievement.Class.MainImage));
-        // subClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(achievement.Class.SubImage));
-        // mainClassText.text = achievement.Class.MainType;
-        // subClassText.text = achievement.Class.SubType;
+        // mainClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(avatar.Class.MainImage));
+        // subClassImage.texture = TextureHelper.LoadTexture2DCached(ImageHelper.RemoveImageExtension(avatar.Class.SubImage));
+        // mainClassText.text = avatar.Class.MainType;
+        // subClassText.text = avatar.Class.SubType;
 
         SetupStat(transform, "Health", AppConstants.StatFields.HEALTH, AppDisplayConstants.StatFieldsShort.HEALTH, avatar.Health);
         SetupStat(transform, "PhysicalAttack", AppConstants.StatFields.PHYSICAL_ATTACK, AppDisplayConstants.StatFieldsShort.PHYSICAL_ATTACK, avatar.PhysicalAttack);

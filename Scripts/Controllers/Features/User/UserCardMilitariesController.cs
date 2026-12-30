@@ -67,70 +67,73 @@ public class UserCardMilitariesController : MonoBehaviour
     }
     public void CreateUserCardMilitaries(List<CardMilitaries> cardMilitaries, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        foreach (var cardMilitary in cardMilitaries)
-        {
-            GameObject cardMilitaryObject = Instantiate(CardMilitaryButtonPrefab, contentPanel);
-            Transform transform = cardMilitaryObject.transform;
-
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = cardMilitary.Name.Replace("_", " ");
-
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(cardMilitary.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
-            image.texture = texture;
-
-            ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.CARD_MILITARIES, image, texture);
-
-            TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
-            levelText.text = cardMilitary.Level.ToString().Replace("_", " ");
-
-            TextMeshProUGUI cardText = transform.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>();
-            cardText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_MILITARY);
-
-            TextMeshProUGUI typePanel = transform.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>();
-            typePanel.text = cardMilitary.Type.ToString().Replace("_", " ");
-
-            Image rareBackground = transform.Find("RareBackground").GetComponent<Image>();
-            rareBackground.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardMilitary.Rarity));
-
-            Transform teamPanel = transform.Find("Team");
-            if (cardMilitary.Team.TeamNumber != 0)
-            {
-                teamPanel.gameObject.SetActive(true);
-                RawImage teamBackgroundImage = transform.Find("Team/Background").GetComponent<RawImage>();
-                TextMeshProUGUI teamTitleText = transform.Find("Team/TitleText").GetComponent<TextMeshProUGUI>();
-                Texture teamBackgroundTexture = TextureHelper.LoadTextureCached(ImageConstants.Team.TEAM_BACKGROUND_5);
-                teamBackgroundImage.texture = teamBackgroundTexture;
-                teamTitleText.text = LocalizationManager.Get(AppDisplayConstants.Title.TEAM) + " " + cardMilitary.Team.TeamNumber.ToString();
-            }
-            else
-            {
-                teamPanel.gameObject.SetActive(false);
-            }
-
-            Button button = transform.GetComponent<Button>();
-            button.onClick.AddListener(() =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.SWITCH_CLICK_SOUND);
-                ShowCardMilitaryDetails(cardMilitary);
-            });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardMilitary.Rarity));
-            rareText.text = cardMilitary.Rarity;
-        }
+        // Phải đặt cellSize, spacing TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
         if (gridLayout != null)
         {
             gridLayout.cellSize = new Vector2(250, 360);
             gridLayout.spacing = new Vector2(23, 10);
         }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
+        {
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, CardMilitaryButtonPrefab);
+        }
+        list.SetPrefab(CardMilitaryButtonPrefab);
+
+        Texture teamBackgroundTexture = TextureHelper.LoadTextureCached(ImageConstants.Team.TEAM_BACKGROUND_6);
+        // Kích thước ảnh gốc của prefab, để trả ô về mặc định khi dùng lại
+        Vector2 defaultImageSize = ((RectTransform)CardMilitaryButtonPrefab.transform.Find("Image")).sizeDelta;
+
+        list.Show(cardMilitaries.Count, (cardMilitaryObject, index) =>
+        {
+            CardMilitaries cardMilitary = cardMilitaries[index];
+            Transform item = cardMilitaryObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = cardMilitary.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(cardMilitary.Image));
+            image.texture = texture;
+            image.rectTransform.sizeDelta = defaultImageSize;
+            ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.CARD_MILITARIES, image, texture);
+
+            item.Find("LevelText").GetComponent<TextMeshProUGUI>().text = cardMilitary.Level.ToString();
+            item.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
+            item.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                cardMilitary.Type.ToString().Replace("_", " ");
+
+            Color rareColor = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardMilitary.Rarity));
+            item.Find("RareBackground").GetComponent<Image>().color = rareColor;
+
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = rareColor;
+            rareText.text = cardMilitary.Rarity;
+
+            // Luôn bật/tắt theo dữ liệu vì ô được dùng lại
+            bool inTeam = cardMilitary.Team.TeamNumber != 0;
+            item.Find("Team").gameObject.SetActive(inTeam);
+            if (inTeam)
+            {
+                item.Find("Team/Background").GetComponent<RawImage>().texture = teamBackgroundTexture;
+                item.Find("Team/TitleText").GetComponent<TextMeshProUGUI>().text =
+                    LocalizationManager.Get(AppDisplayConstants.Title.TEAM) + " " + cardMilitary.Team.TeamNumber;
+            }
+
+            Button button = cardMilitaryObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
+            button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                ShowCardMilitaryDetails(cardMilitary);
+            });
+        });
     }
     public void CreateUserCardMilitaryForSummon(List<CardMilitaries> cardMilitaries, Transform PositionPanel)
     {

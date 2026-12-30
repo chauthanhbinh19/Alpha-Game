@@ -67,70 +67,73 @@ public class UserCardMonstersController : MonoBehaviour
     }
     public void CreateUserCardMonsters(List<CardMonsters> cardMonsters, Transform contentPanel)
     {
-        // Xóa bớt animation cũ nếu có để tránh lỗi chồng đè
         var oldAnim = contentPanel.GetComponent<StaggeredSlideAnimation>();
         if (oldAnim != null) Destroy(oldAnim);
 
-        foreach (var cardMonster in cardMonsters)
-        {
-            GameObject cardMonsterObject = Instantiate(CardMonsterButtonPrefab, contentPanel);
-            Transform transform = cardMonsterObject.transform;
-
-            TextMeshProUGUI titleText = transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = cardMonster.Name.Replace("_", " ");
-
-            RawImage image = transform.Find("Image").GetComponent<RawImage>();
-            string fileNameWithoutExtension = ImageHelper.RemoveImageExtension(cardMonster.Image);
-            Texture texture = TextureHelper.LoadTextureCached($"{fileNameWithoutExtension}");
-            image.texture = texture;
-
-            ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.CARD_MONSTERS, image, texture);
-
-            TextMeshProUGUI levelText = transform.Find("LevelText").GetComponent<TextMeshProUGUI>();
-            levelText.text = cardMonster.Level.ToString().Replace("_", " ");
-
-            TextMeshProUGUI cardText = transform.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>();
-            cardText.text = LocalizationManager.Get(AppDisplayConstants.Title.CARD_MONSTER);
-
-            TextMeshProUGUI typePanel = transform.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>();
-            typePanel.text = cardMonster.Type.ToString().Replace("_", " ");
-
-            Image rareBackground = transform.Find("RareBackground").GetComponent<Image>();
-            rareBackground.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardMonster.Rarity));
-
-            Transform teamPanel = transform.Find("Team");
-            if(cardMonster.Team.TeamNumber != 0)
-            {
-                teamPanel.gameObject.SetActive(true);
-                RawImage teamBackgroundImage = transform.Find("Team/Background").GetComponent<RawImage>();
-                TextMeshProUGUI teamTitleText = transform.Find("Team/TitleText").GetComponent<TextMeshProUGUI>();
-                Texture teamBackgroundTexture = TextureHelper.LoadTextureCached(ImageConstants.Team.TEAM_BACKGROUND_5);
-                teamBackgroundImage.texture = teamBackgroundTexture;
-                teamTitleText.text = LocalizationManager.Get(AppDisplayConstants.Title.TEAM) + " " + cardMonster.Team.TeamNumber.ToString();
-            }
-            else
-            {
-                teamPanel.gameObject.SetActive(false);
-            }
-
-            Button button = transform.GetComponent<Button>();
-            button.onClick.AddListener(() =>
-            {
-                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
-                ShowCardMonsterDetails(cardMonster);
-            });
-
-            TextMeshProUGUI rareText = transform.Find("RareText").GetComponent<TextMeshProUGUI>();
-            rareText.color = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardMonster.Rarity));
-            rareText.text = cardMonster.Rarity;
-        }
+        // Phải đặt cellSize, spacing TRƯỚC khi Show
         GridLayoutGroup gridLayout = contentPanel.GetComponent<GridLayoutGroup>();
         if (gridLayout != null)
         {
             gridLayout.cellSize = new Vector2(250, 360);
             gridLayout.spacing = new Vector2(23, 10);
         }
-        contentPanel.gameObject.AddComponent<StaggeredSlideAnimation>();
+
+        ScrollRect scroll = contentPanel.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
+        {
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, CardMonsterButtonPrefab);
+        }
+        list.SetPrefab(CardMonsterButtonPrefab);
+
+        Texture teamBackgroundTexture = TextureHelper.LoadTextureCached(ImageConstants.Team.TEAM_BACKGROUND_6);
+        // Kích thước ảnh gốc của prefab, để trả ô về mặc định khi dùng lại
+        Vector2 defaultImageSize = ((RectTransform)CardMonsterButtonPrefab.transform.Find("Image")).sizeDelta;
+
+        list.Show(cardMonsters.Count, (cardMonsterObject, index) =>
+        {
+            CardMonsters cardMonster = cardMonsters[index];
+            Transform item = cardMonsterObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = cardMonster.Name.Replace("_", " ");
+
+            RawImage image = item.Find("Image").GetComponent<RawImage>();
+            Texture texture = TextureHelper.LoadTextureCached(ImageHelper.RemoveImageExtension(cardMonster.Image));
+            image.texture = texture;
+            image.rectTransform.sizeDelta = defaultImageSize;
+            ImageManager.Instance.ApplySizeByObjectType(AppConstants.ObjectType.CARD_MONSTERS, image, texture);
+
+            item.Find("LevelText").GetComponent<TextMeshProUGUI>().text = cardMonster.Level.ToString();
+            item.Find("TagGroup/CardPanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                LocalizationManager.Get(AppDisplayConstants.Title.CARD_ADMIRAL);
+            item.Find("TagGroup/TypePanel/TitleText").GetComponent<TextMeshProUGUI>().text =
+                cardMonster.Type.ToString().Replace("_", " ");
+
+            Color rareColor = ColorHelper.HexToColor(QualityEvaluatorHelper.CheckRareColor(cardMonster.Rarity));
+            item.Find("RareBackground").GetComponent<Image>().color = rareColor;
+
+            TextMeshProUGUI rareText = item.Find("RareText").GetComponent<TextMeshProUGUI>();
+            rareText.color = rareColor;
+            rareText.text = cardMonster.Rarity;
+
+            // Luôn bật/tắt theo dữ liệu vì ô được dùng lại
+            bool inTeam = cardMonster.Team.TeamNumber != 0;
+            item.Find("Team").gameObject.SetActive(inTeam);
+            if (inTeam)
+            {
+                item.Find("Team/Background").GetComponent<RawImage>().texture = teamBackgroundTexture;
+                item.Find("Team/TitleText").GetComponent<TextMeshProUGUI>().text =
+                    LocalizationManager.Get(AppDisplayConstants.Title.TEAM) + " " + cardMonster.Team.TeamNumber;
+            }
+
+            Button button = cardMonsterObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners(); // tránh cộng dồn sự kiện khi dùng lại ô
+            button.onClick.AddListener(() =>
+            {
+                AudioManager.Instance.PlaySFX(AudioConstants.SFX.BUTTON_CLICK_SOUND);
+                ShowCardMonsterDetails(cardMonster);
+            });
+        });
     }
     public void CreateUserCardMonstersForSummon(List<CardMonsters> cardMonsters, Transform PositionPanel)
     {

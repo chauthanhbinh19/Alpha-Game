@@ -236,93 +236,85 @@ public class EquipmentManager : MonoBehaviour
     }
     private void CreateEquipmentsBag(List<Equipments> equipments, string type)
     {
-        foreach (var equipment in equipments)
+        var oldAnim = TempContent.GetComponent<StaggeredSlideAnimation>();
+        if (oldAnim != null) Destroy(oldAnim);
+
+        ScrollRect scroll = TempContent.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            GameObject equipmentObject = Instantiate(EquipmentPrefab, TempContent);
-
-            TextMeshProUGUI titleText = equipmentObject.transform.Find("TitleText").GetComponent<TextMeshProUGUI>();
-            titleText.text = equipment.Name.Replace("_", " ");
-
-            TextMeshProUGUI powerText = equipmentObject.transform.Find("PowerText").GetComponent<TextMeshProUGUI>();
-            powerText.text = equipment.Power.ToString();
-
-            RawImage backgroundImage = equipmentObject.transform.Find("Background").GetComponent<RawImage>();
-            Texture backgroundTexture = TextureHelper.LoadTextureCached($"{EquipmentHelper.BackgroundImageForEquipment(type)}");
-            backgroundImage.texture = backgroundTexture;
-
-            RawImage image = equipmentObject.transform.Find("MainImage").GetComponent<RawImage>();
-            Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(equipment.Image)}");
-            image.texture = texture;
-            // cardImage.SetNativeSize();
-            // cardImage.transform.localScale = new Vector3(0.35f, 0.35f, 0.35f);
-
-            RawImage borderImage = equipmentObject.transform.Find("FrameImage").GetComponent<RawImage>();
-            Texture frameTexture = TextureHelper.LoadTextureCached($"{EquipmentHelper.FrameImageForEquipment(type)}");
-            borderImage.texture = frameTexture;
-            // Lấy EventTrigger của RawImage
-            EventTrigger eventTrigger = borderImage.gameObject.GetComponent<EventTrigger>();
-            if (eventTrigger == null)
-            {
-                eventTrigger = borderImage.gameObject.AddComponent<EventTrigger>(); // Nếu chưa có thì thêm EventTrigger
-            }
-
-            // Gán sự kiện click
-            // ButtonEvent.Instance.AddClickListener(eventTrigger, () => FindObjectOfType<MainMenuDetailsManager>().PopupDetails(equipment, MainPanel));
-            // Thêm sự kiện Scroll để chuyển tiếp sự kiện cuộn
-            EventTrigger.Entry scrollEntry = new EventTrigger.Entry { eventID = EventTriggerType.Scroll };
-            scrollEntry.callback.AddListener((eventData) =>
-            {
-                var scrollRect = TempContent.GetComponentInParent<ScrollRect>();
-                if (scrollRect != null)
-                {
-                    scrollRect.OnScroll((PointerEventData)eventData);
-                }
-            });
-            eventTrigger.triggers.Add(scrollEntry);
-
-            RawImage rareImage = equipmentObject.transform.Find("Rare").GetComponent<RawImage>();
-            Texture rareTexture = TextureHelper.LoadTextureCached($"UI/UI/{equipment.Rarity}");
-            rareImage.texture = rareTexture;
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, EquipmentPrefab);
         }
-        TempContent.gameObject.AddComponent<StaggeredSlideAnimation>();
+        list.SetPrefab(EquipmentPrefab);
+
+        // Ảnh nền và khung giống nhau cho mọi ô, tải một lần
+        Texture backgroundTexture = TextureHelper.LoadTextureCached($"{EquipmentHelper.BackgroundImageForEquipment(type)}");
+        Texture frameTexture = TextureHelper.LoadTextureCached($"{EquipmentHelper.FrameImageForEquipment(type)}");
+
+        list.Show(equipments.Count, (equipmentObject, index) =>
+        {
+            var equipment = equipments[index];
+            Transform item = equipmentObject.transform;
+
+            item.Find("TitleText").GetComponent<TextMeshProUGUI>().text = equipment.Name.Replace("_", " ");
+            item.Find("PowerText").GetComponent<TextMeshProUGUI>().text = equipment.Power.ToString();
+
+            item.Find("Background").GetComponent<RawImage>().texture = backgroundTexture;
+            item.Find("MainImage").GetComponent<RawImage>().texture =
+                TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(equipment.Image)}");
+            item.Find("Rare").GetComponent<RawImage>().texture =
+                TextureHelper.LoadTextureCached($"UI/UI/{equipment.Rarity}");
+
+            RawImage borderImage = item.Find("FrameImage").GetComponent<RawImage>();
+            borderImage.texture = frameTexture;
+
+            if (!borderImage.TryGetComponent(out EventTrigger eventTrigger))
+                eventTrigger = borderImage.gameObject.AddComponent<EventTrigger>();
+
+            // Chuyển tiếp sự kiện cuộn, chỉ thêm một lần cho mỗi ô
+            if (!eventTrigger.triggers.Exists(e => e.eventID == EventTriggerType.Scroll))
+            {
+                var scrollEntry = new EventTrigger.Entry { eventID = EventTriggerType.Scroll };
+                scrollEntry.callback.AddListener(eventData => scroll.OnScroll((PointerEventData)eventData));
+                eventTrigger.triggers.Add(scrollEntry);
+            }
+        });
     }
     private void CreateEquipmentsShop(List<Equipments> equipments, string type)
     {
-        foreach (var equipment in equipments)
+        var oldAnim = TempContent.GetComponent<StaggeredSlideAnimation>();
+        if (oldAnim != null) Destroy(oldAnim);
+
+        ScrollRect scroll = TempContent.GetComponentInParent<ScrollRect>();
+        if (!scroll.TryGetComponent(out RecyclingScrollList list))
         {
-            GameObject equipmentObject = Instantiate(EquipmentShopPrefab, TempContent);
+            list = scroll.gameObject.AddComponent<RecyclingScrollList>();
+            list.Initialize(scroll, EquipmentShopPrefab);
+        }
+        list.SetPrefab(EquipmentShopPrefab);
 
-            TextMeshProUGUI titleText = equipmentObject.transform.Find("Title").GetComponent<TextMeshProUGUI>();
-            titleText.text = equipment.Name.Replace("_", " ");
+        string buyLabel = LocalizationManager.Get(AppDisplayConstants.Title.BUY);
 
-            RawImage image = equipmentObject.transform.Find("Image").GetComponent<RawImage>();
-            Texture texture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(equipment.Image)}");
-            image.texture = texture;
-            // RawImage rareImage = equipmentObject.transform.Find("Rare").GetComponent<RawImage>();
-            // Texture rareTexture = TextureHelper.LoadTextureCached($"UI/UI/{equipment.rare}");
-            // rareImage.texture = rareTexture;
+        list.Show(equipments.Count, (equipmentObject, index) =>
+        {
+            var equipment = equipments[index];
+            Transform item = equipmentObject.transform;
 
-            RawImage currencyImage = equipmentObject.transform.Find("CurrencyImage").GetComponent<RawImage>();
-            Texture currencyTexture = TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(equipment.CurrencyImage)}");
-            currencyImage.texture = currencyTexture;
+            item.Find("Title").GetComponent<TextMeshProUGUI>().text = equipment.Name.Replace("_", " ");
+            item.Find("Image").GetComponent<RawImage>().texture =
+                TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(equipment.Image)}");
+            item.Find("CurrencyImage").GetComponent<RawImage>().texture =
+                TextureHelper.LoadTextureCached($"{ImageHelper.RemoveImageExtension(equipment.CurrencyImage)}");
+            item.Find("CurrencyText").GetComponent<TextMeshProUGUI>().text = equipment.Price.ToString();
 
-            TextMeshProUGUI currencyTitleText = equipmentObject.transform.Find("CurrencyText").GetComponent<TextMeshProUGUI>();
-            currencyTitleText.text = equipment.Price.ToString().Replace("_", " ");
-
-            Button buyButton = equipmentObject.transform.Find("Buy").GetComponent<Button>();
-            TextMeshProUGUI buttonText = buyButton.GetComponentInChildren<TextMeshProUGUI>();
-            buttonText.text = LocalizationManager.Get(AppDisplayConstants.Title.BUY);
+            Button buyButton = item.Find("Buy").GetComponent<Button>();
+            buyButton.GetComponentInChildren<TextMeshProUGUI>().text = buyLabel;
+            buyButton.onClick.RemoveAllListeners(); // tránh mua nhầm vật phẩm cũ của ô
             buyButton.onClick.AddListener(async () =>
             {
                 await GetQuantityAsync(type, equipment);
             });
-        }
-        // GridLayoutGroup gridLayout = MainMenuContent.GetComponent<GridLayoutGroup>();
-        // if (gridLayout != null)
-        // {
-        //     gridLayout.cellSize = new Vector2(110, 130);
-        // }
-        TempContent.gameObject.AddComponent<StaggeredSlideAnimation>();
+        });
     }
     private void CreateEquipmentsEnhancement(List<Equipments> equipments)
     {
