@@ -109,6 +109,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterInstance<ITradingsRepository>(new TradingsRepository());
         ServiceContainer.RegisterInstance<IStatsRepository>(new StatsRepository());
         ServiceContainer.RegisterInstance<IRealmsRepository>(new RealmsRepository());
+        ServiceContainer.RegisterInstance<IClassesRepository>(new ClassesRepository());
 
         // Repositories - Gallery
         ServiceContainer.RegisterInstance<IAchievementsGalleryRepository>(new AchievementsGalleryRepository());
@@ -370,6 +371,7 @@ public class Program : MonoBehaviour
         ServiceContainer.RegisterSingleton<ITradingsService, TradingsService>();
         ServiceContainer.RegisterSingleton<IStatsService, StatsService>();
         ServiceContainer.RegisterSingleton<IRealmsService, RealmsService>();
+        ServiceContainer.RegisterSingleton<IClassesService, ClassesService>();
 
         //Services - Gallery
         ServiceContainer.RegisterSingleton<IAchievementsGalleryService, AchievementsGalleryService>();

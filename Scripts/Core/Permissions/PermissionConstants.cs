@@ -217,6 +217,7 @@ namespace Game.Core.Permissions
         public const string ARENA = "arena";
         public const string BASES = "bases";
         public const string CITIES = "cities";
+        public const string CLASSES = "classes";
         public const string DAILY_CHECKIN = "daily_checkin";
         public const string EMPLOYEES = "employees";
         public const string EQUIPMENT_TYPE = "equipment_type";

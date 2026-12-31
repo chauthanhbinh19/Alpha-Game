@@ -1215,6 +1215,7 @@ CREATE TABLE classes(
     movement_range INT DEFAULT 0 DEFAULT 2, -- Số ô di chuyển tối đa trong bàn cờ 12x12
     movement_poINT INT DEFAULT 0 DEFAULT 4,
     attack_range INT DEFAULT 0 DEFAULT 1,   -- Số ô tầm đánh (Ví dụ: 1 = Cận chiến, 3-4 = Tạ tiễn/Pháp sư)
+	attack_shape ENUM('RHOMBUS', 'SQUARE', 'LINE', 'CROSS') NOT NULL DEFAULT 'RHOMBUS', -- Hình dạng tầm đánh
     description TEXT
 );
 

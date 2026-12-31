@@ -8,4 +8,5 @@ public class FlatClassDTO
     public int? movement_range;  // Sử dụng nullable để dễ kiểm tra nếu DB trả về null
     public int? movement_point;
     public int? attack_range;
+    public string attack_shape;
 }

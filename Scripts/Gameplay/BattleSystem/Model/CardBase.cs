@@ -128,6 +128,7 @@ public abstract class CardBase
     public double CurrentSkillDamageRate { get; set; } = 0;
     public double CurrentSkillResistanceRate { get; set; } = 0;
     public int CurrentMovementPoint { get; set; } = 0;
+    public string CurrentAttackShape { get; set; }
     public string Position { get; set; }
     public int MainPosition { get; set; }
     public int SubIndex { get; set; }

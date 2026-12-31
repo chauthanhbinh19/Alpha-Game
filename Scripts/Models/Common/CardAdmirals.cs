@@ -36,6 +36,7 @@ public class CardAdmirals : BaseEntity, IPowerSortable, ICard, IStats
     public Classes Class { get; set; } = new Classes();
     public UserModules UserModules { get; set; } = new UserModules();
     public UserUpgrades UserUpgrades { get; set; } = new UserUpgrades();
+    public string ClassId { get; set; }
     public CardAdmirals()
     {
         Power = -1;

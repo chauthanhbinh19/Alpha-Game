@@ -34,11 +34,13 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                     uc.level, uc.quality, uc.experience, uc.star, uc.rare, uc.block, uc.team_id, uc.position,
                     uc.quantity,
                     c.*,
+                    cc.class_id,
                 COALESCE(t.team_number, 0) AS team_number,
                 COALESCE(am.total_module_mult, 0) AS module_multiplier,
                     COALESCE(au.total_upgrade_mult, 0) AS upgrade_multiplier
             FROM user_card_soldiers uc
             INNER JOIN card_soldiers c ON uc.card_soldier_id = c.id
+            LEFT JOIN card_soldier_class cc ON cc.card_soldier_id = c.id
                 LEFT JOIN AggregatedModules am ON uc.card_soldier_id = am.user_card_soldier_id
                 LEFT JOIN AggregatedUpgrades au ON uc.card_soldier_id = au.user_card_soldier_id
             LEFT JOIN teams t ON t.team_id = uc.team_id AND t.user_id = uc.user_id
@@ -155,6 +157,7 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                         SkillDamageRate = reader.GetDoubleSafe("skill_damage_rate"),
                         SkillResistanceRate = reader.GetDoubleSafe("skill_resistance_rate"),
                         Description = reader.GetStringSafe("description"),
+                        ClassId = reader.GetStringSafe("class_id"),
 
                         Team = new Teams
                         {
@@ -237,21 +240,6 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                     //     }
                     // }
 
-                    // string classesJson = reader.GetStringSafe("classes_json");
-
-                    // if (!string.IsNullOrEmpty(classesJson))
-                    // {
-                    //     try
-                    //     {
-                    //         // Chuyển đổi chuỗi JSON thành List<Classes> trong C#
-                    //         cardSoldier.Class = JsonHelper.DeserializeClasses(classesJson);
-                    //     }
-                    //     catch
-                    //     {
-                    //         // Phòng trường hợp Hero không có class, MySQL sinh ra chuỗi "[null]"
-                    //         cardSoldier.Class = new Classes();
-                    //     }
-                    // }
                     UserModules userModule = new UserModules
                     {
                         CurrentMultiplier = reader.GetDoubleSafe("module_multiplier"),
@@ -305,10 +293,12 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                     uc.card_soldier_id, 
                     uc.level, uc.quality, uc.experience, uc.star, uc.rare, uc.block, uc.team_id, uc.position,
                     c.*,
+                    cc.class_id,
                     COALESCE(am.total_module_mult, 0) AS module_multiplier,
                     COALESCE(au.total_upgrade_mult, 0) AS upgrade_multiplier
                 FROM user_card_soldiers uc
                 INNER JOIN card_soldiers c ON uc.card_soldier_id = c.id
+                LEFT JOIN card_soldier_class cc ON cc.card_soldier_id = c.id
                 LEFT JOIN AggregatedModules am ON uc.card_soldier_id = am.user_card_soldier_id
                 LEFT JOIN AggregatedUpgrades au ON uc.card_soldier_id = au.user_card_soldier_id
                 LEFT JOIN teams t ON t.team_id = uc.team_id
@@ -395,6 +385,7 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                         SkillDamageRate = reader.GetDoubleSafe("skill_damage_rate"),
                         SkillResistanceRate = reader.GetDoubleSafe("skill_resistance_rate"),
                         Description = reader.GetStringSafe("description"),
+                        ClassId = reader.GetStringSafe("class_id"),
 
                         BaseStats = new BaseStats
                         {
@@ -472,21 +463,6 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                     //     }
                     // }
 
-                    // string classesJson = reader.GetStringSafe("classes_json");
-
-                    // if (!string.IsNullOrEmpty(classesJson))
-                    // {
-                    //     try
-                    //     {
-                    //         // Chuyển đổi chuỗi JSON thành List<Classes> trong C#
-                    //         cardSoldier.Class = JsonHelper.DeserializeClasses(classesJson);
-                    //     }
-                    //     catch
-                    //     {
-                    //         // Phòng trường hợp Hero không có class, MySQL sinh ra chuỗi "[null]"
-                    //         cardSoldier.Class = new Classes();
-                    //     }
-                    // }
                     UserModules userModule = new UserModules
                     {
                         CurrentMultiplier = reader.GetDoubleSafe("module_multiplier"),
@@ -540,10 +516,12 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                     uc.card_soldier_id, 
                     uc.level, uc.quality, uc.experience, uc.star, uc.rare, uc.block, uc.team_id, uc.position,
                     c.*,
+                    cc.class_id,
                     COALESCE(am.total_module_mult, 0) AS module_multiplier,
                     COALESCE(au.total_upgrade_mult, 0) AS upgrade_multiplier
                 FROM user_card_soldiers uc
                 INNER JOIN card_soldiers c ON uc.card_soldier_id = c.id
+                LEFT JOIN card_soldier_class cc ON cc.card_soldier_id = c.id
                 LEFT JOIN AggregatedModules am ON uc.card_soldier_id = am.user_card_soldier_id
                 LEFT JOIN AggregatedUpgrades au ON uc.card_soldier_id = au.user_card_soldier_id
                 LEFT JOIN teams t ON t.team_id = uc.team_id
@@ -629,6 +607,7 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                         SkillDamageRate = reader.GetDoubleSafe("skill_damage_rate"),
                         SkillResistanceRate = reader.GetDoubleSafe("skill_resistance_rate"),
                         Description = reader.GetStringSafe("description"),
+                        ClassId = reader.GetStringSafe("class_id"),
 
                         BaseStats = new BaseStats
                         {
@@ -706,21 +685,6 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                     //     }
                     // }
 
-                    // string classesJson = reader.GetStringSafe("classes_json");
-
-                    // if (!string.IsNullOrEmpty(classesJson))
-                    // {
-                    //     try
-                    //     {
-                    //         // Chuyển đổi chuỗi JSON thành List<Classes> trong C#
-                    //         cardSoldier.Class = JsonHelper.DeserializeClasses(classesJson);
-                    //     }
-                    //     catch
-                    //     {
-                    //         // Phòng trường hợp Hero không có class, MySQL sinh ra chuỗi "[null]"
-                    //         cardSoldier.Class = new Classes();
-                    //     }
-                    // }
                     UserModules userModule = new UserModules
                     {
                         CurrentMultiplier = reader.GetDoubleSafe("module_multiplier"),
@@ -774,10 +738,12 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                     uc.card_soldier_id, 
                     uc.level, uc.quality, uc.experience, uc.star, uc.rare, uc.block, uc.team_id, uc.position, uc.quantity,
                     c.*,
+                    cc.class_id,
                     COALESCE(am.total_module_mult, 0) AS module_multiplier,
                     COALESCE(au.total_upgrade_mult, 0) AS upgrade_multiplier
                 FROM user_card_soldiers uc
                 INNER JOIN card_soldiers c ON uc.card_soldier_id = c.id
+                LEFT JOIN card_soldier_class cc ON cc.card_soldier_id = c.id
                 LEFT JOIN AggregatedModules am ON uc.card_soldier_id = am.user_card_soldier_id
                 LEFT JOIN AggregatedUpgrades au ON uc.card_soldier_id = au.user_card_soldier_id
                 LEFT JOIN teams t ON t.team_id = uc.team_id
@@ -864,6 +830,7 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                         SkillDamageRate = reader.GetDoubleSafe("skill_damage_rate"),
                         SkillResistanceRate = reader.GetDoubleSafe("skill_resistance_rate"),
                         Description = reader.GetStringSafe("description"),
+                        ClassId = reader.GetStringSafe("class_id"),
 
                         BaseStats = new BaseStats
                         {
@@ -941,21 +908,6 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                     //     }
                     // }
 
-                    // string classesJson = reader.GetStringSafe("classes_json");
-
-                    // if (!string.IsNullOrEmpty(classesJson))
-                    // {
-                    //     try
-                    //     {
-                    //         // Chuyển đổi chuỗi JSON thành List<Classes> trong C#
-                    //         cardSoldier.Class = JsonHelper.DeserializeClasses(classesJson);
-                    //     }
-                    //     catch
-                    //     {
-                    //         // Phòng trường hợp Hero không có class, MySQL sinh ra chuỗi "[null]"
-                    //         cardSoldier.Class = new Classes();
-                    //     }
-                    // }
                     UserModules userModule = new UserModules
                     {
                         CurrentMultiplier = reader.GetDoubleSafe("module_multiplier"),
@@ -2212,10 +2164,12 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                 SELECT uc.card_soldier_id, 
                     uc.level, uc.quality, uc.experience, uc.star, uc.rare, uc.block, uc.team_id, uc.position,
                     c.*,
-                COALESCE(am.total_module_mult, 0) AS module_multiplier,
+                    cc.class_id,
+                    COALESCE(am.total_module_mult, 0) AS module_multiplier,
                     COALESCE(au.total_upgrade_mult, 0) AS upgrade_multiplier,
                 FROM user_card_soldiers uc
                 INNER JOIN card_soldiers c ON uc.card_soldier_id = c.id
+                LEFT JOIN card_soldier_class cc ON cc.card_soldier_id = c.id
                     LEFT JOIN AggregatedModules am ON uc.card_soldier_id = am.user_card_soldier_id
                     LEFT JOIN AggregatedUpgrades au ON uc.card_soldier_id = au.user_card_soldier_id
                 WHERE uc.card_soldier_id = @id AND uc.user_id = @user_id AND c.is_active = TRUE AND c.is_deleted = FALSE";
@@ -2292,6 +2246,7 @@ public class UserCardSoldiersRepository : IUserCardSoldiersRepository
                         NormalResistanceRate = reader.GetDoubleSafe("normal_resistance_rate"),
                         SkillDamageRate = reader.GetDoubleSafe("skill_damage_rate"),
                         SkillResistanceRate = reader.GetDoubleSafe("skill_resistance_rate"),
+                        ClassId = reader.GetStringSafe("class_id"),
 
                         BaseStats = new BaseStats
                         {

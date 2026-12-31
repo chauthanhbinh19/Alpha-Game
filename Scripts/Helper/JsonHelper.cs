@@ -152,7 +152,8 @@ public static class JsonHelper
                 // Sử dụng toán tử ?? để gán giá trị mặc định nếu trường đó bị null hoặc không tồn tại
                 MovementRange = dto.movement_range ?? 2,
                 MovementPoint = dto.movement_point ?? 4,
-                AttackRange = dto.attack_range ?? 4
+                AttackRange = dto.attack_range ?? 4,
+                AttackShape = dto.attack_shape
             };
 
             return c;
@@ -186,7 +187,8 @@ public static class JsonHelper
                 main_image = c.MainImage,
                 movement_range = c.MovementRange,
                 movement_point = c.MovementPoint,
-                attack_range = c.AttackRange
+                attack_range = c.AttackRange,
+                attack_shape = c.AttackShape
             };
 
             // 2. Serialize DTO thành chuỗi JSON chuẩn chỉ trong 1 dòng

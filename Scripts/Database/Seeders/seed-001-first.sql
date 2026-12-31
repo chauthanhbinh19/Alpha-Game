@@ -268,6 +268,10 @@ INSERT IGNORE INTO `permissions` (`code`, `module`, `description`) VALUES
 ('moderate', 'chat', NULL),
 ('send', 'chat', NULL),
 ('view', 'chat', NULL),
+('create', 'classes', NULL),
+('delete', 'classes', NULL),
+('update', 'classes', NULL),
+('view', 'classes', NULL),
 ('create', 'cities', NULL),
 ('delete', 'cities', NULL),
 ('update', 'cities', NULL),
@@ -1211,6 +1215,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'cores' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'cores_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'cosmic_imprints' AND p.code IN ('create', 'delete', 'update', 'view'))
+            OR (p.module = 'classes' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'currencies' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'effects' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'emojis' AND p.code IN ('create', 'delete', 'update', 'view'))
@@ -1418,6 +1423,7 @@ WHERE r.name = 'super_admin'
             OR (p.module = 'card_spells_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'chat' AND p.code IN ('send', 'view'))
             OR (p.module = 'cities' AND p.code = 'view')
+            OR (p.module = 'classes' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'collaboration_equipments' AND p.code = 'view')
             OR (p.module = 'collaboration_equipments_gallery' AND p.code IN ('create', 'delete', 'update', 'view'))
             OR (p.module = 'collaborations' AND p.code = 'view')
@@ -2909,82 +2915,82 @@ ON DUPLICATE KEY UPDATE
     `description` = new_data.`description`,
     `is_active` = TRUE;
 
-INSERT INTO CLASSES (id, sub_type, sub_image, main_type, main_image, movement_range, movement_poINT, attack_range) values 
-('CL1','Blast Caster','Class/Caster/Blast_Caster.png','Caster','Class/Caster.png', 2, 4, 3), -- Bắn đường thẳng xa
-('CL2','Chain Caster','Class/Caster/Chain_Caster.png','Caster','Class/Caster.png', 2, 4, 3), -- Giật sét lan
-('CL3','Core Caster','Class/Caster/Core_Caster.png','Caster','Class/Caster.png', 2, 4, 3), -- Caster đơn mục tiêu chuẩn
-('CL4','Mech-Accord Caster','Class/Caster/Mech-Accord_Caster.png','Caster','Class/Caster.png', 2, 4, 3), -- Điều khiển drone
-('CL5','Mystic Caster','Class/Caster/Mystic_Caster.png','Caster','Class/Caster.png', 2, 4, 3), -- Tích vận công
-('CL6','Phalanx Caster','Class/Caster/Phalanx_Caster.png','Caster','Class/Caster.png', 2, 4, 2), -- Đánh diện rộng xung quanh mình
-('CL7','Primal Caster','Class/Caster/Primal_Caster.png','Caster','Class/Caster.png', 2, 4, 3), -- Gây hiệu ứng nguyên tố
-('CL8','Shaper Caster','Class/Caster/Shaper_Caster.png','Caster','Class/Caster.png', 2, 4, 3),
-('CL9','Splash Caster','Class/Caster/Splash_Caster.png','Caster','Class/Caster.png', 2, 4,3);
+INSERT INTO classes (id, sub_type, sub_image, main_type, main_image, movement_range, movement_point, attack_range, attack_shape) VALUES 
+('CL1','Blast Caster','Class/Caster/Blast_Caster.png','Caster','Class/Caster.png', 2, 4, 3, 'RHOMBUS'), -- Bắn đường thẳng xa
+('CL2','Chain Caster','Class/Caster/Chain_Caster.png','Caster','Class/Caster.png', 2, 4, 3, 'RHOMBUS'), -- Giật sét lan
+('CL3','Core Caster','Class/Caster/Core_Caster.png','Caster','Class/Caster.png', 2, 4, 3, 'RHOMBUS'), -- Caster đơn mục tiêu chuẩn
+('CL4','Mech-Accord Caster','Class/Caster/Mech-Accord_Caster.png','Caster','Class/Caster.png', 2, 4, 3, 'RHOMBUS'), -- Điều khiển drone
+('CL5','Mystic Caster','Class/Caster/Mystic_Caster.png','Caster','Class/Caster.png', 2, 4, 3, 'RHOMBUS'), -- Tích vận công
+('CL6','Phalanx Caster','Class/Caster/Phalanx_Caster.png','Caster','Class/Caster.png', 2, 4, 2, 'RHOMBUS'), -- Đánh diện rộng xung quanh mình
+('CL7','Primal Caster','Class/Caster/Primal_Caster.png','Caster','Class/Caster.png', 2, 4, 3, 'RHOMBUS'), -- Gây hiệu ứng nguyên tố
+('CL8','Shaper Caster','Class/Caster/Shaper_Caster.png','Caster','Class/Caster.png', 2, 4, 3, 'RHOMBUS'),
+('CL9','Splash Caster','Class/Caster/Splash_Caster.png','Caster','Class/Caster.png', 2, 4,3, 'RHOMBUS');
 
-INSERT INTO CLASSES (id, sub_type, sub_image, main_type, main_image, movement_range, movement_poINT, attack_range) values 
-('CL10','Arts Protector Defender','Class/Defender/Arts_Protector_Defender.png','Defender','Class/Defender.png', 2, 3, 1),
-('CL11','Duelist Defender','Class/Defender/Duelist_Defender.png','Defender','Class/Defender.png', 2, 3, 1),
-('CL12','Fortress Defender','Class/Defender/Fortress_Defender.png','Defender','Class/Defender.png', 1, 2, 4), -- Bắn pháo tầm xa khi không chặn địch
-('CL13','Guardian Defender','Class/Defender/Guardian_Defender.png','Defender','Class/Defender.png', 2, 3, 1),
-('CL14','Juggernaut Defender','Class/Defender/Juggernaut_Defender.png','Defender','Class/Defender.png', 1, 2, 1),
-('CL15','Protector Defender','Class/Defender/Protector_Defender.png','Defender','Class/Defender.png', 1, 2, 1),
-('CL16','Sentinel Protector Defender','Class/Defender/Sentinel_Protector_Defender.png','Defender','Class/Defender.png', 2, 3,2);
+INSERT INTO classes (id, sub_type, sub_image, main_type, main_image, movement_range, movement_point, attack_range, attack_shape) VALUES 
+('CL10','Arts Protector Defender','Class/Defender/Arts_Protector_Defender.png','Defender','Class/Defender.png', 2, 3, 1, 'RHOMBUS'),
+('CL11','Duelist Defender','Class/Defender/Duelist_Defender.png','Defender','Class/Defender.png', 2, 3, 1, 'RHOMBUS'),
+('CL12','Fortress Defender','Class/Defender/Fortress_Defender.png','Defender','Class/Defender.png', 1, 2, 4, 'RHOMBUS'), -- Bắn pháo tầm xa khi không chặn địch
+('CL13','Guardian Defender','Class/Defender/Guardian_Defender.png','Defender','Class/Defender.png', 2, 3, 1, 'RHOMBUS'),
+('CL14','Juggernaut Defender','Class/Defender/Juggernaut_Defender.png','Defender','Class/Defender.png', 1, 2, 1, 'RHOMBUS'),
+('CL15','Protector Defender','Class/Defender/Protector_Defender.png','Defender','Class/Defender.png', 1, 2, 1, 'RHOMBUS'),
+('CL16','Sentinel Protector Defender','Class/Defender/Sentinel_Protector_Defender.png','Defender','Class/Defender.png', 2, 3,2, 'RHOMBUS');
 
-INSERT INTO CLASSES (id, sub_type, sub_image, main_type, main_image, movement_range, movement_poINT, attack_range) values 
-('CL17','Arts Fighter Guard','Class/Guard/Arts_Fighter_Guard.png','Guard','Class/Guard.png', 2, 4, 1),
-('CL18','Centurion Guard','Class/Guard/Centurion_Guard.png','Guard','Class/Guard.png', 2, 4, 1), -- Đánh lan các ô trước mặt
-('CL19','Crusher Guard','Class/Guard/Crusher_Guard.png','Guard','Class/Guard.png', 2, 4, 1),
-('CL20','Dreadnought Guard','Class/Guard/Dreadnought_Guard.png','Guard','Class/Guard.png', 2, 4, 1),
-('CL21','Fighter Guard','Class/Guard/Fighter_Guard.png','Guard','Class/Guard.png', 3, 5, 1), -- Đấm tay đôi
-('CL22','Instructor Guard','Class/Guard/Instructor_Guard.png','Guard','Class/Guard.png', 2, 4, 2), -- Đứng sau gank hộ tank
-('CL23','Liberator Guard','Class/Guard/Liberator_Guard.png','Guard','Class/Guard.png', 2, 4, 2), -- Tích kiếm đánh lan
-('CL24','Lord Guard','Class/Guard/Lord_Guard.png','Guard','Class/Guard.png', 2, 4, 2), -- Guard bắn kiếm tầm xa
-('CL25','Musha Guard','Class/Guard/Musha_Guard.png','Guard','Class/Guard.png', 2, 4, 1),
-('CL26','Reaper Guard','Class/Guard/Reaper_Guard.png','Guard','Class/Guard.png', 2, 4, 1),
-('CL27','Swordmaster Guard','Class/Guard/Swordmaster_Guard.png','Guard','Class/Guard.png', 2, 4,1);
+INSERT INTO classes (id, sub_type, sub_image, main_type, main_image, movement_range, movement_point, attack_range, attack_shape) VALUES 
+('CL17','Arts Fighter Guard','Class/Guard/Arts_Fighter_Guard.png','Guard','Class/Guard.png', 2, 4, 1, 'RHOMBUS'),
+('CL18','Centurion Guard','Class/Guard/Centurion_Guard.png','Guard','Class/Guard.png', 2, 4, 1, 'RHOMBUS'), -- Đánh lan các ô trước mặt
+('CL19','Crusher Guard','Class/Guard/Crusher_Guard.png','Guard','Class/Guard.png', 2, 4, 1, 'RHOMBUS'),
+('CL20','Dreadnought Guard','Class/Guard/Dreadnought_Guard.png','Guard','Class/Guard.png', 2, 4, 1, 'RHOMBUS'),
+('CL21','Fighter Guard','Class/Guard/Fighter_Guard.png','Guard','Class/Guard.png', 3, 5, 1, 'RHOMBUS'), -- Đấm tay đôi
+('CL22','Instructor Guard','Class/Guard/Instructor_Guard.png','Guard','Class/Guard.png', 2, 4, 2, 'RHOMBUS'), -- Đứng sau gank hộ tank
+('CL23','Liberator Guard','Class/Guard/Liberator_Guard.png','Guard','Class/Guard.png', 2, 4, 2, 'RHOMBUS'), -- Tích kiếm đánh lan
+('CL24','Lord Guard','Class/Guard/Lord_Guard.png','Guard','Class/Guard.png', 2, 4, 2, 'RHOMBUS'), -- Guard bắn kiếm tầm xa
+('CL25','Musha Guard','Class/Guard/Musha_Guard.png','Guard','Class/Guard.png', 2, 4, 1, 'RHOMBUS'),
+('CL26','Reaper Guard','Class/Guard/Reaper_Guard.png','Guard','Class/Guard.png', 2, 4, 1, 'RHOMBUS'),
+('CL27','Swordmaster Guard','Class/Guard/Swordmaster_Guard.png','Guard','Class/Guard.png', 2, 4,1, 'RHOMBUS');
 
-INSERT INTO CLASSES (id, sub_type, sub_image, main_type, main_image, movement_range, movement_poINT, attack_range) values 
-('CL28','Chain Medic','Class/Medic/Chain_Medic.png','Medic','Class/Medic.png', 2, 4, 3),
-('CL29','Incantation Medic','Class/Medic/Incantation_Medic.png','Medic','Class/Medic.png', 2, 4, 3), -- Medic thực chất là Caster hút máu
-('CL30','Medic Medic','Class/Medic/Medic_Medic.png','Medic','Class/Medic.png', 2, 4, 3),
-('CL31','Multi-target Medic','Class/Medic/Multi-target_Medic.png','Medic','Class/Medic.png', 2, 4, 3),
-('CL32','Therapist Medic','Class/Medic/Therapist_Medic.png','Medic','Class/Medic.png', 3, 5, 4), -- Tầm buff rất xa
-('CL33','Wandering Medic','Class/Medic/Wandering_Medic.png','Medic','Class/Medic.png', 2, 4,3);
+INSERT INTO classes (id, sub_type, sub_image, main_type, main_image, movement_range, movement_point, attack_range, attack_shape) VALUES 
+('CL28','Chain Medic','Class/Medic/Chain_Medic.png','Medic','Class/Medic.png', 2, 4, 3, 'RHOMBUS'),
+('CL29','Incantation Medic','Class/Medic/Incantation_Medic.png','Medic','Class/Medic.png', 2, 4, 3, 'RHOMBUS'), -- Medic thực chất là Caster hút máu
+('CL30','Medic Medic','Class/Medic/Medic_Medic.png','Medic','Class/Medic.png', 2, 4, 3, 'RHOMBUS'),
+('CL31','Multi-target Medic','Class/Medic/Multi-target_Medic.png','Medic','Class/Medic.png', 2, 4, 3, 'RHOMBUS'),
+('CL32','Therapist Medic','Class/Medic/Therapist_Medic.png','Medic','Class/Medic.png', 3, 5, 4, 'RHOMBUS'), -- Tầm buff rất xa
+('CL33','Wandering Medic','Class/Medic/Wandering_Medic.png','Medic','Class/Medic.png', 2, 4,3, 'RHOMBUS');
 
-INSERT INTO CLASSES (id, sub_type, sub_image, main_type, main_image, movement_range, movement_poINT, attack_range) values 
-('CL34','Artilleryman Sniper','Class/Sniper/Artilleryman_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 4), -- Bắn AOE siêu xa
-('CL35','Besieger Sniper','Class/Sniper/Besieger_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 4), -- Bắn hạng nặng ưu tiên địch nặng
-('CL36','Deadeye Sniper','Class/Sniper/Deadeye_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 4), -- Bắn tỉa tầm xa nhất cơ bản
-('CL37','Flinger Sniper','Class/Sniper/Flinger_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 3),
-('CL38','Heavyshooter Sniper','Class/Sniper/Heavyshooter_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 2), -- Sát thương cao nhưng tầm ngắn
-('CL39','Hunter Sniper','Class/Sniper/Hunter_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 3),
-('CL40','Marksman Sniper','Class/Sniper/Marksman_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 3), -- Diệt drone tiêu chuẩn
-('CL41','Spreadshooter Sniper','Class/Sniper/Spreadshooter_Sniper.png','Sniper','Class/Sniper.png', 2, 4,2);
+INSERT INTO classes (id, sub_type, sub_image, main_type, main_image, movement_range, movement_point, attack_range, attack_shape) VALUES 
+('CL34','Artilleryman Sniper','Class/Sniper/Artilleryman_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 4, 'RHOMBUS'), -- Bắn AOE siêu xa
+('CL35','Besieger Sniper','Class/Sniper/Besieger_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 4, 'RHOMBUS'), -- Bắn hạng nặng ưu tiên địch nặng
+('CL36','Deadeye Sniper','Class/Sniper/Deadeye_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 4, 'RHOMBUS'), -- Bắn tỉa tầm xa nhất cơ bản
+('CL37','Flinger Sniper','Class/Sniper/Flinger_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 3, 'RHOMBUS'),
+('CL38','Heavyshooter Sniper','Class/Sniper/Heavyshooter_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 2, 'RHOMBUS'), -- Sát thương cao nhưng tầm ngắn
+('CL39','Hunter Sniper','Class/Sniper/Hunter_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 3, 'RHOMBUS'),
+('CL40','Marksman Sniper','Class/Sniper/Marksman_Sniper.png','Sniper','Class/Sniper.png', 2, 4, 3, 'RHOMBUS'), -- Diệt drone tiêu chuẩn
+('CL41','Spreadshooter Sniper','Class/Sniper/Spreadshooter_Sniper.png','Sniper','Class/Sniper.png', 2, 4,2, 'RHOMBUS');
 
-INSERT INTO CLASSES (id, sub_type, sub_image, main_type, main_image, movement_range, movement_poINT, attack_range) values 
-('CL42','Ambusher Specialist','Class/Specialist/Ambusher_Specialist.png','Specialist','Class/Specialist.png', 3, 5, 2), -- Đánh AOE quanh mình
-('CL43','Dollkeeper Specialist','Class/Specialist/Dollkeeper_Specialist.png','Specialist','Class/Specialist.png', 3, 5, 1),
-('CL44','Executor Specialist','Class/Specialist/Executor_Specialist.png','Specialist','Class/Specialist.png', 4, 6, 1), -- Ám sát nhanh
-('CL45','Geek Specialist','Class/Specialist/Geek_Specialist.png','Specialist','Class/Specialist.png', 3, 5, 3), -- Bắn tầm xa gây hiệu ứng tự hại
-('CL46','Hookmaster Specialist','Class/Specialist/Hookmaster_Specialist.png','Specialist','Class/Specialist.png', 2, 4, 3), -- Kéo địch từ xa
-('CL47','Merchant Specialist','Class/Specialist/Merchant_Specialist.png','Specialist','Class/Specialist.png', 3, 5, 1),
-('CL48','Push Stroker Specialist','Class/Specialist/Push_Stroker_Specialist.png','Specialist','Class/Specialist.png', 2, 4, 1), -- Đẩy địch trước mặt
-('CL49','Trapmaster Specialist','Class/Specialist/Trapmaster_Specialist.png','Specialist','Class/Specialist.png', 3, 5,3);
+INSERT INTO classes (id, sub_type, sub_image, main_type, main_image, movement_range, movement_point, attack_range, attack_shape) VALUES 
+('CL42','Ambusher Specialist','Class/Specialist/Ambusher_Specialist.png','Specialist','Class/Specialist.png', 3, 5, 2, 'RHOMBUS'), -- Đánh AOE quanh mình
+('CL43','Dollkeeper Specialist','Class/Specialist/Dollkeeper_Specialist.png','Specialist','Class/Specialist.png', 3, 5, 1, 'RHOMBUS'),
+('CL44','Executor Specialist','Class/Specialist/Executor_Specialist.png','Specialist','Class/Specialist.png', 4, 6, 1, 'RHOMBUS'), -- Ám sát nhanh
+('CL45','Geek Specialist','Class/Specialist/Geek_Specialist.png','Specialist','Class/Specialist.png', 3, 5, 3, 'RHOMBUS'), -- Bắn tầm xa gây hiệu ứng tự hại
+('CL46','Hookmaster Specialist','Class/Specialist/Hookmaster_Specialist.png','Specialist','Class/Specialist.png', 2, 4, 3, 'RHOMBUS'), -- Kéo địch từ xa
+('CL47','Merchant Specialist','Class/Specialist/Merchant_Specialist.png','Specialist','Class/Specialist.png', 3, 5, 1, 'RHOMBUS'),
+('CL48','Push Stroker Specialist','Class/Specialist/Push_Stroker_Specialist.png','Specialist','Class/Specialist.png', 2, 4, 1, 'RHOMBUS'), -- Đẩy địch trước mặt
+('CL49','Trapmaster Specialist','Class/Specialist/Trapmaster_Specialist.png','Specialist','Class/Specialist.png', 3, 5,3, 'RHOMBUS');
 
-INSERT INTO CLASSES (id, sub_type, sub_image, main_type, main_image, movement_range, movement_poINT, attack_range) values 
-('CL50','Abjurer Supporter','Class/Supporter/Abjurer_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 3),
-('CL51','Artificer Supporter','Class/Supporter/Artificer_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 1), -- Trợ chiến cận chiến
-('CL52','Bard Supporter','Class/Supporter/Bard_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 2), -- Aura xung quanh bản thân
-('CL53','Decel Binder Supporter','Class/Supporter/Decel_Binder_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 3), -- Làm chậm tầm xa
-('CL54','Hexer Supporter','Class/Supporter/Hexer_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 3), -- Nguyền rủa tầm xa
-('CL55','Ritualist Supporter','Class/Supporter/Ritualist_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 3),
-('CL56','Summoner Supporter','Class/Supporter/Summoner_Supporter.png','Supporter','Class/Supporter.png', 3, 5,3);
+INSERT INTO classes (id, sub_type, sub_image, main_type, main_image, movement_range, movement_point, attack_range, attack_shape) VALUES 
+('CL50','Abjurer Supporter','Class/Supporter/Abjurer_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 3, 'RHOMBUS'),
+('CL51','Artificer Supporter','Class/Supporter/Artificer_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 1, 'RHOMBUS'), -- Trợ chiến cận chiến
+('CL52','Bard Supporter','Class/Supporter/Bard_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 2, 'RHOMBUS'), -- Aura xung quanh bản thân
+('CL53','Decel Binder Supporter','Class/Supporter/Decel_Binder_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 3, 'RHOMBUS'), -- Làm chậm tầm xa
+('CL54','Hexer Supporter','Class/Supporter/Hexer_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 3, 'RHOMBUS'), -- Nguyền rủa tầm xa
+('CL55','Ritualist Supporter','Class/Supporter/Ritualist_Supporter.png','Supporter','Class/Supporter.png', 2, 4, 3, 'RHOMBUS'),
+('CL56','Summoner Supporter','Class/Supporter/Summoner_Supporter.png','Supporter','Class/Supporter.png', 3, 5,3, 'RHOMBUS');
 
-INSERT INTO CLASSES (id, sub_type, sub_image, main_type, main_image, movement_range, movement_poINT, attack_range) values 
-('CL57','Agent_Vanguard','Class/Vanguard/Agent_Vanguard.png','Vanguard','Class/Vanguard.png', 4, 6, 2), -- Vừa cận chiến vừa ném xa kiếm DP
-('CL58','Charger_Vanguard','Class/Vanguard/Charger_Vanguard.png','Vanguard','Class/Vanguard.png', 3, 5, 1),
-('CL59','Pioneer_Vanguard','Class/Vanguard/Pioneer_Vanguard.png','Vanguard','Class/Vanguard.png', 3, 5, 1),
-('CL60','Standard_Bearer_Vanguard','Class/Vanguard/Standard_Bearer_Vanguard.png','Vanguard','Class/Vanguard.png', 2, 4, 0), -- Cầm cờ không thể tấn công khi bật kỹ năng
-('CL61','Tactician_Vanguard','Class/Vanguard/Tactician_Vanguard.png','Vanguard','Class/Vanguard.png', 2, 4,3);
+INSERT INTO classes (id, sub_type, sub_image, main_type, main_image, movement_range, movement_point, attack_range, attack_shape) VALUES 
+('CL57','Agent_Vanguard','Class/Vanguard/Agent_Vanguard.png','Vanguard','Class/Vanguard.png', 4, 6, 2, 'RHOMBUS'), -- Vừa cận chiến vừa ném xa kiếm DP
+('CL58','Charger_Vanguard','Class/Vanguard/Charger_Vanguard.png','Vanguard','Class/Vanguard.png', 3, 5, 1, 'RHOMBUS'),
+('CL59','Pioneer_Vanguard','Class/Vanguard/Pioneer_Vanguard.png','Vanguard','Class/Vanguard.png', 3, 5, 1, 'RHOMBUS'),
+('CL60','Standard_Bearer_Vanguard','Class/Vanguard/Standard_Bearer_Vanguard.png','Vanguard','Class/Vanguard.png', 2, 4, 0, 'RHOMBUS'), -- Cầm cờ không thể tấn công khi bật kỹ năng
+('CL61','Tactician_Vanguard','Class/Vanguard/Tactician_Vanguard.png','Vanguard','Class/Vanguard.png', 2, 4,3, 'RHOMBUS');
 
 INSERT INTO stats (name) VALUES
 ('health'),
