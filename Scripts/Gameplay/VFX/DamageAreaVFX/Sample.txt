@@ -1,0 +1,7 @@
+Skill Types
+1. Attack: type[ATTACK] -> target[ENEMY_POSITION]
+2. Defense: type[DEFENSE] -> target[SELF_POSITION, ALLY_POSITION]
+3. Buff: type[ATTACK] -> target[SELF_POSITION, ALLY_POSITION]
+4. Debuff: type[ATTACK] -> target[ENEMY_POSITION]
+5. Heal: type[ATTACK] -> target[SELF_POSITION, ALLY_POSITION]
+6. Summon: type[ATTACK] -> target[EMPTY_POSITION]

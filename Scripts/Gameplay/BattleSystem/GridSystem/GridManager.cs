@@ -39,6 +39,8 @@ public class GridManager : MonoBehaviour
     public List<GridCell> GetCurrentPath() => _currentPath;
     public void ClearCurrentPathData() => _currentPath.Clear();
     public bool IsGridReady() => _isGridReady;
+    public GridCell SelectedCell => _selectedCell;
+    public string SelectedSkillCode => _selectedActiveSkill?.SkillSubType?.SubTypeCode;
     public void SetOriginCell(GridCell newOrigin) => _selectedCell = newOrigin;
 
     private void Awake()
@@ -205,7 +207,7 @@ public class GridManager : MonoBehaviour
             clickedCell.GetComponent<AttackConfirmUI>()?.ShowUI(true, _selectedCell, clickedCell);
         }
         else if (clickedCell.MovementPlatform != null && clickedCell.MovementPlatform.gameObject.activeSelf
-                 && clickedCell.MovementPlatform.material == Palette.OutOfPointsMaterial)
+                 && clickedCell.MovementPlatform.sharedMaterial == Palette.OutOfPointsMaterial)
         {
             MovementWarningUI.Instance?.ShowUI("Không đủ Điểm Di Chuyển!");
         }
